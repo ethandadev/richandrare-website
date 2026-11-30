@@ -4,6 +4,7 @@ import { CONTENT_MODULE } from "../../../modules/content"
 import type ContentModuleService from "../../../modules/content/service"
 import { verifyTurnstile } from "../../../lib/turnstile"
 import { clientIp } from "../../../lib/rate-limit"
+import { Modules } from "@medusajs/framework/utils"
 
 export const StoreAppointmentSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -26,5 +27,7 @@ export async function POST(req: MedusaRequest<z.infer<typeof StoreAppointmentSch
   const { turnstile_token, ...data } = body
   const content: ContentModuleService = req.scope.resolve(CONTENT_MODULE)
   const appt = await content.createAppointments({ ...data, status: "new" } as any)
+  // Staff email goes out from a subscriber, so a slow mail provider never holds up the visitor.
+  await req.scope.resolve(Modules.EVENT_BUS).emit({ name: "rr.appointment.requested", data: { id: appt.id } })
   res.status(201).json({ appointment: { id: appt.id } })
 }
