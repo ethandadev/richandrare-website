@@ -1,6 +1,6 @@
 import { adminBrandPlugin } from "./brand/admin-brand"
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils"
-import { checkStripe, secretOrFail } from "./src/lib/config-checks"
+import { checkEmail, checkStripe, secretOrFail } from "./src/lib/config-checks"
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
@@ -14,6 +14,26 @@ const modules: any[] = [
 ]
 
 checkStripe()
+checkEmail()
+
+// Order, password and appointment emails. Without RESEND_API_KEY they are written to backend/.emails for previewing.
+modules.push({
+  resolve: "@medusajs/medusa/notification",
+  options: {
+    providers: [
+      {
+        resolve: "./src/modules/email",
+        id: "email",
+        options: {
+          channels: ["email"],
+          api_key: process.env.RESEND_API_KEY,
+          from: process.env.EMAIL_FROM,
+          reply_to: process.env.EMAIL_REPLY_TO,
+        },
+      },
+    ],
+  },
+})
 
 if (process.env.STRIPE_API_KEY) {
   modules.push({
@@ -38,7 +58,8 @@ if (process.env.STRIPE_API_KEY) {
 
 if (process.env.REDIS_URL) {
   modules.push(
-    { resolve: "@medusajs/medusa/event-bus-redis", options: { redisUrl: process.env.REDIS_URL } },
+    // A failed subscriber (an email that didn't go out) is retried three times, 5 s apart and then longer.
+    { resolve: "@medusajs/medusa/event-bus-redis", options: { redisUrl: process.env.REDIS_URL, jobOptions: { attempts: 3, backoff: { type: "exponential", delay: 5000 } } } },
     { resolve: "@medusajs/medusa/workflow-engine-redis", options: { redis: { url: process.env.REDIS_URL } } },
     { resolve: "@medusajs/medusa/locking", options: { providers: [{ resolve: "@medusajs/medusa/locking-redis", id: "locking-redis", is_default: true, options: { redisUrl: process.env.REDIS_URL } }] } },
   )

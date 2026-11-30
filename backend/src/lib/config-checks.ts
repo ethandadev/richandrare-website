@@ -2,6 +2,8 @@
  * Start-up checks on secrets. The server refuses to start rather than run with
  * a setting that would let someone sign in as staff or take orders unpaid.
  */
+import { isSingleEmail } from "./email/escape"
+
 const DEV_ENVS = new Set(["development", "test"])
 const DEV_FALLBACK = { JWT_SECRET: "dev-only-jwt-secret", COOKIE_SECRET: "dev-only-cookie-secret" } as const
 
@@ -26,4 +28,18 @@ export function checkStripe(env: NodeJS.ProcessEnv = process.env) {
   if (isProd && !/^whsec_.{10,}/.test(env.STRIPE_WEBHOOK_SECRET || "")) {
     throw new Error("STRIPE_WEBHOOK_SECRET must be set in production, or paid orders stay pending.")
   }
+}
+
+/** The live shop must be able to send order confirmations and password resets. */
+export function checkEmail(env: NodeJS.ProcessEnv = process.env) {
+  if (env.NODE_ENV !== "production") return
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
+    throw new Error("RESEND_API_KEY and EMAIL_FROM must be set in production, or customers get no order confirmations or password resets.")
+  }
+  if (!/^https:\/\//.test(env.STOREFRONT_URL || "")) {
+    throw new Error("STOREFRONT_URL must be the shop's https address in production; email links point there.")
+  }
+  const staff = (env.STAFF_NOTIFY_EMAIL || "").split(/[,;]/).map((x) => x.trim()).filter(Boolean)
+  const bad = staff.filter((x) => !isSingleEmail(x))
+  if (bad.length) throw new Error(`STAFF_NOTIFY_EMAIL has ${bad.length} entr${bad.length === 1 ? "y" : "ies"} that are not plain email addresses.`)
 }
