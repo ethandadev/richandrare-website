@@ -215,7 +215,6 @@ function TypeList({ type }: { type: TypeDef }) {
   return (
     <div className="flex flex-col gap-y-4 pt-4">
       <div className="flex items-center justify-between">
-        <Text size="small" className="text-ui-fg-subtle">{t(`rr.type_help.${type.key}`)}</Text>
         <Button size="small" variant="secondary" onClick={() => setEditing("new")}>{t("rr.add")}</Button>
       </div>
       {error ? (
@@ -266,7 +265,6 @@ const WebsitePage = () => {
   return (
     <Container className="flex flex-col gap-y-2 p-6">
       <Heading level="h1">{t("rr.website.title")}</Heading>
-      <Text size="small" className="text-ui-fg-subtle">{t("rr.website.help")}</Text>
       <Tabs value={tab} onValueChange={change}>
         <Tabs.List>
           {TYPES.map((ty) => <Tabs.Trigger key={ty.key} value={ty.key}>{t(`rr.types.${ty.key}`)}</Tabs.Trigger>)}

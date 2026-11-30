@@ -46,7 +46,6 @@ const AppointmentsPage = () => {
       <div className="flex items-center justify-between">
         <div>
           <Heading level="h1">{t("rr.appointments.title")}</Heading>
-          <Text size="small" className="text-ui-fg-subtle">{t("rr.appointments.help")}</Text>
         </div>
         <Select value={status} onValueChange={changeFilter}>
           <Select.Trigger className="w-40" aria-label={t("rr.status")}><Select.Value /></Select.Trigger>

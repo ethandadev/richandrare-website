@@ -85,7 +85,6 @@ function ChangeLog() {
   return (
     <div className="flex flex-col gap-y-4 pt-4">
       <div className="flex items-center justify-between">
-        <Text size="small" className="text-ui-fg-subtle">{t("rr.audit.help")}</Text>
         <Button size="small" variant="secondary" onClick={() => { setOffset(0); setRefused(!refused) }}>{refused ? t("rr.audit.show_all") : t("rr.audit.show_refused")}</Button>
       </div>
       {items.length === 0 ? <Text size="small" className="text-ui-fg-subtle">{t("rr.audit.empty")}</Text> : (

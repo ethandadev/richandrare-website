@@ -1,3 +1,4 @@
+import { adminBrandPlugin } from "./brand/admin-brand"
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils"
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
@@ -93,6 +94,8 @@ module.exports = defineConfig({
     disable: process.env.DISABLE_MEDUSA_ADMIN === "true",
     backendUrl: process.env.MEDUSA_BACKEND_URL,
     path: (process.env.ADMIN_PATH as `/${string}`) || "/app",
+    // Medusa merges this into its own Vite config, so only our addition goes here.
+    vite: () => ({ plugins: [adminBrandPlugin()] }),
   },
   modules,
 })
