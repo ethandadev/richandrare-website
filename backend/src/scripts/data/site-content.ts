@@ -71,7 +71,7 @@ export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rar
     story: "White gold with black enamel and onyx, including tiger and horse brooches.",
     story_tr: {
       "zh-HK": "白金配黑色琺瑯及縞瑪瑙，包括老虎及駿馬胸針。",
-      "zh-CN": "白金配黑色珐琅及缟玛瑙，包括老虎及骏马胸针。",
+      "zh-CN": "白色K金配黑色珐琅及缟玛瑙，包括老虎及骏马胸针。",
       "fr-FR": "De l'or blanc avec émail noir et onyx, dont des broches tigre et cheval.",
       "es-ES": "Oro blanco con esmalte negro y ónix, con broches de tigre y de caballo.",
       "ja-JP": "ブラックエナメルとオニキスを合わせたホワイトゴールド。トラや馬のブローチもあります。",
@@ -104,7 +104,7 @@ export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rar
     story: "Puzzle-piece links in yellow, white and rose gold that fit together in different ways.",
     story_tr: {
       "zh-HK": "黃金、白金及玫瑰金的拼圖鏈節，可以不同方式組合。",
-      "zh-CN": "黄金、白金及玫瑰金的拼图链节，可以不同方式组合。",
+      "zh-CN": "黄金、白色K金及玫瑰金的拼图链节，可以不同方式组合。",
       "fr-FR": "Des maillons en forme de pièces de puzzle en or jaune, blanc et rose, qui s'assemblent de différentes façons.",
       "es-ES": "Eslabones en forma de pieza de puzle en oro amarillo, blanco y rosa que encajan de distintas maneras.",
       "ja-JP": "イエロー、ホワイト、ローズゴールドのパズルピースのリンク。さまざまな組み合わせが楽しめます。",
@@ -230,38 +230,38 @@ const DRAFT: Record<Locale, string> = {
   "zh-CN": "_此页为草稿，正待审阅，尚未生效。_\n\n",
   "fr-FR": "_Cette page est un brouillon en cours de relecture. Elle n'est pas encore en vigueur._\n\n",
   "es-ES": "_Esta página es un borrador pendiente de revisión. Todavía no está en vigor._\n\n",
-  "ja-JP": "_このページは草稿で、確認待ちです。まだ効力はありません。_\n\n",
+  "ja-JP": "_このページは下書きで、確認待ちです。まだ効力はありません。_\n\n",
 }
 
 /**
- * Ring sizes by inside circumference. HK, US and JP sizes follow Chow Sang Sang's Hong Kong chart;
- * EU is the ISO 8653 size (the circumference in mm); UK is the nearest British letter size.
+ * Ring sizes by inside circumference. EU is the ISO 8653 size (the circumference in mm).
+ * HK and US are the usual conversions; check them against the boutique's ring sizer before the page goes live.
  */
-const RING_SIZES: [circumference: number, hk: number, eu: number, us: string, uk: string, jp: string][] = [
-  [46.5, 8, 47, "3¾", "H", "6"],
-  [47.7, 9, 48, "4¼", "I", "7"],
-  [48.7, 10, 49, "4¾", "I½", "8"],
-  [49.9, 11, 50, "5¼", "J½", "9"],
-  [50.9, 12, 51, "5½", "K½", "10"],
-  [52.1, 13, 52, "6", "L½", "11"],
-  [53.1, 14, 53, "6½", "M", "12"],
-  [54.3, 15, 54, "7", "N", "13½"],
-  [55.6, 16, 56, "7½", "O", "14½"],
-  [56.5, 17, 57, "7¾", "P", "15½"],
-  [57.5, 18, 58, "8¼", "Q", "16½"],
-  [58.7, 19, 59, "8¾", "Q½", "17½"],
-  [59.7, 20, 60, "9", "R½", "18½"],
-  [60.9, 21, 61, "9½", "S½", "19½"],
-  [61.9, 22, 62, "10", "T½", "20½"],
+const RING_SIZES: [circumference: number, hk: number, eu: number, us: string][] = [
+  [46.5, 8, 47, "3¾"],
+  [47.7, 9, 48, "4¼"],
+  [48.7, 10, 49, "4¾"],
+  [49.9, 11, 50, "5¼"],
+  [50.9, 12, 51, "5½"],
+  [52.1, 13, 52, "6"],
+  [53.1, 14, 53, "6½"],
+  [54.3, 15, 54, "7"],
+  [55.6, 16, 56, "7½"],
+  [56.5, 17, 57, "7¾"],
+  [57.5, 18, 58, "8¼"],
+  [58.7, 19, 59, "8¾"],
+  [59.7, 20, 60, "9"],
+  [60.9, 21, 61, "9½"],
+  [61.9, 22, 62, "10"],
 ]
 
 const sizeTable = (head: string[], decimalComma = false) =>
   [
     `| ${head.join(" | ")} |`,
     `|${head.map(() => " --- ").join("|")}|`,
-    ...RING_SIZES.map(([c, hk, eu, us, uk, jp]) => {
+    ...RING_SIZES.map(([c, hk, eu, us]) => {
       const mm = decimalComma ? c.toFixed(1).replace(".", ",") : c.toFixed(1)
-      return `| ${mm} | ${hk} | ${eu} | ${us} | ${uk} | ${jp} |`
+      return `| ${mm} | ${hk} | ${eu} | ${us} |`
     }),
   ].join("\n")
 
@@ -545,7 +545,7 @@ Nuestras boutiques pueden revisar y limpiar tus piezas. Escribe a cs@richandrare
     published: true,
     body: DRAFT.en + `To find your size, wrap a thin strip of paper around the base of your finger, mark where it meets and measure the length in millimetres. Find that circumference in the table below. Sizes differ slightly between makers, so use the table as a guide. If you are between two sizes, choose the larger.
 
-${sizeTable(["Circumference (mm)", "HK", "EU", "US", "UK", "JP"])}
+${sizeTable(["Circumference (mm)", "HK", "EU", "US"])}
 
 If you are not sure of your size, book an appointment at one of our boutiques and we will measure your finger, or write to cs@richandrare.com and we will send you a ring sizer.`,
     tr: {
@@ -553,7 +553,7 @@ If you are not sure of your size, book an appointment at one of our boutiques an
         title: "戒指尺寸指南",
         body: DRAFT["zh-HK"] + `量度尺寸時，可用一條幼紙條圍繞手指根部一圈，在接合處做記號，再以毫米量度長度，然後在下表找出相應的圓周。各品牌的尺寸略有差異，下表僅供參考。如介乎兩個尺寸之間，請選較大的一個。
 
-${sizeTable(["圓周（毫米）", "港度", "歐洲", "美國", "英國", "日本"])}
+${sizeTable(["圓周（毫米）", "港度", "歐洲", "美國"])}
 
 如不確定尺寸，歡迎預約到店，我們會為你量度手指；或寫信至 cs@richandrare.com，我們會寄上戒指尺寸量度工具。`,
       },
@@ -561,7 +561,7 @@ ${sizeTable(["圓周（毫米）", "港度", "歐洲", "美國", "英國", "日�
         title: "戒指尺寸指南",
         body: DRAFT["zh-CN"] + `测量尺寸时，可用一条细纸条绕手指根部一圈，在接合处做记号，再以毫米测量长度，然后在下表中找到相应的周长。各品牌的尺寸略有差异，下表仅供参考。如介于两个尺寸之间，请选择较大的一个。
 
-${sizeTable(["周长（毫米）", "港度", "欧洲", "美国", "英国", "日本"])}
+${sizeTable(["周长（毫米）", "港度", "欧洲", "美国"])}
 
 如不确定尺寸，欢迎预约到店，我们会为你测量手指；或发邮件至 cs@richandrare.com，我们会寄上戒指尺寸测量工具。`,
       },
@@ -569,7 +569,7 @@ ${sizeTable(["周长（毫米）", "港度", "欧洲", "美国", "英国", "日�
         title: "Guide des tailles de bague",
         body: DRAFT["fr-FR"] + `Pour trouver votre taille, entourez la base de votre doigt d'une fine bande de papier, marquez le point de jonction et mesurez la longueur en millimètres. Cherchez ce tour de doigt dans le tableau ci-dessous. Les tailles varient légèrement d'un joaillier à l'autre : servez-vous du tableau comme repère. Si vous hésitez entre deux tailles, choisissez la plus grande.
 
-${sizeTable(["Tour de doigt (mm)", "HK", "UE", "US", "UK", "JP"], true)}
+${sizeTable(["Tour de doigt (mm)", "HK", "UE", "US"], true)}
 
 Si vous n'êtes pas sûr de votre taille, prenez rendez-vous dans l'une de nos boutiques pour que nous mesurions votre doigt, ou écrivez à cs@richandrare.com et nous vous enverrons un baguier.`,
       },
@@ -577,7 +577,7 @@ Si vous n'êtes pas sûr de votre taille, prenez rendez-vous dans l'une de nos b
         title: "Guía de tallas de anillo",
         body: DRAFT["es-ES"] + `Para saber tu talla, rodea la base del dedo con una tira fina de papel, marca dónde se junta y mide la longitud en milímetros. Busca esa circunferencia en la tabla. Las tallas varían un poco entre joyeros, así que usa la tabla como referencia. Si estás entre dos tallas, elige la mayor.
 
-${sizeTable(["Circunferencia (mm)", "HK", "UE", "EE. UU.", "R. U.", "JP"], true)}
+${sizeTable(["Circunferencia (mm)", "HK", "UE", "EE. UU."], true)}
 
 Si no sabes tu talla, pide cita en una de nuestras boutiques y te mediremos el dedo, o escribe a cs@richandrare.com y te enviaremos un medidor de anillos.`,
       },
@@ -585,7 +585,7 @@ Si no sabes tu talla, pide cita en una de nuestras boutiques y te mediremos el d
         title: "リングサイズガイド",
         body: DRAFT["ja-JP"] + `サイズを測るには、細い紙を指の付け根に一周巻き、重なる位置に印をつけて、長さをミリ単位で測ります。その周囲長を下の表で探してください。サイズはメーカーによって多少異なるため、表は目安としてお使いください。2つのサイズの間で迷う場合は、大きいほうをお選びください。
 
-${sizeTable(["周囲長（mm）", "香港", "欧州", "米国", "英国", "日本"])}
+${sizeTable(["周囲長（mm）", "香港", "欧州", "米国"])}
 
 サイズがわからない場合は、ブティックをご予約いただければ指のサイズをお測りします。または cs@richandrare.com までご連絡いただければ、リングサイズゲージをお送りします。`,
       },
