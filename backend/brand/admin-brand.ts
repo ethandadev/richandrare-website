@@ -50,13 +50,21 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
 `
   // English / Chinese switch on the sign-in, password reset and invite pages.
   // The admin reads its language from the "lng" cookie.
+  // Tab titles: Medusa ends each one with "- Medusa"; show the shop's name instead.
   const script = `
 (function(){
   var langs=[["en","English"],["zhTW","繁體中文"],["zhCN","简体中文"]];
   var box=${JSON.stringify(AUTH)};
   function cur(){var m=document.cookie.match(/(?:^|; )lng=([^;]+)/);return m?decodeURIComponent(m[1]):(localStorage.getItem("lng")||"en")}
   function set(l){document.cookie="lng="+l+"; path=/; max-age=31536000; samesite=lax";try{localStorage.setItem("lng",l)}catch(e){}location.reload()}
+  function title(){
+    var t=document.title,n=t.replace(/\\s*[-|\\u2013]\\s*Medusa$/,"");
+    if(n===t)return;
+    n=/Rich & Rare/.test(n)?n:n+" - Rich & Rare";
+    if(n!==t)document.title=n;
+  }
   function mount(){
+    title();
     var p=location.pathname,root=document.documentElement;
     var auth=p.indexOf("/login")>-1?"login":p.indexOf("/reset-password")>-1?"reset":p.indexOf("/invite")>-1?"invite":"";
     if(root.getAttribute("data-rr-auth")!==(auth||null)){auth?root.setAttribute("data-rr-auth",auth):root.removeAttribute("data-rr-auth")}
@@ -70,7 +78,7 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
     langs.forEach(function(x){var btn=document.createElement("button");btn.type="button";btn.textContent=x[1];btn.setAttribute("aria-pressed",String(c===x[0]));btn.onclick=function(){set(x[0])};el.appendChild(btn)});
     b.appendChild(el);
   }
-  new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});
+  new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   mount();
 })();
 `
