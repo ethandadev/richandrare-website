@@ -1,13 +1,11 @@
 # Anything that is not one of our hosts gets nothing back.
 server {
   listen 80 default_server;
-  listen [::]:80 default_server;
   return 444;
 }
 
 server {
   listen 443 ssl default_server;
-  listen [::]:443 ssl default_server;
   http2 on;
   ssl_reject_handshake on;
 }
@@ -15,7 +13,6 @@ server {
 # Plain HTTP for our hosts: send to HTTPS. Cloudflare normally does this first.
 server {
   listen 80;
-  listen [::]:80;
   server_name ${SITE_DOMAIN} www.${SITE_DOMAIN} ${API_DOMAIN} ${ADMIN_DOMAIN};
   return 301 https://$host$request_uri;
 }

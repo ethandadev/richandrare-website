@@ -1,7 +1,6 @@
 # Storefront: richandrare.hk. www redirects to the bare domain.
 server {
   listen 443 ssl;
-  listen [::]:443 ssl;
   http2 on;
   server_name www.${SITE_DOMAIN};
   include /etc/nginx/snippets/tls.conf;
@@ -11,7 +10,6 @@ server {
 
 server {
   listen 443 ssl;
-  listen [::]:443 ssl;
   http2 on;
   server_name ${SITE_DOMAIN};
   include /etc/nginx/snippets/tls.conf;
