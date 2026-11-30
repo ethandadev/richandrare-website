@@ -1,0 +1,223 @@
+"use client"
+
+import Link from "next/link"
+import { Suspense, useCallback, useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
+import type { Locale } from "@/lib/i18n"
+import type { Dictionary } from "@/lib/dictionary"
+import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons"
+import { LangSelect } from "./lang-select"
+import { useFocusTrap } from "./use-focus-trap"
+
+export type NavCollection = { handle: string; title: string; family: "rich" | "rare"; thumb: string | null }
+
+type Props = {
+  locale: Locale
+  t: Dictionary["nav"]
+  categories: { handle: string; name: string }[]
+  collections: NavCollection[]
+  bagCount: number
+  wishCount: number
+  heroTone: "light" | "dark"
+}
+
+export function HeaderClient({ locale, t, categories, collections, bagCount, wishCount, heroTone }: Props) {
+  const pathname = usePathname()
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`
+  const [scrolled, setScrolled] = useState(false)
+  const [mega, setMega] = useState(false)
+  const [drawer, setDrawer] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const megaBtn = useRef<HTMLButtonElement>(null)
+  const menuBtn = useRef<HTMLButtonElement>(null)
+  const drawerRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Close menus when the page changes.
+  useEffect(() => {
+    setMega(false)
+    setDrawer(false)
+  }, [pathname])
+
+  const closeMega = useCallback((focusBack = false) => {
+    setMega(false)
+    if (focusBack) megaBtn.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    if (!mega) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMega(true)
+    const onClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) closeMega()
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("mousedown", onClick)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("mousedown", onClick)
+    }
+  }, [mega, closeMega])
+
+  const closeDrawer = useCallback(() => {
+    setDrawer(false)
+    menuBtn.current?.focus()
+  }, [])
+  useFocusTrap(drawerRef, drawer, closeDrawer)
+
+  useEffect(() => {
+    document.documentElement.style.overflow = drawer ? "hidden" : ""
+  }, [drawer])
+
+  const hoverOpen = (open: boolean) => {
+    if (megaTimer.current) clearTimeout(megaTimer.current)
+    megaTimer.current = setTimeout(() => setMega(open), open ? 120 : 220)
+  }
+
+  const overHero = isHome && !scrolled && !mega && !hovered && !drawer
+  const rare = collections.filter((c) => c.family === "rare")
+  const rich = collections.filter((c) => c.family === "rich")
+  const href = (p: string) => `/${locale}${p}`
+  const current = (p: string) => (pathname === href(p) || pathname.startsWith(href(p) + "/") ? "page" : undefined)
+
+  return (
+    <header
+      ref={headerRef}
+      className="site-header"
+      data-home={isHome}
+      data-over-hero={overHero}
+      data-tone={heroTone}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className="wrap header-top">
+        <div className="header-left">
+          <button ref={menuBtn} type="button" className="icon-btn only-mobile" aria-label={t.menu} aria-expanded={drawer} onClick={() => setDrawer(true)}>
+            <MenuIcon />
+          </button>
+          <Link className="icon-btn only-mobile" href={href("/search")} aria-label={t.search}><SearchIcon /></Link>
+          <span className="only-desktop">
+            <Suspense fallback={null}><LangSelect locale={locale} label={t.language} /></Suspense>
+          </span>
+          <Link className="text-link only-desktop with-icon" href={href("/search")}><SearchIcon />{t.search}</Link>
+        </div>
+        <Link href={href("")} className="logo-link" aria-label="Rich & Rare Jewellery, home">
+          <span className="logo" />
+        </Link>
+        <div className="header-right">
+          <Link className="text-link only-desktop" href={href("/client-service")}>{t.client_service}</Link>
+          <Link className="icon-btn only-desktop" href={href("/account")} aria-label={t.account}><UserIcon /></Link>
+          <Link className="icon-btn" href={href("/wishlist")} aria-label={t.wishlist}>
+            <HeartIcon />
+            {wishCount > 0 && <span className="badge-count">{wishCount}</span>}
+          </Link>
+          <Link className="icon-btn" href={href("/bag")} aria-label={bagCount ? t.bag_count.replace("{count}", String(bagCount)) : t.bag}>
+            <BagIcon />
+            {bagCount > 0 && <span className="badge-count">{bagCount}</span>}
+          </Link>
+        </div>
+      </div>
+
+      <nav className="main-nav" aria-label="Main">
+        <ul>
+          <li onMouseEnter={() => hoverOpen(true)} onMouseLeave={() => hoverOpen(false)}>
+            <button
+              ref={megaBtn}
+              type="button"
+              className="nav-trigger"
+              aria-expanded={mega}
+              aria-controls="mega-jewellery"
+              onClick={() => setMega((m) => !m)}
+            >
+              {t.jewellery}
+            </button>
+          </li>
+          {categories.map((c) => (
+            <li key={c.handle}>
+              <Link href={href(`/c/${c.handle}`)} aria-current={current(`/c/${c.handle}`)}>{c.name}</Link>
+            </li>
+          ))}
+        </ul>
+        {mega && (
+          <div id="mega-jewellery" className="mega" onMouseEnter={() => hoverOpen(true)} onMouseLeave={() => hoverOpen(false)}>
+            <div className="wrap mega-grid">
+              <div className="mega-rare">
+                <h2>Rare</h2>
+                <p>{t.rare_family}</p>
+                <ul>
+                  {rare.map((c) => (
+                    <li key={c.handle}>
+                      <Link href={href(`/collections/${c.handle}`)}>
+                        <div className="thumb">{c.thumb && <img src={c.thumb} alt="" width={300} height={300} loading="lazy" />}</div>
+                        <span>{c.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mega-rule" />
+              <div className="mega-rich">
+                <h2>Rich</h2>
+                <p>{t.rich_family}</p>
+                <ul>
+                  {rich.map((c) => (
+                    <li key={c.handle}>
+                      <Link href={href(`/collections/${c.handle}`)}>
+                        <div className="thumb">{c.thumb && <img src={c.thumb} alt="" width={300} height={300} loading="lazy" />}</div>
+                        <span>{c.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="wrap mega-foot">
+              <Link href={href("/jewellery")}>{t.all_collections}</Link>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {drawer && (
+        <>
+          <div className="drawer-backdrop" onClick={closeDrawer} />
+          <div ref={drawerRef} className="drawer" role="dialog" aria-modal="true" aria-label={t.menu}>
+            <div className="drawer-head">
+              <span className="logo" style={{ width: 160 }} />
+              <button type="button" className="icon-btn" aria-label={t.close_menu} onClick={closeDrawer}><CloseIcon /></button>
+            </div>
+            <nav aria-label="Main">
+              <ul>
+                <li>
+                  <details>
+                    <summary>{t.jewellery}<ChevronIcon /></summary>
+                    <p className="family-label">{t.rare_family}</p>
+                    <ul>{rare.map((c) => <li key={c.handle}><Link href={href(`/collections/${c.handle}`)}>{c.title}</Link></li>)}</ul>
+                    <p className="family-label">{t.rich_family}</p>
+                    <ul>{rich.map((c) => <li key={c.handle}><Link href={href(`/collections/${c.handle}`)}>{c.title}</Link></li>)}</ul>
+                    <ul><li><Link href={href("/jewellery")}>{t.all_collections}</Link></li></ul>
+                  </details>
+                </li>
+                {categories.map((c) => (
+                  <li key={c.handle}><Link href={href(`/c/${c.handle}`)}>{c.name}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <ul className="drawer-secondary">
+              <li><Link href={href("/account")}>{t.account}</Link></li>
+              <li><Link href={href("/client-service")}>{t.client_service}</Link></li>
+              <li><Suspense fallback={null}><LangSelect locale={locale} label={t.language} /></Suspense></li>
+            </ul>
+          </div>
+        </>
+      )}
+    </header>
+  )
+}
