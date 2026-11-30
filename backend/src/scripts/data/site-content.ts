@@ -64,13 +64,13 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
   {
     key: "duties_notice",
     label: "Import duties notice (product page, bag, checkout)",
-    value: "Delivery is free. Import duties and taxes for deliveries outside Hong Kong are charged by your country when the parcel arrives and are paid by you.",
+    value: "Deliveries outside Hong Kong may be charged import duties and taxes by your country when the parcel arrives. These are paid by you.",
     tr: {
-      "zh-HK": "免費送貨。寄往香港以外地區的訂單，當地海關可能於包裹到達時徵收進口關稅及稅項，費用由收件人支付。",
-      "zh-CN": "免费配送。寄往香港以外地区的订单，当地海关可能在包裹到达时征收进口关税及税费，费用由收件人支付。",
-      "fr-FR": "La livraison est offerte. Pour les livraisons hors de Hong Kong, les droits de douane et taxes d'importation sont perçus par votre pays à l'arrivée du colis et sont à votre charge.",
-      "es-ES": "El envío es gratuito. Para entregas fuera de Hong Kong, los aranceles e impuestos de importación los cobra tu país cuando llega el paquete y corren a tu cargo.",
-      "ja-JP": "配送料は無料です。香港以外へのお届けでは、輸入関税および税金が荷物の到着時にお客様の国で課され、お客様のご負担となります。",
+      "zh-HK": "寄往香港以外地區的訂單，當地海關可能於包裹到達時徵收進口關稅及稅項，費用由收件人支付。",
+      "zh-CN": "寄往香港以外地区的订单，当地海关可能在包裹到达时征收进口关税及税费，费用由收件人支付。",
+      "fr-FR": "Pour les livraisons hors de Hong Kong, des droits de douane et taxes d'importation peuvent être perçus par votre pays à l'arrivée du colis. Ils sont à votre charge.",
+      "es-ES": "En las entregas fuera de Hong Kong, tu país puede cobrar aranceles e impuestos de importación cuando llega el paquete. Corren a tu cargo.",
+      "ja-JP": "香港以外へのお届けでは、荷物の到着時にお客様の国で輸入関税および税金が課される場合があります。これらはお客様のご負担となります。",
     },
   },
   {
