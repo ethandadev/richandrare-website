@@ -4,6 +4,7 @@
 #   backup-db.sh                         nightly backup (systemd timer)
 #   backup-db.sh --label pre-abc123      named backup, e.g. before a release
 #   backup-db.sh --local-only            skip the off-site copy
+#   backup-db.sh --allow-empty           do not fail on an empty database (first release)
 #
 # Each dump is checked with pg_restore --list before it is kept, then encrypted
 # with age to BACKUP_AGE_RECIPIENT. The private key is kept off the server, so
@@ -13,10 +14,12 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 label="nightly"
 offsite=1
+allow_empty=0
 while (( $# )); do
   case "$1" in
     --label) label="$2"; shift 2 ;;
     --local-only) offsite=0; shift ;;
+    --allow-empty) allow_empty=1; shift ;;
     *) fail "Unknown option $1" ;;
   esac
 done
@@ -45,7 +48,10 @@ trap cleanup EXIT
 log "Dumping database $db"
 dc exec -T postgres pg_dump -U "$user" -d "$db" -Fc -Z 6 -f "$tmp_in_container"
 tables="$(dc exec -T postgres pg_restore --list "$tmp_in_container" | grep -c ' TABLE DATA ' || true)"
-(( tables > 0 )) || fail "Dump looks empty (no table data). Not keeping it."
+if (( tables == 0 )); then
+  (( allow_empty )) && { log "Database is empty, nothing to back up yet."; exit 0; }
+  fail "Dump looks empty (no table data). Not keeping it."
+fi
 
 dc exec -T postgres cat "$tmp_in_container" | age -r "$BACKUP_AGE_RECIPIENT" > "$out.partial"
 mv "$out.partial" "$out"

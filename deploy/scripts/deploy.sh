@@ -127,7 +127,7 @@ prune_images() {
 }
 
 release_services() {
-  dc up -d --no-deps postgres redis
+  dc up -d --wait --no-deps postgres redis
   rollout backend
   if storefront_enabled; then rollout storefront; fi
   log "worker: restarting on the new version"
@@ -158,9 +158,9 @@ do_deploy() {
     if storefront_enabled; then dc build backend storefront; else dc build backend; fi
   fi
 
-  dc up -d --no-deps postgres redis
+  dc up -d --wait --no-deps postgres redis
   log "Backing up the database before migrations"
-  "$DEPLOY_DIR/scripts/backup-db.sh" --label "pre-$release" --local-only
+  "$DEPLOY_DIR/scripts/backup-db.sh" --label "pre-$release" --local-only --allow-empty
 
   log "Running database migrations"
   dc run --rm --no-deps -T backend npx --no-install medusa db:migrate
