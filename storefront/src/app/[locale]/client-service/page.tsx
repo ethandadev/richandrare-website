@@ -34,10 +34,7 @@ export default async function ClientServicePage({ params, searchParams }: {
   return (
     <div className="wrap service">
       <header className="service-head">
-        <div>
-          <h1>{s.title}</h1>
-          <p className="lede">{s.intro}</p>
-        </div>
+        <h1>{s.title}</h1>
         <dl className="service-lines">
           {settings.cs_email && (<><dt>{s.email}</dt><dd><a href={`mailto:${settings.cs_email}`}>{settings.cs_email}</a></dd></>)}
           {settings.cs_phone && (<><dt>{s.phone}</dt><dd className="tabular"><a href={tel(settings.cs_phone)}>{settings.cs_phone}</a></dd></>)}
