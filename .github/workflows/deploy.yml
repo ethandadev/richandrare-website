@@ -1,0 +1,60 @@
+# Release to the server. Started by hand from the Actions tab (Run workflow).
+# The "production" environment should require Ethan's approval before it runs
+# (Settings > Environments > production > Required reviewers).
+#
+# Secrets in the production environment:
+#   DEPLOY_HOST         server IP or hostname
+#   DEPLOY_SSH_KEY      private key whose public half is in the deploy user's
+#                       authorized_keys with command="…/ssh-command.sh",restrict
+#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 <server>`
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options: [deploy, rollback, status]
+        default: deploy
+      ref:
+        description: Branch, tag or commit to release (for deploy)
+        default: main
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+
+      - name: Run on server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          if [ "$ACTION" = deploy ]; then cmd="deploy $(git rev-parse HEAD)"; else cmd="$ACTION"; fi
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o ServerAliveInterval=30 "deploy@$HOST" "$cmd"
+
+      - name: Remove key
+        if: always()
+        run: rm -f ~/.ssh/deploy
