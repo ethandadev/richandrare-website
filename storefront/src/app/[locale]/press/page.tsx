@@ -13,7 +13,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
   const { locale: raw } = await params
   const locale = raw as Locale
   const [t, press] = await Promise.all([getDictionary(locale), getPress(locale)])
-  const banner = `${process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"}/static/site/press_portrait.webp`
+  const banner = "/images/press_portrait.webp"
   return (
     <>
       <div className="wrap">

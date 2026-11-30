@@ -64,6 +64,21 @@ export default async function seed({ container }: ExecArgs) {
     fs.readFileSync(path.join(__dirname, "data", "catalog.json"), "utf8")
   )
   const asset = (rel: string) => `${assetBase}/${rel}`
+  // Site pictures (hero, collection banners and thumbnails) live in git under data/site and go
+  // through the file module, so they end up on local disk or Cloudflare R2, whichever is set up.
+  const fileModule = container.resolve(Modules.FILE)
+  const uploaded = new Map<string, string>()
+  const siteAsset = async (rel: string | undefined): Promise<string | null> => {
+    if (!rel) return null
+    if (uploaded.has(rel)) return uploaded.get(rel)!
+    const local = path.join(__dirname, "data", rel)
+    if (!fs.existsSync(local)) return asset(rel)
+    const [file] = await fileModule.createFiles([
+      { filename: rel, mimeType: "image/webp", content: fs.readFileSync(local).toString("base64"), access: "public" } as any,
+    ])
+    uploaded.set(rel, file.url)
+    return file.url
+  }
   const samplePrices = process.env.SAMPLE_PRICES === "true"
 
   const addTranslations = async (reference: string, reference_id: string, tr: Record<string, Record<string, string> | undefined>) => {
@@ -306,8 +321,8 @@ export default async function seed({ container }: ExecArgs) {
   const site = catalog.site
   const [slide] = await content.createHeroSlides([
     {
-      image_url: asset(site.hero_desktop),
-      mobile_image_url: asset(site.hero_mobile),
+      image_url: await siteAsset(site.hero_desktop),
+      mobile_image_url: await siteAsset(site.hero_mobile),
       alt: "Emerald and diamond necklace with a matching emerald ring",
       title: "Collector",
       text: "Emeralds set in white gold and diamonds, from our high jewellery.",
@@ -331,8 +346,8 @@ export default async function seed({ container }: ExecArgs) {
     await content.createCollectionStories({
       collection_handle: c.handle,
       family: c.family,
-      banner_url: site[`banner_${c.handle}`] ? asset(site[`banner_${c.handle}`]) : null,
-      thumbnail_url: site[`thumb_${c.handle}`] ? asset(site[`thumb_${c.handle}`]) : null,
+      banner_url: await siteAsset(site[`banner_${c.handle}`]),
+      thumbnail_url: await siteAsset(site[`thumb_${c.handle}`]),
       story: c.story,
       is_placeholder: true,
       rank: c.rank,

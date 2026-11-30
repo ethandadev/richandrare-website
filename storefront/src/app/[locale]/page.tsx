@@ -56,7 +56,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     .filter((c) => c.handle !== "high-jewellery")
     .map((c) => ({ ...c, image: products.find((p) => p.thumbnail && p.categories?.some((x) => x.id === c.id))?.thumbnail }))
     .filter((c) => c.image)
-  const backend = process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"
 
   return (
     <>
@@ -120,7 +119,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <section className="h-feature" aria-labelledby="craft-title">
-        <Image src={`${backend}/static/site/craft.webp`} alt="" fill sizes="100vw" />
+        <Image src="/images/craft.webp" alt="" fill sizes="100vw" />
         <div className="h-feature-copy">
           <h2 id="craft-title">{t.home.craft_title}</h2>
           <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>
