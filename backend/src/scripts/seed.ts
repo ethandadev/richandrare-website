@@ -369,7 +369,8 @@ export default async function seed({ container }: ExecArgs) {
   await content.createPressItems(PRESS.map((publication, rank) => ({ publication, rank, is_active: true })))
 
   for (const p of PAGES) {
-    await content.createPages([{ handle: p.handle, title: p.title, body: p.body, footer_group: p.footer_group, rank: p.rank, is_published: !!p.published }])
+    const [page] = await content.createPages([{ handle: p.handle, title: p.title, body: p.body, footer_group: p.footer_group, rank: p.rank, is_published: !!p.published }])
+    await addTranslations("page", page.id, p.tr)
   }
 
   logger.info(`Done. Publishable key: ${keys[0].token}`)
