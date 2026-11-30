@@ -141,6 +141,9 @@ Fill them in. Make random values with `openssl rand -hex 32`. Every value is
 explained in the templates. Things to know:
 
 - Stripe keys stay `sk_test_` / `pk_test_` until Ethan approves going live.
+- Email goes through Resend. The backend refuses to start in production without
+  `RESEND_API_KEY` and `EMAIL_FROM`. The sending domain needs Resend's SPF and DKIM
+  records added in Cloudflare DNS **(Ethan)**.
 - The Stripe webhook endpoint is `https://api.richandrare.hk/hooks/payment/stripe_stripe`.
 - `MEDUSA_PUBLISHABLE_KEY` comes from the admin after the first deploy
   (Settings > Publishable API keys). Put it in `.env` and deploy again.
@@ -154,13 +157,15 @@ explained in the templates. Things to know:
 
 ```sh
 scripts/deploy.sh origin/main
+# Products, collections, pages and site photos:
+docker compose exec backend npx --no-install medusa exec ./src/scripts/seed.js
+# First staff account:
 docker compose exec backend npx --no-install medusa user -e you@example.com -p 'a long password'
 ```
 
-Then sign in at https://admin.richandrare.hk/app, create the publishable key, add
-it to `.env` and run `scripts/deploy.sh` again so the storefront picks it up.
-
-Seed data, if wanted: `docker compose exec backend npx --no-install medusa exec ./src/scripts/seed.js`.
+The seed prints a publishable key at the end. Put it in `.env` as
+`MEDUSA_PUBLISHABLE_KEY` and run `scripts/deploy.sh` again so the storefront is
+built with it. Then sign in at https://admin.richandrare.hk/app.
 
 ## 7. Releasing
 
@@ -289,4 +294,5 @@ Before launch, check from outside: `curl -m 5 http://<server IP>` and
 | Cloudflare 502 | Backend or storefront down: `scripts/deploy.sh --status`, then logs |
 | Deploy fails at "did not become healthy" | Its last log lines are printed. The old version is still live |
 | Server out of memory during build | `free -h`; stop the worker during the build or move to 8 GB |
+| nginx logs "storefront could not be resolved" | Storefront not running or `COMPOSE_PROFILES=storefront` missing from `.env` |
 | Disk full | `docker system df`, `docker image prune -a` (keeps running images), old backups |
