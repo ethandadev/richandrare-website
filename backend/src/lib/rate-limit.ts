@@ -26,7 +26,9 @@ export function rateLimit(name: string, max: number, windowMs: number, opts: { p
     // Sign-in goes through the storefront server, so many shoppers can share one
     // address. Counting per email address as well stops one bad password run
     // from locking everyone else out, while still capping guesses on any account.
-    const email = opts.perEmail ? String((req.body as any)?.email ?? "").trim().toLowerCase().slice(0, 200) : ""
+    // Sign-in sends the address as `email`, password reset sends it as `identifier`.
+    const body = (req.body ?? {}) as Record<string, unknown>
+    const email = opts.perEmail ? String(body.email ?? body.identifier ?? "").trim().toLowerCase().slice(0, 200) : ""
     const key = email ? `${name}:${email}` : `${name}:${clientIp(req)}`
     const now = Date.now()
     let b = buckets.get(key)
