@@ -44,7 +44,18 @@ export const DELIVERY_COUNTRIES = [
 ]
 
 export const SETTINGS: { key: string; label: string; value: string; tr: T; is_public?: boolean }[] = [
-  { key: "tagline", label: "Tagline", value: "Your Everyday Fine Jewellery", tr: { "zh-HK": "您的日常高級珠寶", "zh-CN": "您的日常高级珠宝" } },
+  {
+    key: "tagline",
+    label: "Tagline",
+    value: "Your everyday fine jewellery",
+    tr: {
+      "zh-HK": "您的日常高級珠寶",
+      "zh-CN": "您的日常高级珠宝",
+      "fr-FR": "Vos bijoux précieux de tous les jours",
+      "es-ES": "Tu joyería fina de cada día",
+      "ja-JP": "毎日のファインジュエリー",
+    },
+  },
   { key: "cs_email", label: "Client service email", value: "cs@richandrare.com", tr: {} },
   { key: "cs_phone", label: "Client service phone", value: "+852 2827 7117", tr: {} },
   { key: "whatsapp", label: "WhatsApp number (leave empty to hide)", value: "", tr: {} },
