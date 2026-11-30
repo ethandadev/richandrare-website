@@ -220,7 +220,8 @@
       "email": "Enter an email address like name@example.com",
       "password_required": "Enter your password",
       "link_expired": "This link has expired or has already been used.",
-      "rate": "Too many attempts. Please wait a few minutes and try again."
+      "rate": "Too many attempts. Please wait a few minutes and try again.",
+      "generic": "Something went wrong. Please try again."
     },
     "request_new_link": "Request a new link"
   },

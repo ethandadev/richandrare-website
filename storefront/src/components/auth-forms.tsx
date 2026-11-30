@@ -148,7 +148,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
       if (res.ok) setDone(true)
       else if (res.error === "password_short") setErr(t.errors.password_short)
       else if (res.error === "invalid") setExpired(true)
-      else setErr(res.error === "rate" ? t.errors.rate : t.errors.link_expired)
+      else setErr(res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>
       <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{t.set_password}</button>

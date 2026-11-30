@@ -220,7 +220,8 @@
       "email": "请输入邮箱地址，例如 name@example.com",
       "password_required": "请输入密码",
       "link_expired": "此链接已过期或已使用。",
-      "rate": "尝试次数过多，请稍后再试。"
+      "rate": "尝试次数过多，请稍后再试。",
+      "generic": "出现错误，请再试一次。"
     },
     "request_new_link": "重新获取链接"
   },

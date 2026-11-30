@@ -220,7 +220,8 @@
       "email": "Saisissez une adresse e-mail comme nom@exemple.com",
       "password_required": "Saisissez votre mot de passe",
       "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
-      "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer."
+      "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
     },
     "request_new_link": "Demander un nouveau lien"
   },

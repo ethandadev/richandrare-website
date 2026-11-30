@@ -220,7 +220,8 @@
       "email": "請輸入電郵地址，例如 name@example.com",
       "password_required": "請輸入密碼",
       "link_expired": "此連結已過期或已使用。",
-      "rate": "嘗試次數過多，請稍後再試。"
+      "rate": "嘗試次數過多，請稍後再試。",
+      "generic": "發生錯誤，請再試一次。"
     },
     "request_new_link": "重新索取連結"
   },

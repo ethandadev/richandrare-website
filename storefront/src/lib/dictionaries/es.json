@@ -220,7 +220,8 @@
       "email": "Escribe un correo como nombre@ejemplo.com",
       "password_required": "Escribe tu contraseña",
       "link_expired": "Este enlace ha caducado o ya se ha usado.",
-      "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
+      "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo."
     },
     "request_new_link": "Pedir un enlace nuevo"
   },
