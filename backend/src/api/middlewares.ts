@@ -21,6 +21,12 @@ export default defineMiddlewares({
       ],
     },
 
+    // Medusa's role-management routes live outside /admin. Same staff check.
+    {
+      matcher: "/rbac*",
+      middlewares: [authenticate("user", ["session", "bearer"]), staffGuard],
+    },
+
     // Sign-in, sign-up and password reset: slow down guessing.
     { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true }), rateLimit("customer-login-ip", 100, 10 * MINUTE)] },
     { matcher: "/auth/customer/emailpass/register", method: ["POST"], middlewares: [rateLimit("customer-register", 5, 60 * MINUTE)] },
