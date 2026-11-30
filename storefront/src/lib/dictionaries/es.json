@@ -178,8 +178,10 @@
     "number": "Pedido n.º {number}",
     "email_sent": "Hemos enviado una confirmación a {email}.",
     "next": "Te escribiremos cuando tu pedido salga de nuestra boutique. Las piezas hechas para ti siguen el plazo indicado en cada una.",
+    "next_pickup": "Te escribiremos cuando tu pedido esté listo para recoger. Las piezas hechas para ti siguen el plazo indicado en cada una.",
     "continue": "Seguir comprando",
-    "not_found": "No hemos encontrado este pedido."
+    "not_found": "No hemos encontrado este pedido.",
+    "sign_in_details": "Inicia sesión para ver el pedido completo"
   },
   "account": {
     "title": "Tu cuenta",

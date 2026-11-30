@@ -178,8 +178,10 @@
     "number": "Commande n° {number}",
     "email_sent": "Une confirmation a été envoyée à {email}.",
     "next": "Nous vous écrirons lorsque votre commande quittera notre boutique. Les pièces réalisées pour vous suivent le délai indiqué sur chaque pièce.",
+    "next_pickup": "Nous vous écrirons lorsque votre commande sera prête à être retirée. Les pièces réalisées pour vous suivent le délai indiqué sur chaque pièce.",
     "continue": "Continuer mes achats",
-    "not_found": "Cette commande est introuvable."
+    "not_found": "Cette commande est introuvable.",
+    "sign_in_details": "Connectez-vous pour voir la commande complète"
   },
   "account": {
     "title": "Votre compte",
