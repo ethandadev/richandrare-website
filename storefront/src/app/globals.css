@@ -640,3 +640,28 @@ main { min-height: 60vh; }
 .order-page h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .order-mark { width: 28px; aspect-ratio: 43 / 57; background: var(--ink); -webkit-mask: url(/amp.png) center / contain no-repeat; mask: url(/amp.png) center / contain no-repeat; margin-bottom: 8px; }
 .order-page .mini-lines { padding: 24px 0; border-block: 1px solid var(--line); margin-top: 16px; }
+
+/* ---------- Search, text pages, press ---------- */
+.search-head { display: grid; gap: 24px; }
+.search-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: 720px; }
+.input--large { font-size: 1.125rem; min-height: 56px; }
+.search-form .btn { min-height: 56px; }
+.results-count { margin-bottom: 24px; }
+.empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.prose { padding-top: clamp(32px, 5vw, 64px); }
+.prose h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
+.prose p, .prose li { line-height: 1.75; }
+.prose blockquote { margin: 24px 0; padding-left: 20px; border-left: 1px solid var(--line-strong); font-family: var(--serif); font-size: var(--step-1); }
+.prose table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 16px 0; }
+.prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.press-head { display: grid; gap: 32px; align-items: end; padding: clamp(32px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }
+@media (min-width: 900px) { .press-head { grid-template-columns: minmax(0, 0.8fr) 1.2fr; gap: 64px; } }
+.press-portrait { position: relative; aspect-ratio: 620 / 955; max-height: 72vh; overflow: hidden; background: #1b1b1b; }
+.press-portrait img { object-fit: cover; }
+.press-head h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; margin-bottom: 16px; }
+.press-head .lede { color: var(--ink-2); font-size: var(--step-1); }
+.press-list { list-style: none; margin: 0 0 96px; padding: 0; border-top: 1px solid var(--line); }
+.press-list li { display: grid; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .press-list li { grid-template-columns: 16rem 1fr; } }
+.press-list .pub { font-family: var(--serif); font-size: var(--step-1); }
+.press-list .what { color: var(--ink-2); }
