@@ -62,7 +62,7 @@ const AppointmentsPage = () => {
       ) : items.length === 0 ? (
         <Text size="small" className="text-ui-fg-subtle">{status === "all" ? t("rr.appointments.empty") : t("rr.appointments.empty_filter")}</Text>
       ) : (
-        <Table>
+        <div className="rr-table"><Table>
           <Table.Header><Table.Row>
             <Table.HeaderCell>{t("rr.appointments.received")}</Table.HeaderCell>
             <Table.HeaderCell>{t("rr.appointments.who")}</Table.HeaderCell>
@@ -98,7 +98,7 @@ const AppointmentsPage = () => {
               </Fragment>
             ))}
           </Table.Body>
-        </Table>
+        </Table></div>
       )}
     </Container>
   )

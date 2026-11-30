@@ -70,6 +70,24 @@ if (process.env.S3_BUCKET) {
       ],
     },
   })
+} else {
+  // Photos stored on the server's disk. The public address must be set in production,
+  // otherwise Medusa saves photo links as http://localhost:9000/static.
+  modules.push({
+    resolve: "@medusajs/medusa/file",
+    options: {
+      providers: [
+        {
+          resolve: "@medusajs/medusa/file-local",
+          id: "local",
+          options: {
+            upload_dir: "static",
+            backend_url: (process.env.FILE_BASE_URL || "http://localhost:9000/static").replace(/\/$/, ""),
+          },
+        },
+      ],
+    },
+  })
 }
 
 module.exports = defineConfig({

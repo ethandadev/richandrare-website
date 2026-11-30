@@ -1,0 +1,66 @@
+import { Suspense } from "react"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import type { Metadata } from "next"
+import type { Locale } from "@/lib/i18n"
+import { getDictionary } from "@/lib/dictionary"
+import { getCategories, getCollections, getCollectionStories, listProducts } from "@/lib/data/catalog"
+import { getWishlistIds } from "@/lib/data/customer"
+import { Listing, type ListingQuery } from "@/components/listing"
+
+type Params = { params: Promise<{ locale: string; handle: string }>; searchParams: Promise<ListingQuery> }
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { locale, handle } = await params
+  const col = (await getCollections(locale as Locale)).find((c) => c.handle === handle)
+  const story = (await getCollectionStories(locale as Locale)).find((s) => s.collection_handle === handle)
+  return col ? { title: col.title, description: story?.story } : {}
+}
+
+export default async function CollectionPage({ params, searchParams }: Params) {
+  const { locale: raw, handle } = await params
+  const locale = raw as Locale
+  const [t, collections, stories, categories, query, wish] = await Promise.all([
+    getDictionary(locale), getCollections(locale), getCollectionStories(locale), getCategories(locale), searchParams, getWishlistIds(),
+  ])
+  const col = collections.find((c) => c.handle === handle)
+  if (!col) notFound()
+  const story = stories.find((s) => s.collection_handle === handle)
+  const products = await listProducts(locale, { collection_id: col.id })
+  const present = new Set(products.flatMap((p) => p.categories?.map((c) => c.handle) ?? []))
+  const chips = categories.filter((c) => present.has(c.handle)).map((c) => ({ value: c.handle, label: c.name }))
+  const family = (col.metadata?.family as string) ?? story?.family
+
+  return (
+    <>
+      {story?.banner_url && (
+        <div className="banner">
+          <Image src={story.banner_url} alt="" fill priority sizes="100vw" />
+          {story.is_placeholder && <span className="placeholder-flag">{t.common.placeholder_photo}</span>}
+        </div>
+      )}
+      <div className="wrap">
+        <header className="page-head page-head--split">
+          <div>
+            {family && <p className="kicker">{family === "rare" ? t.listing.collection_family_rare : t.listing.collection_family_rich}</p>}
+            <h1>{col.title}</h1>
+          </div>
+          {story?.story && <p className="lede">{story.story}</p>}
+        </header>
+        <Suspense>
+          <Listing
+            locale={locale}
+            t={t}
+            basePath={`/${locale}/collections/${handle}`}
+            products={products}
+            query={query}
+            chips={chips}
+            chipLabel={t.listing.filter_collection}
+            match={(p, v) => !!p.categories?.some((c) => c.handle === v)}
+            wished={new Set(wish)}
+          />
+        </Suspense>
+      </div>
+    </>
+  )
+}

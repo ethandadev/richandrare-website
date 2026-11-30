@@ -224,7 +224,7 @@ function TypeList({ type }: { type: TypeDef }) {
       ) : items.length === 0 ? (
         <Text size="small" className="text-ui-fg-subtle">{t("rr.empty")}</Text>
       ) : (
-        <Table>
+        <div className="rr-table"><Table>
           <Table.Header><Table.Row>
             <Table.HeaderCell>{t("rr.fields.title")}</Table.HeaderCell>
             <Table.HeaderCell>{t("rr.details")}</Table.HeaderCell>
@@ -245,7 +245,7 @@ function TypeList({ type }: { type: TypeDef }) {
               </Table.Row>
             ))}
           </Table.Body>
-        </Table>
+        </Table></div>
       )}
       {editing ? <Editor type={type} item={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={load} /> : null}
     </div>
