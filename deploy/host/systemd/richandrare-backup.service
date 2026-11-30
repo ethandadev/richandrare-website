@@ -1,0 +1,12 @@
+[Unit]
+Description=RichandRare: nightly encrypted backup
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+ExecStart=/opt/richandrare/app/deploy/scripts/backup.sh
+Nice=10
+IOSchedulingClass=idle

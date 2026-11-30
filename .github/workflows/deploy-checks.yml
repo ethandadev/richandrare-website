@@ -1,0 +1,57 @@
+# Checks the server setup on every pull request that touches it.
+name: Deploy checks
+
+on:
+  pull_request:
+    paths:
+      - "deploy/**"
+      - "backend/Dockerfile"
+      - "storefront/Dockerfile"
+      - ".github/workflows/deploy*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  config:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell scripts
+        run: cd deploy/scripts && shellcheck -x -S warning ./*.sh
+
+      - name: Compose file
+        working-directory: deploy
+        run: |
+          cp .env.template .env
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=ci/; s/^REDIS_PASSWORD=$/REDIS_PASSWORD=ci/' .env
+          for f in env/*.template; do cp "$f" "${f%.template}"; done
+          RELEASE=ci docker compose config --quiet
+
+      - name: nginx config
+        working-directory: deploy
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=ci \
+            -keyout certs/origin.key -out certs/origin.pem 2>/dev/null
+          cp certs/origin.pem certs/cloudflare-origin-pull-ca.pem
+          docker run --rm \
+            -e SITE_DOMAIN=richandrare.hk -e API_DOMAIN=api.richandrare.hk -e ADMIN_DOMAIN=admin.richandrare.hk \
+            -e ORIGIN_PULL_VERIFY=on -e ADMIN_REQUIRE_ACCESS=yes \
+            -e NGINX_ENVSUBST_FILTER='^(SITE_DOMAIN|API_DOMAIN|ADMIN_DOMAIN|ORIGIN_PULL_VERIFY|ADMIN_REQUIRE_ACCESS)$' \
+            -v "$PWD/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            -v "$PWD/nginx/templates:/etc/nginx/templates:ro" \
+            -v "$PWD/nginx/snippets:/etc/nginx/snippets:ro" \
+            -v "$PWD/certs:/etc/nginx/certs:ro" \
+            --add-host backend:127.0.0.1 --add-host storefront:127.0.0.1 \
+            nginx:1.28-alpine sh -c '/docker-entrypoint.d/20-envsubst-on-templates.sh >/dev/null && nginx -t'
+
+  images:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        app: [backend, storefront]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.app }} image
+        run: docker build -t richandrare-${{ matrix.app }}:ci ${{ matrix.app }}

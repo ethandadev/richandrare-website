@@ -1,0 +1,37 @@
+# api.richandrare.hk: only what has to come from outside.
+# The storefront talks to the backend inside Docker (http://backend:9000), and
+# browsers never call the store API directly, so this host serves just:
+#   /hooks/   Stripe webhooks (https://api.richandrare.hk/hooks/payment/stripe_stripe)
+#   /static/  product photos, when they are kept on the server instead of R2
+#   /health   uptime checks
+# Everything else, including the store API and all staff routes, is a 404 here.
+server {
+  listen 443 ssl;
+  http2 on;
+  server_name ${API_DOMAIN};
+  include /etc/nginx/snippets/tls.conf;
+  ssl_verify_client ${ORIGIN_PULL_VERIFY};
+  include /etc/nginx/snippets/security-headers.conf;
+  proxy_hide_header X-Frame-Options;
+  add_header X-Frame-Options "DENY" always;
+
+  client_max_body_size 1m;
+
+  location ^~ /hooks/ {
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location ^~ /static/ {
+    limit_except GET HEAD { deny all; }
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location = /health {
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location / { return 404; }
+}

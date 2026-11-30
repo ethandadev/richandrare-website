@@ -1,0 +1,40 @@
+# Staff admin: admin.richandrare.hk/app
+# Cloudflare Access sits in front of this host and asks staff to sign in with their
+# email before the admin's own sign-in page is shown. Cloudflare adds the
+# Cf-Access-Jwt-Assertion header to every request it lets through. If Access is ever
+# switched off by mistake, the header is missing and this host refuses the request.
+
+map "${ADMIN_REQUIRE_ACCESS}:$http_cf_access_jwt_assertion" $admin_blocked {
+  default 0;
+  "~^yes:$" 1;
+}
+
+server {
+  listen 443 ssl;
+  http2 on;
+  server_name ${ADMIN_DOMAIN};
+  include /etc/nginx/snippets/tls.conf;
+  ssl_verify_client ${ORIGIN_PULL_VERIFY};
+  include /etc/nginx/snippets/security-headers.conf;
+  proxy_hide_header X-Frame-Options;
+  add_header X-Frame-Options "DENY" always;
+  add_header X-Robots-Tag "noindex, nofollow" always;
+
+  # Product photo uploads
+  client_max_body_size 25m;
+
+  if ($admin_blocked) { return 403; }
+
+  location = / { return 302 /app; }
+
+  location ^~ /auth/ {
+    limit_req zone=auth burst=20 nodelay;
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location / {
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+}

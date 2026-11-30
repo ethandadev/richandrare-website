@@ -1,0 +1,11 @@
+# Installed as /etc/logrotate.d/richandrare
+# Container logs are rotated by Docker (see docker-daemon.json and compose.yml).
+/var/log/richandrare/*.log {
+  weekly
+  rotate 12
+  compress
+  delaycompress
+  missingok
+  notifempty
+  create 0640 deploy deploy
+}

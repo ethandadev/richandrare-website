@@ -1,0 +1,10 @@
+node_modules
+.medusa
+.env
+.env.*
+!.env.template
+static
+uploads
+integration-tests
+coverage
+*.log

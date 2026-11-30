@@ -1,0 +1,14 @@
+[Unit]
+Description=RichandRare: web ports open to Cloudflare only
+After=docker.service network-online.target
+Wants=network-online.target
+# Re-apply whenever Docker restarts, since Docker rewrites its own rules then.
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/richandrare/app/deploy/scripts/firewall.sh
+
+[Install]
+WantedBy=docker.service
