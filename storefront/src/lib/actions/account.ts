@@ -91,6 +91,9 @@ export async function register(input: { email: string; password: string; first_n
 }
 
 export async function signOut(localeRaw: string) {
+  // End the sign-in on the server too, so a copy of the token stops working.
+  const token = await getAuthToken()
+  if (token) await authFetch("/store/customers/me/sign-out", {}, token).catch(() => undefined)
   await clearAuthToken()
   // The bag holds the account's email and delivery address, so it goes too:
   // the next person on a shared computer starts with an empty bag.
