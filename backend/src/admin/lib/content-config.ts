@@ -15,6 +15,10 @@ export type TypeDef = {
   entity: string
   titleKey: string
   subtitleKey?: string
+  /** Rows show the Medusa collection title for this handle field instead of the raw handle. */
+  collectionTitleFrom?: string
+  /** No on/off switch: every row is shown on the site. */
+  alwaysLive?: boolean
   fields: FieldDef[]
 }
 
@@ -45,6 +49,9 @@ export const TYPES: TypeDef[] = [
     key: "collection-stories",
     entity: "collection_story",
     titleKey: "collection_handle",
+    subtitleKey: "family",
+    collectionTitleFrom: "collection_handle",
+    alwaysLive: true,
     fields: [
       { key: "collection_handle", label: "collection_handle", kind: "text", required: true },
       { key: "family", label: "family", kind: "select", options: [{ value: "rich", label: "family_rich" }, { value: "rare", label: "family_rare" }] },
