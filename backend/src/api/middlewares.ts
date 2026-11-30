@@ -1,6 +1,7 @@
 import { authenticate, defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
 import { staffGuard } from "../lib/staff-guard"
 import { rateLimit } from "../lib/rate-limit"
+import { guardCartOwner } from "../lib/cart-owner"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreWishlistAddSchema } from "./store/customers/me/wishlist/route"
 import { AdminPieceSchema } from "./admin/pieces/[product_id]/route"
@@ -21,11 +22,11 @@ export default defineMiddlewares({
     },
 
     // Sign-in, sign-up and password reset: slow down guessing.
-    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login", 10, 10 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true }), rateLimit("customer-login-ip", 100, 10 * MINUTE)] },
     { matcher: "/auth/customer/emailpass/register", method: ["POST"], middlewares: [rateLimit("customer-register", 5, 60 * MINUTE)] },
-    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset", 5, 60 * MINUTE)] },
-    { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login", 10, 15 * MINUTE)] },
-    { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset", 5, 60 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true }), rateLimit("customer-reset-ip", 30, 60 * MINUTE)] },
+    { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login", 10, 15 * MINUTE, { perEmail: true }), rateLimit("staff-login-ip", 30, 15 * MINUTE)] },
+    { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset", 3, 60 * MINUTE, { perEmail: true }), rateLimit("staff-reset-ip", 20, 60 * MINUTE)] },
     { matcher: "/store/customers", method: ["POST"], middlewares: [rateLimit("customer-create", 5, 60 * MINUTE)] },
 
     // Public forms
@@ -33,6 +34,13 @@ export default defineMiddlewares({
       matcher: "/store/appointments",
       method: ["POST"],
       middlewares: [rateLimit("appointments", 5, 60 * MINUTE), validateAndTransformBody(StoreAppointmentSchema)],
+    },
+
+    // A bag that belongs to one account cannot be moved to another
+    {
+      matcher: "/store/carts/:id/customer",
+      method: ["POST"],
+      middlewares: [authenticate("customer", ["session", "bearer"]), guardCartOwner],
     },
 
     // Wish list belongs to the signed-in customer

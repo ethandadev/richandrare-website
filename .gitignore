@@ -16,3 +16,4 @@ static/
 *.tsbuildinfo
 next-env.d.ts
 storefront/AGENTS.md
+/backend/.emails/

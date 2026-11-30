@@ -22,21 +22,23 @@
     "rich_family": "Rich：日常珠宝"
   },
   "home": {
-    "families_title": "两个珠宝系列",
-    "rare_intro": "高級珠宝：主石、繁复的鑽石镶嵌与雕塑黄金。",
-    "rich_intro": "日常佩戴的黄金珠宝：古币、字母、吊饰与拼图链。",
-    "selected": "精选作品",
     "see_all": "查看所有{name}",
-    "craft_title": "以佛罗伦萨金匠工艺制作",
-    "craft_text": "许多 Rich & Rare 作品以佛罗伦萨金匠的技法手工制作：雕塑金叶、肌理表面，以及以宝石作眼睛的小动物。",
+    "craft_title": "佛罗伦萨金匠工艺",
     "craft_link": "关于 Rich & Rare",
-    "boutiques_title": "到访店铺",
-    "press_title": "媒体报道",
-    "press_link": "奖项与媒体",
+    "boutiques_title": "我们的门店",
     "service_delivery": "免费投保配送",
     "service_appointment": "预约",
     "service_returns": "退货",
-    "service_care": "保养及保证"
+    "service_care": "保养及保证",
+    "discover": "探索",
+    "creations_title": "精选作品",
+    "categories_title": "按类别选购",
+    "collections_title": "系列",
+    "services_title": "Rich & Rare 服务",
+    "previous": "上一个",
+    "next": "下一个",
+    "rare_intro": "高級珠宝：主石、繁复的鑽石镶嵌与雕塑黄金。",
+    "rich_intro": "日常佩戴的黄金珠宝：古币、字母、吊饰与拼图链。"
   },
   "listing": {
     "pieces": "{count} 件",
@@ -149,7 +151,7 @@
     "errors": {
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
-      "country": "我们暂未配送至此国家，请邮箱 cs@richandrare.com 咨询。",
+      "country": "我们暂未配送至此国家，请发邮件至 cs@richandrare.com 咨询。",
       "generic": "出现问题，你的信用卡没有被扣款，请再试一次。",
       "payment_failed": "付款未能完成：{reason}",
       "bag_changed": "付款期间购物袋有变动，请检查后再付款。"
@@ -283,7 +285,7 @@
     "not_found_text": "作品可能已售出或移动，不妨浏览各系列。",
     "go_home": "返回首页",
     "title": "未能加载此页面",
-    "text": "请再试一次。如问题持续，请邮箱 cs@richandrare.com。",
+    "text": "请再试一次。如问题持续，请发邮件至 cs@richandrare.com。",
     "retry": "重试"
   },
   "common": {

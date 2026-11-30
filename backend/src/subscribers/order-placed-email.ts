@@ -1,0 +1,98 @@
+import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { orderPlaced, staffOrder, type OrderEmailData } from "../lib/email/templates"
+import { toEmailLocale } from "../lib/email/strings"
+import { isSingleEmail } from "../lib/email/escape"
+import { adminUrl, brand, sendAll, sendEmail, staffInboxes, storefrontUrl } from "../lib/email/send"
+
+const num = (v: unknown) => Number((v as any)?.numeric_ ?? v ?? 0) || 0
+
+/** Order confirmation to the customer and a short notice to the staff inbox. */
+export default async function orderPlacedEmail({ event, container }: SubscriberArgs<{ id: string }>) {
+  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "order",
+    fields: [
+      "id", "display_id", "email", "currency_code", "locale", "created_at", "metadata",
+      "item_subtotal", "discount_total", "shipping_total", "tax_total", "total",
+      "items.title", "items.product_title", "items.variant_title", "items.quantity", "items.subtotal",
+      "shipping_address.*", "shipping_methods.shipping_option_id", "shipping_methods.name",
+      "shipping_methods.data",
+    ],
+    filters: { id: event.data.id },
+  })
+  const order = data[0] as any
+  if (!order) return
+
+  const meta = (order.metadata ?? {}) as Record<string, unknown>
+  const locale = toEmailLocale(meta.locale ?? order.locale)
+  const pickup = await isPickup(container, order)
+  const a = order.shipping_address
+  const name = [a?.first_name, a?.last_name].filter(Boolean).join(" ")
+  const d: OrderEmailData = {
+    number: String(order.display_id),
+    createdAt: new Date(order.created_at),
+    email: String(order.email ?? ""),
+    currency: String(order.currency_code ?? "hkd"),
+    items: (order.items ?? []).map((i: any) => ({
+      title: i.product_title || i.title,
+      subtitle: i.variant_title && i.variant_title !== "Default variant" && i.variant_title !== i.product_title ? i.variant_title : null,
+      quantity: num(i.quantity),
+      // Rows show the price before discounts; the discount gets its own line under the subtotal.
+      total: num(i.subtotal),
+    })),
+    subtotal: num(order.item_subtotal),
+    discount: num(order.discount_total),
+    shipping: num(order.shipping_total),
+    tax: num(order.tax_total),
+    total: num(order.total),
+    pickup,
+    address: a && !pickup
+      ? {
+          name,
+          lines: [a.address_1, a.address_2, [a.postal_code, a.city].filter(Boolean).join(" "), a.province, countryName(a.country_code, locale), a.phone]
+            .filter((x: unknown) => typeof x === "string" && x.trim()) as string[],
+        }
+      : null,
+    giftMessage: typeof meta.gift_message === "string" && meta.gift_message.trim() ? meta.gift_message.slice(0, 300) : null,
+    outsideHongKong: !!a?.country_code && a.country_code.toLowerCase() !== "hk",
+    orderUrl: `${storefrontUrl()}/${locale}/order/${order.id}`,
+  }
+
+  const b = brand()
+  const jobs: (() => Promise<unknown>)[] = []
+  if (isSingleEmail(d.email)) {
+    jobs.push(() => sendEmail(container, { to: d.email, template: "order-placed", rendered: orderPlaced(locale, d, b), idempotencyKey: `order-placed-${order.id}`, resource: { id: order.id, type: "order" } }))
+  }
+  const staffMail = staffOrder(d, name, adminUrl(`/orders/${order.id}`), b)
+  for (const to of staffInboxes()) {
+    jobs.push(() => sendEmail(container, { to, template: "order-placed-staff", rendered: staffMail, idempotencyKey: `order-placed-staff-${order.id}-${to}`, resource: { id: order.id, type: "order" } }))
+  }
+  try {
+    await sendAll(jobs)
+  } catch (e) {
+    logger.error(`Emails for order ${order.id}: ${(e as Error).message}`)
+    throw e
+  }
+}
+
+/** The pickup option is the shipping option whose type code is "pickup". */
+async function isPickup(container: SubscriberArgs<unknown>["container"], order: any): Promise<boolean> {
+  const ids = (order.shipping_methods ?? []).map((m: any) => m.shipping_option_id).filter(Boolean)
+  if (!ids.length) return false
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({ entity: "shipping_option", fields: ["id", "type.code"], filters: { id: ids } })
+  return data.some((o: any) => o.type?.code === "pickup")
+}
+
+function countryName(code: string | null | undefined, locale: string) {
+  if (!code) return null
+  try {
+    return new Intl.DisplayNames([locale === "zh-hk" ? "zh-Hant-HK" : locale === "zh-cn" ? "zh-Hans-CN" : locale], { type: "region" }).of(code.toUpperCase()) ?? code.toUpperCase()
+  } catch {
+    return code.toUpperCase()
+  }
+}
+
+export const config: SubscriberConfig = { event: "order.placed" }

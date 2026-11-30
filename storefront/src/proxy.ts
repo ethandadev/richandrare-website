@@ -11,9 +11,10 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
   const first = pathname.split("/")[1]
   if (isLocale(first)) {
-    const res = NextResponse.next()
-    res.headers.set("x-rr-locale", first)
-    return res
+    // Passed on to the page as a request header, so not-found pages can pick the language.
+    const headers = new Headers(req.headers)
+    headers.set("x-rr-locale", first)
+    return NextResponse.next({ request: { headers } })
   }
   const saved = req.cookies.get("rr_locale")?.value
   const locale: Locale = isLocale(saved) ? saved : DEFAULT_LOCALE

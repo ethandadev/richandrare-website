@@ -22,21 +22,23 @@
     "rich_family": "Rich：毎日のジュエリー"
   },
   "home": {
-    "families_title": "ふたつのジュエリーファミリー",
-    "rare_intro": "ハイジュエリー：センターストーン、豊かなダイヤモンド、彫刻的なゴールド。",
-    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。",
-    "selected": "はじめの作品",
     "see_all": "{name}をすべて見る",
-    "craft_title": "フィレンツェの金細工技法で制作",
-    "craft_text": "Rich & Rare の多くの作品は、フィレンツェの金細工師の技法で手仕事により制作されています。彫刻的な金の葉、テクスチャーのある表面、宝石の瞳を持つ小さな動物たち。",
+    "craft_title": "フィレンツェの金細工技法",
     "craft_link": "Rich & Rare について",
-    "boutiques_title": "ブティックを訪ねる",
-    "press_title": "掲載メディア",
-    "press_link": "受賞・メディア",
+    "boutiques_title": "ブティック",
     "service_delivery": "保険付き配送無料",
     "service_appointment": "来店予約",
     "service_returns": "返品",
-    "service_care": "お手入れと保証"
+    "service_care": "お手入れと保証",
+    "discover": "詳しく見る",
+    "creations_title": "セレクション",
+    "categories_title": "カテゴリーから探す",
+    "collections_title": "コレクション",
+    "services_title": "Rich & Rare のサービス",
+    "previous": "前へ",
+    "next": "次へ",
+    "rare_intro": "ハイジュエリー：センターストーン、豊かなダイヤモンド、彫刻的なゴールド。",
+    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。"
   },
   "listing": {
     "pieces": "{count}点",
