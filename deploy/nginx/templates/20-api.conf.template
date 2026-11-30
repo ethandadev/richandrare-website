@@ -14,6 +14,9 @@ server {
   include /etc/nginx/snippets/security-headers.conf;
   proxy_hide_header X-Frame-Options;
   add_header X-Frame-Options "DENY" always;
+  # Nothing on this host is a web page. If a file with script in it ever got
+  # uploaded, the browser still runs none of it.
+  add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; sandbox" always;
 
   client_max_body_size 1m;
 
@@ -22,10 +25,17 @@ server {
     include /etc/nginx/snippets/proxy.conf;
   }
 
+  # Only pictures and 3D files. Medusa also writes product export spreadsheets
+  # and import files into the same folder, and those are not for the public.
+  # SVG is left out on purpose: it can carry script.
   location ^~ /static/ {
     limit_except GET HEAD { deny all; }
-    set $upstream backend_pool;
-    include /etc/nginx/snippets/proxy.conf;
+    location ~* ^/static/[^?]+\.(jpe?g|png|webp|avif|gif|glb|gltf|ply|splat|ksplat|spz)$ {
+      limit_except GET HEAD { deny all; }
+      set $upstream backend_pool;
+      include /etc/nginx/snippets/proxy.conf;
+    }
+    return 404;
   }
 
   location = /health {
