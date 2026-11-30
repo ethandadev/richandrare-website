@@ -22,21 +22,23 @@
     "rich_family": "Rich：日常珠寶"
   },
   "home": {
-    "families_title": "兩個珠寶系列",
-    "rare_intro": "高級珠寶：主石、繁複的鑽石鑲嵌與雕塑黃金。",
-    "rich_intro": "日常佩戴的黃金珠寶：古幣、字母、吊飾與拼圖鏈。",
-    "selected": "精選作品",
     "see_all": "查看所有{name}",
-    "craft_title": "以佛羅倫斯金匠工藝製作",
-    "craft_text": "許多 Rich & Rare 作品以佛羅倫斯金匠的技法人手製作：雕塑金葉、肌理表面，以及以寶石作眼睛的小動物。",
+    "craft_title": "佛羅倫斯金匠工藝",
     "craft_link": "關於 Rich & Rare",
-    "boutiques_title": "到訪店舖",
-    "press_title": "媒體報道",
-    "press_link": "獎項與媒體",
+    "boutiques_title": "我們的店舖",
     "service_delivery": "免費投保送貨",
     "service_appointment": "預約",
     "service_returns": "退貨",
-    "service_care": "保養及保證"
+    "service_care": "保養及保證",
+    "discover": "探索",
+    "creations_title": "精選作品",
+    "categories_title": "按類別選購",
+    "collections_title": "系列",
+    "services_title": "Rich & Rare 服務",
+    "previous": "上一個",
+    "next": "下一個",
+    "rare_intro": "高級珠寶：主石、繁複的鑽石鑲嵌與雕塑黃金。",
+    "rich_intro": "日常佩戴的黃金珠寶：古幣、字母、吊飾與拼圖鏈。"
   },
   "listing": {
     "pieces": "{count} 件",

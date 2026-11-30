@@ -3,11 +3,12 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCollections, listProducts } from "@/lib/data/catalog"
+import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
 import { getHomeContent } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
 import { ProductCard } from "@/components/product-card"
 import { PinIcon } from "@/components/icons"
+import { Carousel } from "@/components/carousel"
 import type { Product } from "@/lib/types"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -31,20 +32,31 @@ function pickSelected(products: Product[], order: string[]): Product[] {
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const locale = raw as Locale
-  const [t, home, collections, products, wish] = await Promise.all([
+  const [t, home, collections, categories, products, wish] = await Promise.all([
     getDictionary(locale),
     getHomeContent(locale),
     getCollections(locale),
+    getCategories(locale),
     listProducts(locale, {}),
     getWishlistIds(),
   ])
   const hero = home.hero_slides[0]
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
-  const rare = home.collection_stories.filter((s) => s.family === "rare")
-  const rich = home.collection_stories.filter((s) => s.family === "rich")
+  const stories = [...home.collection_stories].sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
+  const heroHandle = hero?.link?.split("/").pop()
+  // Two editorial pictures: the first Rare and the first Rich collection that the hero doesn't already show.
+  const pair = (["rare", "rich"] as const)
+    .map((f) => stories.find((s) => s.family === f && s.banner_url && s.collection_handle !== heroHandle))
+    .filter((s): s is NonNullable<typeof s> => !!s)
   const selected = pickSelected(products, collections.map((c) => c.handle))
   const wished = new Set(wish)
+  const carousel = { previous: t.home.previous, next: t.home.next }
+  const shopCategories = categories
+    .filter((c) => c.handle !== "high-jewellery")
+    .map((c) => ({ ...c, image: products.find((p) => p.thumbnail && p.categories?.some((x) => x.id === c.id))?.thumbnail }))
+    .filter((c) => c.image)
+  const backend = process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"
 
   return (
     <>
@@ -55,132 +67,99 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <img src={hero.image_url} alt={hero.alt} width={2400} height={1600} fetchPriority="high" />
           </picture>
           <div className="hero-copy">
-            <div className="wrap">
-              <h1>{hero.title}</h1>
-              {hero.text && <p>{hero.text}</p>}
-              {hero.button_label && hero.link && (
-                <Link className="btn" href={href(hero.link)}>{hero.button_label}</Link>
-              )}
-            </div>
+            <h1>{hero.title}</h1>
+            {hero.link && <Link className="hero-link" href={href(hero.link)}>{hero.button_label || t.home.discover}</Link>}
           </div>
           {hero.is_placeholder && <span className="placeholder-flag">{t.common.placeholder_photo}</span>}
         </section>
       )}
 
-      <section className="section wrap" aria-labelledby="families-title">
-        <h2 id="families-title" className="sr-only">{t.home.families_title}</h2>
-        <div className="family family--rare">
-          <div className="family-head">
-            <h3>Rare</h3>
-            <p>{t.home.rare_intro}</p>
-          </div>
-          <ul>
-            {rare.map((s) => (
-              <li key={s.id}>
-                <Link href={href(`/collections/${s.collection_handle}`)}>
-                  <div className="thumb">
-                    {s.thumbnail_url && <Image src={s.thumbnail_url} alt="" fill sizes="(min-width: 720px) 33vw, 100vw" />}
-                  </div>
-                  <span className="name">{titleOf.get(s.collection_handle) ?? s.collection_handle}</span>
-                  <span className="story">{s.story}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="amp-rule" aria-hidden><span /></div>
-        <div className="family family--rich">
-          <div className="family-head">
-            <h3>Rich</h3>
-            <p>{t.home.rich_intro}</p>
-          </div>
-          <ul>
-            {rich.map((s) => (
-              <li key={s.id}>
-                <Link href={href(`/collections/${s.collection_handle}`)}>
-                  <div className="thumb">
-                    {s.thumbnail_url && <Image src={s.thumbnail_url} alt="" fill sizes="(min-width: 1000px) 20vw, (min-width: 720px) 33vw, 50vw" />}
-                  </div>
-                  <span className="name">{titleOf.get(s.collection_handle) ?? s.collection_handle}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {selected.length > 0 && (
-        <section className="section wrap" aria-labelledby="selected-title">
-          <div className="section-head">
-            <h2 id="selected-title">{t.home.selected}</h2>
-            <Link href={href("/jewellery")}>{t.nav.all_collections}</Link>
-          </div>
-          <ul className="scroll-row fade-edges">
+        <section className="h-block wrap" aria-labelledby="creations-title">
+          <h2 id="creations-title" className="h-title">{t.home.creations_title}</h2>
+          <Carousel className="h-creations" labels={carousel}>
             {selected.map((p) => (
-              <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 30vw, 64vw" />
+              <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 70vw" />
             ))}
-          </ul>
+          </Carousel>
+          <p className="h-more"><Link href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
         </section>
       )}
 
-      <section className="section craft-band" aria-labelledby="craft-title">
-        <div className="wrap craft">
-          <div className="pic">
-            <Image src={`${process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"}/static/site/craft.webp`} alt="" fill sizes="(min-width: 900px) 55vw, 100vw" />
-          </div>
-          <div>
-            <h2 id="craft-title">{t.home.craft_title}</h2>
-            <p>{t.home.craft_text}</p>
-            <Link href={href("/info/about")}>{t.home.craft_link}</Link>
-          </div>
+      {pair.length === 2 && (
+        <section className="h-pair" aria-label={t.home.collections_title}>
+          {pair.map((s) => {
+            const name = titleOf.get(s.collection_handle) ?? s.collection_handle
+            return (
+              <Link key={s.id} className="h-pair-item" href={href(`/collections/${s.collection_handle}`)}>
+                <div className="h-pair-pic">
+                  <Image src={s.banner_url!} alt="" fill sizes="(min-width: 720px) 50vw, 100vw" />
+                </div>
+                <span className="h-pair-name">{name}</span>
+                <span className="h-link">{t.home.discover}</span>
+              </Link>
+            )
+          })}
+        </section>
+      )}
+
+      {shopCategories.length > 0 && (
+        <section className="h-block wrap" aria-labelledby="categories-title">
+          <h2 id="categories-title" className="h-title">{t.home.categories_title}</h2>
+          <Carousel className="h-tiles" labels={carousel}>
+            {shopCategories.map((c) => (
+              <li key={c.id}>
+                <Link className="h-tile" href={href(`/c/${c.handle}`)}>
+                  <div className="h-tile-pic"><Image src={c.image!} alt="" fill sizes="(min-width: 1200px) 20vw, (min-width: 720px) 30vw, 45vw" /></div>
+                  <span>{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </Carousel>
+        </section>
+      )}
+
+      <section className="h-feature" aria-labelledby="craft-title">
+        <Image src={`${backend}/static/site/craft.webp`} alt="" fill sizes="100vw" />
+        <div className="h-feature-copy">
+          <h2 id="craft-title">{t.home.craft_title}</h2>
+          <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>
         </div>
       </section>
 
-      <section className="section wrap" aria-labelledby="boutiques-title">
-        <div className="section-head">
-          <h2 id="boutiques-title">{t.home.boutiques_title}</h2>
-          <Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link>
-        </div>
-        <div className="boutiques">
+      {stories.length > 0 && (
+        <section className="h-block wrap" aria-labelledby="collections-title">
+          <h2 id="collections-title" className="h-title">{t.home.collections_title}</h2>
+          <Carousel className="h-tiles h-tiles--photo" labels={carousel}>
+            {stories.map((s) => (
+              <li key={s.id}>
+                <Link className="h-tile" href={href(`/collections/${s.collection_handle}`)}>
+                  <div className="h-tile-pic">{(s.banner_url || s.thumbnail_url) && <Image src={(s.banner_url || s.thumbnail_url)!} alt="" fill sizes="(min-width: 1200px) 20vw, (min-width: 720px) 30vw, 45vw" />}</div>
+                  <span>{titleOf.get(s.collection_handle) ?? s.collection_handle}</span>
+                </Link>
+              </li>
+            ))}
+          </Carousel>
+        </section>
+      )}
+
+      <section className="h-block wrap h-boutiques" aria-labelledby="boutiques-title">
+        <h2 id="boutiques-title" className="h-title">{t.home.boutiques_title}</h2>
+        <div className="h-boutique-list">
           {home.boutiques.map((b) => (
-            <div className="boutique" key={b.id}>
+            <div key={b.id}>
               <h3>{b.name}</h3>
-              <dl>
-                <dt className="sr-only">Address</dt>
-                <dd className="addr">{b.address}</dd>
-                <dt>{t.service.hours}</dt>
-                <dd>{b.hours}</dd>
-                {(b.phone || b.contact_phone) && (
-                  <>
-                    <dt>{t.service.phone}</dt>
-                    <dd className="tabular">
-                      <a href={`tel:${(b.phone || b.contact_phone)!.replace(/\s/g, "")}`}>{b.phone || b.contact_phone}</a>
-                      {b.contact_name && !b.phone && <span className="muted">, {b.contact_name}</span>}
-                    </dd>
-                  </>
-                )}
-              </dl>
-              {b.map_url && (
-                <a className="with-icon" href={b.map_url} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>
-              )}
+              <p>{b.address}</p>
+              <p className="muted">{b.hours}</p>
+              {b.map_url && <a className="with-icon" href={b.map_url} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>}
             </div>
           ))}
         </div>
+        <p className="h-more"><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></p>
       </section>
 
-      {home.press.length > 0 && (
-        <section className="section wrap press-band" aria-labelledby="press-title">
-          <div className="section-head">
-            <h2 id="press-title">{t.home.press_title}</h2>
-            <Link href={href("/press")}>{t.home.press_link}</Link>
-          </div>
-          <ul className="press-line">
-            {home.press.slice(0, 12).map((p) => <li key={p.id}>{p.publication}</li>)}
-          </ul>
-        </section>
-      )}
-
-      <nav className="service-strip" aria-label={t.nav.client_service}>
+      <nav className="h-services" aria-labelledby="services-title">
+        <h2 id="services-title" className="h-title">{t.home.services_title}</h2>
         <ul className="wrap">
           <li><Link href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
           <li><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>

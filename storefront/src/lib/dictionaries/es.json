@@ -22,21 +22,23 @@
     "rich_family": "Rich: joyas para cada día"
   },
   "home": {
-    "families_title": "Dos familias de joyas",
-    "rare_intro": "Alta joyería: piedras centrales, abundantes diamantes y oro esculpido.",
-    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle.",
-    "selected": "Piezas para empezar",
     "see_all": "Ver todo: {name}",
-    "craft_title": "Hechas con técnicas de los orfebres florentinos",
-    "craft_text": "Muchas piezas de Rich & Rare se trabajan a mano con técnicas de los orfebres de Florencia: hojas de oro esculpidas, superficies con textura y pequeños animales con ojos de piedras engastadas.",
+    "craft_title": "Técnicas de orfebrería florentina",
     "craft_link": "Sobre Rich & Rare",
-    "boutiques_title": "Visitar una boutique",
-    "press_title": "Visto en",
-    "press_link": "Premios y prensa",
+    "boutiques_title": "Nuestras boutiques",
     "service_delivery": "Envío asegurado gratuito",
     "service_appointment": "Pedir cita",
     "service_returns": "Devoluciones",
-    "service_care": "Cuidado y garantía"
+    "service_care": "Cuidado y garantía",
+    "discover": "Descubrir",
+    "creations_title": "Piezas seleccionadas",
+    "categories_title": "Por categoría",
+    "collections_title": "Las colecciones",
+    "services_title": "Servicios Rich & Rare",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "rare_intro": "Alta joyería: piedras centrales, abundantes diamantes y oro esculpido.",
+    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle."
   },
   "listing": {
     "pieces": "{count} piezas",

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
-import { Libre_Caslon_Text, Instrument_Sans } from "next/font/google"
+import { Bodoni_Moda, Instrument_Sans } from "next/font/google"
 import "../globals.css"
 import { HTML_LANG, isLocale, LOCALES, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
@@ -13,7 +13,8 @@ import { SiteFooter } from "@/components/site-footer"
 import { LangBar } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
 
-const caslon = Libre_Caslon_Text({ subsets: ["latin", "latin-ext"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-caslon", display: "swap" })
+// High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
+const display = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" })
 const instrument = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-instrument", display: "swap" })
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8000"
@@ -72,7 +73,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const heroTone = home.hero_slides[0]?.tone ?? "dark"
 
   return (
-    <html lang={HTML_LANG[locale]} className={`${caslon.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} className={`${display.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

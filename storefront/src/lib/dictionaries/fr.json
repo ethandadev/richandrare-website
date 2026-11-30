@@ -22,21 +22,23 @@
     "rich_family": "Rich : bijoux du quotidien"
   },
   "home": {
-    "families_title": "Deux familles de bijoux",
-    "rare_intro": "Haute joaillerie : pierres de centre, diamants en abondance et or sculpté.",
-    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle.",
-    "selected": "Quelques pièces pour commencer",
     "see_all": "Voir tout : {name}",
-    "craft_title": "Réalisés selon les techniques des orfèvres florentins",
-    "craft_text": "De nombreuses pièces Rich & Rare sont travaillées à la main selon les techniques des orfèvres de Florence : feuilles d'or sculptées, surfaces texturées et petits animaux aux yeux de pierres serties.",
+    "craft_title": "Le savoir-faire des orfèvres florentins",
     "craft_link": "À propos de Rich & Rare",
-    "boutiques_title": "Visiter une boutique",
-    "press_title": "Vu dans",
-    "press_link": "Prix et presse",
+    "boutiques_title": "Nos boutiques",
     "service_delivery": "Livraison assurée offerte",
     "service_appointment": "Prendre rendez-vous",
     "service_returns": "Retours",
-    "service_care": "Entretien et garantie"
+    "service_care": "Entretien et garantie",
+    "discover": "Découvrir",
+    "creations_title": "Pièces choisies",
+    "categories_title": "Par catégorie",
+    "collections_title": "Les collections",
+    "services_title": "Services Rich & Rare",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "rare_intro": "Haute joaillerie : pierres de centre, diamants en abondance et or sculpté.",
+    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle."
   },
   "listing": {
     "pieces": "{count} pièces",

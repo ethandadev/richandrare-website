@@ -22,21 +22,23 @@
     "rich_family": "Rich: for every day"
   },
   "home": {
-    "families_title": "Two families of jewellery",
-    "rare_intro": "High jewellery: centre stones, heavy diamond work and sculpted gold.",
-    "rich_intro": "Gold jewellery for every day: coins, letters, charms and puzzle links.",
-    "selected": "Pieces to start with",
     "see_all": "See all {name}",
-    "craft_title": "Made with Florentine goldsmith techniques",
-    "craft_text": "Many Rich & Rare pieces are worked by hand with techniques from the goldsmiths of Florence: sculpted gold leaves, textured surfaces and small animals with set stones for eyes.",
+    "craft_title": "Florentine goldsmith techniques",
     "craft_link": "About Rich & Rare",
-    "boutiques_title": "Visit a boutique",
-    "press_title": "Seen in",
-    "press_link": "Awards and media",
+    "boutiques_title": "Our boutiques",
     "service_delivery": "Free insured delivery",
     "service_appointment": "Book an appointment",
     "service_returns": "Returns",
-    "service_care": "Care and warranty"
+    "service_care": "Care and warranty",
+    "discover": "Discover",
+    "creations_title": "Selected pieces",
+    "categories_title": "Shop by category",
+    "collections_title": "The collections",
+    "services_title": "Rich & Rare services",
+    "previous": "Previous",
+    "next": "Next",
+    "rare_intro": "High jewellery: centre stones, heavy diamond work and sculpted gold.",
+    "rich_intro": "Gold jewellery for every day: coins, letters, charms and puzzle links."
   },
   "listing": {
     "pieces": "{count} pieces",
