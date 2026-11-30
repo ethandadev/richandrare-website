@@ -713,3 +713,9 @@ main { min-height: 60vh; }
 .appt-captcha { min-height: 65px; }
 .service .section.appt { padding-top: clamp(40px, 6vw, 80px); }
 .service .service-head + .section { padding-top: clamp(32px, 5vw, 64px); }
+
+/* Not found and error */
+.status-page { min-height: 56vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding-block: clamp(64px, 10vw, 128px); }
+.status-page h1 { font-size: var(--step-4); max-width: 18ch; outline: none; }
+.status-page > p { color: var(--ink-2); max-width: 44ch; margin: 0; }
+.status-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }

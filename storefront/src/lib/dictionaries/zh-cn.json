@@ -149,7 +149,7 @@
     "errors": {
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
-      "country": "我们暂未配送至此国家，请邮箱 cs@richandrare.com 咨询。",
+      "country": "我们暂未配送至此国家，请发邮件至 cs@richandrare.com 咨询。",
       "generic": "出现问题，你的信用卡没有被扣款，请再试一次。",
       "payment_failed": "付款未能完成：{reason}",
       "bag_changed": "付款期间购物袋有变动，请检查后再付款。"
@@ -283,7 +283,7 @@
     "not_found_text": "作品可能已售出或移动，不妨浏览各系列。",
     "go_home": "返回首页",
     "title": "未能加载此页面",
-    "text": "请再试一次。如问题持续，请邮箱 cs@richandrare.com。",
+    "text": "请再试一次。如问题持续，请发邮件至 cs@richandrare.com。",
     "retry": "重试"
   },
   "common": {
