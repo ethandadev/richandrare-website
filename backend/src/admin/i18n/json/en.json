@@ -155,7 +155,12 @@
       "preferred": "Preferred date",
       "piece": "Open the piece",
       "note": "Staff note",
-      "save_note": "Save note"
+      "save_note": "Save note",
+      "c_email": "Email",
+      "c_phone": "Phone",
+      "c_whatsapp": "WhatsApp",
+      "c_wechat": "WeChat",
+      "language": "Language"
     },
     "staff": {
       "nav": "Staff and roles",

@@ -155,7 +155,12 @@
       "preferred": "希望日期",
       "piece": "查看該件珠寶",
       "note": "內部備註",
-      "save_note": "儲存備註"
+      "save_note": "儲存備註",
+      "c_email": "電郵",
+      "c_phone": "電話",
+      "c_whatsapp": "WhatsApp",
+      "c_wechat": "微信",
+      "language": "語言"
     },
     "staff": {
       "nav": "員工及權限",
