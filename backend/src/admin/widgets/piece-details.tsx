@@ -4,6 +4,7 @@ import { Badge, Button, Container, Heading, Input, Label, Select, Switch, Tabs, 
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../lib/api"
+import { formatDateTime } from "../lib/format"
 import { TranslationsEditor } from "../lib/translations-editor"
 
 type Piece = Record<string, any>
@@ -16,7 +17,7 @@ const EMPTY: Piece = {
 
 /** Jewellery facts on every product page in the admin: metal, stones, lead time, 3D sign-off. */
 const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [piece, setPiece] = useState<Piece | null>(null)
   const [draft, setDraft] = useState<Piece>(EMPTY)
   const [error, setError] = useState<string | null>(null)
@@ -177,7 +178,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
             </div>
             {piece?.model_3d_signed_off_at ? (
               <div className="flex items-center justify-between">
-                <Text size="small">{t("rr.piece.signed_off", { who: piece.model_3d_signed_off_by, when: new Date(piece.model_3d_signed_off_at).toLocaleString() })}</Text>
+                <Text size="small">{t("rr.piece.signed_off", { who: piece.model_3d_signed_off_by, when: formatDateTime(piece.model_3d_signed_off_at, i18n.language) })}</Text>
                 <Button size="small" variant="secondary" onClick={() => save(undefined, { model_3d_sign_off: false })} aria-disabled={saving}>{t("rr.piece.withdraw")}</Button>
               </div>
             ) : (

@@ -4,6 +4,7 @@ import { Badge, Button, Container, Heading, Select, Table, Tabs, Text, toast } f
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
+import { formatDateTime } from "../../lib/format"
 
 const ROLES = ["owner", "manager", "sales", "editor"] as const
 
@@ -67,7 +68,7 @@ function StaffRoles() {
 }
 
 function ChangeLog() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [items, setItems] = useState<any[] | null>(null)
   const [count, setCount] = useState(0)
   const [offset, setOffset] = useState(0)
@@ -98,7 +99,7 @@ function ChangeLog() {
           <Table.Body>
             {items.map((a) => (
               <Table.Row key={a.id}>
-                <Table.Cell className="tabular-nums whitespace-nowrap">{new Date(a.created_at).toLocaleString()}</Table.Cell>
+                <Table.Cell className="tabular-nums whitespace-nowrap">{formatDateTime(a.created_at, i18n.language)}</Table.Cell>
                 <Table.Cell>{a.actor_email}<br /><span className="text-ui-fg-subtle">{a.role ?? "-"}</span></Table.Cell>
                 <Table.Cell className="max-w-[420px]"><code className="txt-compact-xsmall">{a.method} {a.path}</code></Table.Cell>
                 <Table.Cell><Badge size="2xsmall" color={!a.allowed ? "red" : a.status < 400 ? "green" : "orange"}>{!a.allowed ? t("rr.audit.refused") : a.status}</Badge></Table.Cell>
