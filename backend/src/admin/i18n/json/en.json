@@ -195,5 +195,8 @@
   "login": {
     "title": "Rich & Rare admin",
     "hint": "Staff sign-in"
+  },
+  "resetPassword": {
+    "hint": "We will email you a reset link."
   }
 }

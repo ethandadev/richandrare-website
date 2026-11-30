@@ -198,5 +198,8 @@
   },
   "general": {
     "of": "/"
+  },
+  "resetPassword": {
+    "hint": "我們會以電郵寄出重設連結。"
   }
 }

@@ -2,11 +2,15 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 
 /**
- * Puts the Rich & Rare logo in the admin: on the sign-in page, in the top
- * corner of the sidebar (in place of the store's initial) and as the tab icon.
- * Medusa has no setting for this, so the admin page gets a small stylesheet.
+ * Puts the Rich & Rare logo in the admin: on the sign-in, password reset and
+ * invite pages, in the top corner of the sidebar (in place of the store's
+ * initial) and as the tab icon. Medusa has no setting for this, so the admin
+ * page gets a small stylesheet and script.
  */
 const dataUri = (file: string) => `data:image/png;base64,${readFileSync(path.join(__dirname, file)).toString("base64")}`
+
+/** The centred column on Medusa's sign-in, password reset and invite pages (the only full-screen layouts). */
+const AUTH = "div.min-h-dvh.w-dvw > div.flex-col.items-center"
 
 export function adminBrandPlugin() {
   const logo = dataUri("rr-logo.png")
@@ -19,40 +23,55 @@ div.sticky.top-0 button[aria-haspopup="menu"]:has(span.txt-compact-xsmall-plus) 
   font-size: 0; height: 18px; background: url(${logo}) left center / contain no-repeat;
 }
 .dark div.sticky.top-0 button[aria-haspopup="menu"]:has(span.txt-compact-xsmall-plus) > div p { filter: invert(1); }
-/* Sign-in page: the wordmark above the form */
-div.max-w-\\[280px\\] > div.mb-4:first-child {
+/* Sign-in, password reset and invite pages: the wordmark above the form */
+${AUTH} > div.mb-4:first-child {
   width: 220px; height: 26px; margin-bottom: 28px; box-shadow: none; border-radius: 0; overflow: visible; background: url(${logo}) center / contain no-repeat;
 }
-div.max-w-\\[280px\\] > div.mb-4:first-child::after, div.max-w-\\[280px\\] > div.mb-4:first-child > div { display: none; }
-.dark div.max-w-\\[280px\\] > div.mb-4:first-child { filter: invert(1); }
+${AUTH} > div.mb-4:first-child::after, ${AUTH} > div.mb-4:first-child > * { display: none; }
+.dark ${AUTH} > div.mb-4:first-child { filter: invert(1); }
+/* Sign-in page: the logo says the name, so no second heading */
+html[data-rr-auth="login"] ${AUTH} h1 { display: none; }
+/* Links under the form: dark and underlined, readable on the grey page */
+${AUTH} span.txt-small { color: var(--fg-subtle); }
+${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; text-underline-offset: 3px; }
 /* Tables: full frame, so rows don't run edge to edge */
 .rr-table { border: 1px solid var(--border-base); border-radius: 8px; overflow: hidden; }
 .rr-table tbody tr:last-child { border-bottom: 0; }
-/* Sign-in page: the logo says the name, so no second heading */
-div.max-w-\\[280px\\] h1 { display: none; }
 #rr-lang { display: flex; gap: 4px; justify-content: center; margin-top: 24px; }
 #rr-lang button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; color: var(--fg-subtle); background: none; border: 0; cursor: pointer; }
 #rr-lang button[aria-pressed="true"] { color: var(--fg-base); background: var(--bg-component); box-shadow: var(--borders-base); }
+/* Phones: 44px touch targets on the sign-in pages */
+@media (max-width: 640px) {
+  ${AUTH} input, ${AUTH} button, #rr-lang button { min-height: 44px; }
+  ${AUTH} div.relative > div.absolute.right-0 { width: 44px; height: 44px; }
+  ${AUTH} div.relative > div.absolute.right-0 > button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  ${AUTH} span.txt-small a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+}
 `
-  // English / Chinese switch on the sign-in and password reset pages. The admin reads its language from the "lng" cookie.
+  // English / Chinese switch on the sign-in, password reset and invite pages.
+  // The admin reads its language from the "lng" cookie.
   const script = `
 (function(){
   var langs=[["en","English"],["zhTW","繁體中文"],["zhCN","简体中文"]];
+  var box=${JSON.stringify(AUTH)};
   function cur(){var m=document.cookie.match(/(?:^|; )lng=([^;]+)/);return m?decodeURIComponent(m[1]):(localStorage.getItem("lng")||"en")}
   function set(l){document.cookie="lng="+l+"; path=/; max-age=31536000; samesite=lax";try{localStorage.setItem("lng",l)}catch(e){}location.reload()}
   function mount(){
-    var box=document.querySelector("div.max-w-\\\\[280px\\\\]");
-    var auth=["/login","/reset-password","/invite"].some(function(x){return location.pathname.indexOf(x)>-1});
+    var p=location.pathname,root=document.documentElement;
+    var auth=p.indexOf("/login")>-1?"login":p.indexOf("/reset-password")>-1?"reset":p.indexOf("/invite")>-1?"invite":"";
+    if(root.getAttribute("data-rr-auth")!==(auth||null)){auth?root.setAttribute("data-rr-auth",auth):root.removeAttribute("data-rr-auth")}
+    var b=document.querySelector(box);
     var el=document.getElementById("rr-lang");
-    if(!auth||!box){if(el)el.remove();return}
-    if(el&&box.contains(el))return;
+    if(!auth||!b){if(el)el.remove();return}
+    if(el&&b.contains(el))return;
     if(el)el.remove();
     el=document.createElement("div");el.id="rr-lang";el.setAttribute("role","group");el.setAttribute("aria-label","Language / 語言");
     var c=cur();
-    langs.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("aria-pressed",String(c===x[0]));b.onclick=function(){set(x[0])};el.appendChild(b)});
-    box.appendChild(el);
+    langs.forEach(function(x){var btn=document.createElement("button");btn.type="button";btn.textContent=x[1];btn.setAttribute("aria-pressed",String(c===x[0]));btn.onclick=function(){set(x[0])};el.appendChild(btn)});
+    b.appendChild(el);
   }
   new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});
+  mount();
 })();
 `
   return {
