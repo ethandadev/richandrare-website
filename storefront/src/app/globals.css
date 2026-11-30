@@ -506,16 +506,24 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--paper-2); padding: 56px 0 32px; margin-top: 0; font-size: 0.9375rem; }
-.footer-grid { display: grid; gap: 32px; grid-template-columns: repeat(2, 1fr); }
+.footer-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } .footer-brand { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .footer-brand { grid-column: auto; } }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr repeat(3, 1fr); } }
 .site-footer h2 { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); margin-bottom: 12px; letter-spacing: 0.02em; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .site-footer a { text-decoration: none; display: inline-block; padding: 6px 0; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-brand .logo { width: 200px; margin-bottom: 12px; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); }
-.theme-switch { display: flex; gap: 8px; align-items: center; }
-.theme-switch select { min-height: 40px; width: auto; padding: 6px 28px 6px 10px; font-size: var(--step--1); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); }
+/* Same borderless select with a small chevron as the language select beside it. */
+.theme-switch { position: relative; display: flex; gap: 4px; align-items: center; }
+.theme-switch select {
+  appearance: none; min-height: 44px; width: auto; padding: 12px 18px 12px 4px;
+  background: transparent; border: 0; color: inherit; font-size: var(--step--1); cursor: pointer;
+}
+.theme-switch::after { content: ""; position: absolute; right: 6px; top: 50%; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.theme-switch option { color: #1b2638; }
 
 /* ---------- Toast ---------- */
 .toast {
