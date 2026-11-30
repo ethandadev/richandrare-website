@@ -33,7 +33,9 @@ load_set() {
   ipset create -exist "$name" hash:net family "$family"
   ipset create -exist "$tmp" hash:net family "$family"
   ipset flush "$tmp"
-  while read -r net; do [[ -n "$net" ]] && ipset add -exist "$tmp" "$net"; done < "$file"
+  while read -r net; do
+    if [[ -n "$net" ]]; then ipset add -exist "$tmp" "$net"; fi
+  done < "$file"
   ipset swap "$tmp" "$name"
   ipset destroy "$tmp"
 }

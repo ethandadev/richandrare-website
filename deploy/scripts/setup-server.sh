@@ -62,7 +62,7 @@ if [[ ! -d "$APP_DIR/.git" ]]; then
     cp -a "$SRC_DIR" "$APP_DIR"
   fi
 fi
-[[ -d "$APP_DIR" ]] && chown -R deploy:deploy "$APP_DIR"
+if [[ -d "$APP_DIR" ]]; then chown -R deploy:deploy "$APP_DIR"; fi
 
 step "Cloudflare origin pull CA"
 if [[ -d "$APP_DIR/deploy" ]]; then
@@ -81,7 +81,9 @@ if [[ -f "/home/$ADMIN_USER/.ssh/authorized_keys" || -f /root/.ssh/authorized_ke
   install -d -o deploy -g deploy -m 700 /home/deploy/.ssh
   touch /home/deploy/.ssh/authorized_keys
   while read -r k; do
-    [[ -n "$k" ]] && ! grep -qxF "$k" /home/deploy/.ssh/authorized_keys && echo "$k" >> /home/deploy/.ssh/authorized_keys
+    if [[ -n "$k" ]] && ! grep -qxF "$k" /home/deploy/.ssh/authorized_keys; then
+      echo "$k" >> /home/deploy/.ssh/authorized_keys
+    fi
   done < "$keys"
   chown deploy:deploy /home/deploy/.ssh/authorized_keys; chmod 600 /home/deploy/.ssh/authorized_keys
 fi

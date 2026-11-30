@@ -41,7 +41,7 @@ db="${POSTGRES_DB:-richandrare}"
 
 cleanup() {
   dc exec -T postgres rm -f "$tmp_in_container" >/dev/null 2>&1 || true
-  [[ -f "$out.partial" ]] && rm -f "$out.partial"
+  rm -f "$out.partial"
 }
 trap cleanup EXIT
 
