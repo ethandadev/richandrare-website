@@ -2,7 +2,6 @@
 # Nightly backup, run by richandrare-backup.timer. Pings BACKUP_PING_URL (for example a
 # free healthchecks.io check) on success and on failure, so a missed backup gets noticed.
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 export RELEASE="${RELEASE:-backup}"
 load_env

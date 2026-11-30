@@ -2,7 +2,6 @@
 # Refresh Cloudflare's address ranges, then re-apply the firewall and nginx's
 # visitor-IP settings. Run weekly by richandrare-cloudflare-ips.timer (as root).
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [[ $EUID -eq 0 ]] || fail "Run as root"

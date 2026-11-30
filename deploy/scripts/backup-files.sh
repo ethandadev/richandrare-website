@@ -7,7 +7,6 @@
 # - Settings (deploy/.env, env/*.env, certs): encrypted tarball, so the server can
 #   be rebuilt from scratch. Needs the age private key to open.
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 export RELEASE="${RELEASE:-backup}"

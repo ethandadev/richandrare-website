@@ -12,7 +12,6 @@
 # KEY.txt is the age private key. Bring it to the server only for the restore and
 # delete it afterwards (shred -u KEY.txt).
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 mode="" file="" identity=""

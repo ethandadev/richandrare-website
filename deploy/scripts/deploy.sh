@@ -17,7 +17,6 @@
 # Runs as the deploy user on the server. See docs/deployment.md.
 set -Eeuo pipefail
 
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-240}"

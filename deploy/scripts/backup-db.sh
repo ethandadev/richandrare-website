@@ -9,7 +9,6 @@
 # with age to BACKUP_AGE_RECIPIENT. The private key is kept off the server, so
 # someone who breaks into the server cannot read old backups.
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 label="nightly"

@@ -12,7 +12,6 @@
 #
 # Run as root. Re-run by richandrare-firewall.service on boot and whenever Docker restarts.
 set -Eeuo pipefail
-# shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [[ $EUID -eq 0 ]] || fail "Run as root"
