@@ -168,7 +168,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
             </Tabs.List>
             <Tabs.Content value="en" className="pt-4">
               <form id="content-form" onSubmit={save} className="flex flex-col gap-y-4">
-                {type.fields.map((f) => (
+                {type.fields.filter((f) => !f.hidden && !(f.createOnly && item)).map((f) => (
                   <FieldInput key={f.key} def={f} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
                 ))}
               </form>

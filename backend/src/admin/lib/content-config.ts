@@ -8,6 +8,10 @@ export type FieldDef = {
   translatable?: boolean
   options?: { value: string; label: string }[]
   hint?: string
+  /** Shown only when adding a row; existing rows keep their value. */
+  createOnly?: boolean
+  /** Never shown; the stored value is kept as it is. */
+  hidden?: boolean
 }
 
 export type TypeDef = {
@@ -107,10 +111,10 @@ export const TYPES: TypeDef[] = [
     titleKey: "label",
     subtitleKey: "value",
     fields: [
-      { key: "key", label: "key", kind: "text", required: true },
-      { key: "label", label: "label", kind: "text", required: true },
+      { key: "key", label: "key", kind: "text", required: true, createOnly: true },
+      { key: "label", label: "name", kind: "text", required: true },
       { key: "value", label: "value", kind: "textarea", translatable: true },
-      { key: "is_public", label: "is_public", kind: "bool" },
+      { key: "is_public", label: "is_public", kind: "bool", hidden: true },
     ],
   },
   {
