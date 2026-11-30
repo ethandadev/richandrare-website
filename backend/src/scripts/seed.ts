@@ -343,7 +343,7 @@ export default async function seed({ container }: ExecArgs) {
   })
 
   for (const c of COLLECTIONS) {
-    await content.createCollectionStories({
+    const story = await content.createCollectionStories({
       collection_handle: c.handle,
       family: c.family,
       banner_url: await siteAsset(site[`banner_${c.handle}`]),
@@ -352,6 +352,7 @@ export default async function seed({ container }: ExecArgs) {
       is_placeholder: true,
       rank: c.rank,
     })
+    await addTranslations("collection_story", story.id, Object.fromEntries(Object.entries(c.story_tr).map(([l, text]) => [l, { story: text! }])))
   }
 
   for (const b of BOUTIQUES) {

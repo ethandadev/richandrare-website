@@ -17,16 +17,99 @@ export const CATEGORIES: { handle: string; name: string; rank: number; tr: T }[]
   { handle: "others", name: "Others", rank: 6, tr: { "zh-HK": "其他", "zh-CN": "其他", "fr-FR": "Autres", "es-ES": "Otros", "ja-JP": "その他" } },
 ]
 
-/** Chinese names from the old site's banners. Black's Chinese name is unconfirmed, so it stays in English. */
-export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rare"; rank: number; tr: T; story: string }[] = [
-  { handle: "alphabet", title: "Alphabet", family: "rich", rank: 4, tr: { "zh-HK": "字母系列", "zh-CN": "字母系列" }, story: "Gold letters and the RR monogram, for necklaces and bracelets that spell a name or a word." },
-  { handle: "ancient", title: "Ancient", family: "rich", rank: 3, tr: { "zh-HK": "古幣系列", "zh-CN": "古币系列" }, story: "Gold settings around genuine antique coins, some paired with pearls and coloured stones." },
-  { handle: "artisan", title: "Artisan", family: "rare", rank: 1, tr: { "zh-HK": "工匠系列", "zh-CN": "工匠系列" }, story: "Sculpted gold, such as the ginkgo-leaf earrings, made with Florentine goldsmith techniques." },
-  { handle: "attitude", title: "Attitude", family: "rich", rank: 5, tr: { "zh-HK": "態度系列", "zh-CN": "态度系列" }, story: "Face motifs in gold with diamond halos: a grin, a wink, a kiss." },
-  { handle: "black", title: "Black", family: "rare", rank: 2, tr: {}, story: "White gold with black enamel and onyx, including tiger and horse brooches." },
-  { handle: "collector", title: "Collector", family: "rare", rank: 0, tr: { "zh-HK": "收藏家系列", "zh-CN": "收藏家系列" }, story: "High jewellery built around emerald, pink and green centre stones with heavy diamond work." },
-  { handle: "festival", title: "Festival", family: "rich", rank: 6, tr: { "zh-HK": "美好時光系列", "zh-CN": "美好时光系列" }, story: "Gold charms and pendants: a rocking horse, a windmill, a globe and a small zoo of animals." },
-  { handle: "magic-puzzle", title: "Magic Puzzle", family: "rich", rank: 7, tr: { "zh-HK": "奇幻拼圖系列", "zh-CN": "奇幻拼图系列" }, story: "Puzzle-piece links in yellow, white and rose gold that fit together in different ways." },
+/**
+ * Chinese names from the old site's banners. Black's Chinese name is unconfirmed, so it stays in English.
+ * story_tr holds the collection story in the other languages.
+ */
+export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rare"; rank: number; tr: T; story: string; story_tr: T }[] = [
+  {
+    handle: "alphabet", title: "Alphabet", family: "rich", rank: 4, tr: { "zh-HK": "字母系列", "zh-CN": "字母系列" },
+    story: "Gold letters and the RR monogram, for necklaces and bracelets that spell a name or a word.",
+    story_tr: {
+      "zh-HK": "以黃金字母及 RR 字母組合標誌，製成可拼出名字或字詞的項鏈及手鏈。",
+      "zh-CN": "以黄金字母及 RR 字母组合标志，制成可拼出名字或词语的项链及手链。",
+      "fr-FR": "Des lettres en or et le monogramme RR, pour des colliers et bracelets qui écrivent un prénom ou un mot.",
+      "es-ES": "Letras de oro y el monograma RR, para collares y pulseras que forman un nombre o una palabra.",
+      "ja-JP": "ゴールドのアルファベットとRRモノグラム。名前や言葉を綴るネックレスとブレスレット。",
+    },
+  },
+  {
+    handle: "ancient", title: "Ancient", family: "rich", rank: 3, tr: { "zh-HK": "古幣系列", "zh-CN": "古币系列" },
+    story: "Gold settings around genuine antique coins, some paired with pearls and coloured stones.",
+    story_tr: {
+      "zh-HK": "以黃金鑲嵌真正的古錢幣，部分配以珍珠及彩色寶石。",
+      "zh-CN": "以黄金镶嵌真正的古钱币，部分搭配珍珠及彩色宝石。",
+      "fr-FR": "Des montures en or autour d'authentiques pièces de monnaie anciennes, parfois associées à des perles et des pierres de couleur.",
+      "es-ES": "Monturas de oro alrededor de monedas antiguas auténticas, algunas con perlas y piedras de color.",
+      "ja-JP": "本物のアンティークコインをゴールドでセッティング。パールやカラーストーンを合わせたものもあります。",
+    },
+  },
+  {
+    handle: "artisan", title: "Artisan", family: "rare", rank: 1, tr: { "zh-HK": "工匠系列", "zh-CN": "工匠系列" },
+    story: "Sculpted gold, such as the ginkgo-leaf earrings, made with Florentine goldsmith techniques.",
+    story_tr: {
+      "zh-HK": "以佛羅倫斯金匠工藝製作的雕塑黃金作品，例如銀杏葉耳環。",
+      "zh-CN": "以佛罗伦萨金匠工艺制作的雕塑黄金作品，例如银杏叶耳环。",
+      "fr-FR": "De l'or sculpté, comme les boucles d'oreilles feuille de ginkgo, travaillé selon les techniques des orfèvres florentins.",
+      "es-ES": "Oro esculpido, como los pendientes de hoja de ginkgo, trabajado con técnicas de orfebrería florentina.",
+      "ja-JP": "イチョウの葉のイヤリングなど、フィレンツェの金細工の技法で仕上げた彫刻的なゴールド。",
+    },
+  },
+  {
+    handle: "attitude", title: "Attitude", family: "rich", rank: 5, tr: { "zh-HK": "態度系列", "zh-CN": "态度系列" },
+    story: "Face motifs in gold with diamond halos: a grin, a wink, a kiss.",
+    story_tr: {
+      "zh-HK": "黃金臉孔圖案配以鑽石光環：咧嘴一笑、眨眼、一個吻。",
+      "zh-CN": "黄金脸孔图案配以钻石光环：咧嘴一笑、眨眼、一个吻。",
+      "fr-FR": "Des visages en or auréolés de diamants\u00a0: un sourire, un clin d'œil, un baiser.",
+      "es-ES": "Rostros de oro con halos de diamantes: una sonrisa, un guiño, un beso.",
+      "ja-JP": "ダイヤモンドのヘイローを添えたゴールドの顔のモチーフ。笑顔、ウインク、キス。",
+    },
+  },
+  {
+    handle: "black", title: "Black", family: "rare", rank: 2, tr: {},
+    story: "White gold with black enamel and onyx, including tiger and horse brooches.",
+    story_tr: {
+      "zh-HK": "白金配黑色琺瑯及縞瑪瑙，包括老虎及駿馬胸針。",
+      "zh-CN": "白金配黑色珐琅及缟玛瑙，包括老虎及骏马胸针。",
+      "fr-FR": "De l'or blanc avec émail noir et onyx, dont des broches tigre et cheval.",
+      "es-ES": "Oro blanco con esmalte negro y ónix, con broches de tigre y de caballo.",
+      "ja-JP": "ブラックエナメルとオニキスを合わせたホワイトゴールド。トラや馬のブローチもあります。",
+    },
+  },
+  {
+    handle: "collector", title: "Collector", family: "rare", rank: 0, tr: { "zh-HK": "收藏家系列", "zh-CN": "收藏家系列" },
+    story: "High jewellery built around emerald, pink and green centre stones with heavy diamond work.",
+    story_tr: {
+      "zh-HK": "以祖母綠、粉紅色及綠色主石為中心，配以大量鑽石的高級珠寶。",
+      "zh-CN": "以祖母绿、粉色及绿色主石为中心，配以大量钻石的高级珠宝。",
+      "fr-FR": "La haute joaillerie autour de pierres de centre émeraude, roses et vertes, rehaussées de nombreux diamants.",
+      "es-ES": "Alta joyería en torno a piedras centrales de esmeralda, rosas y verdes, con abundante trabajo de diamantes.",
+      "ja-JP": "エメラルド、ピンク、グリーンのセンターストーンを中心に、ダイヤモンドをふんだんにあしらったハイジュエリー。",
+    },
+  },
+  {
+    handle: "festival", title: "Festival", family: "rich", rank: 6, tr: { "zh-HK": "美好時光系列", "zh-CN": "美好时光系列" },
+    story: "Gold charms and pendants: a rocking horse, a windmill, a globe and a small zoo of animals.",
+    story_tr: {
+      "zh-HK": "黃金吊飾及吊墜：搖搖木馬、風車、地球儀，還有一群小動物。",
+      "zh-CN": "黄金挂饰及吊坠：摇摇木马、风车、地球仪，还有一群小动物。",
+      "fr-FR": "Des breloques et pendentifs en or\u00a0: un cheval à bascule, un moulin à vent, un globe et une petite ménagerie.",
+      "es-ES": "Colgantes y charms de oro: un caballito balancín, un molino, un globo terráqueo y un pequeño zoo de animales.",
+      "ja-JP": "ゴールドのチャームとペンダント。木馬、風車、地球儀、そして小さな動物たち。",
+    },
+  },
+  {
+    handle: "magic-puzzle", title: "Magic Puzzle", family: "rich", rank: 7, tr: { "zh-HK": "奇幻拼圖系列", "zh-CN": "奇幻拼图系列" },
+    story: "Puzzle-piece links in yellow, white and rose gold that fit together in different ways.",
+    story_tr: {
+      "zh-HK": "黃金、白金及玫瑰金的拼圖鏈節，可以不同方式組合。",
+      "zh-CN": "黄金、白金及玫瑰金的拼图链节，可以不同方式组合。",
+      "fr-FR": "Des maillons en forme de pièces de puzzle en or jaune, blanc et rose, qui s'assemblent de différentes façons.",
+      "es-ES": "Eslabones en forma de pieza de puzle en oro amarillo, blanco y rosa que encajan de distintas maneras.",
+      "ja-JP": "イエロー、ホワイト、ローズゴールドのパズルピースのリンク。さまざまな組み合わせが楽しめます。",
+    },
+  },
 ]
 
 /**
