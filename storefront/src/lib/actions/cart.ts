@@ -140,6 +140,7 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
           marketing_opt_in: input.marketing,
           gift_message: input.gift_message || null,
           locale,
+          delivery_method: input.method,
         },
       },
     })

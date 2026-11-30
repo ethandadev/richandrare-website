@@ -22,6 +22,7 @@ type Order = {
   items: { id: string; product_title: string; quantity: number; total: number; thumbnail: string | null }[]
   shipping_address: { address_1: string | null; address_2: string | null; city: string | null; postal_code: string | null; country_code: string | null } | null
   shipping_methods: { name: string }[]
+  metadata?: Record<string, unknown> | null
 }
 
 /** "ethan@example.com" becomes "e•••@example.com". */
@@ -39,7 +40,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   if (/^order_[A-Za-z0-9]+$/.test(id)) {
     try {
       order = (await medusa<{ order: Order }>(`/store/orders/${id}`, {
-        query: { fields: "id,display_id,email,customer_id,currency_code,total,item_total,*items,*shipping_address,*shipping_methods" },
+        query: { fields: "id,display_id,email,customer_id,currency_code,total,item_total,metadata,*items,*shipping_address,*shipping_methods" },
         auth: true,
       })).order
     } catch {}
@@ -69,7 +70,8 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   }
 
   const methodName = order.shipping_methods?.[0]?.name ?? ""
-  const pickup = /pickup|collect/i.test(methodName)
+  // Set at checkout in every language; the name test covers orders placed before that.
+  const pickup = order.metadata?.delivery_method ? order.metadata.delivery_method === "pickup" : /pickup|collect/i.test(methodName)
   const a = order.shipping_address
   const country = a?.country_code ? new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" }).of(a.country_code.toUpperCase()) : ""
   const address = [a?.address_1, a?.address_2, a?.city, a?.postal_code, country].filter(Boolean).join(", ")
