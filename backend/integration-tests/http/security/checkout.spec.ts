@@ -1,5 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { Modules } from "@medusajs/framework/utils"
+import { updateProductVariantsWorkflow } from "@medusajs/medusa/core-flows"
 import { ADDRESS, createCustomer, createShop } from "./fixtures"
 
 jest.setTimeout(180 * 1000)
@@ -178,6 +179,19 @@ medusaIntegrationTestRunner({
         const r = await api.post(`/store/carts/${cart.id}/complete`, {}, { headers, ...ok })
         expect(r.data.type === "order").toBe(false)
         expect(JSON.stringify(r.data)).toMatch(/changed after payment/)
+      })
+
+      it("refuses to sell a piece whose price was saved as zero", async () => {
+        // As if staff had saved the piece at 0 by mistake.
+        await updateProductVariantsWorkflow(getContainer()).run({
+          input: { product_variants: [{ id: variantOf(shop.ring), prices: [{ currency_code: "hkd", amount: 0 }] }] },
+        })
+        const cart = await newCart()
+        const added = await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 1 })
+        if (added.status !== 200) return // refused already when added: also fine
+        const r = await checkout(cart.id)
+        expect(r.data.type === "order").toBe(false)
+        expect(JSON.stringify(r.data)).toMatch(/no price yet|no amount/)
       })
 
       it("needs the publishable key for the store API", async () => {
