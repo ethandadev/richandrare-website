@@ -12,6 +12,8 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const zoomBtn = useRef<HTMLButtonElement>(null)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
   const n = images.length
   const go = useCallback((d: number) => setI((x) => (x + d + n) % n), [n])
   const close = useCallback(() => {
@@ -33,14 +35,36 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
     }
   }, [open, go])
 
+  // A sideways swipe of more than 40px on the photo moves to the next or previous one.
+  const onTouchStart = (e: React.TouchEvent) => {
+    const p = e.touches[0]
+    touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null
+    swiped.current = false
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current
+    touch.current = null
+    if (!start || n < 2) return
+    const p = e.changedTouches[0]
+    const dx = p.clientX - start.x
+    const dy = p.clientY - start.y
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true
+      go(dx < 0 ? 1 : -1)
+    }
+  }
+
   const alt = (k: number) => labels.photo_of.replace("{n}", String(k + 1)).replace("{total}", String(n)).replace("{name}", name)
   if (!n) return <div className="gallery"><div className="gallery-main" /></div>
 
   return (
     <div className="gallery">
-      <div className="gallery-main">
+      <div className="gallery-main" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <Image src={images[i]} alt={alt(i)} fill priority sizes="(min-width: 1000px) 55vw, 100vw" />
-        <button ref={zoomBtn} type="button" className="zoom" aria-label={labels.zoom} onClick={() => setOpen(true)} />
+        <button ref={zoomBtn} type="button" className="zoom" aria-label={labels.zoom} onClick={() => {
+          if (swiped.current) swiped.current = false
+          else setOpen(true)
+        }} />
         {n > 1 && (
           <>
             <button type="button" className="icon-btn gallery-prev" aria-label={labels.previous} onClick={() => go(-1)}><ChevronIcon dir="left" /></button>
