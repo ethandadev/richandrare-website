@@ -15,3 +15,4 @@ static/
 /backend/static/
 *.tsbuildinfo
 next-env.d.ts
+storefront/AGENTS.md

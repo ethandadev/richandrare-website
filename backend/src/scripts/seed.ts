@@ -59,7 +59,7 @@ export default async function seed({ container }: ExecArgs) {
     return
   }
 
-  const assetBase = (process.env.ASSET_BASE_URL || "http://localhost:9000/static").replace(/\/$/, "")
+  const assetBase = (process.env.ASSET_BASE_URL || process.env.FILE_BASE_URL || "http://localhost:9000/static").replace(/\/$/, "")
   const catalog: { products: CatalogItem[]; site: Record<string, string> } = JSON.parse(
     fs.readFileSync(path.join(__dirname, "data", "catalog.json"), "utf8")
   )

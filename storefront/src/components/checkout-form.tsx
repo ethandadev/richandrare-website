@@ -1,0 +1,344 @@
+"use client"
+
+import { useMemo, useRef, useState } from "react"
+import Link from "next/link"
+import { loadStripe } from "@stripe/stripe-js/pure"
+import type { Stripe } from "@stripe/stripe-js"
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
+import { completeOrder, saveDelivery, startPayment, type AddressInput, type FieldErrors } from "@/lib/actions/cart"
+import type { Dictionary } from "@/lib/dictionary"
+
+type T = Dictionary["checkout"]
+type Props = {
+  locale: string
+  htmlLang: string
+  t: T
+  privacyHref: string
+  termsHref: string
+  countries: string[]
+  dutiesNotice: string
+  initial: Partial<AddressInput>
+  ready: boolean
+  totalLabel: string
+}
+
+const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_KEY || ""
+let stripePromise: Promise<Stripe | null> | null = null
+const getStripe = () => (stripePromise ??= STRIPE_KEY ? loadStripe(STRIPE_KEY) : Promise.resolve(null))
+
+const EMPTY: AddressInput = {
+  email: "", first_name: "", last_name: "", phone: "", address_1: "", address_2: "", city: "", province: "",
+  postal_code: "", country_code: "", method: "insured", duties_ack: false, marketing: false, gift_message: "",
+}
+
+export function CheckoutForm(props: Props) {
+  const { t, locale, countries, initial } = props
+  const [v, setV] = useState<AddressInput>({ ...EMPTY, ...initial })
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [touched, setTouched] = useState<Record<string, boolean>>({})
+  const [step, setStep] = useState<"delivery" | "payment">(props.ready ? "payment" : "delivery")
+  const [saving, setSaving] = useState(false)
+  const busy = useRef(false)
+
+  const names = useMemo(() => {
+    const dn = new Intl.DisplayNames([props.htmlLang], { type: "region" })
+    return countries.map((c) => ({ code: c, name: dn.of(c.toUpperCase()) ?? c })).sort((a, b) => a.name.localeCompare(b.name, props.htmlLang))
+  }, [countries, props.htmlLang])
+
+  const pickup = v.method === "pickup"
+  const needsDuties = !pickup && !!v.country_code && v.country_code !== "hk"
+
+  const label: Record<string, string> = {
+    email: t.email, first_name: t.first_name, last_name: t.last_name, phone: t.phone, address_1: t.address_1, city: t.city, country_code: t.country,
+  }
+  const message = (k: keyof FieldErrors, code?: string) => {
+    if (!code) return undefined
+    if (code === "email") return t.errors.email
+    if (code === "country") return t.errors.country
+    if (code === "duties") return t.duties_ack_required
+    return t.errors.required.replace("{field}", label[k as string] ?? "")
+  }
+
+  const check = (k: keyof AddressInput, val: AddressInput): string | undefined => {
+    const s = String(val[k] ?? "").trim()
+    if (k === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? undefined : "email"
+    if (["first_name", "last_name", "phone"].includes(k)) return s ? undefined : "required"
+    if (val.method === "pickup") return undefined
+    if (["address_1", "city"].includes(k)) return s ? undefined : "required"
+    if (k === "country_code") return countries.includes(s) ? undefined : s ? "country" : "required"
+    if (k === "duties_ack") return val.country_code && val.country_code !== "hk" && !val.duties_ack ? "duties" : undefined
+    return undefined
+  }
+
+  const set = <K extends keyof AddressInput>(k: K, value: AddressInput[K]) => {
+    const next = { ...v, [k]: value }
+    setV(next)
+    // Re-check as they type only once a field has already shown an error.
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: check(k, next) }))
+  }
+  const blur = (k: keyof AddressInput) => {
+    setTouched((x) => ({ ...x, [k]: true }))
+    const err = check(k, { ...v, [k]: k === "email" ? v.email.trim() : v[k] })
+    setErrors((e) => ({ ...e, [k]: err }))
+  }
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy.current) return
+    const keys: (keyof AddressInput)[] = ["email", "first_name", "last_name", "phone", "address_1", "city", "country_code", "duties_ack"]
+    const errs: FieldErrors = {}
+    for (const k of keys) {
+      const er = check(k, v)
+      if (er) errs[k] = er
+    }
+    setErrors(errs)
+    if (Object.values(errs).some(Boolean)) {
+      const first = keys.find((k) => errs[k])
+      document.getElementById(`f-${first}`)?.focus()
+      return
+    }
+    busy.current = true
+    setSaving(true)
+    const res = await saveDelivery({ ...v, email: v.email.trim() }, locale)
+    busy.current = false
+    setSaving(false)
+    if (res.ok) setStep("payment")
+    else setErrors(res.errors)
+  }
+
+  const field = (k: keyof AddressInput, opts: { label: string; type?: string; auto?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]; required?: boolean; wide?: boolean }) => {
+    const err = message(k as keyof FieldErrors, errors[k as keyof FieldErrors])
+    return (
+      <div className={`field${opts.wide ? " field--wide" : ""}`}>
+        <label htmlFor={`f-${k}`}>{opts.label}</label>
+        <input
+          id={`f-${k}`}
+          className="input"
+          type={opts.type ?? "text"}
+          autoComplete={opts.auto}
+          inputMode={opts.inputMode}
+          value={String(v[k] ?? "")}
+          aria-invalid={!!err}
+          aria-describedby={err ? `e-${k}` : undefined}
+          onChange={(e) => set(k, e.target.value as never)}
+          onBlur={() => blur(k)}
+        />
+        {err && <span id={`e-${k}`} className="field-error">{err}</span>}
+      </div>
+    )
+  }
+
+  if (step === "payment") {
+    return (
+      <>
+        <section className="step step--done">
+          <div className="step-head">
+            <h2>{t.delivery}</h2>
+            <button type="button" className="link-btn" onClick={() => setStep("delivery")}>{t.edit}</button>
+          </div>
+          <p className="muted">
+            {v.email || initial.email}<br />
+            {pickup ? t.pickup_at : `${t.delivery_to} ${[v.address_1, v.city, names.find((n) => n.code === v.country_code)?.name].filter(Boolean).join(", ")}`}
+          </p>
+        </section>
+        <Payment {...props} />
+      </>
+    )
+  }
+
+  return (
+    <form onSubmit={submit} noValidate>
+      {errors.form && <p className="notice notice--alert" role="alert">{t.errors.generic}</p>}
+      <section className="step">
+        <h2>{t.contact}</h2>
+        <div className="form-grid form-grid--2">
+          {field("email", { label: t.email, type: "email", auto: "email", inputMode: "email", wide: true })}
+          {field("phone", { label: t.phone, type: "tel", auto: "tel", inputMode: "tel", wide: true })}
+        </div>
+      </section>
+
+      <section className="step">
+        <h2>{t.method}</h2>
+        <div className="choice" role="radiogroup" aria-label={t.method}>
+          <label>
+            <input type="radio" name="method" value="insured" checked={!pickup} onChange={() => set("method", "insured")} />
+            <span><strong>{t.method_insured}</strong><br /><span className="muted small">{t.method_insured_note}</span></span>
+          </label>
+          <label>
+            <input type="radio" name="method" value="pickup" checked={pickup} onChange={() => set("method", "pickup")} />
+            <span><strong>{t.method_pickup}</strong><br /><span className="muted small">{t.method_pickup_note}</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section className="step">
+        <h2>{t.delivery}</h2>
+        <div className="form-grid form-grid--2">
+          {field("first_name", { label: t.first_name, auto: "given-name" })}
+          {field("last_name", { label: t.last_name, auto: "family-name" })}
+          {!pickup && (
+            <>
+              <div className="field field--wide">
+                <label htmlFor="f-country_code">{t.country}</label>
+                <select
+                  id="f-country_code"
+                  className="select"
+                  autoComplete="country"
+                  value={v.country_code}
+                  aria-invalid={!!errors.country_code}
+                  aria-describedby={errors.country_code ? "e-country_code" : undefined}
+                  onChange={(e) => set("country_code", e.target.value)}
+                  onBlur={() => blur("country_code")}
+                >
+                  <option value="">{t.choose_country}</option>
+                  {names.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                </select>
+                {errors.country_code && <span id="e-country_code" className="field-error">{message("country_code", errors.country_code)}</span>}
+              </div>
+              {field("address_1", { label: t.address_1, auto: "address-line1", wide: true })}
+              {field("address_2", { label: t.address_2, auto: "address-line2", wide: true })}
+              {field("city", { label: t.city, auto: "address-level2" })}
+              {field("province", { label: t.province, auto: "address-level1" })}
+              {field("postal_code", { label: t.postal_code, auto: "postal-code" })}
+            </>
+          )}
+        </div>
+        {needsDuties && (
+          <div className="duties">
+            <p className="notice">{props.dutiesNotice}</p>
+            <label className="check">
+              <input id="f-duties_ack" type="checkbox" checked={v.duties_ack} aria-invalid={!!errors.duties_ack} onChange={(e) => set("duties_ack", e.target.checked)} />
+              <span>{t.duties_ack}</span>
+            </label>
+            {errors.duties_ack && <span className="field-error">{t.duties_ack_required}</span>}
+          </div>
+        )}
+        <div className="field field--wide gift">
+          <label htmlFor="f-gift">{props.t.gift_message_label}</label>
+          <textarea id="f-gift" className="textarea" maxLength={300} value={v.gift_message} onChange={(e) => set("gift_message", e.target.value)} />
+        </div>
+        <label className="check">
+          <input type="checkbox" checked={v.marketing} onChange={(e) => set("marketing", e.target.checked)} />
+          <span>{t.marketing}</span>
+        </label>
+      </section>
+
+      <button type="submit" className="btn btn--block" aria-disabled={saving || undefined}>{saving ? t.saving : t.continue_to_payment}</button>
+      <p className="small muted fine">
+        <Link href={props.privacyHref}>{t.privacy}</Link>
+      </p>
+    </form>
+  )
+}
+
+function Payment(props: Props) {
+  const { t, locale } = props
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [session, setSession] = useState<{ provider: string; clientSecret: string | null } | null>(null)
+  const started = useRef(false)
+
+  const load = async () => {
+    setState("loading")
+    const res = await startPayment()
+    if (!res.ok) {
+      setState("error")
+      return
+    }
+    setSession({ provider: res.provider, clientSecret: res.clientSecret })
+    setState("ready")
+  }
+  if (!started.current) {
+    started.current = true
+    queueMicrotask(load)
+  }
+
+  return (
+    <section className="step">
+      <h2>{t.payment}</h2>
+      {state === "loading" || state === "idle" ? (
+        <div className="stripe-box" aria-busy="true"><p className="muted">{t.saving}</p></div>
+      ) : state === "error" ? (
+        <div className="notice notice--alert" role="alert">
+          <p>{t.errors.generic}</p>
+          <button type="button" className="btn btn--quiet btn--small" onClick={load}>{props.t.retry}</button>
+        </div>
+      ) : session?.provider.startsWith("pp_stripe") && session.clientSecret && STRIPE_KEY ? (
+        <Elements stripe={getStripe()} options={{ clientSecret: session.clientSecret, locale: (locale.startsWith("zh") ? (locale === "zh-cn" ? "zh" : "zh-HK") : locale) as never, appearance: { theme: "stripe", variables: { colorPrimary: "#0e5361", colorText: "#1b2638", borderRadius: "2px", fontFamily: "system-ui, sans-serif" } } }}>
+          {STRIPE_KEY.startsWith("pk_test") && <p className="notice small">{t.test_mode}</p>}
+          <StripePay {...props} />
+        </Elements>
+      ) : (
+        <TestOrder {...props} />
+      )}
+    </section>
+  )
+}
+
+function StripePay({ t, locale, totalLabel, termsHref }: Props) {
+  const stripe = useStripe()
+  const elements = useElements()
+  const [paying, setPaying] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const busy = useRef(false)
+  const pay = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!stripe || !elements || busy.current) return
+    busy.current = true
+    setPaying(true)
+    setError(null)
+    const { error: err } = await stripe.confirmPayment({
+      elements,
+      confirmParams: { return_url: `${window.location.origin}/${locale}/checkout/complete` },
+      redirect: "if_required",
+    })
+    if (err) {
+      setError(t.errors.payment_failed.replace("{reason}", err.message ?? ""))
+      busy.current = false
+      setPaying(false)
+      return
+    }
+    const res = await completeOrder(locale)
+    if (res && !res.ok) {
+      setError(t.errors.bag_changed)
+      busy.current = false
+      setPaying(false)
+    }
+  }
+  return (
+    <form onSubmit={pay} className="pay-form">
+      <div className="stripe-box"><PaymentElement /></div>
+      {error && <p className="field-error" role="alert">{error}</p>}
+      <button type="submit" className="btn btn--block" aria-disabled={paying || !stripe || undefined}>{paying ? t.paying : t.pay.replace("{amount}", totalLabel)}</button>
+      <p className="small muted fine">{t.secure} <Link href={termsHref}>{t.terms}</Link></p>
+    </form>
+  )
+}
+
+function TestOrder({ t, locale, termsHref }: Props) {
+  const [placing, setPlacing] = useState(false)
+  const [error, setError] = useState(false)
+  const busy = useRef(false)
+  return (
+    <form
+      className="pay-form"
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (busy.current) return
+        busy.current = true
+        setPlacing(true)
+        setError(false)
+        const res = await completeOrder(locale)
+        if (res && !res.ok) {
+          setError(true)
+          busy.current = false
+          setPlacing(false)
+        }
+      }}
+    >
+      <p className="notice">{t.no_stripe}</p>
+      {error && <p className="field-error" role="alert">{t.errors.generic}</p>}
+      <button type="submit" className="btn btn--block" aria-disabled={placing || undefined}>{placing ? t.paying : t.place_test_order}</button>
+      <p className="small muted fine"><Link href={termsHref}>{t.terms}</Link></p>
+    </form>
+  )
+}

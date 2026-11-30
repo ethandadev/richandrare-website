@@ -1,0 +1,55 @@
+"use client"
+
+import { useRef, useState } from "react"
+import { addToBag } from "@/lib/actions/cart"
+import { useToast } from "./toast"
+
+type Labels = { add: string; adding: string; added: string; view_bag: string; error: string; size: string; choose_size: string }
+
+export function AddToBag({ variants, locale, labels }: { variants: { id: string; label: string }[]; locale: string; labels: Labels }) {
+  const [variant, setVariant] = useState(variants.length === 1 ? variants[0].id : "")
+  const [state, setState] = useState<"idle" | "adding" | "added">("idle")
+  const [error, setError] = useState<string | null>(null)
+  const running = useRef(false)
+  const toast = useToast()
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (running.current) return
+    if (!variant) {
+      setError(labels.choose_size)
+      return
+    }
+    running.current = true
+    setError(null)
+    setState("adding")
+    const res = await addToBag(variant, locale)
+    running.current = false
+    if (res.ok) {
+      setState("added")
+      toast({ text: labels.added, link: { href: `/${locale}/bag`, label: labels.view_bag } })
+      setTimeout(() => setState("idle"), 2400)
+    } else {
+      setState("idle")
+      setError(labels.error)
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="add-form" noValidate>
+      {variants.length > 1 && (
+        <div className="field">
+          <label htmlFor="variant">{labels.size}</label>
+          <select id="variant" className="select" value={variant} aria-invalid={!!error && !variant} onChange={(e) => { setVariant(e.target.value); setError(null) }}>
+            <option value="">{labels.choose_size}</option>
+            {variants.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
+          </select>
+        </div>
+      )}
+      <button type="submit" className="btn btn--block" aria-disabled={state === "adding" || undefined} data-state={state}>
+        <span className="btn-label">{state === "adding" ? labels.adding : state === "added" ? labels.added : labels.add}</span>
+      </button>
+      {error && <p className="field-error" role="alert">{error}</p>}
+    </form>
+  )
+}

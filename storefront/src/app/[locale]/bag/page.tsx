@@ -1,0 +1,102 @@
+import Link from "next/link"
+import Image from "next/image"
+import type { Metadata } from "next"
+import type { Locale } from "@/lib/i18n"
+import { getDictionary } from "@/lib/dictionary"
+import { getCart } from "@/lib/data/cart"
+import { getPieces } from "@/lib/data/catalog"
+import { getSettings } from "@/lib/data/content"
+import { fill, money } from "@/lib/format"
+import { BagLineControls } from "@/components/bag-line"
+
+export const dynamic = "force-dynamic"
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return { title: (await getDictionary(locale as Locale)).bag.title, robots: { index: false } }
+}
+
+export default async function BagPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  const locale = raw as Locale
+  const [t, settings] = await Promise.all([getDictionary(locale), getSettings(locale)])
+  let cart = null
+  let failed = false
+  try {
+    cart = await getCart(locale)
+  } catch {
+    failed = true
+  }
+  const href = (p: string) => `/${locale}${p}`
+
+  if (failed) {
+    return (
+      <div className="wrap narrow-page">
+        <h1>{t.bag.title}</h1>
+        <p>{t.bag.error}</p>
+        <Link className="btn btn--quiet" href={href("/bag")}>{t.error.retry}</Link>
+      </div>
+    )
+  }
+  if (!cart || !cart.items.length) {
+    return (
+      <div className="wrap narrow-page">
+        <h1>{t.bag.title}</h1>
+        <p className="muted">{t.bag.empty}</p>
+        <Link className="btn" href={href("/jewellery")}>{t.bag.empty_action}</Link>
+      </div>
+    )
+  }
+
+  const pieces = await getPieces([...new Set(cart.items.map((i) => i.product_id))], locale)
+  const count = cart.items.reduce((n, i) => n + i.quantity, 0)
+  const sample = cart.items.some((i) => i.product?.metadata?.sample_price === true)
+
+  return (
+    <div className="wrap">
+      <header className="page-head"><h1>{t.bag.title}</h1></header>
+      <div className="two-col two-col--tight">
+        <ul className="lines">
+          {cart.items.map((item) => {
+            const piece = pieces.get(item.product_id)
+            const inStock = !item.variant?.manage_inventory || (item.variant.inventory_quantity ?? 0) >= item.quantity
+            const min = piece?.lead_time_min_weeks ?? 3
+            const max = piece?.lead_time_max_weeks ?? 4
+            return (
+              <li className="line" key={item.id}>
+                <Link href={href(`/p/${item.product_handle}`)} className="plate" tabIndex={-1} aria-hidden>
+                  {item.thumbnail && <Image src={item.thumbnail} alt="" width={256} height={256} />}
+                </Link>
+                <div className="info">
+                  <Link className="title" href={href(`/p/${item.product_handle}`)}>{item.product_title}</Link>
+                  {item.title && item.title !== "Default" && item.title !== item.product_title && <span className="muted">{item.title}</span>}
+                  <span className="muted small">{inStock ? t.bag.in_stock_line : fill(t.bag.lead_time_line, { min, max })}</span>
+                  <BagLineControls lineId={item.id} quantity={item.quantity} labels={{ quantity: t.bag.quantity, remove: t.bag.remove, removing: t.bag.removing, error: t.bag.error }} />
+                </div>
+                <span className="price tabular">{money(item.total, locale, cart.currency_code)}</span>
+              </li>
+            )
+          })}
+        </ul>
+        <aside className="summary" aria-label={t.checkout.order_summary}>
+          <dl className="totals">
+            <dt>{t.bag.subtotal} <span className="muted small">({count})</span></dt>
+            <dd>{money(cart.item_total, locale, cart.currency_code)}</dd>
+            <dt>{t.bag.delivery}</dt>
+            <dd>{t.bag.free}</dd>
+            <dt className="grand">{t.bag.total}</dt>
+            <dd className="grand">{money(cart.item_total, locale, cart.currency_code)}</dd>
+          </dl>
+          {sample && <p className="small muted">{t.product.sample_price}</p>}
+          <Link className="btn btn--block" href={href("/checkout")}>{t.bag.checkout}</Link>
+          {settings.duties_notice && (
+            <div className="notice small">
+              <strong>{t.bag.duties_title}.</strong> {settings.duties_notice}
+            </div>
+          )}
+          <Link className="small" href={href("/jewellery")}>{t.bag.continue}</Link>
+        </aside>
+      </div>
+    </div>
+  )
+}
