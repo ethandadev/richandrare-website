@@ -13,8 +13,8 @@ export default async function NotFound() {
       <h1>{t.error.not_found_title}</h1>
       <p>{t.error.not_found_text}</p>
       <div className="status-actions">
-        <Link className="btn" href={`/${locale}/jewellery`}>{t.nav.all_collections}</Link>
-        <Link className="btn btn--quiet" href={`/${locale}`}>{t.error.go_home}</Link>
+        <Link className="more-link" href={`/${locale}/jewellery`}>{t.nav.all_collections}</Link>
+        <Link className="more-link" href={`/${locale}`}>{t.error.go_home}</Link>
       </div>
     </div>
   )

@@ -76,7 +76,7 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
       {visible.length === 0 ? (
         <div className="empty">
           <p>{t.listing.empty}</p>
-          <Link className="btn btn--quiet" href={basePath}>{t.listing.clear_filters}</Link>
+          <Link className="more-link" href={basePath}>{t.listing.clear_filters}</Link>
         </div>
       ) : (
         <ul className="grid">
@@ -88,7 +88,7 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
       {sorted.length > visible.length && (
         <div className="more">
           <p className="count tabular">{visible.length} / {sorted.length}</p>
-          <Link className="btn btn--quiet" href={link({ ...query, filter, show: String(show + PAGE) })} scroll={false}>{t.listing.load_more}</Link>
+          <Link className="more-link" href={link({ ...query, filter, show: String(show + PAGE) })} scroll={false}>{t.listing.load_more}</Link>
         </div>
       )}
     </>
