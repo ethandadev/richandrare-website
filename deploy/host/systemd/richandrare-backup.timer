@@ -1,0 +1,9 @@
+[Unit]
+Description=RichandRare: nightly backup at 03:30 Hong Kong time
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Hong_Kong
+Persistent=true
+
+[Install]
+WantedBy=timers.target
