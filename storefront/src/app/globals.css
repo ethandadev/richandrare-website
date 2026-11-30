@@ -676,12 +676,21 @@ main { min-height: 60vh; }
 .order-page .mini-lines { padding: 24px 0; border-block: 1px solid var(--line); margin-top: 16px; }
 
 /* ---------- Search, text pages, press ---------- */
-.search-head { display: grid; gap: 24px; }
-.search-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: 720px; }
+.search-head { display: grid; gap: 24px; justify-items: center; }
+.search-form { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; width: 100%; max-width: 720px; text-align: start; }
 .input--large { font-size: 1.125rem; min-height: 56px; }
-.search-form .btn { min-height: 56px; }
+/* A single ruled line and an underlined word, not a boxed field and a filled button. */
+.search-form .input { border-width: 0 0 1px; border-radius: 0; padding-inline: 0; background: transparent; }
+.search-form .input:focus { outline: none; border-color: var(--focus); box-shadow: inset 0 -1px 0 var(--focus); }
+.search-form .btn {
+  min-height: 44px; padding: 0 4px; background: none; border: 0; box-shadow: none; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px;
+}
+.search-form .btn:hover { background: none; color: var(--accent); }
 .results-count { margin-bottom: 24px; }
-.empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+.empty .chip { color: var(--ink); text-decoration: underline; }
+.empty .chip:hover { color: var(--accent); }
 .prose { padding-top: clamp(32px, 5vw, 64px); }
 .prose h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
 .prose p, .prose li { line-height: 1.75; }
