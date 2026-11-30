@@ -15,6 +15,7 @@
   "scripts": {
     "build": "medusa build",
     "seed": "medusa exec ./src/scripts/seed.ts",
+    "catalogue:import": "medusa exec ./src/scripts/catalogue/import-catalogue.ts",
     "start": "medusa start",
     "dev": "medusa develop",
     "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
@@ -25,7 +26,8 @@
     "@medusajs/admin-sdk": "2.23.1",
     "@medusajs/cli": "2.23.1",
     "@medusajs/framework": "2.23.1",
-    "@medusajs/medusa": "2.23.1"
+    "@medusajs/medusa": "2.23.1",
+    "exceljs": "4.4.0"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.23.1",
