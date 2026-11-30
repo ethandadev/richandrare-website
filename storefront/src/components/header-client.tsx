@@ -95,6 +95,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
       data-over-hero={overHero}
       data-tone={heroTone}
       onMouseEnter={() => setHovered(true)}
+      onPointerMove={() => { if (!hovered) setHovered(true) }}
       onMouseLeave={() => setHovered(false)}
     >
       <div className="wrap header-top">
