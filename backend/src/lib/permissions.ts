@@ -92,6 +92,8 @@ const MANAGER_ONLY_PATTERNS = [
   /^\/admin\/orders\/[^/]+\/changes/,
 ]
 
+const EDITOR_FORBIDDEN_KEYS = ["prices", "amount", "price_on_request"]
+
 const DEFAULT_RULE: Rule = { read: ALL, write: O }
 
 function ruleFor(path: string): Rule {
@@ -160,9 +162,10 @@ export function decide(opts: {
     return { allowed: false, reason: "Cancelling, refunding or changing an order needs a manager." }
   }
 
-  // Content editors work on words and photos, not prices.
-  if (!isRead && role === "editor" && (containsKey(opts.body, "prices") || containsKey(opts.body, "amount"))) {
-    return { allowed: false, reason: "Content editors cannot change prices." }
+  // Content editors work on words and photos, not prices. Taking a piece off
+  // "price on request" puts it on sale online at whatever price it last had.
+  if (!isRead && role === "editor" && EDITOR_FORBIDDEN_KEYS.some((k) => containsKey(opts.body, k))) {
+    return { allowed: false, reason: "Content editors cannot change prices or whether a piece is sold online." }
   }
 
   return { allowed: true }
