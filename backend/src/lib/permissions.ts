@@ -34,6 +34,10 @@ const RULES: Record<string, Rule> = {
   "/admin/payments": { read: OMS, write: OM }, // capture and refund
   "/admin/payment-collections": { read: OMS, write: OM },
   "/admin/workflows-executions": { read: OM, write: O },
+  "/admin/audit-logs": { read: OM, write: [] },
+  "/admin/index": { read: O, write: O },
+  // Global search returns order emails and customer names.
+  "/admin/search": { read: OMS, write: [] },
 
   // Catalogue
   "/admin/products": { read: ALL, write: OME },
@@ -46,6 +50,9 @@ const RULES: Record<string, Rule> = {
   "/admin/uploads": { read: ALL, write: OME },
   "/admin/translations": { read: ALL, write: OME },
   "/admin/pieces": { read: ALL, write: OME },
+  // A product spreadsheet carries variant prices, so importing is a price change.
+  "/admin/products/import": { read: OM, write: OM },
+  "/admin/products/imports": { read: OM, write: OM },
   "/admin/inventory-items": { read: ALL, write: OMS },
   "/admin/reservations": { read: ALL, write: OMS },
 
@@ -107,6 +114,15 @@ function containsKey(value: unknown, key: string, depth = 0): boolean {
   return false
 }
 
+/**
+ * Express matches routes without regard to letter case, so /admin/Orders
+ * reaches the orders route. Compare in lower case, with repeated and trailing
+ * slashes removed, so the rules cannot be stepped around.
+ */
+export function normalizePath(raw: string): string {
+  return raw.split("?")[0].split("#")[0].toLowerCase().replace(/\/{2,}/g, "/").replace(/\/+$/, "")
+}
+
 export type Decision = { allowed: boolean; reason?: string }
 
 export function decide(opts: {
@@ -117,12 +133,13 @@ export function decide(opts: {
   body?: unknown
 }): Decision {
   const { role, method, actorId } = opts
-  const path = opts.path.split("?")[0].replace(/\/+$/, "")
+  const path = normalizePath(opts.path)
+  const me = actorId.toLowerCase()
   const isRead = method === "GET" || method === "HEAD" || method === "OPTIONS"
 
   // Everyone signed in may read and edit their own profile.
   if (path === "/admin/users/me" && isRead) return { allowed: true }
-  if (path === `/admin/users/${actorId}` && (isRead || method === "POST")) {
+  if (path === `/admin/users/${me}` && (isRead || method === "POST")) {
     return { allowed: true }
   }
 

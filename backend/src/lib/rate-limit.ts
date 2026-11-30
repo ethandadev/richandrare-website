@@ -3,10 +3,17 @@ import type { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusaj
 type Bucket = { count: number; resetAt: number }
 const buckets = new Map<string, Bucket>()
 
-/** Behind Cloudflare the visitor's address is in CF-Connecting-IP. */
+/**
+ * Behind Cloudflare the visitor's address is in CF-Connecting-IP. Anyone who
+ * reaches the server directly can set that header to anything, so it is only
+ * trusted when TRUST_CLOUDFLARE=true, which must go with a firewall that lets
+ * only Cloudflare's addresses reach the server.
+ */
 export function clientIp(req: MedusaRequest): string {
-  const cf = req.headers["cf-connecting-ip"]
-  if (typeof cf === "string" && cf) return cf
+  if (process.env.TRUST_CLOUDFLARE === "true") {
+    const cf = req.headers["cf-connecting-ip"]
+    if (typeof cf === "string" && cf) return cf
+  }
   return req.socket?.remoteAddress || "unknown"
 }
 
@@ -14,9 +21,13 @@ export function clientIp(req: MedusaRequest): string {
  * Small fixed-window limiter, kept in memory. Cloudflare rate-limiting rules
  * sit in front of this in production; this is the second line.
  */
-export function rateLimit(name: string, max: number, windowMs: number) {
+export function rateLimit(name: string, max: number, windowMs: number, opts: { perEmail?: boolean } = {}) {
   return (req: MedusaRequest, res: MedusaResponse, next: MedusaNextFunction) => {
-    const key = `${name}:${clientIp(req)}`
+    // Sign-in goes through the storefront server, so many shoppers can share one
+    // address. Counting per email address as well stops one bad password run
+    // from locking everyone else out, while still capping guesses on any account.
+    const email = opts.perEmail ? String((req.body as any)?.email ?? "").trim().toLowerCase().slice(0, 200) : ""
+    const key = email ? `${name}:${email}` : `${name}:${clientIp(req)}`
     const now = Date.now()
     let b = buckets.get(key)
     if (!b || b.resetAt <= now) {
