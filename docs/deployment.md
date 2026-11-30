@@ -116,9 +116,20 @@ Do these in the Cloudflare dashboard for `richandrare.hk`.
    only accepts connections that carry Cloudflare's client certificate, so even
    someone who learns the server IP cannot reach the site directly.
    (`certs/cloudflare-origin-pull-ca.pem` is downloaded by the setup script.)
+   That certificate is shared by every Cloudflare customer, so it proves a request
+   came through Cloudflare, not through *our* Cloudflare account. The backend makes
+   up for that on staff routes by checking the Access token (next step).
 6. **Zero Trust > Access > Applications**: add a self-hosted app for
    `admin.richandrare.hk`, policy "Allow" for the staff emails (free up to 50
    users). Staff get a one-time code by email, then see the admin sign-in.
+   Then copy two values into `env/backend.env`:
+   - `CF_ACCESS_TEAM_DOMAIN`: your team domain, shown under **Settings > Custom
+     Pages**, for example `richandrare.cloudflareaccess.com`.
+   - `CF_ACCESS_AUD`: the app's **Application Audience (AUD) Tag**, on the app's
+     **Overview** tab.
+
+   Without both, the live backend refuses every staff sign-in with "Staff sign-in
+   is closed until Cloudflare Access is set up". The shop itself keeps working.
 7. **Security > WAF > Rate limiting rules** (free plan allows one): path starts with
    `/auth/`, 20 requests per minute per IP, block for 10 minutes.
 8. **Security > Settings**: Bot Fight Mode on. Add a WAF custom rule that **skips**
@@ -274,7 +285,8 @@ New server, steps 3 and 4 above, then pull the latest settings archive from R2,
    Docker port rules skip ufw. SSH only otherwise, rate limited, fail2ban on.
 4. nginx: Authenticated Origin Pulls. No Cloudflare certificate, no connection.
 5. Store API not on the internet. Staff routes only on the admin host, which also
-   needs Cloudflare Access.
+   needs Cloudflare Access. The backend checks the Access token's signature and
+   audience itself, so a request with a made-up Access header is refused.
 6. Postgres and Redis on a Docker network with no internet and no route from nginx.
    Redis has a password.
 7. Secrets only in `chmod 600` files on the server, never in git or images.
