@@ -29,8 +29,8 @@ x-backend: &backend
     STORE_CORS: https://${SITE_DOMAIN:?},https://www.${SITE_DOMAIN}
     ADMIN_CORS: https://${ADMIN_DOMAIN}
     AUTH_CORS: https://${SITE_DOMAIN},https://www.${SITE_DOMAIN},https://${ADMIN_DOMAIN}
-    # Inside Docker, so page refreshes after staff edits skip the internet.
-    STOREFRONT_URL: http://storefront:8000
+    # Used for links in emails and to refresh shop pages after staff edits.
+    STOREFRONT_URL: https://${SITE_DOMAIN}
     # Public address of photos kept on the server (when R2 is not used)
     FILE_BASE_URL: https://${API_DOMAIN:?}/static
   volumes:
