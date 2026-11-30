@@ -1,17 +1,10 @@
 import { adminBrandPlugin } from "./brand/admin-brand"
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils"
+import { checkStripe, secretOrFail } from "./src/lib/config-checks"
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
 const isProd = process.env.NODE_ENV === "production"
-
-function required(name: string): string {
-  const v = process.env[name]
-  if (!v && isProd) {
-    throw new Error(`Missing required environment variable ${name}`)
-  }
-  return v || ""
-}
 
 const modules: any[] = [
   { resolve: "./src/modules/jewellery" },
@@ -19,6 +12,8 @@ const modules: any[] = [
   { resolve: "./src/modules/wishlist" },
   { resolve: "./src/modules/staff" },
 ]
+
+checkStripe()
 
 if (process.env.STRIPE_API_KEY) {
   modules.push({
@@ -99,8 +94,8 @@ module.exports = defineConfig({
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
       authCors: process.env.AUTH_CORS!,
-      jwtSecret: required("JWT_SECRET") || "dev-only-jwt-secret",
-      cookieSecret: required("COOKIE_SECRET") || "dev-only-cookie-secret",
+      jwtSecret: secretOrFail("JWT_SECRET"),
+      cookieSecret: secretOrFail("COOKIE_SECRET"),
     },
     cookieOptions: {
       sameSite: "lax",

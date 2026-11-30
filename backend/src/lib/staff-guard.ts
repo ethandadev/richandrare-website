@@ -2,7 +2,7 @@ import type { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusaj
 import { Modules } from "@medusajs/framework/utils"
 import { STAFF_MODULE } from "../modules/staff"
 import type StaffModuleService from "../modules/staff/service"
-import { decide, type StaffRole } from "./permissions"
+import { decide, normalizePath, type StaffRole } from "./permissions"
 import { clientIp } from "./rate-limit"
 
 const cache = new Map<string, { role?: StaffRole; email?: string; at: number }>()
@@ -52,7 +52,7 @@ function sanitize(value: unknown, depth = 0): unknown {
 export async function staffGuard(req: MedusaRequest, res: MedusaResponse, next: MedusaNextFunction) {
   const auth = (req as any).auth_context as { actor_id?: string; actor_type?: string } | undefined
   const path = req.originalUrl || req.url
-  if (path.startsWith("/admin/invites/accept")) return next()
+  if (normalizePath(path) === "/admin/invites/accept") return next()
   if (!auth?.actor_id || auth.actor_type !== "user") {
     return res.status(401).json({ type: "unauthorized", message: "Please sign in." })
   }

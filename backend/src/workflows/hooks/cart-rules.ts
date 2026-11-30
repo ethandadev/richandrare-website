@@ -1,0 +1,80 @@
+import {
+  addToCartWorkflow,
+  completeCartWorkflow,
+  updateLineItemInCartWorkflow,
+} from "@medusajs/medusa/core-flows"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { assertQuantity, assertRealPayment, assertSellableOnline, MAX_QTY_PER_LINE } from "../../lib/cart-rules"
+
+async function piecesByVariant(container: any, variantIds: string[]) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "product_variant",
+    fields: ["id", "product.title", "product.piece.price_on_request"],
+    filters: { id: variantIds },
+  })
+  return new Map<string, any>(data.map((v: any) => [v.id, v]))
+}
+
+async function cartLines(container: any, cartId: string) {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "cart",
+    fields: ["id", "items.id", "items.variant_id", "items.quantity"],
+    filters: { id: cartId },
+  })
+  return (data[0]?.items ?? []) as { id: string; variant_id: string | null; quantity: number }[]
+}
+
+addToCartWorkflow.hooks.validate(async ({ input }, { container }) => {
+  const items = (input as any).items ?? []
+  for (const item of items) assertQuantity(item.quantity)
+
+  const variantIds = items.map((i: any) => i.variant_id).filter(Boolean)
+  if (!variantIds.length) return
+  const variants = await piecesByVariant(container, variantIds)
+  for (const id of variantIds) {
+    const v = variants.get(id)
+    assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
+  }
+
+  // Adding the same piece again increases the existing line, so check the sum.
+  const lines = await cartLines(container, (input as any).cart_id)
+  for (const item of items) {
+    const existing = lines.filter((l) => l.variant_id === item.variant_id).reduce((s, l) => s + Number(l.quantity), 0)
+    if (existing + Number(item.quantity) > MAX_QTY_PER_LINE) assertQuantity(existing + Number(item.quantity))
+  }
+})
+
+updateLineItemInCartWorkflow.hooks.validate(async ({ input }) => {
+  const q = (input as any).update?.quantity
+  if (q !== undefined) assertQuantity(q, { allowZero: true })
+})
+
+completeCartWorkflow.hooks.validate(async ({ input }, { container }) => {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "cart",
+    fields: [
+      "id",
+      "items.quantity",
+      "items.variant_id",
+      "payment_collection.payment_sessions.provider_id",
+    ],
+    filters: { id: (input as any).id },
+  })
+  const cart = data[0]
+  if (!cart) return
+  assertRealPayment((cart.payment_collection?.payment_sessions ?? []).map((s: any) => s.provider_id))
+
+  // Re-check at payment time: a piece may have been switched to price on request after it was added.
+  for (const item of cart.items ?? []) assertQuantity(item.quantity)
+  const variantIds = (cart.items ?? []).map((i: any) => i.variant_id).filter(Boolean)
+  if (variantIds.length) {
+    const variants = await piecesByVariant(container, variantIds)
+    for (const id of variantIds) {
+      const v = variants.get(id)
+      assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
+    }
+  }
+})
