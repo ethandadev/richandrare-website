@@ -8,6 +8,10 @@ export type FieldDef = {
   translatable?: boolean
   options?: { value: string; label: string }[]
   hint?: string
+  /** Shown only when adding a row; existing rows keep their value. */
+  createOnly?: boolean
+  /** Never shown; the stored value is kept as it is. */
+  hidden?: boolean
 }
 
 export type TypeDef = {
@@ -15,6 +19,10 @@ export type TypeDef = {
   entity: string
   titleKey: string
   subtitleKey?: string
+  /** Rows show the Medusa collection title for this handle field instead of the raw handle. */
+  collectionTitleFrom?: string
+  /** No on/off switch: every row is shown on the site. */
+  alwaysLive?: boolean
   fields: FieldDef[]
 }
 
@@ -45,6 +53,9 @@ export const TYPES: TypeDef[] = [
     key: "collection-stories",
     entity: "collection_story",
     titleKey: "collection_handle",
+    subtitleKey: "family",
+    collectionTitleFrom: "collection_handle",
+    alwaysLive: true,
     fields: [
       { key: "collection_handle", label: "collection_handle", kind: "text", required: true },
       { key: "family", label: "family", kind: "select", options: [{ value: "rich", label: "family_rich" }, { value: "rare", label: "family_rare" }] },
@@ -100,10 +111,10 @@ export const TYPES: TypeDef[] = [
     titleKey: "label",
     subtitleKey: "value",
     fields: [
-      { key: "key", label: "key", kind: "text", required: true },
-      { key: "label", label: "label", kind: "text", required: true },
+      { key: "key", label: "key", kind: "text", required: true, createOnly: true },
+      { key: "label", label: "name", kind: "text", required: true },
       { key: "value", label: "value", kind: "textarea", translatable: true },
-      { key: "is_public", label: "is_public", kind: "bool" },
+      { key: "is_public", label: "is_public", kind: "bool", hidden: true },
     ],
   },
   {

@@ -4,6 +4,7 @@ import { Badge, Button, Container, Heading, Select, Table, Tabs, Text, toast } f
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
+import { formatDateTime } from "../../lib/format"
 
 const ROLES = ["owner", "manager", "sales", "editor"] as const
 
@@ -48,7 +49,7 @@ function StaffRoles() {
         <Table.Body>
           {staff.map((s) => (
             <Table.Row key={s.user_id}>
-              <Table.Cell>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}<br /><span className="text-ui-fg-subtle">{s.email}</span>{s.is_me ? <Badge size="2xsmall" className="ml-2">{t("rr.staff.you")}</Badge> : null}</Table.Cell>
+              <Table.Cell>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}{s.first_name || s.last_name ? <><br /><span className="text-ui-fg-subtle">{s.email}</span></> : null}{s.is_me ? <Badge size="2xsmall" className="ml-2">{t("rr.staff.you")}</Badge> : null}</Table.Cell>
               <Table.Cell>
                 <Select value={s.role ?? "none"} onValueChange={(v) => setRole(s.user_id, v)} disabled={saving === s.user_id}>
                   <Select.Trigger className="w-44" aria-label={t("rr.staff.role")}><Select.Value /></Select.Trigger>
@@ -67,7 +68,7 @@ function StaffRoles() {
 }
 
 function ChangeLog() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [items, setItems] = useState<any[] | null>(null)
   const [count, setCount] = useState(0)
   const [offset, setOffset] = useState(0)
@@ -98,7 +99,7 @@ function ChangeLog() {
           <Table.Body>
             {items.map((a) => (
               <Table.Row key={a.id}>
-                <Table.Cell className="tabular-nums whitespace-nowrap">{new Date(a.created_at).toLocaleString()}</Table.Cell>
+                <Table.Cell className="tabular-nums whitespace-nowrap">{formatDateTime(a.created_at, i18n.language)}</Table.Cell>
                 <Table.Cell>{a.actor_email}<br /><span className="text-ui-fg-subtle">{a.role ?? "-"}</span></Table.Cell>
                 <Table.Cell className="max-w-[420px]"><code className="txt-compact-xsmall">{a.method} {a.path}</code></Table.Cell>
                 <Table.Cell><Badge size="2xsmall" color={!a.allowed ? "red" : a.status < 400 ? "green" : "orange"}>{!a.allowed ? t("rr.audit.refused") : a.status}</Badge></Table.Cell>
@@ -107,13 +108,13 @@ function ChangeLog() {
           </Table.Body>
         </Table></div>
       )}
-      <div className="flex items-center justify-between">
+      {count > 0 ? <div className="flex items-center justify-between">
         <Text size="small" className="tabular-nums text-ui-fg-subtle">{offset + 1}–{Math.min(offset + 50, count)} / {count}</Text>
         <div className="flex gap-x-2">
           <Button size="small" variant="secondary" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>{t("rr.prev")}</Button>
           <Button size="small" variant="secondary" disabled={offset + 50 >= count} onClick={() => setOffset(offset + 50)}>{t("rr.next")}</Button>
         </div>
-      </div>
+      </div> : null}
     </div>
   )
 }
