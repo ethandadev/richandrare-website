@@ -224,6 +224,7 @@
     "label": "Search the jewellery",
     "placeholder": "Ring, emerald, coin…",
     "submit": "Search",
+    "result": "1 piece for “{q}”",
     "results": "{count} pieces for “{q}”",
     "none": "No pieces match “{q}”. Try a shorter word, or browse by category.",
     "prompt": "Type a word to search all pieces."

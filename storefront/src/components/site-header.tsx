@@ -1,10 +1,8 @@
 import type { Locale } from "@/lib/i18n"
 import type { Dictionary } from "@/lib/dictionary"
 import type { Category, Collection, CollectionStory } from "@/lib/types"
+import { HIDDEN_FROM_NAV } from "@/lib/data/catalog"
 import { HeaderClient, type NavCollection } from "./header-client"
-
-/** Categories that exist for filtering but are not in the top menu (Ethan, 2026-11-30: no High Jewellery tab). */
-const HIDDEN_FROM_NAV = new Set(["high-jewellery"])
 
 type Props = {
   locale: Locale

@@ -224,6 +224,7 @@
     "label": "Buscar joyas",
     "placeholder": "Anillo, esmeralda, moneda…",
     "submit": "Buscar",
+    "result": "1 pieza para «{q}»",
     "results": "{count} piezas para «{q}»",
     "none": "Ninguna pieza para «{q}». Prueba con una palabra más corta o navega por categorías.",
     "prompt": "Escribe una palabra para buscar entre todas las piezas."

@@ -224,6 +224,7 @@
     "label": "Rechercher un bijou",
     "placeholder": "Bague, émeraude, pièce…",
     "submit": "Rechercher",
+    "result": "1 pièce pour « {q} »",
     "results": "{count} pièces pour « {q} »",
     "none": "Aucune pièce pour « {q} ». Essayez un mot plus court ou parcourez les catégories.",
     "prompt": "Saisissez un mot pour rechercher parmi toutes les pièces."
