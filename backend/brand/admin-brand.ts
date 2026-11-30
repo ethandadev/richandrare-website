@@ -58,7 +58,9 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
   function cur(){var m=document.cookie.match(/(?:^|; )lng=([^;]+)/);return m?decodeURIComponent(m[1]):(localStorage.getItem("lng")||"en")}
   function set(l){document.cookie="lng="+l+"; path=/; max-age=31536000; samesite=lax";try{localStorage.setItem("lng",l)}catch(e){}location.reload()}
   function title(){
-    var t=document.title,n=t.replace(/\\s*[-|\\u2013]\\s*Medusa$/,"");
+    var t=document.title;
+    if(t==="Medusa"){document.title="Rich & Rare";return}
+    var n=t.replace(/\\s*[-|\\u2013]\\s*Medusa$/,"");
     if(n===t)return;
     n=/Rich & Rare/.test(n)?n:n+" - Rich & Rare";
     if(n!==t)document.title=n;
