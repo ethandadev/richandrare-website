@@ -150,8 +150,13 @@ do_deploy() {
   load_env
   preflight
 
-  log "Building images (the live site is not affected)"
-  if storefront_enabled; then dc build backend storefront; else dc build backend; fi
+  if [[ "${SKIP_BUILD:-0}" == 1 ]]; then
+    # Images were built elsewhere and loaded with this release's tag.
+    docker image inspect "richandrare-backend:$release" >/dev/null || fail "SKIP_BUILD=1 but richandrare-backend:$release is missing"
+  else
+    log "Building images (the live site is not affected)"
+    if storefront_enabled; then dc build backend storefront; else dc build backend; fi
+  fi
 
   dc up -d --no-deps postgres redis
   log "Backing up the database before migrations"
