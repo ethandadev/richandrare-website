@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: Params) {
     [t.product.dimensions, piece?.dimensions],
     [t.product.gold_weight, piece?.gold_weight_g ? fill(t.product.grams, { value: piece.gold_weight_g }) : null],
   ].filter(([, v]) => v) as [string, string][]
-  const enquire = href(`/client-service?piece=${product.id}#appointment`)
+  const enquire = href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: Params) {
           )}
           <div className="buy-links">
             {piece?.appointment_only || s.onRequest ? (
-              <Link href={href(`/client-service?piece=${product.id}#appointment`)}>{t.product.book_appointment}</Link>
+              <Link href={href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)}>{t.product.book_appointment}</Link>
             ) : (
               <Link href={enquire}>{t.product.enquire}</Link>
             )}
