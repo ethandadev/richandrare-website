@@ -20,6 +20,8 @@ ENV NODE_ENV=production \
     PORT=9000
 WORKDIR /app
 COPY --from=build --chown=node:node /app/.medusa/server ./
+# medusa build only compiles code. The seed script also needs its data files and photos.
+COPY --from=build --chown=node:node /app/src/scripts/data ./src/scripts/data
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force \
  && mkdir -p /app/static && chown node:node /app/static
 USER node
