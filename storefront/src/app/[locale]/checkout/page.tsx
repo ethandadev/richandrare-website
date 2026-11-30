@@ -42,6 +42,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   }
   const ready = !!cart.email && !!method
   const total = money(cart.total, locale, cart.currency_code)
+  const regionNames = new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" })
+  const countries = (cart.region?.countries ?? [])
+    .map((c) => ({ code: c.iso_2, name: regionNames.of(c.iso_2.toUpperCase()) ?? c.iso_2 }))
+    .sort((x, y) => x.name.localeCompare(y.name, HTML_LANG[locale]))
 
   return (
     <div className="wrap">
@@ -53,11 +57,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
         <div>
           <CheckoutForm
             locale={locale}
-            htmlLang={HTML_LANG[locale]}
             t={t.checkout}
             privacyHref={href("/info/privacy")}
             termsHref={href("/info/terms")}
-            countries={(cart.region?.countries ?? []).map((c) => c.iso_2)}
+            countries={countries}
             dutiesNotice={settings.duties_notice ?? ""}
             initial={initial}
             ready={ready}
