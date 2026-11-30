@@ -51,7 +51,9 @@ services:
       - ./:/preview:ro
       - shared:/shared
     # The shop runs inside this container's network, so both see each other as localhost.
-    ports: ["8000:8000", "9000:9000"]
+    # Only this computer can open them: the preview signs staff in with a
+    # development secret that is published in the code.
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:9000:9000"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
