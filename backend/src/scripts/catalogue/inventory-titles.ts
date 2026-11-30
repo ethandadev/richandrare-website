@@ -3,8 +3,8 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateInventoryItemsWorkflow } from "@medusajs/medusa/core-flows"
 
 /**
- * Names each stock item after its piece ("Collector ring", "Collector ring, size 52"),
- * so the Inventory list can be read without the SKU. Medusa names them after the
+ * Names each stock item after its piece and code ("Collector ring RR-13532", "Collector ring RR-13532, size 52"),
+ * since several pieces share a title. Medusa names them after the
  * variant, which is "Standard" for every one-size piece. Returns how many changed.
  */
 export async function nameInventoryItems(container: MedusaContainer, productIds: string[]): Promise<number> {
@@ -13,6 +13,7 @@ export async function nameInventoryItems(container: MedusaContainer, productIds:
   const { data } = await query.graph({
     entity: "product_variant",
     fields: [
+      "sku",
       "options.value",
       "options.option.title",
       "product.title",
@@ -27,7 +28,8 @@ export async function nameInventoryItems(container: MedusaContainer, productIds:
     const productTitle: string | undefined = v.product?.title
     if (!productTitle) continue
     const size = v.options?.find((o: any) => o.option?.title === "Size")?.value
-    const title = size ? `${productTitle}, size ${size}` : productTitle
+    const named = v.sku ? `${productTitle} ${v.sku}` : productTitle
+    const title = size ? `${named}, size ${size}` : named
     for (const link of v.inventory_items ?? []) {
       const inv = link.inventory
       if (link.inventory_item_id && (inv?.title !== title || inv?.description !== productTitle)) {
