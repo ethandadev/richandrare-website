@@ -456,11 +456,12 @@ p { margin: 0 0 1em; }
 .line .info .title { font-family: var(--serif); font-size: 1.0625rem; text-decoration: none; }
 .line .qty { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .line .qty select { min-height: 44px; width: auto; padding: 6px 28px 6px 10px; }
-.summary { display: grid; gap: 16px; align-content: start; }
+.summary { display: grid; gap: 16px; align-content: start; align-self: start; }
 @media (min-width: 1000px) { .summary { position: sticky; top: calc(var(--header-h) + 24px); } }
-.totals { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 0; font-size: 0.9375rem; }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 10px 0; margin: 0; font-size: 0.9375rem; }
 .totals dt { color: var(--ink-2); }
-.totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+/* No column gap, so the rule above the total runs as one line. */
+.totals dd { margin: 0; padding-left: 16px; text-align: right; font-variant-numeric: tabular-nums; }
 .totals .grand { font-size: var(--step-1); color: var(--ink); padding-top: 10px; border-top: 1px solid var(--line); }
 .step { border-top: 1px solid var(--line); padding: 24px 0; }
 .step h2 { font-size: var(--step-1); margin-bottom: 16px; }
