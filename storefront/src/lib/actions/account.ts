@@ -97,10 +97,12 @@ export async function signOut(localeRaw: string) {
 }
 
 /** Always answers the same way, so the form does not reveal which emails have accounts. */
-export async function requestPasswordReset(email: string): Promise<{ ok: true }> {
+export async function requestPasswordReset(email: string, localeRaw?: string): Promise<{ ok: true }> {
   const e = String(email || "").trim().toLowerCase().slice(0, 200)
+  // The backend only uses the language to pick the email's wording and link.
+  const locale = isLocale(localeRaw) ? localeRaw : "en"
   if (EMAIL.test(e)) {
-    await authFetch("/auth/customer/emailpass/reset-password", { identifier: e }).catch(() => undefined)
+    await authFetch("/auth/customer/emailpass/reset-password", { identifier: e, metadata: { locale } }).catch(() => undefined)
   }
   return { ok: true }
 }

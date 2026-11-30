@@ -107,7 +107,7 @@ export function SignOutButton({ t, locale }: { t: T; locale: string }) {
   )
 }
 
-export function ResetRequestForm({ t }: { t: T }) {
+export function ResetRequestForm({ t, locale }: { t: T; locale: string }) {
   const [email, setEmail] = useState("")
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState<string>()
@@ -116,7 +116,7 @@ export function ResetRequestForm({ t }: { t: T }) {
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
       if (!EMAIL.test(email.trim())) { setErr(t.errors.invalid); return }
-      await requestPasswordReset(email.trim()); setSent(true)
+      await requestPasswordReset(email.trim(), locale); setSent(true)
     }) }}>
       <Field id="rs-email" label={t.email} type="email" auto="email" inputMode="email" value={email} onChange={(v) => { setEmail(v); if (err) setErr(EMAIL.test(v.trim()) ? undefined : t.errors.invalid) }} error={err} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{t.reset_send}</button>
