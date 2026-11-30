@@ -79,7 +79,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <ToastProvider>
           <a className="skip" href="#main">{t.nav.skip}</a>
-          <LangBar locale={locale} t={t.lang} />
+          <LangBar locale={locale} t={t.lang} closeLabel={t.common.close} />
           <SiteHeader
             locale={locale}
             t={t.nav}
