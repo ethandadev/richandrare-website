@@ -152,7 +152,7 @@
     "no_stripe": "El pago con tarjeta aún no está conectado. En este sitio de prueba puedes hacer un pedido de prueba sin pagar.",
     "place_test_order": "Hacer pedido de prueba",
     "errors": {
-      "required": "{field} es obligatorio",
+      "required": "{field}: campo obligatorio",
       "email": "Escribe un correo como nombre@ejemplo.com",
       "country": "Aún no enviamos a este país. Escríbenos a cs@richandrare.com.",
       "generic": "Algo ha fallado. No se ha cobrado nada en tu tarjeta. Inténtalo de nuevo.",
@@ -287,7 +287,7 @@
   },
   "error": {
     "not_found_title": "Esta página no existe",
-    "not_found_text": "Puede que la pieza se haya vendido o movido. Las colecciones son un buen sitio para buscar.",
+    "not_found_text": "Puede que esta dirección haya cambiado. Las colecciones son un buen punto de partida.",
     "go_home": "Ir a la página de inicio",
     "title": "No se ha podido cargar esta página",
     "text": "Inténtalo de nuevo. Si sigue ocurriendo, escribe a cs@richandrare.com.",

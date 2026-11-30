@@ -287,7 +287,7 @@
   },
   "error": {
     "not_found_title": "Cette page n'existe pas",
-    "not_found_text": "La pièce a peut-être été vendue ou déplacée. Les collections sont un bon point de départ.",
+    "not_found_text": "Cette adresse a peut-être changé. Les collections sont un bon point de départ.",
     "go_home": "Retour à l'accueil",
     "title": "Cette page n'a pas pu être chargée",
     "text": "Veuillez réessayer. Si le problème persiste, écrivez à cs@richandrare.com.",

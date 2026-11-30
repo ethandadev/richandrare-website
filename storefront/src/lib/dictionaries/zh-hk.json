@@ -287,7 +287,7 @@
   },
   "error": {
     "not_found_title": "找不到此頁面",
-    "not_found_text": "作品可能已售出或移動，不妨瀏覽各系列。",
+    "not_found_text": "此網址可能已更改，不妨由各系列開始瀏覽。",
     "go_home": "返回首頁",
     "title": "未能載入此頁面",
     "text": "請再試一次。如問題持續，請電郵 cs@richandrare.com。",

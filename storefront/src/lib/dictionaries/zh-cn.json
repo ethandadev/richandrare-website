@@ -6,7 +6,7 @@
   },
   "nav": {
     "jewellery": "珠宝系列",
-    "high_jewellery": "高級珠宝",
+    "high_jewellery": "高级珠宝",
     "all_collections": "所有系列",
     "menu": "菜单",
     "close_menu": "关闭菜单",
@@ -21,7 +21,7 @@
     "skip": "跳至内容",
     "home": "Rich & Rare 珠宝，首页",
     "main": "主菜单",
-    "rare_family": "Rare：高級珠宝",
+    "rare_family": "Rare：高级珠宝",
     "rich_family": "Rich：日常珠宝"
   },
   "home": {
@@ -40,7 +40,7 @@
     "services_title": "Rich & Rare 服务",
     "previous": "上一个",
     "next": "下一个",
-    "rare_intro": "高級珠宝：主石、繁复的鑽石镶嵌与雕塑黄金。",
+    "rare_intro": "高级珠宝：主石、繁复的钻石镶嵌与雕塑黄金。",
     "rich_intro": "日常佩戴的黄金珠宝：古币、字母、吊饰与拼图链。"
   },
   "listing": {
@@ -58,7 +58,7 @@
     "loading": "加载中…",
     "error": "未能加载作品。",
     "retry": "重试",
-    "collection_family_rare": "属于 Rare 高級珠宝",
+    "collection_family_rare": "属于 Rare 高级珠宝",
     "collection_family_rich": "属于 Rich 日常珠宝"
   },
   "product": {
@@ -149,8 +149,8 @@
     "terms": "付款即表示你同意我们的销售条款。",
     "order_summary": "订单摘要",
     "test_mode": "测试模式：不会收取真实款项。请使用卡号 4242 4242 4242 4242，任何未来日期及任何安全码。",
-    "no_stripe": "信用卡付款尚未接通。在此測試网站，你可以下測試订单而无需付款。",
-    "place_test_order": "下測試订单",
+    "no_stripe": "信用卡付款尚未接通。在此测试网站，你可以下测试订单而无需付款。",
+    "place_test_order": "下测试订单",
     "errors": {
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
@@ -175,7 +175,7 @@
   "order": {
     "title": "感谢你的订购",
     "number": "订单编号 {number}",
-    "email_sent": "确认邮箱已发送至 {email}。",
+    "email_sent": "确认邮件已发送至 {email}。",
     "next": "订单发货时我们会通过邮件通知你。专属制作的作品会按各自显示的制作时间发货。",
     "continue": "继续购物",
     "not_found": "找不到此订单。"
@@ -229,7 +229,7 @@
     "submit": "搜索",
     "result": "「{q}」共 1 件",
     "results": "「{q}」共 {count} 件",
-    "none": "没有符合「{q}」的作品。試試较短的词语，或按类别浏览。",
+    "none": "没有符合「{q}」的作品。试试较短的词语，或按类别浏览。",
     "prompt": "输入词语搜索所有作品。"
   },
   "service": {
@@ -287,7 +287,7 @@
   },
   "error": {
     "not_found_title": "找不到此页面",
-    "not_found_text": "作品可能已售出或移动，不妨浏览各系列。",
+    "not_found_text": "此网址可能已更改，不妨从各系列开始浏览。",
     "go_home": "返回首页",
     "title": "未能加载此页面",
     "text": "请再试一次。如问题持续，请发邮件至 cs@richandrare.com。",

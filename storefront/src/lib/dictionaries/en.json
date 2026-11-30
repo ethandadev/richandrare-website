@@ -287,7 +287,7 @@
   },
   "error": {
     "not_found_title": "This page does not exist",
-    "not_found_text": "The piece may have been sold or moved. The collections are a good place to look.",
+    "not_found_text": "This address may have changed. The collections are a good place to start.",
     "go_home": "Go to the home page",
     "title": "This page could not be loaded",
     "text": "Please try again. If it keeps happening, write to cs@richandrare.com.",
