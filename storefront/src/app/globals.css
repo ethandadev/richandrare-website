@@ -802,3 +802,19 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 .price-line .price, .card .price { font-family: var(--sans); font-variant-numeric: tabular-nums; }
 .hero h1, .h-feature-copy h2, .h-title, .h-pair-name { letter-spacing: -0.005em; }
 .card .title, .h-tile span, .buy-links, .crumbs { font-variation-settings: "opsz" 11; }
+
+/* Seamless pictures. Product photos are shot on pure white, so they sit on white with no plate,
+   and a soft fade at the edges hides stray lines or shadows some photos have at their borders. */
+:root { --tile: #ffffff; }
+.h-creations .card .plate, .h-tile-pic { background: #ffffff; }
+.h-creations .card .plate img, .h-tile-pic img { mix-blend-mode: normal; }
+.card .plate img, .h-tile-pic img, .gallery-main img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+/* Collection pictures are photographs, not cut-outs: full bleed in a portrait frame, no fade. */
+.h-tiles--photo .h-tile-pic { aspect-ratio: 4 / 5; background: var(--paper-2); }
+.h-tiles--photo .h-tile-pic img, .mega .thumb img { -webkit-mask-image: none; mask-image: none; }
+.mega .thumb { aspect-ratio: 4 / 5; background: var(--paper-2); }

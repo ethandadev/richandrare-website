@@ -134,7 +134,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {stories.map((s) => (
               <li key={s.id}>
                 <Link className="h-tile" href={href(`/collections/${s.collection_handle}`)}>
-                  <div className="h-tile-pic">{(s.banner_url || s.thumbnail_url) && <Image src={(s.banner_url || s.thumbnail_url)!} alt="" fill sizes="(min-width: 1200px) 20vw, (min-width: 720px) 30vw, 45vw" />}</div>
+                  <div className="h-tile-pic">{(s.thumbnail_url || s.banner_url) && <Image src={(s.thumbnail_url || s.banner_url)!} alt="" fill sizes="(min-width: 1200px) 20vw, (min-width: 720px) 30vw, 45vw" />}</div>
                   <span>{titleOf.get(s.collection_handle) ?? s.collection_handle}</span>
                 </Link>
               </li>
