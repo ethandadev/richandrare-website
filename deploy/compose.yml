@@ -21,7 +21,9 @@ x-backend: &backend
   env_file: env/backend.env
   environment: &backend-env
     NODE_ENV: production
-    DATABASE_URL: postgres://${POSTGRES_USER:-richandrare}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:-richandrare}
+    # sslmode=disable: Postgres is on a private Docker network. In production Medusa
+    # otherwise tries SSL and the connection hangs.
+    DATABASE_URL: postgres://${POSTGRES_USER:-richandrare}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:-richandrare}?sslmode=disable
     REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
     MEDUSA_BACKEND_URL: https://${ADMIN_DOMAIN}
     STORE_CORS: https://${SITE_DOMAIN:?},https://www.${SITE_DOMAIN}
