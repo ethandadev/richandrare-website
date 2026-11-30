@@ -1,0 +1,15 @@
+# Normal state: send to every running copy of each app, found through Docker DNS.
+# During a release deploy.sh briefly replaces this file inside the proxy container
+# to point at the new copies only, reloads nginx (in-flight requests finish on the
+# old copies), then stops the old copies and puts this file back.
+upstream backend_pool {
+  zone backend_pool 64k;
+  server backend:9000 resolve;
+  keepalive 16;
+}
+
+upstream storefront_pool {
+  zone storefront_pool 64k;
+  server storefront:8000 resolve;
+  keepalive 16;
+}

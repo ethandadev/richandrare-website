@@ -29,12 +29,12 @@ server {
 
   location ^~ /auth/ {
     limit_req zone=auth burst=20 nodelay;
-    set $upstream backend:9000;
+    set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 
   location / {
-    set $upstream backend:9000;
+    set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 }

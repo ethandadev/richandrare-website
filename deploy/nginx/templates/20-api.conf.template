@@ -18,18 +18,18 @@ server {
   client_max_body_size 1m;
 
   location ^~ /hooks/ {
-    set $upstream backend:9000;
+    set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 
   location ^~ /static/ {
     limit_except GET HEAD { deny all; }
-    set $upstream backend:9000;
+    set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 
   location = /health {
-    set $upstream backend:9000;
+    set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 

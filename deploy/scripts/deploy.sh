@@ -82,22 +82,47 @@ rollout() {
     fi
   done
 
-  # nginx re-reads Docker DNS every 5 seconds. Give it time to see the new copy.
-  sleep 8
+  # Point nginx at the new copies only. A reload is graceful: requests already on
+  # their way to the old copies finish there, new ones go to the new copies.
+  proxy_pin "$svc" "${new[@]}"
+  sleep 5
   log "$svc: stopping old version"
   docker stop -t 30 "${old[@]}" >/dev/null
   docker rm "${old[@]}" >/dev/null
+  # Back to the normal config, which now only finds the new copies.
+  proxy_render
 }
 
-reload_proxy() {
-  if [[ -z "$(dc ps -q proxy)" ]]; then
-    dc up -d --no-deps proxy
-    return
-  fi
-  # Re-render the templates in case they changed, test, then reload in place.
+proxy_running() { [[ -n "$(dc ps -q proxy)" ]]; }
+
+# Re-render nginx's templates (normal state), test, reload.
+proxy_render() {
+  proxy_running || return 0
   dc exec -T proxy /docker-entrypoint.d/20-envsubst-on-templates.sh >/dev/null
   dc exec -T proxy nginx -t -q || fail "nginx config test failed. The running proxy still uses the old config; fix before it restarts."
   dc exec -T proxy nginx -s reload
+}
+
+# Send one app's traffic to the given containers only.
+proxy_pin() {
+  local svc="$1"; shift
+  proxy_running || return 0
+  local backend="  server backend:9000 resolve;" storefront="  server storefront:8000 resolve;" id lines=""
+  for id in "$@"; do
+    lines+="  server $(docker inspect -f '{{.Name}}' "$id" | tr -d /):PORT resolve;"$'\n'
+  done
+  case "$svc" in
+    backend)    backend="${lines//PORT/9000}" ;;
+    storefront) storefront="${lines//PORT/8000}" ;;
+  esac
+  printf 'upstream backend_pool {\n  zone backend_pool 64k;\n%s\n  keepalive 16;\n}\nupstream storefront_pool {\n  zone storefront_pool 64k;\n%s\n  keepalive 16;\n}\n' \
+    "$backend" "$storefront" | dc exec -T proxy sh -c 'cat > /etc/nginx/conf.d/05-upstreams.conf'
+  dc exec -T proxy nginx -t -q || { proxy_render; fail "Could not point nginx at the new $svc"; }
+  dc exec -T proxy nginx -s reload
+}
+
+reload_proxy() {
+  if proxy_running; then proxy_render; else dc up -d --wait --no-deps proxy; fi
 }
 
 smoke_test() {

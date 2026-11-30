@@ -19,7 +19,7 @@ server {
   client_max_body_size 2m;
 
   location / {
-    set $upstream storefront:8000;
+    set $upstream storefront_pool;
     include /etc/nginx/snippets/proxy.conf;
   }
 }
