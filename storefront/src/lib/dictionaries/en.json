@@ -15,9 +15,12 @@
     "wishlist": "Wish list",
     "bag": "Bag",
     "bag_count": "Bag, {count} pieces",
+    "bag_count_one": "Bag, 1 piece",
     "language": "Language",
     "client_service": "Client service",
     "skip": "Skip to content",
+    "home": "Rich & Rare Jewellery, home",
+    "main": "Main",
     "rare_family": "Rare: high jewellery",
     "rich_family": "Rich: for every day"
   },
@@ -279,7 +282,8 @@
     "suggest": "This site is also in {language}.",
     "switch": "Switch",
     "dismiss": "Stay in this language",
-    "machine": "This language version was translated with software and is being checked."
+    "machine": "This language version was translated with software and is being checked.",
+    "label": "Language"
   },
   "error": {
     "not_found_title": "This page does not exist",

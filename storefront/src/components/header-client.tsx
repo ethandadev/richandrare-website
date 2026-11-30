@@ -30,6 +30,9 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
   const [hovered, setHovered] = useState(false)
   const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const megaBtn = useRef<HTMLButtonElement>(null)
+  const megaRef = useRef<HTMLDivElement>(null)
+  const navListRef = useRef<HTMLUListElement>(null)
+  const focusIntoMega = useRef(false)
   const menuBtn = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
@@ -65,6 +68,51 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
       document.removeEventListener("mousedown", onClick)
     }
   }, [mega, closeMega])
+
+  // Opened from the keyboard: move focus into the panel so Tab walks its links first.
+  useEffect(() => {
+    if (!mega || !focusIntoMega.current) return
+    focusIntoMega.current = false
+    megaRef.current?.querySelector<HTMLElement>("a[href]")?.focus()
+  }, [mega])
+
+  const megaLinks = () => Array.from(megaRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? [])
+
+  // The panel comes after the category links in the page, so Tab order is steered as if it sat right after the trigger.
+  const onTriggerKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey && mega)) {
+      const first = megaLinks()[0]
+      if (mega && first) {
+        e.preventDefault()
+        first.focus()
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault()
+        focusIntoMega.current = true
+        setMega(true)
+      }
+    }
+  }
+
+  const onMegaKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab") return
+    const links = megaLinks()
+    if (e.shiftKey && document.activeElement === links[0]) {
+      e.preventDefault()
+      megaBtn.current?.focus()
+    } else if (!e.shiftKey && document.activeElement === links[links.length - 1]) {
+      e.preventDefault()
+      setMega(false)
+      const next = navListRef.current?.querySelector<HTMLElement>(":scope > li:nth-child(2) a")
+      ;(next ?? megaBtn.current)?.focus()
+    }
+  }
+
+  // Close when focus moves anywhere outside the trigger and the panel.
+  const onMegaBlur = (e: React.FocusEvent) => {
+    const to = e.relatedTarget as Node | null
+    if (!to || to === megaBtn.current || megaRef.current?.contains(to)) return
+    setMega(false)
+  }
 
   const closeDrawer = useCallback(() => {
     setDrawer(false)
@@ -109,7 +157,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
           </span>
           <Link className="text-link only-desktop with-icon" href={href("/search")}><SearchIcon />{t.search}</Link>
         </div>
-        <Link href={href("")} className="logo-link" aria-label="Rich & Rare Jewellery, home">
+        <Link href={href("")} className="logo-link" aria-label={t.home}>
           <span className="logo" />
         </Link>
         <div className="header-right">
@@ -119,15 +167,15 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
             <HeartIcon />
             {wishCount > 0 && <span className="badge-count">{wishCount}</span>}
           </Link>
-          <Link className="icon-btn" href={href("/bag")} aria-label={bagCount ? t.bag_count.replace("{count}", String(bagCount)) : t.bag}>
+          <Link className="icon-btn" href={href("/bag")} aria-label={bagCount === 1 ? t.bag_count_one : bagCount ? t.bag_count.replace("{count}", String(bagCount)) : t.bag}>
             <BagIcon />
             {bagCount > 0 && <span className="badge-count">{bagCount}</span>}
           </Link>
         </div>
       </div>
 
-      <nav className="main-nav" aria-label="Main">
-        <ul>
+      <nav className="main-nav" aria-label={t.main}>
+        <ul ref={navListRef}>
           <li onMouseEnter={() => hoverOpen(true)} onMouseLeave={() => hoverOpen(false)}>
             <button
               ref={megaBtn}
@@ -135,7 +183,12 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
               className="nav-trigger"
               aria-expanded={mega}
               aria-controls="mega-jewellery"
-              onClick={() => setMega((m) => !m)}
+              onClick={(e) => {
+                focusIntoMega.current = e.detail === 0 && !mega
+                setMega((m) => !m)
+              }}
+              onKeyDown={onTriggerKey}
+              onBlur={onMegaBlur}
             >
               {t.jewellery}
             </button>
@@ -147,7 +200,15 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
           ))}
         </ul>
         {mega && (
-          <div id="mega-jewellery" className="mega" onMouseEnter={() => hoverOpen(true)} onMouseLeave={() => hoverOpen(false)}>
+          <div
+            id="mega-jewellery"
+            ref={megaRef}
+            className="mega"
+            onMouseEnter={() => hoverOpen(true)}
+            onMouseLeave={() => hoverOpen(false)}
+            onKeyDown={onMegaKey}
+            onBlur={onMegaBlur}
+          >
             <div className="wrap mega-grid">
               <div className="mega-rare">
                 <h2>Rare</h2>
@@ -194,7 +255,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
               <span className="logo" style={{ width: 160 }} />
               <button type="button" className="icon-btn" aria-label={t.close_menu} onClick={closeDrawer}><CloseIcon /></button>
             </div>
-            <nav aria-label="Main">
+            <nav aria-label={t.main}>
               <ul>
                 <li>
                   <details>

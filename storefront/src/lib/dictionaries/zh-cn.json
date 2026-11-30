@@ -15,9 +15,12 @@
     "wishlist": "心愿清单",
     "bag": "购物袋",
     "bag_count": "购物袋，{count} 件",
+    "bag_count_one": "购物袋，1 件",
     "language": "语言",
     "client_service": "客户服务",
     "skip": "跳至内容",
+    "home": "Rich & Rare 珠宝，首页",
+    "main": "主菜单",
     "rare_family": "Rare：高級珠宝",
     "rich_family": "Rich：日常珠宝"
   },
@@ -279,7 +282,8 @@
     "suggest": "本网站也提供{language}版本。",
     "switch": "切换",
     "dismiss": "保持此语言",
-    "machine": "此语言版本由软件翻译，正在校对中。"
+    "machine": "此语言版本由软件翻译，正在校对中。",
+    "label": "语言"
   },
   "error": {
     "not_found_title": "找不到此页面",

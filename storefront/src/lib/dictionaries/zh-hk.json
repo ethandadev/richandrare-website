@@ -15,9 +15,12 @@
     "wishlist": "心願清單",
     "bag": "購物袋",
     "bag_count": "購物袋，{count} 件",
+    "bag_count_one": "購物袋，1 件",
     "language": "語言",
     "client_service": "客戶服務",
     "skip": "跳至內容",
+    "home": "Rich & Rare 珠寶，首頁",
+    "main": "主選單",
     "rare_family": "Rare：高級珠寶",
     "rich_family": "Rich：日常珠寶"
   },
@@ -279,7 +282,8 @@
     "suggest": "本網站亦提供{language}版本。",
     "switch": "切換",
     "dismiss": "保持此語言",
-    "machine": "此語言版本由軟件翻譯，正在校對中。"
+    "machine": "此語言版本由軟件翻譯，正在校對中。",
+    "label": "語言"
   },
   "error": {
     "not_found_title": "找不到此頁面",

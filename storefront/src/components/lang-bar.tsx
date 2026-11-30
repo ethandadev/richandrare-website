@@ -48,7 +48,7 @@ export function LangBar({ locale, t, closeLabel }: { locale: Locale; t: Dictiona
     setNoteHidden(true)
   }
   return (
-    <div className="lang-bar" role="region" aria-label="Language">
+    <div className="lang-bar" role="region" aria-label={t.label}>
       <div className="wrap">
         {showNote && <span>{t.machine}</span>}
         {suggest && (

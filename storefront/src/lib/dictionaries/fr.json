@@ -15,9 +15,12 @@
     "wishlist": "Liste d'envies",
     "bag": "Panier",
     "bag_count": "Panier, {count} pièces",
+    "bag_count_one": "Panier, 1 pièce",
     "language": "Langue",
     "client_service": "Service client",
     "skip": "Aller au contenu",
+    "home": "Rich & Rare Joaillerie, accueil",
+    "main": "Menu principal",
     "rare_family": "Rare : haute joaillerie",
     "rich_family": "Rich : bijoux du quotidien"
   },
@@ -279,7 +282,8 @@
     "suggest": "Ce site existe aussi en {language}.",
     "switch": "Changer",
     "dismiss": "Rester dans cette langue",
-    "machine": "Cette version a été traduite par logiciel et est en cours de relecture."
+    "machine": "Cette version a été traduite par logiciel et est en cours de relecture.",
+    "label": "Langue"
   },
   "error": {
     "not_found_title": "Cette page n'existe pas",

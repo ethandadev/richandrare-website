@@ -15,9 +15,12 @@
     "wishlist": "Lista de deseos",
     "bag": "Cesta",
     "bag_count": "Cesta, {count} piezas",
+    "bag_count_one": "Cesta, 1 pieza",
     "language": "Idioma",
     "client_service": "Atención al cliente",
     "skip": "Ir al contenido",
+    "home": "Rich & Rare Joyería, inicio",
+    "main": "Menú principal",
     "rare_family": "Rare: alta joyería",
     "rich_family": "Rich: joyas para cada día"
   },
@@ -279,7 +282,8 @@
     "suggest": "Este sitio también está en {language}.",
     "switch": "Cambiar",
     "dismiss": "Seguir en este idioma",
-    "machine": "Esta versión se tradujo con software y se está revisando."
+    "machine": "Esta versión se tradujo con software y se está revisando.",
+    "label": "Idioma"
   },
   "error": {
     "not_found_title": "Esta página no existe",

@@ -15,9 +15,12 @@
     "wishlist": "ウィッシュリスト",
     "bag": "バッグ",
     "bag_count": "バッグ、{count}点",
+    "bag_count_one": "バッグ、1点",
     "language": "言語",
     "client_service": "カスタマーサービス",
     "skip": "本文へ移動",
+    "home": "Rich & Rare ジュエリー、ホーム",
+    "main": "メインメニュー",
     "rare_family": "Rare：ハイジュエリー",
     "rich_family": "Rich：毎日のジュエリー"
   },
@@ -279,7 +282,8 @@
     "suggest": "このサイトは{language}でもご覧いただけます。",
     "switch": "切り替える",
     "dismiss": "この言語のまま",
-    "machine": "この言語版はソフトウェアで翻訳され、現在確認中です。"
+    "machine": "この言語版はソフトウェアで翻訳され、現在確認中です。",
+    "label": "言語"
   },
   "error": {
     "not_found_title": "ページが見つかりません",
