@@ -20,6 +20,7 @@ import path from "path"
 import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { CONTENT_MODULE } from "../modules/content"
 import { SITE_LOCALES } from "../lib/locale"
+import { nameInventoryItems } from "./catalogue/inventory-titles"
 import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, PAGES, PRESS, SETTINGS } from "./data/site-content"
 
 type CatalogItem = {
@@ -302,6 +303,7 @@ export default async function seed({ container }: ExecArgs) {
       })
       await link.create({ [Modules.PRODUCT]: { product_id: prod.id }, [JEWELLERY_MODULE]: { piece_id: piece.id } })
     }
+    await nameInventoryItems(container, created.map((p) => p.id))
   }
 
   // Stock of 1 for every piece at the boutique (staff correct it in the admin).
