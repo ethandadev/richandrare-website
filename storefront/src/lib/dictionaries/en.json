@@ -248,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "Opening hours",
+    "address": "Address",
     "contact": "Contact",
+    "list_sep": ", ",
     "map": "Open in Maps",
     "pickup": "Orders can be collected here",
     "appointment_title": "Book an appointment",
@@ -266,6 +268,7 @@
     "sending": "Sending…",
     "sent": "Thank you. We have your request and will reply within one working day.",
     "about_piece": "About: {name}",
+    "piece_name": "{name} ({number})",
     "error": "Your request could not be sent. Please try again, or email cs@richandrare.com."
   },
   "footer": {

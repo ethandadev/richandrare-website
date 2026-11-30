@@ -248,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "微信",
     "hours": "營業時間",
+    "address": "地址",
     "contact": "聯絡人",
+    "list_sep": "，",
     "map": "在地圖開啟",
     "pickup": "可在此取貨",
     "appointment_title": "預約",
@@ -266,6 +268,7 @@
     "sending": "發送中…",
     "sent": "多謝。我們已收到你的請求，會於一個工作天內回覆。",
     "about_piece": "查詢作品：{name}",
+    "piece_name": "{name}（{number}）",
     "error": "未能發送，請再試一次或電郵 cs@richandrare.com。"
   },
   "footer": {

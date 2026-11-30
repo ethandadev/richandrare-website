@@ -248,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "Horario",
+    "address": "Dirección",
     "contact": "Contacto",
+    "list_sep": ", ",
     "map": "Abrir en Mapas",
     "pickup": "Aquí se pueden recoger los pedidos",
     "appointment_title": "Pedir cita",
@@ -266,6 +268,7 @@
     "sending": "Enviando…",
     "sent": "Gracias. Hemos recibido tu solicitud y te responderemos en un día laborable.",
     "about_piece": "Sobre: {name}",
+    "piece_name": "{name} ({number})",
     "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com."
   },
   "footer": {

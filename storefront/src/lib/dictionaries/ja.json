@@ -248,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "営業時間",
+    "address": "住所",
     "contact": "担当者",
+    "list_sep": "、",
     "map": "地図で開く",
     "pickup": "こちらでご注文品を受け取れます",
     "appointment_title": "来店予約",
@@ -266,6 +268,7 @@
     "sending": "送信中…",
     "sent": "ありがとうございます。リクエストを受け付けました。1営業日以内にご連絡します。",
     "about_piece": "作品について：{name}",
+    "piece_name": "{name}（{number}）",
     "error": "送信できませんでした。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。"
   },
   "footer": {

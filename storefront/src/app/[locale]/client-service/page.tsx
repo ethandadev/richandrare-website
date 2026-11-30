@@ -29,7 +29,9 @@ export default async function ClientServicePage({ params, searchParams }: {
     handle ? getProduct(handle, locale).catch(() => null) : Promise.resolve(null),
   ])
   const s = t.service
-  const pieceName = product ? `${product.title}${product.piece?.item_number ? ` (${product.piece.item_number})` : ""}` : null
+  const pieceName = product
+    ? product.piece?.item_number ? s.piece_name.replace("{name}", product.title).replace("{number}", product.piece.item_number) : product.title
+    : null
 
   return (
     <div className="wrap service">
@@ -53,13 +55,13 @@ export default async function ClientServicePage({ params, searchParams }: {
             <div className="boutique" key={b.id} id={b.handle}>
               <h3>{b.name}</h3>
               <dl>
-                <dt className="sr-only">Address</dt>
+                <dt className="sr-only">{s.address}</dt>
                 <dd className="addr">{b.address}</dd>
                 <dt>{s.hours}</dt>
                 <dd>{b.hours}</dd>
                 {b.phone && (<><dt>{s.phone}</dt><dd className="tabular"><a href={tel(b.phone)}>{b.phone}</a></dd></>)}
                 {b.contact_phone && (
-                  <><dt>{s.contact}</dt><dd className="tabular">{b.contact_name && <span>{b.contact_name}, </span>}<a href={tel(b.contact_phone)}>{b.contact_phone}</a></dd></>
+                  <><dt>{s.contact}</dt><dd className="tabular">{b.contact_name && <span>{b.contact_name}{s.list_sep}</span>}<a href={tel(b.contact_phone)}>{b.contact_phone}</a></dd></>
                 )}
                 {b.email && (<><dt>{s.email}</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd></>)}
               </dl>
