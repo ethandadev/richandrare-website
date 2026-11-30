@@ -1,6 +1,7 @@
 import { authenticate, defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
 import { staffGuard } from "../lib/staff-guard"
 import { rateLimit } from "../lib/rate-limit"
+import { guardCartOwner } from "../lib/cart-owner"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreWishlistAddSchema } from "./store/customers/me/wishlist/route"
 import { AdminPieceSchema } from "./admin/pieces/[product_id]/route"
@@ -33,6 +34,13 @@ export default defineMiddlewares({
       matcher: "/store/appointments",
       method: ["POST"],
       middlewares: [rateLimit("appointments", 5, 60 * MINUTE), validateAndTransformBody(StoreAppointmentSchema)],
+    },
+
+    // A bag that belongs to one account cannot be moved to another
+    {
+      matcher: "/store/carts/:id/customer",
+      method: ["POST"],
+      middlewares: [authenticate("customer", ["session", "bearer"]), guardCartOwner],
     },
 
     // Wish list belongs to the signed-in customer

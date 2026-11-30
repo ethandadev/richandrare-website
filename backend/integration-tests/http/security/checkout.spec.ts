@@ -167,6 +167,14 @@ medusaIntegrationTestRunner({
         expect(r.status).toBe(400)
       })
 
+      it("still lets a shopper sign in and keep their guest bag", async () => {
+        const a = await createCustomer(getContainer(), "guest-then-member@test.local")
+        const cart = await newCart()
+        const r = await api.post(`/store/carts/${cart.id}/customer`, {}, { headers: { ...headers, authorization: `Bearer ${a.token}` }, ...ok })
+        expect(r.status).toBe(200)
+        expect(r.data.cart.customer_id).toBe(a.customer.id)
+      })
+
       it("does not let one customer take over another customer's cart", async () => {
         const a = await createCustomer(getContainer(), "a@test.local")
         const b = await createCustomer(getContainer(), "b@test.local")
