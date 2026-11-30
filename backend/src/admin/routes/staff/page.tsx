@@ -49,7 +49,7 @@ function StaffRoles() {
         <Table.Body>
           {staff.map((s) => (
             <Table.Row key={s.user_id}>
-              <Table.Cell>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}<br /><span className="text-ui-fg-subtle">{s.email}</span>{s.is_me ? <Badge size="2xsmall" className="ml-2">{t("rr.staff.you")}</Badge> : null}</Table.Cell>
+              <Table.Cell>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}{s.first_name || s.last_name ? <><br /><span className="text-ui-fg-subtle">{s.email}</span></> : null}{s.is_me ? <Badge size="2xsmall" className="ml-2">{t("rr.staff.you")}</Badge> : null}</Table.Cell>
               <Table.Cell>
                 <Select value={s.role ?? "none"} onValueChange={(v) => setRole(s.user_id, v)} disabled={saving === s.user_id}>
                   <Select.Trigger className="w-44" aria-label={t("rr.staff.role")}><Select.Value /></Select.Trigger>
@@ -108,13 +108,13 @@ function ChangeLog() {
           </Table.Body>
         </Table></div>
       )}
-      <div className="flex items-center justify-between">
+      {count > 0 ? <div className="flex items-center justify-between">
         <Text size="small" className="tabular-nums text-ui-fg-subtle">{offset + 1}–{Math.min(offset + 50, count)} / {count}</Text>
         <div className="flex gap-x-2">
           <Button size="small" variant="secondary" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>{t("rr.prev")}</Button>
           <Button size="small" variant="secondary" disabled={offset + 50 >= count} onClick={() => setOffset(offset + 50)}>{t("rr.next")}</Button>
         </div>
-      </div>
+      </div> : null}
     </div>
   )
 }
