@@ -1,0 +1,8 @@
+[Unit]
+Description=RichandRare: refresh Cloudflare address ranges
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/richandrare/app/deploy/scripts/cloudflare-ips.sh
