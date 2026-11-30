@@ -343,7 +343,7 @@ export default async function seed({ container }: ExecArgs) {
   })
 
   for (const c of COLLECTIONS) {
-    await content.createCollectionStories({
+    const story = await content.createCollectionStories({
       collection_handle: c.handle,
       family: c.family,
       banner_url: await siteAsset(site[`banner_${c.handle}`]),
@@ -352,6 +352,7 @@ export default async function seed({ container }: ExecArgs) {
       is_placeholder: true,
       rank: c.rank,
     })
+    await addTranslations("collection_story", story.id, Object.fromEntries(Object.entries(c.story_tr).map(([l, text]) => [l, { story: text! }])))
   }
 
   for (const b of BOUTIQUES) {
@@ -368,7 +369,8 @@ export default async function seed({ container }: ExecArgs) {
   await content.createPressItems(PRESS.map((publication, rank) => ({ publication, rank, is_active: true })))
 
   for (const p of PAGES) {
-    await content.createPages([{ handle: p.handle, title: p.title, body: p.body, footer_group: p.footer_group, rank: p.rank, is_published: !!p.published }])
+    const [page] = await content.createPages([{ handle: p.handle, title: p.title, body: p.body, footer_group: p.footer_group, rank: p.rank, is_published: !!p.published }])
+    await addTranslations("page", page.id, p.tr)
   }
 
   logger.info(`Done. Publishable key: ${keys[0].token}`)

@@ -275,7 +275,7 @@
     "service": "Client service",
     "house": "The house",
     "legal": "Legal",
-    "press": "Awards and media",
+    "press": "Press",
     "contact": "Contact us",
     "appointment": "Book an appointment",
     "theme": "Appearance",
@@ -286,7 +286,7 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "Awards and media",
+    "title": "Press",
     "intro": "Rich & Rare in the press, June 2022 to October 2023."
   },
   "lang": {

@@ -275,7 +275,7 @@
     "service": "Atención al cliente",
     "house": "La casa",
     "legal": "Legal",
-    "press": "Premios y prensa",
+    "press": "Prensa",
     "contact": "Contacto",
     "appointment": "Pedir cita",
     "theme": "Apariencia",
@@ -286,7 +286,7 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "Premios y prensa",
+    "title": "Prensa",
     "intro": "Rich & Rare en la prensa, de junio de 2022 a octubre de 2023."
   },
   "lang": {

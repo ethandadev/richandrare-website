@@ -275,7 +275,7 @@
     "service": "客戶服務",
     "house": "品牌",
     "legal": "法律條款",
-    "press": "獎項與媒體",
+    "press": "媒體報道",
     "contact": "聯絡我們",
     "appointment": "預約",
     "theme": "外觀",
@@ -286,7 +286,7 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "獎項與媒體",
+    "title": "媒體報道",
     "intro": "2022 年 6 月至 2023 年 10 月的媒體報道。"
   },
   "lang": {
