@@ -580,7 +580,18 @@ main { min-height: 60vh; }
 @media (hover: hover) { .collection-rows a:hover .pic img { transform: scale(1.02); } }
 .collection-rows h3 { font-size: var(--step-3); margin-bottom: 12px; }
 .collection-rows p { color: var(--ink-2); max-width: 40ch; }
-.more-link { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; font-size: 0.9375rem; }
+/* The house text link: used for navigation and secondary actions instead of a button. */
+.more-link {
+  display: inline-flex; align-items: center; min-height: 44px; color: inherit;
+  text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; font-size: 0.9375rem; letter-spacing: 0.02em;
+}
+.more-link:hover { color: var(--accent); }
+/* Sign out sits in a shared form component; it reads as a text link here. */
+.account-head .btn {
+  min-height: 44px; padding: 0; background: none; border: 0; box-shadow: none; color: inherit;
+  font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px;
+}
+.account-head .btn:hover { background: none; color: var(--accent); }
 
 /* ---------- Product page details ---------- */
 .card .plate img, .gallery-main img, .thumbs img, .line .plate img { mix-blend-mode: multiply; }
@@ -642,7 +653,7 @@ main { min-height: 60vh; }
 @media (min-width: 1000px) { .checkout.two-col { grid-template-columns: 1.3fr 1fr; } .checkout .summary { background: var(--paper-2); padding: 28px; } }
 .order-page { max-width: 640px; padding-block: clamp(48px, 8vw, 112px); display: grid; gap: 16px; justify-items: stretch; }
 .order-page > p { margin: 0; }
-.order-page .btn { justify-self: start; margin-top: 16px; }
+.order-page > .more-link { justify-self: start; margin-top: 8px; }
 .order-page h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .order-mark { width: 28px; aspect-ratio: 43 / 57; background: var(--ink); -webkit-mask: url(/amp.png) center / contain no-repeat; mask: url(/amp.png) center / contain no-repeat; margin-bottom: 8px; }
 .order-page .mini-lines { padding: 24px 0; border-block: 1px solid var(--line); margin-top: 16px; }
@@ -724,7 +735,7 @@ main { min-height: 60vh; }
 .status-page { min-height: 56vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding-block: clamp(64px, 10vw, 128px); }
 .status-page h1 { font-size: var(--step-4); max-width: 18ch; outline: none; }
 .status-page > p { color: var(--ink-2); max-width: 44ch; margin: 0; }
-.status-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+.status-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 8px; }
 
 /* ---------- Home, laid out after the reference: centred titles, pictures carry the page ---------- */
 :root { --tile: #f5f4f1; }

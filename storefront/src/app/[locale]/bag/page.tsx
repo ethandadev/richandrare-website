@@ -34,7 +34,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
       <div className="wrap narrow-page">
         <h1>{t.bag.title}</h1>
         <p>{t.bag.error}</p>
-        <Link className="btn btn--quiet" href={href("/bag")}>{t.error.retry}</Link>
+        <Link className="more-link" href={href("/bag")}>{t.error.retry}</Link>
       </div>
     )
   }
@@ -43,7 +43,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
       <div className="wrap narrow-page">
         <h1>{t.bag.title}</h1>
         <p className="muted">{t.bag.empty}</p>
-        <Link className="btn" href={href("/jewellery")}>{t.bag.empty_action}</Link>
+        <Link className="more-link" href={href("/jewellery")}>{t.bag.empty_action}</Link>
       </div>
     )
   }

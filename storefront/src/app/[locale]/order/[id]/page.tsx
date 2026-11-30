@@ -38,7 +38,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
     return (
       <div className="wrap narrow-page">
         <h1>{t.order.not_found}</h1>
-        <Link className="btn btn--quiet" href={`/${locale}`}>{t.error.go_home}</Link>
+        <Link className="more-link" href={`/${locale}`}>{t.error.go_home}</Link>
       </div>
     )
   }
@@ -61,7 +61,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         <dt>{t.bag.total}</dt><dd className="tabular">{money(order.total, locale, order.currency_code)}</dd>
       </dl>
       <p className="muted">{t.order.next}</p>
-      <Link className="btn btn--quiet" href={`/${locale}/jewellery`}>{t.order.continue}</Link>
+      <Link className="more-link" href={`/${locale}/jewellery`}>{t.order.continue}</Link>
     </div>
   )
 }
