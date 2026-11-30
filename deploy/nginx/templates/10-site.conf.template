@@ -1,0 +1,27 @@
+# Storefront: richandrare.hk. www redirects to the bare domain.
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name www.${SITE_DOMAIN};
+  include /etc/nginx/snippets/tls.conf;
+  ssl_verify_client ${ORIGIN_PULL_VERIFY};
+  return 301 https://${SITE_DOMAIN}$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name ${SITE_DOMAIN};
+  include /etc/nginx/snippets/tls.conf;
+  ssl_verify_client ${ORIGIN_PULL_VERIFY};
+  # Security headers come from the storefront itself (next.config.ts).
+
+  client_max_body_size 2m;
+
+  location / {
+    set $upstream storefront:8000;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+}
