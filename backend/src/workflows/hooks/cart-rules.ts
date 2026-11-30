@@ -68,7 +68,7 @@ completeCartWorkflow.hooks.validate(async ({ input }, { container }) => {
   assertRealPayment((cart.payment_collection?.payment_sessions ?? []).map((s: any) => s.provider_id))
 
   // Re-check at payment time: a piece may have been switched to price on request after it was added.
-  for (const item of cart.items ?? []) assertQuantity(item.quantity)
+  for (const item of cart.items ?? []) if (item) assertQuantity(item.quantity)
   const variantIds = (cart.items ?? []).map((i: any) => i.variant_id).filter(Boolean)
   if (variantIds.length) {
     const variants = await piecesByVariant(container, variantIds)
