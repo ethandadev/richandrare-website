@@ -8,11 +8,13 @@ import {
   createProductsWorkflow,
   createRegionsWorkflow,
   createSalesChannelsWorkflow,
+  deleteSalesChannelsWorkflow,
   createShippingOptionsWorkflow,
   createShippingProfilesWorkflow,
   createStockLocationsWorkflow,
   linkSalesChannelsToApiKeyWorkflow,
   linkSalesChannelsToStockLocationWorkflow,
+  updateApiKeysWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
 import fs from "fs"
@@ -92,7 +94,13 @@ export default async function seed({ container }: ExecArgs) {
   // ---- Store, languages, currency -------------------------------------------------
   logger.info("Store and languages")
   const [store] = await storeModule.listStores()
+  // Medusa creates "Default Sales Channel" on first start. Rename it to Website rather than
+  // keep a second, unused channel that makes every product read "1 of 2 sales channels".
   let [channel] = await salesChannels.listSalesChannels({ name: "Website" })
+  const [medusaDefault] = await salesChannels.listSalesChannels({ name: "Default Sales Channel" })
+  if (!channel && medusaDefault) {
+    channel = await salesChannels.updateSalesChannels(medusaDefault.id, { name: "Website", description: "richandrare.hk" })
+  }
   if (!channel) {
     const { result } = await createSalesChannelsWorkflow(container).run({
       input: { salesChannelsData: [{ name: "Website", description: "richandrare.hk" }] },
@@ -110,6 +118,9 @@ export default async function seed({ container }: ExecArgs) {
       } as any,
     },
   })
+  if (medusaDefault && medusaDefault.id !== channel.id) {
+    await deleteSalesChannelsWorkflow(container).run({ input: { ids: [medusaDefault.id] } })
+  }
 
   // ---- Region and payment ----------------------------------------------------------
   logger.info("Region")
@@ -128,6 +139,9 @@ export default async function seed({ container }: ExecArgs) {
     },
   })
   const region = regions[0]
+  await updateStoresWorkflow(container).run({
+    input: { selector: { id: store.id }, update: { default_region_id: region.id } },
+  })
 
   // ---- Stock location, delivery and pickup ------------------------------------------
   logger.info("Delivery")
@@ -217,10 +231,28 @@ export default async function seed({ container }: ExecArgs) {
   })
 
   // ---- Publishable key for the storefront -------------------------------------------
-  const { result: keys } = await createApiKeysWorkflow(container).run({
-    input: { api_keys: [{ title: "Storefront", type: "publishable", created_by: "" }] },
+  // Medusa creates "Default Publishable API Key" on first start; rename it rather than keep two.
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data: existingKeys } = await query.graph({
+    entity: "api_key",
+    fields: ["id", "title", "token", "sales_channels.id"],
+    filters: { type: "publishable", title: "Default Publishable API Key", revoked_at: null },
   })
-  await linkSalesChannelsToApiKeyWorkflow(container).run({ input: { id: keys[0].id, add: [channel.id] } })
+  let key: { id: string; token: string }
+  if (existingKeys[0]) {
+    const { result } = await updateApiKeysWorkflow(container).run({
+      input: { selector: { id: existingKeys[0].id }, update: { title: "Storefront" } },
+    })
+    key = result[0]
+  } else {
+    const { result } = await createApiKeysWorkflow(container).run({
+      input: { api_keys: [{ title: "Storefront", type: "publishable", created_by: "" }] },
+    })
+    key = result[0]
+  }
+  if (!(existingKeys[0]?.sales_channels ?? []).some((c: any) => c?.id === channel.id)) {
+    await linkSalesChannelsToApiKeyWorkflow(container).run({ input: { id: key.id, add: [channel.id] } })
+  }
 
   // ---- Categories and collections --------------------------------------------------
   logger.info("Categories and collections")
@@ -307,7 +339,6 @@ export default async function seed({ container }: ExecArgs) {
   }
 
   // Stock of 1 for every piece at the boutique (staff correct it in the admin).
-  const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data: items } = await query.graph({ entity: "inventory_item", fields: ["id"] })
   for (let i = 0; i < items.length; i += 100) {
     await createInventoryLevelsWorkflow(container).run({
@@ -373,5 +404,5 @@ export default async function seed({ container }: ExecArgs) {
     await content.createPages([{ handle: p.handle, title: p.title, body: p.body, footer_group: p.footer_group, rank: p.rank, is_published: !!p.published }])
   }
 
-  logger.info(`Done. Publishable key: ${keys[0].token}`)
+  logger.info(`Done. Publishable key: ${key.token}`)
 }
