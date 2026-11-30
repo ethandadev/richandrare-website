@@ -2,6 +2,7 @@ import { authenticate, defineMiddlewares, validateAndTransformBody } from "@medu
 import { staffGuard } from "../lib/staff-guard"
 import { rateLimit } from "../lib/rate-limit"
 import { guardCartOwner } from "../lib/cart-owner"
+import { requireCloudflareAccess } from "../lib/cf-access"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreWishlistAddSchema } from "./store/customers/me/wishlist/route"
 import { AdminPieceSchema } from "./admin/pieces/[product_id]/route"
@@ -10,15 +11,27 @@ import { AdminStaffRoleSchema } from "./admin/staff/[user_id]/route"
 
 const MINUTE = 60_000
 
+// Staff routes only answer requests that Cloudflare Access really signed in.
+const cfAccess = requireCloudflareAccess()
+
 export default defineMiddlewares({
   routes: [
     // Every admin request: signed-in staff with a role that allows it. Changes are logged.
     {
       matcher: "/admin*",
       middlewares: [
+        cfAccess,
         authenticate("user", ["session", "bearer", "api-key"], { allowUnregistered: true }),
         staffGuard,
       ],
+    },
+    { matcher: "/auth/user*", middlewares: [cfAccess] },
+    { matcher: "/auth/session*", middlewares: [cfAccess] },
+
+    // Medusa's role-management routes live outside /admin. Same staff check.
+    {
+      matcher: "/rbac*",
+      middlewares: [cfAccess, authenticate("user", ["session", "bearer"]), staffGuard],
     },
 
     // Sign-in, sign-up and password reset: slow down guessing.

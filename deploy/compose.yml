@@ -33,6 +33,12 @@ x-backend: &backend
     STOREFRONT_URL: https://${SITE_DOMAIN}
     # Public address of photos kept on the server (when R2 is not used)
     FILE_BASE_URL: https://${API_DOMAIN:?}/static
+    # Rate limits count per visitor, read from CF-Connecting-IP. Safe here because
+    # port 9000 is never published: nginx overwrites the header with the real
+    # Cloudflare visitor address, and the storefront passes that same value on.
+    # Without this every visitor shares one limit, so 5 sign-ups in an hour from
+    # anyone would block sign-up for everybody.
+    TRUST_CLOUDFLARE: "true"
   volumes:
     # Product photos when Cloudflare R2 is not configured. Backed up nightly.
     - media:/app/static

@@ -1,4 +1,4 @@
-import { assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
+import { assertPaymentMatchesTotal, assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
 
 describe("cart rules", () => {
   it("accepts whole quantities from 1 to 5", () => {
@@ -36,6 +36,56 @@ describe("cart rules", () => {
     it("allows it in development", () => {
       process.env.NODE_ENV = "development"
       expect(() => assertRealPayment(["pp_system_default"])).not.toThrow()
+    })
+  })
+
+  describe("payment covers the order", () => {
+    const paid = (amount: unknown, extra: Record<string, unknown> = {}) => ({
+      total: 50000,
+      currency_code: "hkd",
+      payment_collection: {
+        amount,
+        currency_code: "hkd",
+        payment_sessions: [{ amount, currency_code: "hkd", status: "authorized" }],
+        ...extra,
+      },
+    })
+
+    it("accepts a payment for exactly the total", () => {
+      expect(() => assertPaymentMatchesTotal(paid(50000) as any)).not.toThrow()
+      expect(() => assertPaymentMatchesTotal(paid("50000") as any)).not.toThrow()
+      expect(() => assertPaymentMatchesTotal(paid({ numeric: 50000 }) as any)).not.toThrow()
+    })
+
+    it("refuses a payment set up for less, or more, than the total", () => {
+      expect(() => assertPaymentMatchesTotal(paid(1) as any)).toThrow(/changed after payment/)
+      expect(() => assertPaymentMatchesTotal(paid(49999.99) as any)).toThrow()
+      expect(() => assertPaymentMatchesTotal(paid(100000) as any)).toThrow()
+    })
+
+    it("refuses a collection that matches when its session does not", () => {
+      const cart = paid(50000, { payment_sessions: [{ amount: 1, currency_code: "hkd", status: "authorized" }] })
+      expect(() => assertPaymentMatchesTotal(cart as any)).toThrow()
+    })
+
+    it("refuses a payment in another currency", () => {
+      expect(() => assertPaymentMatchesTotal(paid(50000, { currency_code: "jpy" }) as any)).toThrow()
+    })
+
+    it("refuses a non-zero bag with no payment at all", () => {
+      expect(() => assertPaymentMatchesTotal({ total: 50000, currency_code: "hkd", payment_collection: null })).toThrow()
+      expect(() => assertPaymentMatchesTotal({ total: Number.NaN, currency_code: "hkd", payment_collection: null })).toThrow()
+    })
+
+    it("ignores cancelled sessions and lets a free bag through", () => {
+      const cart = paid(50000, {
+        payment_sessions: [
+          { amount: 1, currency_code: "hkd", status: "canceled" },
+          { amount: 50000, currency_code: "hkd", status: "authorized" },
+        ],
+      })
+      expect(() => assertPaymentMatchesTotal(cart as any)).not.toThrow()
+      expect(() => assertPaymentMatchesTotal({ total: 0, currency_code: "hkd", payment_collection: null })).not.toThrow()
     })
   })
 })

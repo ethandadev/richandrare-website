@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
 import { medusa, MedusaError } from "../medusa"
 import { isLocale } from "../i18n"
-import { clearAuthToken, getAuthToken, getCartId, setAuthToken } from "../data/session"
+import { clearAuthToken, clearCartId, getAuthToken, getCartId, setAuthToken } from "../data/session"
 
 type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "error" }
 
@@ -92,6 +92,9 @@ export async function register(input: { email: string; password: string; first_n
 
 export async function signOut(localeRaw: string) {
   await clearAuthToken()
+  // The bag holds the account's email and delivery address, so it goes too:
+  // the next person on a shared computer starts with an empty bag.
+  await clearCartId()
   revalidatePath("/", "layout")
   return { ok: true, locale: isLocale(localeRaw) ? localeRaw : "en" }
 }

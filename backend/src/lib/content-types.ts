@@ -1,6 +1,12 @@
 import { z } from "@medusajs/framework/zod"
 
-const url = z.string().trim().max(2000).refine((v) => v === "" || /^(https?:\/\/|\/)/.test(v), "Must be a web address or a path starting with /")
+// A full http(s) address, or a path on our own site. "//host" and "/\\host" are
+// read by browsers as links to another site, so they are not accepted as paths.
+const url = z
+  .string()
+  .trim()
+  .max(2000)
+  .refine((v) => v === "" || /^https?:\/\/[^\s]+$/i.test(v) || /^\/(?![\/\\])[^\s]*$/.test(v), "Must be a web address or a path starting with /")
 const nurl = url.nullable().optional()
 const text = (max = 500) => z.string().max(max)
 

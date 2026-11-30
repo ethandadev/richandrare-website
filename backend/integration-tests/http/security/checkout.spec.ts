@@ -1,4 +1,5 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
+import { Modules } from "@medusajs/framework/utils"
 import { ADDRESS, createCustomer, createShop } from "./fixtures"
 
 jest.setTimeout(180 * 1000)
@@ -160,6 +161,23 @@ medusaIntegrationTestRunner({
           })
           expect(Number(data[0].payment_collections[0].payments[0].amount)).toBe(Number(data[0].total))
         }
+      })
+
+      it("refuses to create an order when the payment was set up for less than the bag", async () => {
+        const cart = await newCart()
+        await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 1 })
+        await api.post(`/store/carts/${cart.id}`, { shipping_address: ADDRESS, billing_address: ADDRESS }, { headers })
+        await api.post(`/store/carts/${cart.id}/shipping-methods`, { option_id: shop.shippingOption.id }, { headers })
+        const pc = await api.post("/store/payment-collections", { cart_id: cart.id }, { headers })
+        await api.post(`/store/payment-collections/${pc.data.payment_collection.id}/payment-sessions`, { provider_id: "pp_system_default" }, { headers })
+        // A payment left behind at a lower amount, as if a refresh never happened.
+        const payments: any = getContainer().resolve(Modules.PAYMENT)
+        const [session] = await payments.listPaymentSessions({ payment_collection_id: pc.data.payment_collection.id })
+        await payments.updatePaymentCollections(pc.data.payment_collection.id, { amount: 1 })
+        await payments.updatePaymentSession({ id: session.id, amount: 1, currency_code: "hkd", data: session.data ?? {} })
+        const r = await api.post(`/store/carts/${cart.id}/complete`, {}, { headers, ...ok })
+        expect(r.data.type === "order").toBe(false)
+        expect(JSON.stringify(r.data)).toMatch(/changed after payment/)
       })
 
       it("needs the publishable key for the store API", async () => {

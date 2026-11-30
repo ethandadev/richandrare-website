@@ -3,7 +3,39 @@ import type { NextConfig } from "next"
 const backend = new URL(process.env.MEDUSA_BACKEND_URL || "http://localhost:9000")
 const assets = process.env.NEXT_PUBLIC_ASSET_HOST ? new URL(process.env.NEXT_PUBLIC_ASSET_HOST) : null
 
+const isProd = process.env.NODE_ENV === "production"
+
+/**
+ * Content-Security-Policy. Next.js puts small inline scripts in every page, so
+ * scripts need 'unsafe-inline'; the policy still limits which outside sites may
+ * run code (Stripe for card payment, Cloudflare Turnstile and Web Analytics),
+ * blocks plugins and <base> tricks, stops forms posting elsewhere and keeps the
+ * shop out of other sites' frames.
+ */
+function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | null } = {}) {
+  const stripe = ["https://js.stripe.com", "https://*.js.stripe.com"]
+  const directives: Record<string, string[]> = {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", "'unsafe-inline'", ...(opts.dev ? ["'unsafe-eval'"] : []), ...stripe, "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": ["'self'", "data:", "blob:", "https:"],
+    "font-src": ["'self'", "data:"],
+    "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],
+    "connect-src": ["'self'", "https://api.stripe.com", "https://cloudflareinsights.com", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.dev ? ["ws:"] : [])],
+    "frame-src": [...stripe, "https://hooks.stripe.com", "https://challenges.cloudflare.com"],
+    "worker-src": ["'self'", "blob:"],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+    "frame-ancestors": ["'none'"],
+  }
+  const policy = Object.entries(directives).map(([k, v]) => `${k} ${v.join(" ")}`)
+  if (!opts.dev) policy.push("upgrade-insecure-requests")
+  return policy.join("; ")
+}
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy({ dev: !isProd, assetOrigin: assets?.origin ?? null }) },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },

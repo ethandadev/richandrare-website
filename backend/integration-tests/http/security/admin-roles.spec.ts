@@ -68,6 +68,19 @@ medusaIntegrationTestRunner({
         expect((await post("editor", "/admin/products/imports/abc/confirm", {})).status).toBe(403)
       })
 
+      it("lets content editors not put a price-on-request piece on sale", async () => {
+        // A piece's details are editable by editors, but not whether it is sold online.
+        expect((await post("editor", "/admin/pieces/prod_1", { price_on_request: false })).status).toBe(403)
+        expect((await post("editor", "/admin/pieces/prod_1", { stones: "Diamond" })).status).not.toBe(403)
+        expect([200, 404]).toContain((await post("manager", "/admin/pieces/prod_1", { price_on_request: false })).status)
+      })
+
+      it("runs Medusa's role routes outside /admin through the same staff check", async () => {
+        expect((await post("editor", "/rbac/roles", { name: "x" })).status).toBe(403)
+        expect((await post("manager", "/rbac/roles", { name: "x" })).status).toBe(403)
+        expect((await get("none", "/rbac/roles")).status).toBe(403)
+      })
+
       it("lets only the owner change roles", async () => {
         const target = staff.editor.user.id
         expect((await post("manager", `/admin/staff/${target}`, { role: "owner" })).status).toBe(403)
