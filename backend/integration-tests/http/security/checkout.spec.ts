@@ -63,10 +63,35 @@ medusaIntegrationTestRunner({
         expect(r.status).toBe(400)
       })
 
-      it("does not sell a by-appointment piece online", async () => {
+      it("still sells a by-appointment piece online", async () => {
         const cart = await newCart()
         const r = await addLine(cart.id, { variant_id: variantOf(shop.byAppointment), quantity: 1 })
-        expect(r.status).toBe(400)
+        expect(r.status).toBe(200)
+      })
+
+      it("caps one piece at 5 per bag, also when added in steps", async () => {
+        const cart = await newCart()
+        expect((await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 6 })).status).toBe(400)
+        expect((await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 3 })).status).toBe(200)
+        expect((await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 3 })).status).toBe(400)
+      })
+
+      it("lets a shopper remove a line by setting it to zero", async () => {
+        const cart = await newCart()
+        const added = await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 1 })
+        const r = await api.post(`/store/carts/${cart.id}/line-items/${added.data.cart.items[0].id}`, { quantity: 0 }, { headers, ...ok })
+        expect(r.status).toBe(200)
+      })
+
+      it("refuses checkout if a piece became price on request after it was added", async () => {
+        const cart = await newCart()
+        await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 1 })
+        const jewellery: any = getContainer().resolve("jewellery")
+        const [piece] = await jewellery.listPieces({ product_id: shop.ring.id })
+        await jewellery.updatePieces({ id: piece.id, price_on_request: true })
+        const r = await checkout(cart.id)
+        expect(r.data.type === "order").toBe(false)
+        expect(JSON.stringify(r.data)).toMatch(/price on request/)
       })
 
       it("ignores a currency the region does not use", async () => {
