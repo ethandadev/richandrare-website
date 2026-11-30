@@ -15,9 +15,12 @@
     "wishlist": "心願清單",
     "bag": "購物袋",
     "bag_count": "購物袋，{count} 件",
+    "bag_count_one": "購物袋，1 件",
     "language": "語言",
     "client_service": "客戶服務",
     "skip": "跳至內容",
+    "home": "Rich & Rare 珠寶，首頁",
+    "main": "主選單",
     "rare_family": "Rare：高級珠寶",
     "rich_family": "Rich：日常珠寶"
   },
@@ -144,10 +147,11 @@
     "marketing": "以電郵通知我新系列及活動，可隨時取消訂閱。",
     "privacy": "我們只會用你的資料處理訂單，詳見私隱政策。",
     "terms": "付款即表示你同意我們的銷售條款。",
+    "terms_order": "下單即表示你同意我們的銷售條款。",
     "order_summary": "訂單摘要",
     "test_mode": "測試模式：不會收取真實款項。請使用卡號 4242 4242 4242 4242，任何未來日期及任何安全碼。",
     "no_stripe": "信用卡付款尚未接通。在此測試網站，你可以下測試訂單而毋須付款。",
-    "place_test_order": "下測試訂單",
+    "place_test_order": "下測試訂單 {amount}",
     "errors": {
       "required": "請填寫{field}",
       "email": "請輸入電郵地址，例如 name@example.com",
@@ -174,8 +178,10 @@
     "number": "訂單編號 {number}",
     "email_sent": "確認電郵已發送至 {email}。",
     "next": "訂單寄出時我們會以電郵通知你。專屬製作的作品會按各自顯示的製作時間寄出。",
+    "next_pickup": "訂單可以取貨時我們會以電郵通知你。專屬製作的作品會按各自顯示的製作時間準備。",
     "continue": "繼續購物",
-    "not_found": "找不到此訂單。"
+    "not_found": "找不到此訂單。",
+    "sign_in_details": "登入以查看完整訂單"
   },
   "account": {
     "title": "我的帳戶",
@@ -210,8 +216,13 @@
       "invalid": "電郵或密碼不正確。",
       "exists": "此電郵已有帳戶，請直接登入。",
       "password_short": "最少使用 10 個字元。",
+      "required": "請填寫{field}",
+      "email": "請輸入電郵地址，例如 name@example.com",
+      "password_required": "請輸入密碼",
+      "link_expired": "此連結已過期或已使用。",
       "rate": "嘗試次數過多，請稍後再試。"
-    }
+    },
+    "request_new_link": "重新索取連結"
   },
   "wishlist": {
     "title": "心願清單",
@@ -224,6 +235,7 @@
     "label": "搜尋珠寶",
     "placeholder": "戒指、祖母綠、古幣…",
     "submit": "搜尋",
+    "result": "「{q}」共 1 件",
     "results": "「{q}」共 {count} 件",
     "none": "沒有符合「{q}」的作品。試試較短的字詞，或按類別瀏覽。",
     "prompt": "輸入字詞搜尋所有作品。"
@@ -236,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "微信",
     "hours": "營業時間",
+    "address": "地址",
     "contact": "聯絡人",
+    "list_sep": "，",
     "map": "在地圖開啟",
     "pickup": "可在此取貨",
     "appointment_title": "預約",
@@ -254,6 +268,7 @@
     "sending": "發送中…",
     "sent": "多謝。我們已收到你的請求，會於一個工作天內回覆。",
     "about_piece": "查詢作品：{name}",
+    "piece_name": "{name}（{number}）",
     "error": "未能發送，請再試一次或電郵 cs@richandrare.com。"
   },
   "footer": {
@@ -278,11 +293,12 @@
     "suggest": "本網站亦提供{language}版本。",
     "switch": "切換",
     "dismiss": "保持此語言",
-    "machine": "此語言版本由軟件翻譯，正在校對中。"
+    "machine": "此語言版本由軟件翻譯，正在校對中。",
+    "label": "語言"
   },
   "error": {
     "not_found_title": "找不到此頁面",
-    "not_found_text": "作品可能已售出或移動，不妨瀏覽各系列。",
+    "not_found_text": "此網址可能已更改，不妨由各系列開始瀏覽。",
     "go_home": "返回首頁",
     "title": "未能載入此頁面",
     "text": "請再試一次。如問題持續，請電郵 cs@richandrare.com。",

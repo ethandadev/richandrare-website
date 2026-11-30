@@ -15,9 +15,12 @@
     "wishlist": "Lista de deseos",
     "bag": "Cesta",
     "bag_count": "Cesta, {count} piezas",
+    "bag_count_one": "Cesta, 1 pieza",
     "language": "Idioma",
     "client_service": "Atención al cliente",
     "skip": "Ir al contenido",
+    "home": "Rich & Rare Joyería, inicio",
+    "main": "Menú principal",
     "rare_family": "Rare: alta joyería",
     "rich_family": "Rich: joyas para cada día"
   },
@@ -144,12 +147,13 @@
     "marketing": "Quiero recibir correos sobre nuevas colecciones y eventos. Puedo darme de baja cuando quiera.",
     "privacy": "Usamos tus datos para entregar tu pedido. Consulta nuestra política de privacidad.",
     "terms": "Al pagar aceptas nuestras condiciones de venta.",
+    "terms_order": "Al hacer este pedido aceptas nuestras condiciones de venta.",
     "order_summary": "Resumen del pedido",
     "test_mode": "Modo de prueba: no se cobra ningún pago real. Usa la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.",
     "no_stripe": "El pago con tarjeta aún no está conectado. En este sitio de prueba puedes hacer un pedido de prueba sin pagar.",
-    "place_test_order": "Hacer pedido de prueba",
+    "place_test_order": "Hacer pedido de prueba por {amount}",
     "errors": {
-      "required": "{field} es obligatorio",
+      "required": "{field}: campo obligatorio",
       "email": "Escribe un correo como nombre@ejemplo.com",
       "country": "Aún no enviamos a este país. Escríbenos a cs@richandrare.com.",
       "generic": "Algo ha fallado. No se ha cobrado nada en tu tarjeta. Inténtalo de nuevo.",
@@ -174,8 +178,10 @@
     "number": "Pedido n.º {number}",
     "email_sent": "Hemos enviado una confirmación a {email}.",
     "next": "Te escribiremos cuando tu pedido salga de nuestra boutique. Las piezas hechas para ti siguen el plazo indicado en cada una.",
+    "next_pickup": "Te escribiremos cuando tu pedido esté listo para recoger. Las piezas hechas para ti siguen el plazo indicado en cada una.",
     "continue": "Seguir comprando",
-    "not_found": "No hemos encontrado este pedido."
+    "not_found": "No hemos encontrado este pedido.",
+    "sign_in_details": "Inicia sesión para ver el pedido completo"
   },
   "account": {
     "title": "Tu cuenta",
@@ -210,8 +216,13 @@
       "invalid": "El correo o la contraseña no son correctos.",
       "exists": "Ya existe una cuenta con este correo. Inicia sesión.",
       "password_short": "Usa al menos 10 caracteres.",
+      "required": "{field}: campo obligatorio",
+      "email": "Escribe un correo como nombre@ejemplo.com",
+      "password_required": "Escribe tu contraseña",
+      "link_expired": "Este enlace ha caducado o ya se ha usado.",
       "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
-    }
+    },
+    "request_new_link": "Pedir un enlace nuevo"
   },
   "wishlist": {
     "title": "Lista de deseos",
@@ -224,6 +235,7 @@
     "label": "Buscar joyas",
     "placeholder": "Anillo, esmeralda, moneda…",
     "submit": "Buscar",
+    "result": "1 pieza para «{q}»",
     "results": "{count} piezas para «{q}»",
     "none": "Ninguna pieza para «{q}». Prueba con una palabra más corta o navega por categorías.",
     "prompt": "Escribe una palabra para buscar entre todas las piezas."
@@ -236,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "Horario",
+    "address": "Dirección",
     "contact": "Contacto",
+    "list_sep": ", ",
     "map": "Abrir en Mapas",
     "pickup": "Aquí se pueden recoger los pedidos",
     "appointment_title": "Pedir cita",
@@ -254,6 +268,7 @@
     "sending": "Enviando…",
     "sent": "Gracias. Hemos recibido tu solicitud y te responderemos en un día laborable.",
     "about_piece": "Sobre: {name}",
+    "piece_name": "{name} ({number})",
     "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com."
   },
   "footer": {
@@ -278,11 +293,12 @@
     "suggest": "Este sitio también está en {language}.",
     "switch": "Cambiar",
     "dismiss": "Seguir en este idioma",
-    "machine": "Esta versión se tradujo con software y se está revisando."
+    "machine": "Esta versión se tradujo con software y se está revisando.",
+    "label": "Idioma"
   },
   "error": {
     "not_found_title": "Esta página no existe",
-    "not_found_text": "Puede que la pieza se haya vendido o movido. Las colecciones son un buen sitio para buscar.",
+    "not_found_text": "Puede que esta dirección haya cambiado. Las colecciones son un buen punto de partida.",
     "go_home": "Ir a la página de inicio",
     "title": "No se ha podido cargar esta página",
     "text": "Inténtalo de nuevo. Si sigue ocurriendo, escribe a cs@richandrare.com.",

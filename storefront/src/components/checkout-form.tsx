@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { loadStripe } from "@stripe/stripe-js/pure"
 import type { Stripe } from "@stripe/stripe-js"
@@ -11,11 +11,11 @@ import type { Dictionary } from "@/lib/dictionary"
 type T = Dictionary["checkout"]
 type Props = {
   locale: string
-  htmlLang: string
   t: T
   privacyHref: string
   termsHref: string
-  countries: string[]
+  /** Country codes with their names, built on the server so the page hydrates with the same names. */
+  countries: { code: string; name: string }[]
   dutiesNotice: string
   initial: Partial<AddressInput>
   ready: boolean
@@ -32,18 +32,13 @@ const EMPTY: AddressInput = {
 }
 
 export function CheckoutForm(props: Props) {
-  const { t, locale, countries, initial } = props
+  const { t, locale, countries: names, initial } = props
   const [v, setV] = useState<AddressInput>({ ...EMPTY, ...initial })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [step, setStep] = useState<"delivery" | "payment">(props.ready ? "payment" : "delivery")
   const [saving, setSaving] = useState(false)
   const busy = useRef(false)
-
-  const names = useMemo(() => {
-    const dn = new Intl.DisplayNames([props.htmlLang], { type: "region" })
-    return countries.map((c) => ({ code: c, name: dn.of(c.toUpperCase()) ?? c })).sort((a, b) => a.name.localeCompare(b.name, props.htmlLang))
-  }, [countries, props.htmlLang])
 
   const pickup = v.method === "pickup"
   const needsDuties = !pickup && !!v.country_code && v.country_code !== "hk"
@@ -65,7 +60,7 @@ export function CheckoutForm(props: Props) {
     if (["first_name", "last_name", "phone"].includes(k)) return s ? undefined : "required"
     if (val.method === "pickup") return undefined
     if (["address_1", "city"].includes(k)) return s ? undefined : "required"
-    if (k === "country_code") return countries.includes(s) ? undefined : s ? "country" : "required"
+    if (k === "country_code") return names.some((n) => n.code === s) ? undefined : s ? "country" : "required"
     if (k === "duties_ack") return val.country_code && val.country_code !== "hk" && !val.duties_ack ? "duties" : undefined
     return undefined
   }
@@ -247,10 +242,13 @@ function Payment(props: Props) {
     setSession({ provider: res.provider, clientSecret: res.clientSecret })
     setState("ready")
   }
-  if (!started.current) {
+  // Start the payment session once, after hydration (a session is a server call, never part of rendering).
+  useEffect(() => {
+    if (started.current) return
     started.current = true
-    queueMicrotask(load)
-  }
+    void load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <section className="step">
@@ -314,7 +312,7 @@ function StripePay({ t, locale, totalLabel, termsHref }: Props) {
   )
 }
 
-function TestOrder({ t, locale, termsHref }: Props) {
+function TestOrder({ t, locale, termsHref, totalLabel }: Props) {
   const [placing, setPlacing] = useState(false)
   const [error, setError] = useState(false)
   const busy = useRef(false)
@@ -337,8 +335,8 @@ function TestOrder({ t, locale, termsHref }: Props) {
     >
       <p className="notice">{t.no_stripe}</p>
       {error && <p className="field-error" role="alert">{t.errors.generic}</p>}
-      <button type="submit" className="btn btn--block" aria-disabled={placing || undefined}>{placing ? t.paying : t.place_test_order}</button>
-      <p className="small muted fine"><Link href={termsHref}>{t.terms}</Link></p>
+      <button type="submit" className="btn btn--block" aria-disabled={placing || undefined}>{placing ? t.paying : t.place_test_order.replace("{amount}", totalLabel)}</button>
+      <p className="small muted fine"><Link href={termsHref}>{t.terms_order}</Link></p>
     </form>
   )
 }

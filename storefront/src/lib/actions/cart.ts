@@ -6,7 +6,7 @@ import { medusa, MedusaError } from "../medusa"
 import { isLocale, MEDUSA_LOCALE, type Locale } from "../i18n"
 import { getRegion } from "../data/catalog"
 import { CART_FIELDS, getCart, type Cart } from "../data/cart"
-import { clearCartId, getAuthToken, getCartId, setCartId } from "../data/session"
+import { clearCartId, getAuthToken, getCartId, setCartId, setLastOrderId } from "../data/session"
 
 const MAX_QTY = 5
 const ID = /^[a-z]+_[A-Za-z0-9]+$/
@@ -211,6 +211,7 @@ export async function completeOrder(localeRaw: string): Promise<{ ok: false; err
     return { ok: false, error: e instanceof MedusaError ? e.message : "error" }
   }
   await clearCartId()
+  await setLastOrderId(orderId)
   revalidatePath("/", "layout")
   redirect(`/${locale}/order/${orderId}`)
 }

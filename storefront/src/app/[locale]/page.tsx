@@ -119,7 +119,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <section className="h-feature" aria-labelledby="craft-title">
-        <Image src="/images/craft.webp" alt="" fill sizes="100vw" />
+        <Image src="/images/craft.webp" alt="" fill sizes="100vw" priority />
         <div className="h-feature-copy">
           <h2 id="craft-title">{t.home.craft_title}</h2>
           <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>

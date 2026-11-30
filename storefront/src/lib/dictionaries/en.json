@@ -15,9 +15,12 @@
     "wishlist": "Wish list",
     "bag": "Bag",
     "bag_count": "Bag, {count} pieces",
+    "bag_count_one": "Bag, 1 piece",
     "language": "Language",
     "client_service": "Client service",
     "skip": "Skip to content",
+    "home": "Rich & Rare Jewellery, home",
+    "main": "Main",
     "rare_family": "Rare: high jewellery",
     "rich_family": "Rich: for every day"
   },
@@ -144,10 +147,11 @@
     "marketing": "Email me about new collections and events. You can unsubscribe at any time.",
     "privacy": "We use your details to deliver your order. See our privacy policy.",
     "terms": "By paying you agree to our terms of sale.",
+    "terms_order": "By placing this order you agree to our terms of sale.",
     "order_summary": "Order summary",
     "test_mode": "Test mode: no real payment is taken. Use card 4242 4242 4242 4242 with any future date and any CVC.",
     "no_stripe": "Card payments are not connected yet. On this test site you can place a test order without paying.",
-    "place_test_order": "Place test order",
+    "place_test_order": "Place test order for {amount}",
     "errors": {
       "required": "{field} is required",
       "email": "Enter an email address like name@example.com",
@@ -174,8 +178,10 @@
     "number": "Order number {number}",
     "email_sent": "We have sent a confirmation to {email}.",
     "next": "We will email you when your order leaves our boutique. Pieces made for you follow the lead time shown on each piece.",
+    "next_pickup": "We will email you when your order is ready to collect. Pieces made for you follow the lead time shown on each piece.",
     "continue": "Continue shopping",
-    "not_found": "We could not find this order."
+    "not_found": "We could not find this order.",
+    "sign_in_details": "Sign in to see the full order"
   },
   "account": {
     "title": "Your account",
@@ -210,8 +216,13 @@
       "invalid": "The email or password is not right.",
       "exists": "An account with this email already exists. Sign in instead.",
       "password_short": "Use at least 10 characters.",
+      "required": "{field} is required",
+      "email": "Enter an email address like name@example.com",
+      "password_required": "Enter your password",
+      "link_expired": "This link has expired or has already been used.",
       "rate": "Too many attempts. Please wait a few minutes and try again."
-    }
+    },
+    "request_new_link": "Request a new link"
   },
   "wishlist": {
     "title": "Wish list",
@@ -224,6 +235,7 @@
     "label": "Search the jewellery",
     "placeholder": "Ring, emerald, coin…",
     "submit": "Search",
+    "result": "1 piece for “{q}”",
     "results": "{count} pieces for “{q}”",
     "none": "No pieces match “{q}”. Try a shorter word, or browse by category.",
     "prompt": "Type a word to search all pieces."
@@ -236,7 +248,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "Opening hours",
+    "address": "Address",
     "contact": "Contact",
+    "list_sep": ", ",
     "map": "Open in Maps",
     "pickup": "Orders can be collected here",
     "appointment_title": "Book an appointment",
@@ -254,6 +268,7 @@
     "sending": "Sending…",
     "sent": "Thank you. We have your request and will reply within one working day.",
     "about_piece": "About: {name}",
+    "piece_name": "{name} ({number})",
     "error": "Your request could not be sent. Please try again, or email cs@richandrare.com."
   },
   "footer": {
@@ -278,11 +293,12 @@
     "suggest": "This site is also in {language}.",
     "switch": "Switch",
     "dismiss": "Stay in this language",
-    "machine": "This language version was translated with software and is being checked."
+    "machine": "This language version was translated with software and is being checked.",
+    "label": "Language"
   },
   "error": {
     "not_found_title": "This page does not exist",
-    "not_found_text": "The piece may have been sold or moved. The collections are a good place to look.",
+    "not_found_text": "This address may have changed. The collections are a good place to start.",
     "go_home": "Go to the home page",
     "title": "This page could not be loaded",
     "text": "Please try again. If it keeps happening, write to cs@richandrare.com.",

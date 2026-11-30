@@ -13,8 +13,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function mapError(e: unknown): Result {
   if (e instanceof MedusaError) {
     if (e.status === 429) return { ok: false, error: "rate" }
-    if (e.status === 401) return { ok: false, error: "invalid" }
+    // Medusa answers a taken email with 401 "Identity with email already exists", so check the message first.
     if (/exist/i.test(e.message)) return { ok: false, error: "exists" }
+    if (e.status === 401) return { ok: false, error: "invalid" }
   }
   return { ok: false, error: "error" }
 }

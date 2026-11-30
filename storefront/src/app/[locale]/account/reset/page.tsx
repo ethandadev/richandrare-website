@@ -4,7 +4,10 @@ import { getDictionary } from "@/lib/dictionary"
 import { ResetPasswordForm, ResetRequestForm } from "@/components/auth-forms"
 
 // The reset link carries a token in its address: never send it on to another site.
-export const metadata: Metadata = { robots: { index: false }, referrer: "no-referrer" }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return { title: (await getDictionary(locale as Locale)).account.reset_title, robots: { index: false }, referrer: "no-referrer" }
+}
 
 export default async function ResetPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ token?: string; email?: string }> }) {
   const { locale: raw } = await params
