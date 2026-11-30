@@ -35,3 +35,9 @@ for name, boxes in BOXES.items():
     res = cv2.inpaint(img, mask, 9, cv2.INPAINT_TELEA)
     cv2.imwrite(str(out / f"{name}.webp"), res, [cv2.IMWRITE_WEBP_QUALITY, 88])
     print("cleaned", name, int(mask.sum() / 255), "px")
+
+# Founder portrait for the Awards and media page, cut from the press banner (left of its caption).
+founder = cv2.imread(str(src / "press_founder.webp"))
+if founder is not None:
+    cv2.imwrite(str(out / "press_portrait.webp"), founder[0:955, 250:870], [cv2.IMWRITE_WEBP_QUALITY, 90])
+    print("cut press_portrait")
