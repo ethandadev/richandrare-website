@@ -216,8 +216,13 @@
       "invalid": "邮箱或密码不正确。",
       "exists": "此邮箱已有账户，请直接登录。",
       "password_short": "至少使用 10 个字符。",
+      "required": "请填写{field}",
+      "email": "请输入邮箱地址，例如 name@example.com",
+      "password_required": "请输入密码",
+      "link_expired": "此链接已过期或已使用。",
       "rate": "尝试次数过多，请稍后再试。"
-    }
+    },
+    "request_new_link": "重新获取链接"
   },
   "wishlist": {
     "title": "心愿清单",

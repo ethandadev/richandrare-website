@@ -216,8 +216,13 @@
       "invalid": "El correo o la contraseña no son correctos.",
       "exists": "Ya existe una cuenta con este correo. Inicia sesión.",
       "password_short": "Usa al menos 10 caracteres.",
+      "required": "{field}: campo obligatorio",
+      "email": "Escribe un correo como nombre@ejemplo.com",
+      "password_required": "Escribe tu contraseña",
+      "link_expired": "Este enlace ha caducado o ya se ha usado.",
       "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
-    }
+    },
+    "request_new_link": "Pedir un enlace nuevo"
   },
   "wishlist": {
     "title": "Lista de deseos",

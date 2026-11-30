@@ -216,8 +216,13 @@
       "invalid": "電郵或密碼不正確。",
       "exists": "此電郵已有帳戶，請直接登入。",
       "password_short": "最少使用 10 個字元。",
+      "required": "請填寫{field}",
+      "email": "請輸入電郵地址，例如 name@example.com",
+      "password_required": "請輸入密碼",
+      "link_expired": "此連結已過期或已使用。",
       "rate": "嘗試次數過多，請稍後再試。"
-    }
+    },
+    "request_new_link": "重新索取連結"
   },
   "wishlist": {
     "title": "心願清單",
