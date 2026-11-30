@@ -154,7 +154,8 @@
       "contact_by": "联系方式",
       "preferred": "希望日期",
       "piece": "查看该件珠宝",
-      "note": "内部备注"
+      "note": "内部备注",
+      "save_note": "保存备注"
     },
     "staff": {
       "nav": "员工及权限",

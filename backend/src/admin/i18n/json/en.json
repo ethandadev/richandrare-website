@@ -154,7 +154,8 @@
       "contact_by": "Contact by",
       "preferred": "Preferred date",
       "piece": "Open the piece",
-      "note": "Staff note"
+      "note": "Staff note",
+      "save_note": "Save note"
     },
     "staff": {
       "nav": "Staff and roles",
