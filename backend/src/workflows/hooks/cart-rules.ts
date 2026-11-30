@@ -4,7 +4,13 @@ import {
   updateLineItemInCartWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { assertQuantity, assertRealPayment, assertSellableOnline, MAX_QTY_PER_LINE } from "../../lib/cart-rules"
+import {
+  assertPaymentMatchesTotal,
+  assertQuantity,
+  assertRealPayment,
+  assertSellableOnline,
+  MAX_QTY_PER_LINE,
+} from "../../lib/cart-rules"
 
 async function piecesByVariant(container: any, variantIds: string[]) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -51,7 +57,7 @@ updateLineItemInCartWorkflow.hooks.validate(async ({ input }) => {
   if (q !== undefined) assertQuantity(q, { allowZero: true })
 })
 
-completeCartWorkflow.hooks.validate(async ({ input }, { container }) => {
+completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { container }) => {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "cart",
@@ -60,12 +66,25 @@ completeCartWorkflow.hooks.validate(async ({ input }, { container }) => {
       "items.quantity",
       "items.variant_id",
       "payment_collection.payment_sessions.provider_id",
+      "payment_collection.payment_sessions.amount",
+      "payment_collection.payment_sessions.currency_code",
+      "payment_collection.payment_sessions.status",
     ],
     filters: { id: (input as any).id },
   })
   const cart = data[0]
   if (!cart) return
   assertRealPayment((cart.payment_collection?.payment_sessions ?? []).map((s: any) => s.provider_id))
+
+  // The order is built from this snapshot, so the payment must cover exactly its total.
+  const snap = snapshot as any
+  assertPaymentMatchesTotal({
+    total: snap?.total,
+    currency_code: snap?.currency_code,
+    payment_collection: snap?.payment_collection
+      ? { ...snap.payment_collection, payment_sessions: cart.payment_collection?.payment_sessions ?? [] }
+      : null,
+  })
 
   // Re-check at payment time: a piece may have been switched to price on request after it was added.
   for (const item of cart.items ?? []) if (item) assertQuantity(item.quantity)
