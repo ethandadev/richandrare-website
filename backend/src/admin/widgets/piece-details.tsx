@@ -1,0 +1,198 @@
+import { defineWidgetConfig } from "@medusajs/admin-sdk"
+import type { DetailWidgetProps, AdminProduct } from "@medusajs/framework/types"
+import { Badge, Button, Container, Heading, Input, Label, Select, Switch, Tabs, Text, Textarea, toast } from "@medusajs/ui"
+import { useEffect, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { api } from "../lib/api"
+import { TranslationsEditor } from "../lib/translations-editor"
+
+type Piece = Record<string, any>
+
+const EMPTY: Piece = {
+  item_number: "", family: "rich", metal: "", stones: "", dimensions: "", care: "", gold_weight_g: null,
+  lead_time_min_weeks: 3, lead_time_max_weeks: 4, price_on_request: false, contains_antique: false,
+  appointment_only: false, photos_are_placeholders: true, model_3d_url: "",
+}
+
+/** Jewellery facts on every product page in the admin: metal, stones, lead time, 3D sign-off. */
+const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) => {
+  const { t } = useTranslation()
+  const [piece, setPiece] = useState<Piece | null>(null)
+  const [draft, setDraft] = useState<Piece>(EMPTY)
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const busy = useRef(false)
+
+  const load = () => {
+    setError(null)
+    api<{ piece: Piece | null }>(`/admin/pieces/${product.id}`)
+      .then(({ piece }) => {
+        setPiece(piece)
+        setDraft({ ...EMPTY, ...(piece || {}) })
+      })
+      .catch((e) => setError(e.message))
+  }
+  useEffect(load, [product.id])
+
+  const set = (k: string, v: any) => setDraft((d) => ({ ...d, [k]: v }))
+
+  const save = async (e?: React.FormEvent, extra: Record<string, unknown> = {}) => {
+    e?.preventDefault()
+    if (busy.current) return
+    busy.current = true
+    setSaving(true)
+    try {
+      const body: Record<string, unknown> = {
+        item_number: draft.item_number || null,
+        family: draft.family,
+        metal: draft.metal || null,
+        stones: draft.stones || null,
+        dimensions: draft.dimensions || null,
+        care: draft.care || null,
+        gold_weight_g: draft.gold_weight_g === "" || draft.gold_weight_g === null ? null : Number(draft.gold_weight_g),
+        lead_time_min_weeks: Number(draft.lead_time_min_weeks),
+        lead_time_max_weeks: Number(draft.lead_time_max_weeks),
+        price_on_request: !!draft.price_on_request,
+        contains_antique: !!draft.contains_antique,
+        appointment_only: !!draft.appointment_only,
+        photos_are_placeholders: !!draft.photos_are_placeholders,
+        ...extra,
+      }
+      if ((draft.model_3d_url || null) !== (piece?.model_3d_url || null)) body.model_3d_url = draft.model_3d_url || null
+      const res = await api<{ piece: Piece }>(`/admin/pieces/${product.id}`, { method: "POST", json: body })
+      setPiece(res.piece)
+      setDraft({ ...EMPTY, ...res.piece })
+      toast.success(t("rr.saved"))
+    } catch (err: any) {
+      toast.error(err.message)
+    } finally {
+      busy.current = false
+      setSaving(false)
+    }
+  }
+
+  if (error) {
+    return (
+      <Container className="flex items-center gap-x-3 p-6">
+        <Text className="text-ui-fg-error">{error}</Text>
+        <Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button>
+      </Container>
+    )
+  }
+
+  const text = (k: string, multiline = false) => (
+    <div className="flex flex-col gap-y-1">
+      <Label htmlFor={`p-${k}`} size="small">{t(`rr.piece.${k}`)}</Label>
+      {multiline
+        ? <Textarea id={`p-${k}`} rows={3} value={draft[k] ?? ""} onChange={(e) => set(k, e.target.value)} />
+        : <Input id={`p-${k}`} size="small" value={draft[k] ?? ""} onChange={(e) => set(k, e.target.value)} />}
+    </div>
+  )
+  const toggle = (k: string) => (
+    <div className="flex items-center justify-between gap-x-4">
+      <div>
+        <Label htmlFor={`p-${k}`} size="small">{t(`rr.piece.${k}`)}</Label>
+        <Text size="xsmall" className="text-ui-fg-subtle">{t(`rr.piece.${k}_hint`)}</Text>
+      </div>
+      <Switch id={`p-${k}`} checked={!!draft[k]} onCheckedChange={(v) => set(k, v)} />
+    </div>
+  )
+
+  return (
+    <Container className="divide-y p-0">
+      <div className="flex items-center justify-between px-6 py-4">
+        <Heading level="h2">{t("rr.piece.title")}</Heading>
+        {draft.photos_are_placeholders ? <Badge size="2xsmall" color="orange">{t("rr.piece.placeholder_photos")}</Badge> : null}
+      </div>
+      <div className="px-6 py-4">
+        {!piece && <Text size="small" className="text-ui-fg-subtle mb-4">{t("rr.piece.none_yet")}</Text>}
+        <Tabs defaultValue="facts">
+          <Tabs.List>
+            <Tabs.Trigger value="facts">{t("rr.english")}</Tabs.Trigger>
+            {piece ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
+            <Tabs.Trigger value="3d">{t("rr.piece.tab_3d")}</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="facts" className="pt-4">
+            <form onSubmit={save} className="flex flex-col gap-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                {text("item_number")}
+                <div className="flex flex-col gap-y-1">
+                  <Label htmlFor="p-family" size="small">{t("rr.piece.family")}</Label>
+                  <Select value={draft.family} onValueChange={(v) => set("family", v)}>
+                    <Select.Trigger id="p-family"><Select.Value /></Select.Trigger>
+                    <Select.Content>
+                      <Select.Item value="rich">{t("rr.fields.family_rich")}</Select.Item>
+                      <Select.Item value="rare">{t("rr.fields.family_rare")}</Select.Item>
+                    </Select.Content>
+                  </Select>
+                </div>
+              </div>
+              {text("metal")}
+              {text("stones", true)}
+              {text("dimensions")}
+              <div className="flex flex-col gap-y-1">
+                <Label htmlFor="p-gold" size="small">{t("rr.piece.gold_weight_g")}</Label>
+                <Input id="p-gold" size="small" type="number" step="0.01" min={0} value={draft.gold_weight_g ?? ""} onChange={(e) => set("gold_weight_g", e.target.value)} />
+              </div>
+              {text("care", true)}
+              <fieldset className="flex flex-col gap-y-2">
+                <legend className="txt-compact-small-plus">{t("rr.piece.lead_time")}</legend>
+                <Text size="xsmall" className="text-ui-fg-subtle">{t("rr.piece.lead_time_hint")}</Text>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-y-1">
+                    <Label htmlFor="p-lmin" size="xsmall">{t("rr.piece.lead_min")}</Label>
+                    <Input id="p-lmin" size="small" type="number" min={0} max={52} value={draft.lead_time_min_weeks} onChange={(e) => set("lead_time_min_weeks", e.target.value)} />
+                  </div>
+                  <div className="flex flex-col gap-y-1">
+                    <Label htmlFor="p-lmax" size="xsmall">{t("rr.piece.lead_max")}</Label>
+                    <Input id="p-lmax" size="small" type="number" min={0} max={52} value={draft.lead_time_max_weeks} onChange={(e) => set("lead_time_max_weeks", e.target.value)} />
+                  </div>
+                </div>
+              </fieldset>
+              {toggle("price_on_request")}
+              {toggle("appointment_only")}
+              {toggle("contains_antique")}
+              {toggle("photos_are_placeholders")}
+              <div className="flex justify-end">
+                <Button size="small" type="submit" isLoading={saving} aria-disabled={saving}>{saving ? t("rr.saving") : t("rr.save")}</Button>
+              </div>
+            </form>
+          </Tabs.Content>
+          {piece ? (
+            <Tabs.Content value="tr" className="pt-4">
+              <TranslationsEditor reference="piece" referenceId={piece.id} english={draft}
+                fields={[
+                  { key: "metal", label: t("rr.piece.metal") },
+                  { key: "stones", label: t("rr.piece.stones"), multiline: true },
+                  { key: "dimensions", label: t("rr.piece.dimensions") },
+                  { key: "care", label: t("rr.piece.care"), multiline: true },
+                ]} />
+            </Tabs.Content>
+          ) : null}
+          <Tabs.Content value="3d" className="pt-4 flex flex-col gap-y-4">
+            <Text size="small" className="text-ui-fg-subtle">{t("rr.piece.model_hint")}</Text>
+            <div className="flex flex-col gap-y-1">
+              <Label htmlFor="p-3d" size="small">{t("rr.piece.model_3d_url")}</Label>
+              <Input id="p-3d" size="small" value={draft.model_3d_url ?? ""} onChange={(e) => set("model_3d_url", e.target.value)} placeholder="https://" />
+            </div>
+            {piece?.model_3d_signed_off_at ? (
+              <div className="flex items-center justify-between">
+                <Text size="small">{t("rr.piece.signed_off", { who: piece.model_3d_signed_off_by, when: new Date(piece.model_3d_signed_off_at).toLocaleString() })}</Text>
+                <Button size="small" variant="secondary" onClick={() => save(undefined, { model_3d_sign_off: false })} aria-disabled={saving}>{t("rr.piece.withdraw")}</Button>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <Text size="small" className="text-ui-fg-subtle">{t("rr.piece.not_signed_off")}</Text>
+                <Button size="small" variant="secondary" disabled={!draft.model_3d_url} onClick={() => save(undefined, { model_3d_sign_off: true })} aria-disabled={saving}>{t("rr.piece.sign_off")}</Button>
+              </div>
+            )}
+          </Tabs.Content>
+        </Tabs>
+      </div>
+    </Container>
+  )
+}
+
+export const config = defineWidgetConfig({ zone: "product.details.after" })
+
+export default PieceDetailsWidget

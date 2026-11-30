@@ -1,0 +1,110 @@
+import { defineRouteConfig } from "@medusajs/admin-sdk"
+import { Calendar } from "@medusajs/icons"
+import { Badge, Button, Container, Heading, Select, Table, Text, Textarea, toast } from "@medusajs/ui"
+import { Fragment, useCallback, useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { api } from "../../lib/api"
+
+const STATUSES = ["new", "contacted", "booked", "closed"] as const
+const COLORS: Record<string, "blue" | "orange" | "green" | "grey"> = { new: "blue", contacted: "orange", booked: "green", closed: "grey" }
+
+const AppointmentsPage = () => {
+  const { t } = useTranslation()
+  const params = new URLSearchParams(window.location.search)
+  const [status, setStatus] = useState(params.get("status") || "all")
+  const [items, setItems] = useState<any[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
+  const [notes, setNotes] = useState<Record<string, string>>({})
+
+  const load = useCallback(() => {
+    setError(null)
+    const q = status === "all" ? "" : `&status=${status}`
+    api<{ items: any[] }>(`/admin/appointments?limit=100${q}`).then((r) => setItems(r.items)).catch((e) => setError(e.message))
+  }, [status])
+  useEffect(load, [load])
+
+  const changeFilter = (v: string) => {
+    setStatus(v)
+    const u = new URL(window.location.href)
+    v === "all" ? u.searchParams.delete("status") : u.searchParams.set("status", v)
+    window.history.replaceState(null, "", u)
+  }
+
+  const update = async (id: string, body: Record<string, unknown>) => {
+    try {
+      await api(`/admin/appointments/${id}`, { method: "POST", json: body })
+      toast.success(t("rr.saved"))
+      load()
+    } catch (e: any) {
+      toast.error(e.message)
+    }
+  }
+
+  return (
+    <Container className="flex flex-col gap-y-4 p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <Heading level="h1">{t("rr.appointments.title")}</Heading>
+          <Text size="small" className="text-ui-fg-subtle">{t("rr.appointments.help")}</Text>
+        </div>
+        <Select value={status} onValueChange={changeFilter}>
+          <Select.Trigger className="w-40" aria-label={t("rr.status")}><Select.Value /></Select.Trigger>
+          <Select.Content>
+            <Select.Item value="all">{t("rr.appointments.all")}</Select.Item>
+            {STATUSES.map((s) => <Select.Item key={s} value={s}>{t(`rr.appointments.s_${s}`)}</Select.Item>)}
+          </Select.Content>
+        </Select>
+      </div>
+      {error ? (
+        <div className="flex items-center gap-x-3"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
+      ) : !items ? (
+        <Text size="small">{t("rr.loading")}</Text>
+      ) : items.length === 0 ? (
+        <Text size="small" className="text-ui-fg-subtle">{status === "all" ? t("rr.appointments.empty") : t("rr.appointments.empty_filter")}</Text>
+      ) : (
+        <Table>
+          <Table.Header><Table.Row>
+            <Table.HeaderCell>{t("rr.appointments.received")}</Table.HeaderCell>
+            <Table.HeaderCell>{t("rr.appointments.who")}</Table.HeaderCell>
+            <Table.HeaderCell>{t("rr.appointments.kind")}</Table.HeaderCell>
+            <Table.HeaderCell>{t("rr.status")}</Table.HeaderCell>
+          </Table.Row></Table.Header>
+          <Table.Body>
+            {items.map((a) => (
+              <Fragment key={a.id}>
+                <Table.Row key={a.id} className="cursor-pointer" onClick={() => setOpen(open === a.id ? null : a.id)}>
+                  <Table.Cell className="tabular-nums">{new Date(a.created_at).toLocaleString()}</Table.Cell>
+                  <Table.Cell>{a.name}<br /><span className="text-ui-fg-subtle">{a.email}{a.phone ? ` · ${a.phone}` : ""}</span></Table.Cell>
+                  <Table.Cell>{t(`rr.appointments.k_${a.kind}`)}{a.boutique_handle ? ` · ${a.boutique_handle}` : ""}</Table.Cell>
+                  <Table.Cell><Badge size="2xsmall" color={COLORS[a.status]}>{t(`rr.appointments.s_${a.status}`)}</Badge></Table.Cell>
+                </Table.Row>
+                {open === a.id ? (
+                  <Table.Row key={a.id + "-d"}>
+                    <Table.Cell {...({ colSpan: 4 } as any)}>
+                      <div className="flex flex-col gap-y-3 py-3">
+                        <Text size="small"><strong>{t("rr.appointments.contact_by")}:</strong> {a.preferred_contact} {a.preferred_date ? `· ${t("rr.appointments.preferred")}: ${a.preferred_date}` : ""} · {a.locale}</Text>
+                        {a.product_id ? <a className="txt-compact-small text-ui-fg-interactive" href={`/app/products/${a.product_id}`}>{t("rr.appointments.piece")}</a> : null}
+                        {a.message ? <Text size="small" className="whitespace-pre-wrap">{a.message}</Text> : null}
+                        <Textarea rows={2} aria-label={t("rr.appointments.note")} placeholder={t("rr.appointments.note")} defaultValue={a.staff_note || ""} onChange={(e) => setNotes((n) => ({ ...n, [a.id]: e.target.value }))} />
+                        <div className="flex gap-x-2">
+                          {STATUSES.filter((s) => s !== a.status).map((s) => (
+                            <Button key={s} size="small" variant="secondary" onClick={() => update(a.id, { status: s, staff_note: notes[a.id] ?? a.staff_note })}>{t(`rr.appointments.mark_${s}`)}</Button>
+                          ))}
+                        </div>
+                      </div>
+                    </Table.Cell>
+                  </Table.Row>
+                ) : null}
+              </Fragment>
+            ))}
+          </Table.Body>
+        </Table>
+      )}
+    </Container>
+  )
+}
+
+export const config = defineRouteConfig({ label: "rr.appointments.nav", translationNs: "translation", icon: Calendar })
+
+export default AppointmentsPage

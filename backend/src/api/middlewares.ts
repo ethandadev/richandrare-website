@@ -1,0 +1,47 @@
+import { authenticate, defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
+import { staffGuard } from "../lib/staff-guard"
+import { rateLimit } from "../lib/rate-limit"
+import { StoreAppointmentSchema } from "./store/appointments/route"
+import { StoreWishlistAddSchema } from "./store/customers/me/wishlist/route"
+import { AdminPieceSchema } from "./admin/pieces/[product_id]/route"
+import { AdminAppointmentUpdateSchema } from "./admin/appointments/[id]/route"
+import { AdminStaffRoleSchema } from "./admin/staff/[user_id]/route"
+
+const MINUTE = 60_000
+
+export default defineMiddlewares({
+  routes: [
+    // Every admin request: signed-in staff with a role that allows it. Changes are logged.
+    {
+      matcher: "/admin*",
+      middlewares: [
+        authenticate("user", ["session", "bearer", "api-key"], { allowUnregistered: true }),
+        staffGuard,
+      ],
+    },
+
+    // Sign-in, sign-up and password reset: slow down guessing.
+    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login", 10, 10 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass/register", method: ["POST"], middlewares: [rateLimit("customer-register", 5, 60 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset", 5, 60 * MINUTE)] },
+    { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login", 10, 15 * MINUTE)] },
+    { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset", 5, 60 * MINUTE)] },
+    { matcher: "/store/customers", method: ["POST"], middlewares: [rateLimit("customer-create", 5, 60 * MINUTE)] },
+
+    // Public forms
+    {
+      matcher: "/store/appointments",
+      method: ["POST"],
+      middlewares: [rateLimit("appointments", 5, 60 * MINUTE), validateAndTransformBody(StoreAppointmentSchema)],
+    },
+
+    // Wish list belongs to the signed-in customer
+    { matcher: "/store/customers/me/wishlist*", middlewares: [authenticate("customer", ["session", "bearer"])] },
+    { matcher: "/store/customers/me/wishlist", method: ["POST"], middlewares: [validateAndTransformBody(StoreWishlistAddSchema)] },
+
+    // Admin bodies
+    { matcher: "/admin/pieces/:product_id", method: ["POST"], middlewares: [validateAndTransformBody(AdminPieceSchema)] },
+    { matcher: "/admin/appointments/:id", method: ["POST"], middlewares: [validateAndTransformBody(AdminAppointmentUpdateSchema)] },
+    { matcher: "/admin/staff/:user_id", method: ["POST"], middlewares: [validateAndTransformBody(AdminStaffRoleSchema)] },
+  ],
+})

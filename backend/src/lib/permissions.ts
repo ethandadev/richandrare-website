@@ -1,0 +1,152 @@
+/**
+ * Staff roles (plan: "Staff roles"):
+ *  owner   everything, including staff accounts, store settings and payouts
+ *  manager products, prices, discounts, orders, refunds, customers, content
+ *  sales   orders and stock only
+ *  editor  texts, photos, banners, translations (no prices, no orders)
+ *
+ * Rules are matched by the longest path prefix. Anything not listed can be
+ * read by every role and changed by the owner only, so a new Medusa route
+ * added in an upgrade is closed for writes until someone opens it here.
+ */
+export type StaffRole = "owner" | "manager" | "sales" | "editor"
+
+export const ROLES: StaffRole[] = ["owner", "manager", "sales", "editor"]
+
+type Rule = { read: StaffRole[]; write: StaffRole[] }
+
+const ALL: StaffRole[] = ["owner", "manager", "sales", "editor"]
+const O: StaffRole[] = ["owner"]
+const OM: StaffRole[] = ["owner", "manager"]
+const OMS: StaffRole[] = ["owner", "manager", "sales"]
+const OME: StaffRole[] = ["owner", "manager", "editor"]
+
+const RULES: Record<string, Rule> = {
+  // Staff accounts and money settings
+  "/admin/invites": { read: O, write: O },
+  "/admin/staff": { read: O, write: O },
+  "/admin/api-keys": { read: OM, write: O },
+  "/admin/audit": { read: OM, write: [] },
+  "/admin/stores": { read: ALL, write: O },
+  "/admin/regions": { read: ALL, write: O },
+  "/admin/tax-regions": { read: ALL, write: O },
+  "/admin/tax-rates": { read: ALL, write: O },
+  "/admin/payments": { read: OMS, write: OM }, // capture and refund
+  "/admin/payment-collections": { read: OMS, write: OM },
+  "/admin/workflows-executions": { read: OM, write: O },
+
+  // Catalogue
+  "/admin/products": { read: ALL, write: OME },
+  "/admin/product-variants": { read: ALL, write: OME },
+  "/admin/product-categories": { read: ALL, write: OME },
+  "/admin/product-tags": { read: ALL, write: OME },
+  "/admin/product-types": { read: ALL, write: OME },
+  "/admin/product-options": { read: ALL, write: OME },
+  "/admin/collections": { read: ALL, write: OME },
+  "/admin/uploads": { read: ALL, write: OME },
+  "/admin/translations": { read: ALL, write: OME },
+  "/admin/pieces": { read: ALL, write: OME },
+  "/admin/inventory-items": { read: ALL, write: OMS },
+  "/admin/reservations": { read: ALL, write: OMS },
+
+  // Prices and discounts
+  "/admin/price-lists": { read: OM, write: OM },
+  "/admin/promotions": { read: OM, write: OM },
+  "/admin/campaigns": { read: OM, write: OM },
+  "/admin/price-preferences": { read: ALL, write: O },
+
+  // Orders and customers
+  "/admin/orders": { read: OMS, write: OMS },
+  "/admin/fulfillments": { read: OMS, write: OMS },
+  "/admin/order-changes": { read: OMS, write: OM },
+  "/admin/order-edits": { read: OMS, write: OM },
+  "/admin/returns": { read: OMS, write: OM },
+  "/admin/claims": { read: OMS, write: OM },
+  "/admin/exchanges": { read: OMS, write: OM },
+  "/admin/draft-orders": { read: OMS, write: OM },
+  "/admin/customers": { read: OMS, write: OM },
+  "/admin/customer-groups": { read: OMS, write: OM },
+  "/admin/appointments": { read: OMS, write: OMS },
+
+  // Website content
+  "/admin/content": { read: ALL, write: OME },
+
+  // Harmless per-user UI state in the dashboard
+  "/admin/views": { read: ALL, write: ALL },
+  "/admin/notifications": { read: ALL, write: ALL },
+}
+
+/** Order routes that move money or cancel, which sales staff may not call. */
+const MANAGER_ONLY_PATTERNS = [
+  /^\/admin\/orders\/[^/]+\/cancel/,
+  /^\/admin\/orders\/[^/]+\/refund/,
+  /^\/admin\/orders\/[^/]+\/credit-lines/,
+  /^\/admin\/orders\/[^/]+\/transfer/,
+  /^\/admin\/orders\/[^/]+\/changes/,
+]
+
+const DEFAULT_RULE: Rule = { read: ALL, write: O }
+
+function ruleFor(path: string): Rule {
+  let best: string | undefined
+  for (const prefix of Object.keys(RULES)) {
+    if (path === prefix || path.startsWith(prefix + "/")) {
+      if (!best || prefix.length > best.length) best = prefix
+    }
+  }
+  return best ? RULES[best] : DEFAULT_RULE
+}
+
+function containsKey(value: unknown, key: string, depth = 0): boolean {
+  if (!value || typeof value !== "object" || depth > 8) return false
+  if (Array.isArray(value)) return value.some((v) => containsKey(v, key, depth + 1))
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (k === key) return true
+    if (containsKey(v, key, depth + 1)) return true
+  }
+  return false
+}
+
+export type Decision = { allowed: boolean; reason?: string }
+
+export function decide(opts: {
+  role: StaffRole | undefined
+  method: string
+  path: string
+  actorId: string
+  body?: unknown
+}): Decision {
+  const { role, method, actorId } = opts
+  const path = opts.path.split("?")[0].replace(/\/+$/, "")
+  const isRead = method === "GET" || method === "HEAD" || method === "OPTIONS"
+
+  // Everyone signed in may read and edit their own profile.
+  if (path === "/admin/users/me" && isRead) return { allowed: true }
+  if (path === `/admin/users/${actorId}` && (isRead || method === "POST")) {
+    return { allowed: true }
+  }
+
+  if (!role) return { allowed: false, reason: "This account has no staff role yet. Ask the owner to give you one." }
+
+  if (path.startsWith("/admin/users")) {
+    if (isRead) return { allowed: true }
+    return role === "owner" ? { allowed: true } : { allowed: false, reason: "Only the owner can change staff accounts." }
+  }
+
+  const rule = ruleFor(path)
+  const allowedRoles = isRead ? rule.read : rule.write
+  if (!allowedRoles.includes(role)) {
+    return { allowed: false, reason: `The ${role} role cannot ${isRead ? "view" : "change"} this.` }
+  }
+
+  if (!isRead && role === "sales" && MANAGER_ONLY_PATTERNS.some((r) => r.test(path))) {
+    return { allowed: false, reason: "Cancelling, refunding or changing an order needs a manager." }
+  }
+
+  // Content editors work on words and photos, not prices.
+  if (!isRead && role === "editor" && (containsKey(opts.body, "prices") || containsKey(opts.body, "amount"))) {
+    return { allowed: false, reason: "Content editors cannot change prices." }
+  }
+
+  return { allowed: true }
+}

@@ -1,0 +1,124 @@
+export type FieldKind = "text" | "textarea" | "markdown" | "image" | "url" | "bool" | "number" | "select" | "datetime"
+
+export type FieldDef = {
+  key: string
+  label: string
+  kind: FieldKind
+  required?: boolean
+  translatable?: boolean
+  options?: { value: string; label: string }[]
+  hint?: string
+}
+
+export type TypeDef = {
+  key: string
+  entity: string
+  titleKey: string
+  subtitleKey?: string
+  fields: FieldDef[]
+}
+
+/** Labels are i18n keys under rr.fields.* so the admin reads in Chinese for staff. */
+export const TYPES: TypeDef[] = [
+  {
+    key: "hero-slides",
+    entity: "hero_slide",
+    titleKey: "title",
+    subtitleKey: "link",
+    fields: [
+      { key: "image_url", label: "image", kind: "image", required: true, hint: "hero_image" },
+      { key: "mobile_image_url", label: "mobile_image", kind: "image", hint: "hero_mobile" },
+      { key: "alt", label: "alt", kind: "text", translatable: true, hint: "alt" },
+      { key: "title", label: "title", kind: "text", translatable: true },
+      { key: "text", label: "text", kind: "textarea", translatable: true },
+      { key: "button_label", label: "button_label", kind: "text", translatable: true },
+      { key: "link", label: "link", kind: "url", hint: "link" },
+      { key: "tone", label: "tone", kind: "select", options: [{ value: "light", label: "tone_light" }, { value: "dark", label: "tone_dark" }] },
+      { key: "starts_at", label: "starts_at", kind: "datetime" },
+      { key: "ends_at", label: "ends_at", kind: "datetime" },
+      { key: "rank", label: "rank", kind: "number" },
+      { key: "is_active", label: "is_active", kind: "bool" },
+      { key: "is_placeholder", label: "is_placeholder", kind: "bool", hint: "placeholder" },
+    ],
+  },
+  {
+    key: "collection-stories",
+    entity: "collection_story",
+    titleKey: "collection_handle",
+    fields: [
+      { key: "collection_handle", label: "collection_handle", kind: "text", required: true },
+      { key: "family", label: "family", kind: "select", options: [{ value: "rich", label: "family_rich" }, { value: "rare", label: "family_rare" }] },
+      { key: "banner_url", label: "banner", kind: "image", hint: "banner" },
+      { key: "thumbnail_url", label: "thumbnail", kind: "image" },
+      { key: "story", label: "story", kind: "textarea", translatable: true },
+      { key: "rank", label: "rank", kind: "number" },
+      { key: "is_placeholder", label: "is_placeholder", kind: "bool", hint: "placeholder" },
+    ],
+  },
+  {
+    key: "boutiques",
+    entity: "boutique",
+    titleKey: "name",
+    subtitleKey: "address",
+    fields: [
+      { key: "handle", label: "handle", kind: "text", required: true },
+      { key: "name", label: "name", kind: "text", required: true, translatable: true },
+      { key: "address", label: "address", kind: "textarea", required: true, translatable: true },
+      { key: "hours", label: "hours", kind: "text", required: true, translatable: true },
+      { key: "phone", label: "phone", kind: "text" },
+      { key: "contact_name", label: "contact_name", kind: "text", translatable: true },
+      { key: "contact_phone", label: "contact_phone", kind: "text" },
+      { key: "email", label: "email", kind: "text" },
+      { key: "map_url", label: "map_url", kind: "url" },
+      { key: "image_url", label: "image", kind: "image" },
+      { key: "accepts_pickup", label: "accepts_pickup", kind: "bool" },
+      { key: "rank", label: "rank", kind: "number" },
+      { key: "is_active", label: "is_active", kind: "bool" },
+    ],
+  },
+  {
+    key: "pages",
+    entity: "page",
+    titleKey: "title",
+    subtitleKey: "handle",
+    fields: [
+      { key: "handle", label: "handle", kind: "text", required: true, hint: "page_handle" },
+      { key: "title", label: "title", kind: "text", required: true, translatable: true },
+      { key: "body", label: "body", kind: "markdown", translatable: true, hint: "markdown" },
+      { key: "seo_description", label: "seo_description", kind: "textarea", translatable: true },
+      { key: "footer_group", label: "footer_group", kind: "select", options: [
+        { value: "service", label: "footer_service" }, { value: "house", label: "footer_house" },
+        { value: "legal", label: "footer_legal" }, { value: "none", label: "footer_none" },
+      ] },
+      { key: "rank", label: "rank", kind: "number" },
+      { key: "is_published", label: "is_published", kind: "bool" },
+    ],
+  },
+  {
+    key: "settings",
+    entity: "site_setting",
+    titleKey: "label",
+    subtitleKey: "value",
+    fields: [
+      { key: "key", label: "key", kind: "text", required: true },
+      { key: "label", label: "label", kind: "text", required: true },
+      { key: "value", label: "value", kind: "textarea", translatable: true },
+      { key: "is_public", label: "is_public", kind: "bool" },
+    ],
+  },
+  {
+    key: "press",
+    entity: "press_item",
+    titleKey: "publication",
+    subtitleKey: "title",
+    fields: [
+      { key: "publication", label: "publication", kind: "text", required: true },
+      { key: "title", label: "title", kind: "text", translatable: true },
+      { key: "published_on", label: "published_on", kind: "datetime" },
+      { key: "url", label: "link", kind: "url" },
+      { key: "image_url", label: "image", kind: "image" },
+      { key: "rank", label: "rank", kind: "number" },
+      { key: "is_active", label: "is_active", kind: "bool" },
+    ],
+  },
+]
