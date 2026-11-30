@@ -9,8 +9,9 @@ import { rememberLocale, switchPath } from "./lang-select"
 const MACHINE: Locale[] = ["fr", "es", "ja"]
 
 /** Suggests the visitor's own language once; never switches by itself. Also flags machine-drafted languages. */
-export function LangBar({ locale, t }: { locale: Locale; t: Dictionary["lang"] }) {
+export function LangBar({ locale, t, closeLabel }: { locale: Locale; t: Dictionary["lang"]; closeLabel: string }) {
   const [suggest, setSuggest] = useState<Locale | null>(null)
+  const [noteHidden, setNoteHidden] = useState(true)
   const pathname = usePathname()
   const router = useRouter()
 
@@ -19,6 +20,11 @@ export function LangBar({ locale, t }: { locale: Locale; t: Dictionary["lang"] }
     try {
       dismissed = localStorage.getItem("rr_lang_dismissed") === "1"
     } catch {}
+    try {
+      setNoteHidden(sessionStorage.getItem("rr_machine_note") === "1")
+    } catch {
+      setNoteHidden(false)
+    }
     if (dismissed || document.cookie.includes("rr_locale=")) return
     const m = matchLocale(navigator.languages?.join(",") || navigator.language)
     if (m && m !== locale) setSuggest(m)
@@ -32,11 +38,19 @@ export function LangBar({ locale, t }: { locale: Locale; t: Dictionary["lang"] }
     setSuggest(null)
   }
 
-  if (!suggest && !MACHINE.includes(locale)) return null
+  const showNote = MACHINE.includes(locale) && !noteHidden
+  if (!suggest && !showNote) return null
+  const close = () => {
+    if (suggest) dismiss()
+    try {
+      sessionStorage.setItem("rr_machine_note", "1")
+    } catch {}
+    setNoteHidden(true)
+  }
   return (
     <div className="lang-bar" role="region" aria-label="Language">
       <div className="wrap">
-        {MACHINE.includes(locale) && <span>{t.machine}</span>}
+        {showNote && <span>{t.machine}</span>}
         {suggest && (
           <>
             <span lang={suggest}>{t.suggest.replace("{language}", LOCALE_NAMES[suggest])}</span>
@@ -51,9 +65,9 @@ export function LangBar({ locale, t }: { locale: Locale; t: Dictionary["lang"] }
             >
               {t.switch}: {LOCALE_NAMES[suggest]}
             </button>
-            <button type="button" className="link-btn" onClick={dismiss}>{t.dismiss}</button>
           </>
         )}
+        <button type="button" className="link-btn lang-bar-close" onClick={close}>{suggest ? t.dismiss : closeLabel}</button>
       </div>
     </div>
   )
