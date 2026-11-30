@@ -1,0 +1,81 @@
+# Local preview of the whole shop for checking it on your own computer.
+# Not for the live site (that is deploy/compose.yml).
+#
+#   docker compose -f preview/compose.yml up
+#
+# Shop: http://localhost:8000   Staff admin: http://localhost:9000/app
+# See preview/README.md.
+
+name: richandrare-preview
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: preview-only
+      POSTGRES_DB: medusa
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: ["sh", "/preview/backend.sh"]
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://medusa:preview-only@postgres:5432/medusa?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      STORE_CORS: http://localhost:8000
+      ADMIN_CORS: http://localhost:9000
+      AUTH_CORS: http://localhost:8000,http://localhost:9000
+      MEDUSA_BACKEND_URL: http://localhost:9000
+      STOREFRONT_URL: http://localhost:8000
+      MEDUSA_DISABLE_TELEMETRY: "true"
+      # Every piece at HK$100, marked "Sample price for testing", so checkout can be tried.
+      SAMPLE_PRICES: "true"
+      PREVIEW_ADMIN_EMAIL: ${PREVIEW_ADMIN_EMAIL:-owner@richandrare.test}
+    volumes:
+      - ../backend:/app
+      - backend_modules:/app/node_modules
+      - ./:/preview:ro
+      - shared:/shared
+    # The shop runs inside this container's network, so both see each other as localhost.
+    ports: ["8000:8000", "9000:9000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  storefront:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: ["sh", "/preview/storefront.sh"]
+    network_mode: "service:backend"
+    environment:
+      MEDUSA_BACKEND_URL: http://localhost:9000
+      NEXT_PUBLIC_SITE_URL: http://localhost:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - ../storefront:/app
+      - storefront_modules:/app/node_modules
+      - storefront_next:/app/.next
+      - ./:/preview:ro
+      - shared:/shared:ro
+    depends_on: [backend]
+
+volumes:
+  db:
+  backend_modules:
+  storefront_modules:
+  storefront_next:
+  shared:
