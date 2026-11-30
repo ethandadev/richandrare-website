@@ -147,10 +147,11 @@
     "marketing": "Quiero recibir correos sobre nuevas colecciones y eventos. Puedo darme de baja cuando quiera.",
     "privacy": "Usamos tus datos para entregar tu pedido. Consulta nuestra política de privacidad.",
     "terms": "Al pagar aceptas nuestras condiciones de venta.",
+    "terms_order": "Al hacer este pedido aceptas nuestras condiciones de venta.",
     "order_summary": "Resumen del pedido",
     "test_mode": "Modo de prueba: no se cobra ningún pago real. Usa la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.",
     "no_stripe": "El pago con tarjeta aún no está conectado. En este sitio de prueba puedes hacer un pedido de prueba sin pagar.",
-    "place_test_order": "Hacer pedido de prueba",
+    "place_test_order": "Hacer pedido de prueba por {amount}",
     "errors": {
       "required": "{field}: campo obligatorio",
       "email": "Escribe un correo como nombre@ejemplo.com",

@@ -147,10 +147,11 @@
     "marketing": "Email me about new collections and events. You can unsubscribe at any time.",
     "privacy": "We use your details to deliver your order. See our privacy policy.",
     "terms": "By paying you agree to our terms of sale.",
+    "terms_order": "By placing this order you agree to our terms of sale.",
     "order_summary": "Order summary",
     "test_mode": "Test mode: no real payment is taken. Use card 4242 4242 4242 4242 with any future date and any CVC.",
     "no_stripe": "Card payments are not connected yet. On this test site you can place a test order without paying.",
-    "place_test_order": "Place test order",
+    "place_test_order": "Place test order for {amount}",
     "errors": {
       "required": "{field} is required",
       "email": "Enter an email address like name@example.com",

@@ -312,7 +312,7 @@ function StripePay({ t, locale, totalLabel, termsHref }: Props) {
   )
 }
 
-function TestOrder({ t, locale, termsHref }: Props) {
+function TestOrder({ t, locale, termsHref, totalLabel }: Props) {
   const [placing, setPlacing] = useState(false)
   const [error, setError] = useState(false)
   const busy = useRef(false)
@@ -335,8 +335,8 @@ function TestOrder({ t, locale, termsHref }: Props) {
     >
       <p className="notice">{t.no_stripe}</p>
       {error && <p className="field-error" role="alert">{t.errors.generic}</p>}
-      <button type="submit" className="btn btn--block" aria-disabled={placing || undefined}>{placing ? t.paying : t.place_test_order}</button>
-      <p className="small muted fine"><Link href={termsHref}>{t.terms}</Link></p>
+      <button type="submit" className="btn btn--block" aria-disabled={placing || undefined}>{placing ? t.paying : t.place_test_order.replace("{amount}", totalLabel)}</button>
+      <p className="small muted fine"><Link href={termsHref}>{t.terms_order}</Link></p>
     </form>
   )
 }

@@ -147,10 +147,11 @@
     "marketing": "M'informer par e-mail des nouvelles collections et des événements. Désinscription possible à tout moment.",
     "privacy": "Nous utilisons vos coordonnées pour livrer votre commande. Voir notre politique de confidentialité.",
     "terms": "En payant, vous acceptez nos conditions de vente.",
+    "terms_order": "En passant cette commande, vous acceptez nos conditions de vente.",
     "order_summary": "Récapitulatif",
     "test_mode": "Mode test : aucun paiement réel n'est effectué. Utilisez la carte 4242 4242 4242 4242, une date future et n'importe quel cryptogramme.",
     "no_stripe": "Le paiement par carte n'est pas encore connecté. Sur ce site de test, vous pouvez passer une commande test sans payer.",
-    "place_test_order": "Passer une commande test",
+    "place_test_order": "Passer une commande test de {amount}",
     "errors": {
       "required": "{field} est obligatoire",
       "email": "Saisissez une adresse e-mail comme nom@exemple.com",

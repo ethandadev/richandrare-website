@@ -147,10 +147,11 @@
     "marketing": "以電郵通知我新系列及活動，可隨時取消訂閱。",
     "privacy": "我們只會用你的資料處理訂單，詳見私隱政策。",
     "terms": "付款即表示你同意我們的銷售條款。",
+    "terms_order": "下單即表示你同意我們的銷售條款。",
     "order_summary": "訂單摘要",
     "test_mode": "測試模式：不會收取真實款項。請使用卡號 4242 4242 4242 4242，任何未來日期及任何安全碼。",
     "no_stripe": "信用卡付款尚未接通。在此測試網站，你可以下測試訂單而毋須付款。",
-    "place_test_order": "下測試訂單",
+    "place_test_order": "下測試訂單 {amount}",
     "errors": {
       "required": "請填寫{field}",
       "email": "請輸入電郵地址，例如 name@example.com",

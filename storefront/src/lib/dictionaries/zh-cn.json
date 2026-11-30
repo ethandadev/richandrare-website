@@ -147,10 +147,11 @@
     "marketing": "通过邮件通知我新系列及活动，可随时取消订阅。",
     "privacy": "我们只会使用你的资料处理订单，详见隐私政策。",
     "terms": "付款即表示你同意我们的销售条款。",
+    "terms_order": "下单即表示你同意我们的销售条款。",
     "order_summary": "订单摘要",
     "test_mode": "测试模式：不会收取真实款项。请使用卡号 4242 4242 4242 4242，任何未来日期及任何安全码。",
     "no_stripe": "信用卡付款尚未接通。在此测试网站，你可以下测试订单而无需付款。",
-    "place_test_order": "下测试订单",
+    "place_test_order": "下测试订单 {amount}",
     "errors": {
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
