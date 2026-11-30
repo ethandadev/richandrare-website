@@ -260,7 +260,7 @@
     "service": "カスタマーサービス",
     "house": "メゾン",
     "legal": "法的事項",
-    "press": "受賞・メディア",
+    "press": "メディア掲載",
     "contact": "お問い合わせ",
     "appointment": "来店予約",
     "theme": "表示",
@@ -271,7 +271,7 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "受賞・メディア",
+    "title": "メディア掲載",
     "intro": "2022年6月から2023年10月までのメディア掲載。"
   },
   "lang": {

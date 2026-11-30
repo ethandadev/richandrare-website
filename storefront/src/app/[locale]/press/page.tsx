@@ -26,13 +26,17 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
             <p className="lede">{t.press.intro}</p>
           </div>
         </header>
-        <ul className="press-list">
-          {press.map((p) => (
-            <li key={p.id}>
-              <span className="pub">{p.publication}</span>
-              <span className="what">{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}</span>
-            </li>
-          ))}
+        {/* Until press items have titles, the list shows the publications on their own, centred. */}
+        <ul className={press.some((p) => p.title) ? "press-list" : "press-list press-list--names"}>
+          {press.map((p) => {
+            const link = (text: string) => <a href={p.url!} target="_blank" rel="noopener noreferrer">{text}</a>
+            return (
+              <li key={p.id}>
+                <span className="pub">{p.url && !p.title ? link(p.publication) : p.publication}</span>
+                {p.title && <span className="what">{p.url ? link(p.title) : p.title}</span>}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </>
