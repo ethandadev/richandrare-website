@@ -48,6 +48,10 @@ x-backend: &backend
   restart: unless-stopped
   stop_grace_period: 30s
   logging: *logging
+  # Node needs no Linux privileges. If the app were ever taken over, it still
+  # could not gain any (setuid binaries, raw sockets, changing file owners).
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
 
 services:
   proxy:
@@ -114,6 +118,8 @@ services:
     networks: [edge]
     restart: unless-stopped
     stop_grace_period: 30s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     mem_limit: 1g
     logging: *logging
     # Turned on with COMPOSE_PROFILES=storefront in .env once storefront/ is in the repo.
