@@ -36,12 +36,18 @@ export default defineMiddlewares({
     },
 
     // Sign-in, sign-up and password reset: slow down guessing.
-    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true }), rateLimit("customer-login-ip", 100, 10 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login-ip", 100, 10 * MINUTE), rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true })] },
     { matcher: "/auth/customer/emailpass/register", method: ["POST"], middlewares: [rateLimit("customer-register", 5, 60 * MINUTE)] },
-    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true }), rateLimit("customer-reset-ip", 30, 60 * MINUTE)] },
-    { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login", 10, 15 * MINUTE, { perEmail: true }), rateLimit("staff-login-ip", 30, 15 * MINUTE)] },
-    { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset", 3, 60 * MINUTE, { perEmail: true }), rateLimit("staff-reset-ip", 20, 60 * MINUTE)] },
+    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset-ip", 30, 60 * MINUTE), rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true })] },
+    { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login-ip", 30, 15 * MINUTE), rateLimit("staff-login", 10, 15 * MINUTE, { perEmail: true })] },
+    { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset-ip", 20, 60 * MINUTE), rateLimit("staff-reset", 3, 60 * MINUTE, { perEmail: true })] },
     { matcher: "/store/customers", method: ["POST"], middlewares: [rateLimit("customer-create", 5, 60 * MINUTE)] },
+
+    // Each payment session asks Stripe for a new PaymentIntent, and each bag is a database row.
+    // Generous for shoppers, but stops one address from flooding Stripe or the database.
+    { matcher: "/store/carts", method: ["POST"], middlewares: [rateLimit("cart-create", 60, 10 * MINUTE)] },
+    { matcher: "/store/payment-collections", method: ["POST"], middlewares: [rateLimit("payment-collection", 30, 10 * MINUTE)] },
+    { matcher: "/store/payment-collections/:id/payment-sessions", method: ["POST"], middlewares: [rateLimit("payment-session", 30, 10 * MINUTE)] },
 
     // Public forms
     {

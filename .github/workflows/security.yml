@@ -1,0 +1,108 @@
+# Security checks on every pull request, every push to main and once a week,
+# so a new advisory on a package already in use is caught without a code change.
+# The checks themselves are in scripts/security/.
+name: Security checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 1 * * 1" # Mondays 09:17 Hong Kong time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Secret scan (whole history)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 \
+            git /repo --config /repo/.gitleaks.toml --redact --no-banner --verbose
+
+  audit:
+    name: Dependency audit (${{ matrix.app }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [backend, storefront]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: High and critical advisories in live packages
+        run: node scripts/security/audit.mjs ${{ matrix.app }}
+
+  backend:
+    name: Backend security tests
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_HOST: localhost
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Integration tests (checkout, roles, attacks)
+        run: npm run test:integration:http
+
+  storefront:
+    name: Storefront headers and bundle
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: storefront
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Same public values the live build gets, so the headers checked are the live ones.
+      NEXT_PUBLIC_SITE_URL: https://richandrare.hk
+      NEXT_PUBLIC_ASSET_HOST: https://api.richandrare.hk
+      MEDUSA_BACKEND_URL: http://backend:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: storefront/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx next build
+      - name: No source maps or secret keys in browser files
+        run: node ../scripts/security/check-storefront.mjs --dir .next
+      - name: Security headers and blocked paths on the running build
+        run: |
+          npx next start -p 8000 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8000/robots.txt && break; sleep 1; done
+          node ../scripts/security/check-storefront.mjs --url http://127.0.0.1:8000 || { cat /tmp/next.log; exit 1; }

@@ -30,3 +30,29 @@ describe("production rate limits", () => {
     }
   })
 })
+
+describe("preview settings stay out of the live server", () => {
+  const root = join(__dirname, "../../../..")
+  const live = [
+    "deploy/compose.yml",
+    "deploy/.env.template",
+    "deploy/env/backend.env.template",
+    "deploy/env/storefront.env.template",
+    "storefront/Dockerfile",
+  ].map((f) => [f, readFileSync(join(root, f), "utf8")] as const)
+
+  it("never turns on the localhost preview mode, which loosens the CSP and opens the /app shortcut", () => {
+    for (const [f, text] of live) expect([f, /PREVIEW_ON_LOCALHOST/.test(text)]).toEqual([f, false])
+  })
+
+  it("never turns off Cloudflare Access for staff routes", () => {
+    for (const [f, text] of live) expect([f, /^\s*CF_ACCESS_DISABLED\s*[=:]\s*"?true/m.test(text)]).toEqual([f, false])
+  })
+
+  it("keeps the preview reachable from this computer only", () => {
+    const preview = readFileSync(join(root, "preview/compose.yml"), "utf8")
+    const published = [...preview.matchAll(/"([\d.]*:?\d+:\d+)"/g)].map((m) => m[1])
+    expect(published.length).toBeGreaterThan(0)
+    for (const p of published) expect(p.startsWith("127.0.0.1:")).toBe(true)
+  })
+})
