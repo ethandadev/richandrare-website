@@ -1,13 +1,13 @@
 "use client"
 
-import { useRef, useState, useTransition } from "react"
+import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { updateLine } from "@/lib/actions/cart"
 
 type Labels = { quantity: string; remove: string; removing: string; error: string }
 
 export function BagLineControls({ lineId, quantity, labels }: { lineId: string; quantity: number; labels: Labels }) {
-  const [pending, start] = useTransition()
+  const [pending, setPending] = useState(false)
   const [removing, setRemoving] = useState(false)
   const [error, setError] = useState(false)
   // Shows the chosen quantity at once instead of snapping back to the old one while the change saves.
@@ -22,18 +22,21 @@ export function BagLineControls({ lineId, quantity, labels }: { lineId: string; 
     setError(false)
     if (q === 0) setRemoving(true)
     else setShown(q)
-    start(async () => {
+    setPending(true)
+    void (async () => {
       // A dropped connection throws; keep the bag on screen and say the change was not saved.
+      // Not in a transition: a rejected action there goes to the error page instead of this catch.
       const res = await updateLine(lineId, q).catch(() => ({ ok: false as const }))
       busy.current = false
-      if (!res.ok) {
+      setPending(false)
+      if (!res?.ok) {
         setError(true)
         setRemoving(false)
         setShown(quantity)
         return
       }
       router.refresh()
-    })
+    })()
   }
   return (
     <div className="qty">
