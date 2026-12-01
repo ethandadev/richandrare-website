@@ -39,6 +39,18 @@ export function CheckoutForm(props: Props) {
   const [step, setStep] = useState<"delivery" | "payment">(props.ready ? "payment" : "delivery")
   const [saving, setSaving] = useState(false)
   const busy = useRef(false)
+  const stepChanged = useRef(false)
+
+  // When the step changes, bring its heading into view and move focus there; the form above it shrinks on phones.
+  useEffect(() => {
+    if (!stepChanged.current) { stepChanged.current = true; return }
+    const h = document.querySelector<HTMLElement>(step === "payment" ? ".step:not(.step--done) h2" : ".step h2")
+    if (!h) return
+    h.setAttribute("tabindex", "-1")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    h.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" })
+    h.focus({ preventScroll: true })
+  }, [step])
 
   const pickup = v.method === "pickup"
   const needsDuties = !pickup && !!v.country_code && v.country_code !== "hk"
