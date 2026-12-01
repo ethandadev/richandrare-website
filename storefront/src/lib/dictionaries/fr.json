@@ -161,7 +161,8 @@
       "country": "Nous ne livrons pas encore dans ce pays. Écrivez à cs@richandrare.com.",
       "generic": "Une erreur est survenue. Votre carte n'a pas été débitée. Veuillez réessayer.",
       "payment_failed": "Le paiement n'a pas abouti : {reason}",
-      "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau."
+      "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau.",
+      "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com."
     },
     "method_insured": "Livraison assurée",
     "method_insured_note": "Gratuite. Signature à la livraison.",
@@ -174,7 +175,8 @@
     "secure": "Les paiements sont traités par Stripe. Nous ne voyons jamais votre numéro de carte.",
     "processing_return": "Confirmation du paiement…",
     "gift_message_label": "Message cadeau (facultatif)",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "confirm_retry": "Confirmer ma commande"
   },
   "order": {
     "title": "Merci pour votre commande",

@@ -161,7 +161,8 @@
       "country": "Aún no enviamos a este país. Escríbenos a cs@richandrare.com.",
       "generic": "Algo ha fallado. No se ha cobrado nada en tu tarjeta. Inténtalo de nuevo.",
       "payment_failed": "El pago no se ha completado: {reason}",
-      "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar."
+      "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar.",
+      "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com."
     },
     "method_insured": "Envío asegurado",
     "method_insured_note": "Gratis. Firma en la entrega.",
@@ -174,7 +175,8 @@
     "secure": "Los pagos los procesa Stripe. Nunca vemos el número de tu tarjeta.",
     "processing_return": "Confirmando el pago…",
     "gift_message_label": "Mensaje de regalo (opcional)",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "confirm_retry": "Confirmar mi pedido"
   },
   "order": {
     "title": "Gracias por tu pedido",

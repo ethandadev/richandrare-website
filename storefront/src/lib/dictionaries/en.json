@@ -161,7 +161,8 @@
       "country": "We do not deliver to this country yet. Contact cs@richandrare.com and we will see what we can do.",
       "generic": "Something went wrong. Your card has not been charged. Please try again.",
       "payment_failed": "The payment did not go through: {reason}",
-      "bag_changed": "Your bag changed while you were paying. Please check it and pay again."
+      "bag_changed": "Your bag changed while you were paying. Please check it and pay again.",
+      "confirm_failed": "Your payment went through, but the order could not be confirmed. Please do not pay again. Try again, or write to cs@richandrare.com."
     },
     "method_insured": "Insured delivery",
     "method_insured_note": "Free. Signature on delivery.",
@@ -174,7 +175,8 @@
     "secure": "Payments are handled by Stripe. We never see your card number.",
     "processing_return": "Confirming your payment…",
     "gift_message_label": "Gift message (optional)",
-    "retry": "Try again"
+    "retry": "Try again",
+    "confirm_retry": "Confirm my order"
   },
   "order": {
     "title": "Thank you for your order",

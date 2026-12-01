@@ -161,7 +161,8 @@
       "country": "我们暂未配送至此国家，请发邮件至 cs@richandrare.com 咨询。",
       "generic": "出现问题，你的信用卡没有被扣款，请再试一次。",
       "payment_failed": "付款未能完成：{reason}",
-      "bag_changed": "付款期间购物袋有变动，请检查后再付款。"
+      "bag_changed": "付款期间购物袋有变动，请检查后再付款。",
+      "confirm_failed": "付款已完成，但未能确认订单。请勿再次付款。请再试一次，或发送邮件至 cs@richandrare.com。"
     },
     "method_insured": "保价配送",
     "method_insured_note": "免费，收货时需签收。",
@@ -174,7 +175,8 @@
     "secure": "付款由 Stripe 处理，我们不会看到你的卡号。",
     "processing_return": "正在确认付款…",
     "gift_message_label": "礼品留言（可选）",
-    "retry": "再试一次"
+    "retry": "再试一次",
+    "confirm_retry": "确认订单"
   },
   "order": {
     "title": "感谢你的订购",

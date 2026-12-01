@@ -161,7 +161,8 @@
       "country": "我們暫未送貨至此國家，請電郵 cs@richandrare.com 查詢。",
       "generic": "出現問題，你的信用卡沒有被扣款，請再試一次。",
       "payment_failed": "付款未能完成：{reason}",
-      "bag_changed": "付款期間購物袋有變動，請檢查後再付款。"
+      "bag_changed": "付款期間購物袋有變動，請檢查後再付款。",
+      "confirm_failed": "付款已完成，但未能確認訂單。請勿再次付款。請再試一次，或電郵至 cs@richandrare.com。"
     },
     "method_insured": "投保送貨",
     "method_insured_note": "免費，收貨時需簽收。",
@@ -174,7 +175,8 @@
     "secure": "付款由 Stripe 處理，我們不會看到你的卡號。",
     "processing_return": "正在確認付款…",
     "gift_message_label": "禮品留言（可選）",
-    "retry": "再試一次"
+    "retry": "再試一次",
+    "confirm_retry": "確認訂單"
   },
   "order": {
     "title": "多謝你的訂購",
