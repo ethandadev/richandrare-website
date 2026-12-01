@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
 import { Bodoni_Moda, Instrument_Sans } from "next/font/google"
 import "../globals.css"
+import "@/styles/motion.css"
 import { HTML_LANG, isLocale, LOCALES, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCategories, getCollections, getCollectionStories } from "@/lib/data/catalog"
@@ -12,6 +13,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { LangBar } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
+import { motionScript } from "@/lib/motion-script"
 
 // High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
 const display = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" })
@@ -76,6 +78,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={HTML_LANG[locale]} className={`${display.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
         <ToastProvider>

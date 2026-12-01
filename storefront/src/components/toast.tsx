@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
+import { usePresence } from "./use-presence"
 
 type Toast = { id: number; text: string; link?: { href: string; label: string } }
 const Ctx = createContext<(t: Omit<Toast, "id">) => void>(() => {})
@@ -56,14 +57,19 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     }
   }, [toast, run, pause, resume])
 
+  // The last message stays on screen while it slides away.
+  const [shown, setShown] = useState<Toast | null>(toast)
+  if (toast && toast !== shown) setShown(toast)
+  const state = usePresence(!!toast, 180)
+
   return (
     <Ctx.Provider value={show}>
       {children}
       <div aria-live="polite" role="status">
-        {toast && (
-          <div className="toast" key={toast.id} onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}>
-            <span>{toast.text}</span>
-            {toast.link && <Link href={toast.link.href}>{toast.link.label}</Link>}
+        {state && shown && (
+          <div className="toast" key={shown.id} data-state={state} inert={state === "closing"} onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}>
+            <span>{shown.text}</span>
+            {shown.link && <Link href={shown.link.href}>{shown.link.label}</Link>}
           </div>
         )}
       </div>

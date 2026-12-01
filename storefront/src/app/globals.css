@@ -201,7 +201,6 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 40;
   background: var(--paper); color: var(--ink);
   border-bottom: 1px solid var(--line);
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 .site-header[data-over-hero="true"] { background: transparent; border-bottom-color: transparent; }
 .site-header[data-over-hero="true"][data-tone="light"] { color: #ffffff; }
@@ -438,8 +437,7 @@ body:has(.drawer) .lang-bar { display: none; }
 .details details { border-bottom: 1px solid var(--line); }
 .details summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: pointer; list-style: none; font-size: 0.9375rem; }
 .details summary::-webkit-details-marker { display: none; }
-.details summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: var(--ink-2); }
-.details details[open] summary::after { content: "−"; }
+.details summary::after { color: var(--ink-2); }
 .details .body { padding: 0 0 20px; font-size: 0.9375rem; }
 .spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
 .spec dt { color: var(--ink-2); }
