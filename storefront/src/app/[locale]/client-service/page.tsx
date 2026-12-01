@@ -4,7 +4,7 @@ import { getDictionary } from "@/lib/dictionary"
 import { getBoutiques, getSettings } from "@/lib/data/content"
 import { getProduct } from "@/lib/data/catalog"
 import { AppointmentForm } from "@/components/appointment-form"
-import { PinIcon } from "@/components/icons"
+import { BoutiqueMap } from "@/components/boutique-map"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -29,6 +29,7 @@ export default async function ClientServicePage({ params, searchParams }: {
     handle ? getProduct(handle, locale).catch(() => null) : Promise.resolve(null),
   ])
   const s = t.service
+  const mapLabels = { google: s.directions_google, apple: s.directions_apple, amap: s.directions_amap, alt: s.map_alt }
   const pieceName = product
     ? product.piece?.item_number ? s.piece_name.replace("{name}", product.title).replace("{number}", product.piece.item_number) : product.title
     : null
@@ -51,6 +52,7 @@ export default async function ClientServicePage({ params, searchParams }: {
           {boutiques.map((b) => (
             <div className="boutique" key={b.id} id={b.handle}>
               <h3>{b.name}</h3>
+              <BoutiqueMap boutique={b} locale={locale} labels={mapLabels} />
               <dl>
                 <dt className="sr-only">{s.address}</dt>
                 <dd className="addr">{b.address}</dd>
@@ -63,9 +65,6 @@ export default async function ClientServicePage({ params, searchParams }: {
                 {b.email && (<><dt>{s.email}</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd></>)}
               </dl>
               {b.accepts_pickup && <p className="small muted">{s.pickup}</p>}
-              {b.map_url && (
-                <a className="with-icon" href={b.map_url} target="_blank" rel="noopener noreferrer"><PinIcon />{s.map}</a>
-              )}
             </div>
           ))}
         </div>

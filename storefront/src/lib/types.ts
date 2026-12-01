@@ -86,6 +86,11 @@ export type Boutique = {
   email: string | null
   map_url: string | null
   image_url: string | null
+  /** A map picture uploaded by staff; shown instead of the drawn map. */
+  map_image_url?: string | null
+  /** WGS84 coordinates for the drawn map and the directions links. */
+  latitude?: number | null
+  longitude?: number | null
   accepts_pickup: boolean
 }
 

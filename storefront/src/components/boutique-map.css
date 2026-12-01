@@ -1,0 +1,35 @@
+/* Boutique map on the client service page (components/boutique-map.tsx). */
+.bmap { position: relative; margin: 0 0 20px; }
+.bmap-frame {
+  position: relative; display: block; aspect-ratio: 4 / 3; max-width: 768px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 2px; background: var(--paper-2); color: var(--gold);
+}
+.bmap-frame:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bmap-picture { width: 100%; height: 100%; object-fit: cover; }
+.bmap-tiles { position: absolute; inset: 0; display: block; filter: grayscale(1) contrast(0.92) brightness(1.04); }
+.bmap-tiles img {
+  position: absolute; width: 256px; height: 256px; max-width: none;
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+/* The pin's tip sits on the store. */
+.bmap-pin {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%);
+  fill: currentColor; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.bmap-pin circle { fill: var(--paper); }
+.bmap-attr {
+  position: absolute; right: 1px; bottom: 1px; padding: 1px 6px;
+  font-size: 0.6875rem; line-height: 1.5; color: var(--ink-2); background: color-mix(in srgb, var(--paper) 82%, transparent);
+}
+.bmap-attr a { color: inherit; text-decoration: none; }
+.bmap-attr a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+.bmap-links { list-style: none; margin: -8px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.bmap-links .more-link { font-size: 0.875rem; color: var(--ink-2); }
+.bmap-links .more-link:hover { color: var(--gold); }
+
+/* Dark theme: the grey map turned to a dark one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bmap-tiles { filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.95); }
+}
+:root[data-theme="dark"] .bmap-tiles { filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.95); }
