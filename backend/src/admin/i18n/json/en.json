@@ -74,6 +74,9 @@
       "contact_phone": "Contact mobile",
       "email": "Email",
       "map_url": "Map link",
+      "map_image": "Map picture",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
       "accepts_pickup": "Customers can collect orders here",
       "body": "Text",
       "seo_description": "Description for Google",
@@ -98,7 +101,9 @@
       "placeholder": "Temporary, to be replaced.",
       "banner": "About 1900 × 900 px. No text on the image.",
       "page_handle": "e.g. delivery",
-      "markdown": "## heading, - list"
+      "markdown": "## heading, - list",
+      "map_image": "Optional. Upload your own map picture and it replaces the drawn map on the site.",
+      "coordinates": "Decimal degrees as GPS or OpenStreetMap give them (not Amap or Baidu), e.g. 22.28091. Leave both empty for no drawn map."
     },
     "piece": {
       "title": "Jewellery details",
