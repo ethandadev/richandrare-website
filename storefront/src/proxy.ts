@@ -9,7 +9,17 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n"
  */
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
-  const first = pathname.split("/")[1]
+  const parts = pathname.split("/")
+  const first = parts[1]
+  // On a local preview, /app (with or without a language) is the staff admin on the backend.
+  // Only for localhost, so the public site never points at the admin address.
+  const appAt = first === "app" ? 1 : isLocale(first) && parts[2] === "app" ? 2 : 0
+  if (appAt && /^(localhost|127\.0\.0\.1)$/.test(req.nextUrl.hostname)) {
+    const admin = new URL(process.env.MEDUSA_BACKEND_URL || "http://localhost:9000")
+    admin.pathname = "/" + parts.slice(appAt).join("/")
+    admin.search = req.nextUrl.search
+    return NextResponse.redirect(admin, 307)
+  }
   if (isLocale(first)) {
     // Passed on to the page as a request header, so not-found pages can pick the language.
     const headers = new Headers(req.headers)
