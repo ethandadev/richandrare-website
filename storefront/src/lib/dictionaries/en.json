@@ -321,7 +321,9 @@
   "press": {
     "title": "Press",
     "intro": "Rich & Rare in the press, June 2022 to October 2023.",
-    "portrait_alt": "Elsa Zhao, founder of Rich & Rare"
+    "portrait_alt": "Elsa Zhao, founder of Rich & Rare",
+    "empty": "Press coverage will be listed here.",
+    "enquiries": "Press enquiries: {email}"
   },
   "lang": {
     "suggest": "This site is also in {language}.",

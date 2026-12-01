@@ -321,7 +321,9 @@
   "press": {
     "title": "メディア掲載",
     "intro": "2022年6月から2023年10月までのメディア掲載。",
-    "portrait_alt": "Rich & Rare 創業者 Elsa Zhao"
+    "portrait_alt": "Rich & Rare 創業者 Elsa Zhao",
+    "empty": "メディア掲載はこちらでご紹介します。",
+    "enquiries": "取材のお問い合わせ：{email}"
   },
   "lang": {
     "suggest": "このサイトは{language}でもご覧いただけます。",

@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getPress } from "@/lib/data/content"
+import { getPress, getSettings } from "@/lib/data/content"
 import { pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PressPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const locale = raw as Locale
-  const [t, press] = await Promise.all([getDictionary(locale), getPress(locale)])
+  const [t, press, settings] = await Promise.all([getDictionary(locale), getPress(locale), getSettings(locale).catch(() => ({} as Record<string, string>))])
+  const email = settings.cs_email || "cs@richandrare.com"
   const banner = "/images/press_portrait.webp"
   return (
     <>
@@ -25,11 +26,16 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
           </div>
           <div>
             <h1>{t.press.title}</h1>
-            <p className="lede">{t.press.intro}</p>
+            {press.length ? <p className="lede">{t.press.intro}</p> : (
+              <p className="lede">
+                {t.press.empty}{" "}
+                {t.press.enquiries.split("{email}")[0]}<a href={`mailto:${email}`}>{email}</a>{t.press.enquiries.split("{email}")[1]}
+              </p>
+            )}
           </div>
         </header>
         {/* Until press items have titles, the list shows the publications on their own, centred. */}
-        <ul className={press.some((p) => p.title) ? "press-list" : "press-list press-list--names"}>
+        {press.length > 0 && <ul className={press.some((p) => p.title) ? "press-list" : "press-list press-list--names"}>
           {press.map((p) => {
             const link = (text: string) => <a href={p.url!} target="_blank" rel="noopener noreferrer">{text}</a>
             return (
@@ -39,7 +45,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
               </li>
             )
           })}
-        </ul>
+        </ul>}
       </div>
     </>
   )

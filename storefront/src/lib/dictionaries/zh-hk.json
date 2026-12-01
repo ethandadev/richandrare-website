@@ -321,7 +321,9 @@
   "press": {
     "title": "媒體報道",
     "intro": "2022 年 6 月至 2023 年 10 月的媒體報道。",
-    "portrait_alt": "Rich & Rare 創辦人 Elsa Zhao"
+    "portrait_alt": "Rich & Rare 創辦人 Elsa Zhao",
+    "empty": "媒體報道將在此列出。",
+    "enquiries": "媒體查詢：{email}"
   },
   "lang": {
     "suggest": "本網站亦提供{language}版本。",

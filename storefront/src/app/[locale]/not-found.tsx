@@ -13,11 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDictionary(await requestLocale())).error.not_found_title }
 }
 
+// Next puts back the layout's default title once the page is interactive, so the page also sets its own.
+
 export default async function NotFound() {
   const locale = await requestLocale()
   const t = await getDictionary(locale)
   return (
     <div className="wrap status-page">
+      <title>{`${t.error.not_found_title} | ${t.meta.title}`}</title>
       <span className="order-mark" aria-hidden="true" />
       <h1>{t.error.not_found_title}</h1>
       <p>{t.error.not_found_text}</p>
