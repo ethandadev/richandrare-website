@@ -525,7 +525,8 @@ body:has(.drawer) .lang-bar { display: none; }
 
 /* ---------- Toast ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90;
+  /* Above the language bar while it shows. */
+  position: fixed; left: 50%; bottom: calc(24px + var(--lang-bar-h, 0px)); transform: translateX(-50%); z-index: 90;
   display: flex; gap: 16px; align-items: center; padding: 14px 18px; max-width: calc(100% - 32px);
   background: var(--ink); color: var(--paper); border-radius: var(--radius-sheet); box-shadow: 0 8px 24px rgba(16, 22, 31, 0.25);
   font-size: 0.9375rem;
