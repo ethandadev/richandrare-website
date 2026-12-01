@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
@@ -46,20 +45,18 @@ export default async function CategoryPage({ params, searchParams }: Params) {
       <header className="page-head">
         <h1>{cat.name}</h1>
       </header>
-      <Suspense>
-        <Listing
-          locale={locale}
-          t={t}
-          basePath={`/${locale}/c/${handle}`}
-          products={products}
-          query={query}
-          chips={chips}
-          chipLabel={t.listing.filter_collection}
-          match={(p, v) => p.collection?.handle === v}
-          wished={new Set(wish)}
-          editorial={editorial}
-        />
-      </Suspense>
+      <Listing
+        locale={locale}
+        t={t}
+        basePath={`/${locale}/c/${handle}`}
+        products={products}
+        query={query}
+        chips={chips}
+        chipLabel={t.listing.filter_collection}
+        match={(p, v) => p.collection?.handle === v}
+        wished={new Set(wish)}
+        editorial={editorial}
+      />
     </div>
   )
 }

@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
@@ -50,21 +49,19 @@ export default async function CollectionPage({ params, searchParams }: Params) {
           </div>
           {story?.story && <p className="lede">{story.story}</p>}
         </header>
-        <Suspense>
-          <Listing
-            locale={locale}
-            t={t}
-            basePath={`/${locale}/collections/${handle}`}
-            products={products}
-            query={query}
-            chips={chips}
-            chipLabel={t.listing.filter_collection}
-            match={(p, v) => !!p.categories?.some((c) => c.handle === v)}
-            wished={new Set(wish)}
-            eagerFirstRow={!story?.banner_url}
-            editorial={story?.thumbnail_url ? [{ src: story.thumbnail_url, placeholder: story.is_placeholder }] : []}
-          />
-        </Suspense>
+        <Listing
+          locale={locale}
+          t={t}
+          basePath={`/${locale}/collections/${handle}`}
+          products={products}
+          query={query}
+          chips={chips}
+          chipLabel={t.listing.filter_collection}
+          match={(p, v) => !!p.categories?.some((c) => c.handle === v)}
+          wished={new Set(wish)}
+          eagerFirstRow={!story?.banner_url}
+          editorial={story?.thumbnail_url ? [{ src: story.thumbnail_url, placeholder: story.is_placeholder }] : []}
+        />
       </div>
     </>
   )
