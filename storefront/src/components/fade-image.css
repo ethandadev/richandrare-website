@@ -1,8 +1,0 @@
-/* Pictures fade in when they arrive. Only when scripts run, so a page without them still shows every picture. */
-@media (scripting: enabled) {
-  img.fade-img { opacity: 0; transition: opacity 400ms ease; }
-  img.fade-img[data-loaded] { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  img.fade-img { transition: none; }
-}

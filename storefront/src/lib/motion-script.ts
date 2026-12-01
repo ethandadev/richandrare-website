@@ -1,7 +1,11 @@
 /**
  * Runs in <head> before any photo starts loading, so it hears every image load.
  *
- * Photos: each <img> fades in when it has loaded instead of appearing at once.
+ * Photos: each <img> fades in when it has loaded instead of appearing at once, with one
+ * exception: photos of the first screen (loaded eagerly: the home picture, a collection banner,
+ * the first row of a grid, the main product photo) that arrive while the page itself is still
+ * loading show at once, so the largest picture is never held back by a fade. Later ones, such
+ * as the next photo in the product gallery, fade as before.
  * Space is already held by the frames around them (aspect ratios, fill boxes), so nothing shifts.
  * The fade uses the Web Animations API and leaves no attribute behind, so server and client HTML
  * still match at hydration. An image hidden by its own CSS (opacity 0, such as a second view
@@ -18,7 +22,7 @@ var mq=window.matchMedia("(prefers-reduced-motion: no-preference)");
 function ease(){return getComputedStyle(document.documentElement).getPropertyValue("--ease").trim()||"ease-out"}
 document.addEventListener("load",function(e){
   var img=e.target;
-  if(!mq.matches||!img||img.tagName!=="IMG"||!img.animate||img.closest("[data-no-fade]"))return;
+  if(!mq.matches||!img||img.tagName!=="IMG"||!img.animate||(img.getAttribute("loading")!=="lazy"&&document.readyState!=="complete")||img.closest("[data-no-fade]"))return;
   if(getComputedStyle(img).opacity==="0")return;
   img.animate([{opacity:0},{opacity:1}],{duration:420,easing:ease()});
 },true);
