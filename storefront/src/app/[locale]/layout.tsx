@@ -10,10 +10,13 @@ import { getCategories, getCollections, getCollectionStories } from "@/lib/data/
 import { getFooterPages, getHomeContent, getSettings } from "@/lib/data/content"
 import { getCart } from "@/lib/data/cart"
 import { getWishlistIds } from "@/lib/data/customer"
+import { getAuthToken } from "@/lib/data/session"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { LangBar, type LangOffers } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
+import { NavPending } from "@/components/nav-pending"
+import { Suspense } from "react"
 import { motionScript } from "@/lib/motion-script"
 
 // High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
@@ -84,7 +87,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale: raw } = await params
   if (!isLocale(raw)) notFound()
   const locale: Locale = raw
-  const [t, categories, collections, stories, settings, pages, cart, wishlist, home] = await Promise.all([
+  const [t, categories, collections, stories, settings, pages, cart, wishlist, home, token] = await Promise.all([
     getDictionary(locale),
     getCategories(locale),
     getCollections(locale),
@@ -94,6 +97,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     getCart(locale).catch(() => null),
     getWishlistIds(),
     getHomeContent(locale),
+    getAuthToken(),
   ])
   // Each language's own offer to switch to it, named in that language.
   const offers = Object.fromEntries(
@@ -106,13 +110,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const heroTone = home.hero_slides[0]?.tone ?? "dark"
 
   return (
-    <html lang={HTML_LANG[locale]} className={`${display.variable} ${displayItalic.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} className={`${display.variable} ${displayItalic.variable} ${instrument.variable}`} data-signed-in={token ? "true" : "false"} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
-        <ToastProvider>
+        <ToastProvider closeLabel={t.common.close}>
           <a className="skip" href="#main">{t.nav.skip}</a>
           <SiteHeader
             locale={locale}
@@ -128,6 +132,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <SiteFooter locale={locale} t={t} pages={pages} settings={settings} />
           {/* Fixed to the bottom of the screen, so it comes last: Tab reaches it after the footer, not before the header. */}
           <LangBar locale={locale} t={t.lang} closeLabel={t.common.close} offers={offers} />
+          <Suspense fallback={null}><NavPending /></Suspense>
         </ToastProvider>
       </body>
     </html>
