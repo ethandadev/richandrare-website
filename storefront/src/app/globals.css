@@ -492,12 +492,14 @@ body:has(.drawer) .lang-bar { display: none; }
 @media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } .footer-brand { grid-column: 1 / -1; } }
 @media (min-width: 900px) { .footer-brand { grid-column: auto; } }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr repeat(3, 1fr); } }
-.site-footer h2 { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); margin-bottom: 12px; letter-spacing: 0.02em; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.site-footer a { text-decoration: none; display: inline-block; padding: 6px 0; }
+.site-footer h2 { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); margin-bottom: 6px; letter-spacing: 0.02em; }
+/* Each link is a 44px row; the rows touch, so the list keeps its rhythm without a gap. */
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.site-footer a { text-decoration: none; display: inline-block; padding: 10px 0; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-brand .logo { width: 200px; margin-bottom: 12px; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); }
+.footer-bottom p { margin: 0; text-wrap: balance; }
 /* Same borderless select with a small chevron as the language select beside it. */
 .theme-switch { position: relative; display: flex; gap: 4px; align-items: center; }
 .theme-switch select {
@@ -545,7 +547,7 @@ body:has(.drawer) .lang-bar { display: none; }
 .boutique .addr { grid-column: 1 / -1; font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; margin-bottom: 8px; }
 .press-band .press-line li:not(:last-child)::after { content: ""; }
 
-.footer-tagline { font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-bottom: 16px; }
+.footer-tagline { font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-bottom: 10px; }
 .footer-controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 
 /* ---------- Listings ---------- */
@@ -899,12 +901,12 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
   transition: background-size var(--draw), color 200ms ease;
 }
 .family .name, .card .title { width: fit-content; }
-:is(.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip, .line .info .title, .h-more a):is(:hover, :focus-visible),
+:is(.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip, .line .info .title):is(:hover, :focus-visible),
 .mega a:is(:hover, :focus-visible) span, .family a:is(:hover, :focus-visible) .name, .card a.card-link:is(:hover, :focus-visible) .title,
 .h-tile:is(:hover, :focus-visible) span, .chip[aria-current="true"] {
   background-size: 100% 1px; background-position: 0 calc(100% - 0.1em);
 }
-.site-footer a:hover, .service-strip a:hover, .drawer-secondary a:hover, .chip:hover, .h-more a:hover,
+.site-footer a:hover, .service-strip a:hover, .drawer-secondary a:hover, .chip:hover,
 .mega a:hover span, .h-tile:hover span, .family a:hover .name, .card a.card-link:hover .title { color: var(--gold); }
 /* The header and footer bars sit on padding, so the line runs under the words, not the hit area. */
 .header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip {

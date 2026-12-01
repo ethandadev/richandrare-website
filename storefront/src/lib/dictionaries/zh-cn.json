@@ -287,7 +287,7 @@
     "theme_system": "跟随设备",
     "theme_light": "浅色",
     "theme_dark": "深色",
-    "seller": "由香港 {seller} 销售。",
+    "seller": "© {year} Rich & Rare，由香港 {seller} 销售。",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

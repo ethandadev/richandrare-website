@@ -15,6 +15,7 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
   const group = (g: string) => pages.filter((p) => p.footer_group === g)
   const phone = settings.cs_phone
   const email = settings.cs_email
+  const year = new Date().getFullYear()
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -51,7 +52,8 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{fill(t.footer.rights, { year: new Date().getFullYear() })}. {settings.seller_name ? fill(t.footer.seller, { seller: settings.seller_name }) : ""}</span>
+          {/* One sentence per language, with its own punctuation: "seller" is the whole line, "rights" the line when no seller is set. */}
+          <p>{settings.seller_name ? fill(t.footer.seller, { year, seller: settings.seller_name }) : fill(t.footer.rights, { year })}</p>
           <div className="footer-controls">
             <Suspense fallback={null}><LangSelect locale={locale} label={t.nav.language} /></Suspense>
             <ThemeSwitch labels={t.footer} />

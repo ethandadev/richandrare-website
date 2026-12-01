@@ -287,7 +287,7 @@
     "theme_system": "Como el dispositivo",
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
-    "seller": "Vendido por {seller}, Hong Kong.",
+    "seller": "© {year} Rich & Rare. Vendido por {seller}, Hong Kong.",
     "rights": "© {year} Rich & Rare"
   },
   "press": {
