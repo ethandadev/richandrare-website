@@ -60,7 +60,7 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
   return (
     <div className="gallery">
       <div className="gallery-main" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <Image src={images[i]} alt={alt(i)} fill priority sizes="(min-width: 1000px) 55vw, 100vw" />
+        <Image src={images[i]} alt={alt(i)} fill preload sizes="(min-width: 1000px) 55vw, 100vw" />
         <button ref={zoomBtn} type="button" className="zoom" aria-label={labels.zoom} onClick={() => {
           if (swiped.current) swiped.current = false
           else setOpen(true)

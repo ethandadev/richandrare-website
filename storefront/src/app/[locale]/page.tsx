@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
@@ -10,7 +10,7 @@ import { ProductCard } from "@/components/product-card"
 import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
 import { Snowfall } from "@/components/snowfall"
-import type { Product } from "@/lib/types"
+import type { HeroSlide, Product } from "@/lib/types"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -30,6 +30,17 @@ function pickSelected(products: Product[], order: string[]): Product[] {
   return out.slice(0, 8)
 }
 
+/**
+ * The home picture is the largest thing on first paint, so it loads first, sized to the screen
+ * (a phone gets a phone-width file, not the 2400 px original) and in AVIF or WebP.
+ */
+function heroImage(hero: HeroSlide) {
+  const common = { alt: hero.alt, sizes: "100vw", loading: "eager", fetchPriority: "high" } as const
+  const { props } = getImageProps({ ...common, src: hero.image_url, width: 2400, height: 1600 })
+  const mobile = hero.mobile_image_url ? getImageProps({ ...common, src: hero.mobile_image_url, width: 1600, height: 2400 }).props.srcSet : undefined
+  return { props, mobile }
+}
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const locale = raw as Locale
@@ -45,6 +56,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Seasonal: staff switch it under Website > Texts and contacts ("off" hides it).
   const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
   const hero = home.hero_slides[0]
+  const heroImg = hero ? heroImage(hero) : null
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
   const stories = [...home.collection_stories].sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
@@ -63,11 +75,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      {hero && (
+      {hero && heroImg && (
         <section className="hero" data-tone={hero.tone} aria-label={hero.title}>
           <picture>
-            {hero.mobile_image_url && <source media="(max-width: 719px)" srcSet={hero.mobile_image_url} />}
-            <img src={hero.image_url} alt={hero.alt} width={2400} height={1600} fetchPriority="high" />
+            {heroImg.mobile && <source media="(max-width: 719px)" srcSet={heroImg.mobile} sizes="100vw" />}
+            <img {...heroImg.props} alt={hero.alt} />
           </picture>
           {snow && <Snowfall />}
           <div className="hero-copy">
@@ -124,7 +136,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <section className="h-feature" aria-labelledby="craft-title">
-        <Image src="/images/craft.webp" alt="" fill sizes="100vw" priority />
+        <Image src="/images/craft.webp" alt="" fill sizes="100vw" />
         <div className="h-feature-copy">
           <h2 id="craft-title">{t.home.craft_title}</h2>
           <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>

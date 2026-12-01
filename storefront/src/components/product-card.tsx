@@ -6,10 +6,11 @@ import type { Product } from "@/lib/types"
 import { productState } from "@/lib/data/catalog"
 import { money } from "@/lib/format"
 import { WishButton } from "./wish-button"
+import "./product-card.css"
 
-type Props = { product: Product; locale: Locale; t: Dictionary; wished: boolean; priority?: boolean; sizes?: string }
+type Props = { product: Product; locale: Locale; t: Dictionary; wished: boolean; eager?: boolean; sizes?: string }
 
-export function ProductCard({ product, locale, t, wished, priority, sizes = "(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 50vw" }: Props) {
+export function ProductCard({ product, locale, t, wished, eager, sizes = "(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 50vw" }: Props) {
   const s = productState(product)
   const img = product.thumbnail || product.images?.[0]?.url
   const alt = product.images?.[1]?.url
@@ -17,7 +18,7 @@ export function ProductCard({ product, locale, t, wished, priority, sizes = "(mi
     <li className="card">
       <Link className="card-link" href={`/${locale}/p/${product.handle}`}>
         <div className="plate">
-          {img && <Image src={img} alt={product.title} fill sizes={sizes} priority={priority} />}
+          {img && <Image src={img} alt={product.title} fill sizes={sizes} loading={eager ? "eager" : undefined} />}
           {alt && <Image className="alt-view" src={alt} alt="" fill sizes={sizes} />}
         </div>
         <div className="meta">

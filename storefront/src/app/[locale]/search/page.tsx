@@ -74,7 +74,7 @@ export default async function SearchPage({ params, searchParams }: Params) {
             {fill(results.length === 1 ? t.search.result : t.search.results, { count: results.length, q })}
           </p>
           <ul className="grid">
-            {visible.map((p, i) => <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} priority={i < 2} />)}
+            {visible.map((p, i) => <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} eager={i < 2} />)}
           </ul>
           {results.length > visible.length && (
             <div className="more">
