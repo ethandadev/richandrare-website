@@ -3,6 +3,7 @@ import { cache } from "react"
 import { medusa } from "../medusa"
 import type { Locale } from "../i18n"
 import type { Category, Collection, CollectionStory, Piece, Product } from "../types"
+import { search } from "../search"
 
 const CATALOG_TTL = 60
 const PRODUCT_FIELDS =
@@ -72,14 +73,14 @@ async function attachPieces(products: Product[], locale: Locale): Promise<Produc
 type ListFilter = { category_id?: string; collection_id?: string; q?: string; id?: string[] }
 
 /** Every published piece matching the filter (the catalogue is a few hundred pieces, so lists are fetched whole and sorted here). */
-export async function listProducts(locale: Locale, filter: ListFilter, opts: { cards?: boolean } = { cards: true }): Promise<Product[]> {
+export async function listProducts(locale: Locale, filter: ListFilter, opts: { cards?: boolean; fields?: string } = { cards: true }): Promise<Product[]> {
   const region = await getRegion()
   const PAGE = 100
   // Each page brings its own pieces, so one page's details load while other pages are still coming.
   const page = async (offset: number) => {
     const { products, count } = await medusa<{ products: Product[]; count: number }>("/store/products", {
       query: {
-        fields: opts.cards ? CARD_FIELDS : PRODUCT_FIELDS,
+        fields: opts.fields ?? (opts.cards ? CARD_FIELDS : PRODUCT_FIELDS),
         region_id: region.id,
         limit: PAGE,
         offset,
@@ -107,34 +108,22 @@ export async function listProducts(locale: Locale, filter: ListFilter, opts: { c
 /** Categories that exist for filtering but are not in the top menu or search suggestions (Ethan, 2026-11-30: no High Jewellery tab). */
 export const HIDDEN_FROM_NAV = new Set(["high-jewellery"])
 
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-const LATIN_WORD = /^[\p{Script=Latin}\p{N}'’-]+$/u
+/** The English words of every piece, so a search in any language can also match the English catalogue. */
+const SEARCH_FIELDS = "id,handle,title,description,*collection,*categories"
 
 /**
- * How well a piece matches the search words: 0 when every word is a whole word of the title,
- * a category or the collection ("ring" finds "Rings" but not "Earrings"); 1 when every word
- * appears in those names some other way; 2 when the store matched it on other text, such as the description.
+ * Search in the page language. The catalogue is a few hundred pieces and both lists are cached, so the
+ * matching runs here: the store's own search only knows the English text and matches inside words.
  */
-function searchTier(p: Product, words: string[]): number {
-  const names = [p.title, p.collection?.title ?? "", ...(p.categories ?? []).map((c) => c.name)].join(" \n ").toLowerCase()
-  const whole = words.every((w) => {
-    if (!LATIN_WORD.test(w)) return names.includes(w) // CJK and other scripts have no spaces between words
-    const stem = w.replace(/(es|s)$/u, "")
-    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(stem.length >= 3 ? stem : w)}(s|es)?(?![\\p{L}\\p{N}])`, "u")
-    return re.test(names)
-  })
-  if (whole) return 0
-  return words.every((w) => names.includes(w)) ? 1 : 2
-}
-
-/** Search results with whole-word matches on title, category and collection first, then partial and description matches. */
 export async function searchProducts(locale: Locale, q: string): Promise<Product[]> {
-  const found = await listProducts(locale, { q })
-  const words = q.toLowerCase().split(/\s+/u).filter(Boolean)
-  return found
-    .map((p, i) => ({ p, i, tier: searchTier(p, words) }))
-    .sort((a, b) => a.tier - b.tier || a.i - b.i)
-    .map((x) => x.p)
+  const [local, english] = await Promise.all([
+    listProducts(locale, {}),
+    listProducts("en", {}, { fields: SEARCH_FIELDS }),
+  ])
+  const en = new Map(english.map((p) => [p.id, p]))
+  // The card list has no descriptions, so English searches read them from the second list.
+  const pieces = locale === "en" ? local.map((p) => ({ ...p, description: en.get(p.id)?.description ?? p.description })) : local
+  return search(q, locale, pieces, en)
 }
 
 export const getProduct = cache(async (handle: string, locale: Locale): Promise<Product | null> => {
