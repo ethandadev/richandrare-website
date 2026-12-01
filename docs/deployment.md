@@ -134,7 +134,7 @@ Do these in the Cloudflare dashboard for `richandrare.hk`.
    `/auth/`, 20 requests per minute per IP, block for 10 minutes.
 8. **Security > Settings**: Bot Fight Mode on. Add a WAF custom rule that **skips**
    bot checks for `api.richandrare.hk/hooks/` so Stripe webhooks always get through.
-9. **Caching > Cache Rules**, in this order:
+9. **Caching > Cache Rules**, in this order (already set up on 1 Dec 2026, together with step 11):
    - **Bypass cache**: hostname is `admin.richandrare.hk`, or hostname is
      `api.richandrare.hk` and URI path starts with `/hooks/`.
    - **Eligible for cache**, edge TTL "Use cache-control header if present":
