@@ -1076,8 +1076,7 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 }
 .noscript-note { margin: 0; padding: 10px var(--gutter); background: var(--note-bg); color: var(--ink); font-size: var(--step--1); text-align: center; }
 
-/* ---------- Home colour options (owner comparison, /preview/a, /b, /c) ---------- */
-/* A: pictures of the collections that change by themselves */
+/* ---------- Home picture with several slides or a clip ---------- */
 .hero-rotator .rot-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; pointer-events: none; }
 .hero-rotator .rot-slide[data-active="true"] { opacity: 1; pointer-events: auto; }
 .hero-rotator .hero-copy[data-tone="light"] { color: #ffffff; }
@@ -1096,29 +1095,6 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .rot-pause { margin-left: 8px; }
 @media (prefers-reduced-motion: reduce) { .hero-rotator .rot-slide { transition: none; } }
 .hero-rotator .hero-copy { padding-bottom: clamp(64px, 11vh, 112px); }
-
-/* B: one tinted panel per collection with a real piece on it */
-.hero-triptych { display: grid; height: auto; min-height: 0; background: #f3ecda; }
-.tri-panel { position: relative; display: grid; justify-items: center; align-content: end; gap: 6px; padding: 0 var(--gutter) clamp(32px, 6vh, 64px); min-height: 78svh; color: #1b2638; text-decoration: none; overflow: hidden; }
-.tri-pic { position: absolute; inset: calc(var(--header-h) + 16px) 12% 150px; }
-.tri-pic img { object-fit: contain; mix-blend-mode: multiply; transition: transform 900ms cubic-bezier(.2,.7,.2,1); -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
-.tri-name { position: relative; font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2rem); font-variation-settings: "opsz" 20; }
-.tri-panel .h-link { position: relative; }
-.tri-panel:is(:hover, :focus-visible) .h-link { color: var(--gold); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .tri-panel:hover .tri-pic img { transform: scale(1.04); } }
-@media (min-width: 900px) { .hero-triptych { grid-template-columns: repeat(3, 1fr); height: 100svh; min-height: 620px; } .tri-panel { min-height: 0; } }
-
-/* C: one photograph of the pieces, colour carried by the bands below it */
-.home--c .h-block:has(.h-creations) { background: #f1e7d2; padding-block: clamp(56px, 7vw, 96px); margin-top: 0; }
-.home--c .h-block:has(.h-creations) + .h-pair { margin-top: 0; }
-.home--c .h-creations .card .plate { background: transparent; }
-.home--c .h-creations .card .plate img { mix-blend-mode: multiply; -webkit-mask-image: none; mask-image: none; }
-.home--c .h-block:has(.h-tiles:not(.h-tiles--photo)) { background: #1b2638; color: #ffffff; padding-block: clamp(56px, 7vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
-.home--c .h-block:has(.h-tiles:not(.h-tiles--photo)) :is(.h-title, .h-tile span) { color: #ffffff; }
-.home--c .h-block:has(.h-tiles:not(.h-tiles--photo)) .h-tile:hover span { color: #e0bf7d; }
-.home--c .h-boutiques { background: #f1e7d2; max-width: none; margin-top: clamp(40px, 5vw, 64px); }
-.home--c .h-boutiques .muted { color: #4b5361; }
-.home--c .h-block + .h-block { padding-top: clamp(56px, 7vw, 96px); }
 
 /* Home picture with a clip: the picture stays underneath and the clip fades in once it plays. */
 .rot-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms ease; }

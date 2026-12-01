@@ -25,7 +25,7 @@ type Props = {
 
 export function HeaderClient({ locale, t, categories, collections, bagCount, wishCount, heroTone }: Props) {
   const pathname = usePathname()
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/` || pathname.startsWith(`/${locale}/preview/`)
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`
   // The home picture can change tone (a rotating hero), so the header follows the picture on screen.
   const [liveTone, setLiveTone] = useState<"light" | "dark" | null>(null)
   useEffect(() => {

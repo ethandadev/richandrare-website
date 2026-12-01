@@ -49,15 +49,7 @@ function heroImage(hero: HeroSlide) {
   return { props, mobile }
 }
 
-/** Colour variants of the home page for the owner to compare; staff content is untouched. */
-export type HomeVariant = "a" | "b" | "c"
-
-/** Which tone of text sits well on each collection picture, judged from the pictures themselves. */
-const BANNER_TONE: Record<string, "light" | "dark"> = { ancient: "light", artisan: "dark", black: "light", festival: "dark", collector: "dark", attitude: "dark", alphabet: "dark", "magic-puzzle": "dark" }
-/** A pale tint taken from each collection's own picture, used behind its pieces in variant B. */
-const TINT: Record<string, string> = { collector: "#dde9e0", ancient: "#efe0c2", artisan: "#f4e4a8", festival: "#f6e6bd", black: "#e6dcd6", attitude: "#f1e3cd", alphabet: "#f3ecda", "magic-puzzle": "#ece8e2" }
-
-export default async function Home({ params, variant }: { params: Promise<{ locale: string }>; variant?: HomeVariant }) {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const locale = raw as Locale
   const [t, home, collections, categories, products, wish, settings] = await Promise.all([
@@ -74,7 +66,7 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
   // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
-  const useRotator = !variant && home.hero_slides.length > 0 && (home.hero_slides.length > 1 || !!hero?.video_url)
+  const useRotator = home.hero_slides.length > 0 && (home.hero_slides.length > 1 || !!hero?.video_url)
   const liveSlides: RotatorSlide[] = useRotator
     ? home.hero_slides.map((h) => {
         const { props, mobile } = heroImage(h)
@@ -101,59 +93,15 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
     .map((c) => ({ ...c, image: products.find((p) => p.thumbnail && p.categories?.some((x) => x.id === c.id))?.thumbnail }))
     .filter((c) => c.image)
 
-  const byHandle = (h: string) => stories.find((x) => x.collection_handle === h && x.banner_url)
-  const rotator: RotatorSlide[] = variant === "a"
-    ? ["ancient", "artisan", "black", "festival", "collector"].map(byHandle).filter((x): x is NonNullable<typeof x> => !!x).map((x) => {
-        const { props } = getImageProps({ src: x.banner_url!, alt: "", width: 1903, height: 920, sizes: "100vw" })
-        return { id: x.id, src: props.src, srcSet: props.srcSet, alt: "", title: titleOf.get(x.collection_handle) ?? x.collection_handle, href: href(`/collections/${x.collection_handle}`), label: t.home.discover, tone: BANNER_TONE[x.collection_handle] ?? "dark" }
-      })
-    : []
-  const triptych = variant === "b"
-    ? ["collector", "ancient", "artisan"].map((h) => {
-        const c = collections.find((x) => x.handle === h)
-        const piece = products.find((p) => p.collection?.handle === h && p.thumbnail)
-        return c && piece ? { handle: h, title: c.title, piece } : null
-      }).filter((x): x is NonNullable<typeof x> => !!x)
-    : []
-  const bannerHero = variant === "c" ? byHandle("collector") : null
-
   return (
-    <div className={variant ? `home home--${variant}` : "home"}>
-      {variant === "a" && rotator.length > 0 && (
-        <HeroRotator slides={rotator} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: t.home.pause, play: t.home.play }} />
-      )}
-
-      {variant === "b" && triptych.length > 0 && (
-        <section className="hero hero-triptych" data-tone="dark" aria-label={t.home.collections_title}>
-          {triptych.map((x, n) => (
-            <Link key={x.handle} href={href(`/collections/${x.handle}`)} className="tri-panel" style={{ background: TINT[x.handle] }}>
-              <div className="tri-pic">
-                <Image src={x.piece.thumbnail!} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" priority={n === 0} />
-              </div>
-              <span className="tri-name">{x.title}</span>
-              <span className="h-link">{t.home.discover}</span>
-            </Link>
-          ))}
-        </section>
-      )}
-
-      {variant === "c" && bannerHero && (
-        <section className="hero" data-tone="dark" aria-label={titleOf.get("collector")}>
-          <Image src={bannerHero.banner_url!} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
-          <div className="hero-copy">
-            <h1>{titleOf.get("collector") ?? "Collector"}</h1>
-            <Link className="hero-link" href={href("/collections/collector")}>{t.home.discover}</Link>
-          </div>
-        </section>
-      )}
-
+    <>
       {useRotator && (
         <HeroRotator slides={liveSlides} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: t.home.pause, play: t.home.play }}>
           {snow && !liveSlides.some((x) => x.video) && <Snowfall />}
         </HeroRotator>
       )}
 
-      {!variant && !useRotator && hero && heroImg && (
+      {!useRotator && hero && heroImg && (
         <section className="hero" data-tone={hero.tone} aria-label={hero.title}>
           <picture>
             {/* The upright crop goes to every upright screen, tablets included; width alone would hand them the wide one. */}
@@ -266,6 +214,6 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
           <li><Link className="more-link" href={href("/info/care")}>{t.home.service_care}</Link></li>
         </ul>
       </nav>
-    </div>
+    </>
   )
 }
