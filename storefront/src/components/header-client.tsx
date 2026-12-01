@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import type { Locale } from "@/lib/i18n"
@@ -224,7 +225,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
                   {rare.map((c) => (
                     <li key={c.handle}>
                       <Link href={href(`/collections/${c.handle}`)}>
-                        <div className="thumb">{c.thumb && <img src={c.thumb} alt="" width={300} height={300} loading="lazy" />}</div>
+                        <div className="thumb">{c.thumb && <Image src={c.thumb} alt="" width={300} height={300} sizes="(min-width: 1500px) 180px, 150px" />}</div>
                         <span>{c.title}</span>
                       </Link>
                     </li>
@@ -239,7 +240,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
                   {rich.map((c) => (
                     <li key={c.handle}>
                       <Link href={href(`/collections/${c.handle}`)}>
-                        <div className="thumb">{c.thumb && <img src={c.thumb} alt="" width={300} height={300} loading="lazy" />}</div>
+                        <div className="thumb">{c.thumb && <Image src={c.thumb} alt="" width={300} height={300} sizes="(min-width: 1500px) 180px, 150px" />}</div>
                         <span>{c.title}</span>
                       </Link>
                     </li>

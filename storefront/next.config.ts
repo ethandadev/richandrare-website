@@ -4,6 +4,9 @@ const backend = new URL(process.env.MEDUSA_BACKEND_URL || "http://localhost:9000
 const assets = process.env.NEXT_PUBLIC_ASSET_HOST ? new URL(process.env.NEXT_PUBLIC_ASSET_HOST) : null
 
 const isProd = process.env.NODE_ENV === "production"
+// The Docker preview (preview/compose.yml) runs a production build on plain http://localhost,
+// with photos served by the backend on localhost too.
+const localPreview = process.env.PREVIEW_ON_LOCALHOST === "true"
 
 /**
  * Content-Security-Policy. Next.js puts small inline scripts in every page, so
@@ -12,15 +15,15 @@ const isProd = process.env.NODE_ENV === "production"
  * blocks plugins and <base> tricks, stops forms posting elsewhere and keeps the
  * shop out of other sites' frames.
  */
-function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | null; devBackend?: string | null } = {}) {
+function contentSecurityPolicy(opts: { dev?: boolean; plainHttp?: boolean; assetOrigin?: string | null; devBackend?: string | null } = {}) {
   const stripe = ["https://js.stripe.com", "https://*.js.stripe.com"]
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": ["'self'", "'unsafe-inline'", ...(opts.dev ? ["'unsafe-eval'"] : []), ...stripe, "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    // In development photos come from the backend over plain http (localhost).
+    // In development and the local preview, photos come from the backend over plain http (localhost).
     // https: already covers the OpenStreetMap tiles of the boutique maps; listed to keep that dependency visible.
-    "img-src": ["'self'", "data:", "blob:", "https:", "https://tile.openstreetmap.org", ...(opts.dev && opts.devBackend ? [opts.devBackend] : [])],
+    "img-src": ["'self'", "data:", "blob:", "https:", "https://tile.openstreetmap.org", ...(opts.devBackend ? [opts.devBackend] : [])],
     "font-src": ["'self'", "data:"],
     "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],
     "connect-src": ["'self'", "https://api.stripe.com", "https://cloudflareinsights.com", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.dev ? ["ws:"] : [])],
@@ -32,12 +35,12 @@ function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | nul
     "frame-ancestors": ["'none'"],
   }
   const policy = Object.entries(directives).map(([k, v]) => `${k} ${v.join(" ")}`)
-  if (!opts.dev) policy.push("upgrade-insecure-requests")
+  if (!opts.dev && !opts.plainHttp) policy.push("upgrade-insecure-requests")
   return policy.join("; ")
 }
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy({ dev: !isProd, assetOrigin: assets?.origin ?? null, devBackend: backend.protocol === "http:" ? backend.origin : null }) },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy({ dev: !isProd, plainHttp: localPreview, assetOrigin: assets?.origin ?? null, devBackend: (!isProd || localPreview) && backend.protocol === "http:" ? backend.origin : null }) },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -55,8 +58,8 @@ const nextConfig: NextConfig = {
       { protocol: backend.protocol.replace(":", "") as "http" | "https", hostname: backend.hostname, port: backend.port, pathname: "/static/**" },
       ...(assets ? [{ protocol: assets.protocol.replace(":", "") as "http" | "https", hostname: assets.hostname, pathname: "/**" }] : []),
     ],
-    // Local development serves photos from localhost.
-    dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
+    // Local development and the local preview serve photos from localhost.
+    dangerouslyAllowLocalIP: !isProd || localPreview,
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]

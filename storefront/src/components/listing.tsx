@@ -32,10 +32,12 @@ type Props = {
   chipLabel: string
   match: (p: Product, value: string) => boolean
   wished: Set<string>
+  /** Load the first row at once. Off below a banner, which is the larger picture and should load first. */
+  eagerFirstRow?: boolean
 }
 
 /** Filter, sort and "show more" all live in the address, so refresh and back keep the view. */
-export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished }: Props) {
+export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true }: Props) {
   const filter = chips.some((c) => c.value === query.filter) ? query.filter : undefined
   const filtered = filter ? products.filter((p) => match(p, filter)) : products
   const sorted = sortProducts(filtered, query.sort)
@@ -81,7 +83,7 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
       ) : (
         <ul className="grid">
           {visible.map((p, i) => (
-            <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} priority={i < 4} />
+            <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} eager={eagerFirstRow && i < 4} />
           ))}
         </ul>
       )}

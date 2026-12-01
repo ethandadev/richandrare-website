@@ -19,7 +19,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
       <div className="wrap">
         <header className="press-head">
           <div className="press-portrait">
-            <Image src={banner} alt={t.press.portrait_alt} fill priority sizes="(min-width: 900px) 40vw, 100vw" />
+            <Image src={banner} alt={t.press.portrait_alt} fill preload sizes="(min-width: 900px) 40vw, 100vw" />
           </div>
           <div>
             <h1>{t.press.title}</h1>

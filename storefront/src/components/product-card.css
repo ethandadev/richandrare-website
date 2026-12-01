@@ -1,0 +1,5 @@
+/* The second view only shows on hover. Without a mouse it never shows, so it is not
+   rendered at all, and phones do not download a second photo for every piece. */
+@media (hover: none) {
+  .card .plate img.alt-view { display: none; }
+}
