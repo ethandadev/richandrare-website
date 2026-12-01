@@ -4,11 +4,12 @@ import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
-import { getHomeContent } from "@/lib/data/content"
+import { getHomeContent, getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
 import { ProductCard } from "@/components/product-card"
 import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
+import { Snowfall } from "@/components/snowfall"
 import type { Product } from "@/lib/types"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -32,14 +33,17 @@ function pickSelected(products: Product[], order: string[]): Product[] {
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
   const locale = raw as Locale
-  const [t, home, collections, categories, products, wish] = await Promise.all([
+  const [t, home, collections, categories, products, wish, settings] = await Promise.all([
     getDictionary(locale),
     getHomeContent(locale),
     getCollections(locale),
     getCategories(locale),
     listProducts(locale, {}),
     getWishlistIds(),
+    getSettings(locale).catch(() => ({} as Record<string, string>)),
   ])
+  // Seasonal: staff switch it under Website > Texts and contacts ("off" hides it).
+  const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
   const hero = home.hero_slides[0]
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
@@ -65,6 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {hero.mobile_image_url && <source media="(max-width: 719px)" srcSet={hero.mobile_image_url} />}
             <img src={hero.image_url} alt={hero.alt} width={2400} height={1600} fetchPriority="high" />
           </picture>
+          {snow && <Snowfall />}
           <div className="hero-copy">
             <h1>{hero.title}</h1>
             {hero.link && <Link className="hero-link" href={href(hero.link)}>{hero.button_label || t.home.discover}</Link>}
