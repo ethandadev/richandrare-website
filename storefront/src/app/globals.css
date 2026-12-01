@@ -1119,3 +1119,9 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .home--c .h-boutiques { background: #f1e7d2; max-width: none; margin-top: clamp(40px, 5vw, 64px); }
 .home--c .h-boutiques .muted { color: #4b5361; }
 .home--c .h-block + .h-block { padding-top: clamp(56px, 7vw, 96px); }
+
+/* Home picture with a clip: the picture stays underneath and the clip fades in once it plays. */
+.rot-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms ease; }
+.rot-video[data-on="true"] { opacity: 1; }
+.rot-pause svg { display: block; }
+.hero-rotator:not(.is-many) .rot-dots { bottom: 8px; justify-content: flex-end; padding-right: var(--gutter); }

@@ -73,6 +73,18 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
   const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
+  // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
+  const useRotator = !variant && home.hero_slides.length > 0 && (home.hero_slides.length > 1 || !!hero?.video_url)
+  const liveSlides: RotatorSlide[] = useRotator
+    ? home.hero_slides.map((h) => {
+        const { props, mobile } = heroImage(h)
+        return {
+          id: h.id, src: props.src, srcSet: props.srcSet, mobileSrcSet: mobile, alt: h.alt, title: h.title, href: h.link ? `/${locale}${h.link}` : null,
+          label: h.button_label || t.home.discover, tone: h.tone,
+          video: h.video_url ? { src: h.video_url, mobileSrc: h.mobile_video_url ?? undefined } : undefined,
+        }
+      })
+    : []
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
   const stories = [...home.collection_stories].sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
@@ -108,7 +120,7 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
   return (
     <div className={variant ? `home home--${variant}` : "home"}>
       {variant === "a" && rotator.length > 0 && (
-        <HeroRotator slides={rotator} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: "Pause", play: "Play" }} />
+        <HeroRotator slides={rotator} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: t.home.pause, play: t.home.play }} />
       )}
 
       {variant === "b" && triptych.length > 0 && (
@@ -135,7 +147,13 @@ export default async function Home({ params, variant }: { params: Promise<{ loca
         </section>
       )}
 
-      {!variant && hero && heroImg && (
+      {useRotator && (
+        <HeroRotator slides={liveSlides} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: t.home.pause, play: t.home.play }}>
+          {snow && !liveSlides.some((x) => x.video) && <Snowfall />}
+        </HeroRotator>
+      )}
+
+      {!variant && !useRotator && hero && heroImg && (
         <section className="hero" data-tone={hero.tone} aria-label={hero.title}>
           <picture>
             {/* The upright crop goes to every upright screen, tablets included; width alone would hand them the wide one. */}

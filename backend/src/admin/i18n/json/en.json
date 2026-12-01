@@ -91,7 +91,9 @@
       "value": "Text",
       "is_public": "Public",
       "publication": "Publication",
-      "published_on": "Date"
+      "published_on": "Date",
+      "video": "Video",
+      "mobile_video": "Video for phones"
     },
     "hints": {
       "hero_image": "Min. 2400 px wide.",
@@ -103,7 +105,9 @@
       "page_handle": "e.g. delivery",
       "markdown": "## heading, - list",
       "map_image": "Optional. Replaces the drawn map.",
-      "coordinates": "Decimal degrees, e.g. 22.28091, 114.15638 (not Amap or Baidu). Leave both empty for no map."
+      "coordinates": "Decimal degrees, e.g. 22.28091, 114.15638 (not Amap or Baidu). Leave both empty for no map.",
+      "hero_video": "MP4, 1920 px wide, no sound, under 8 MB. Plays on a loop; the picture above is its poster.",
+      "hero_mobile_video": "Portrait, 1080 px wide. Optional."
     },
     "piece": {
       "title": "Jewellery details",
@@ -213,7 +217,9 @@
     "invalid_value": "Check this value",
     "untitled": "Untitled",
     "no_access": "Your role does not include this. Ask the owner if you need it.",
-    "read_only": "Your role can view this but not change it."
+    "read_only": "Your role can view this but not change it.",
+    "upload_video": "Upload a video (MP4 or WebM)",
+    "video_too_big": "Video is over {{mb}} MB. Export it smaller."
   },
   "login": {
     "title": "Rich & Rare admin",

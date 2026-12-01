@@ -25,12 +25,12 @@ server {
     include /etc/nginx/snippets/proxy.conf;
   }
 
-  # Only pictures and 3D files. Medusa also writes product export spreadsheets
+  # Only pictures, short home videos and 3D files. Medusa also writes product export spreadsheets
   # and import files into the same folder, and those are not for the public.
   # SVG is left out on purpose: it can carry script.
   location ^~ /static/ {
     limit_except GET HEAD { deny all; }
-    location ~* ^/static/[^?]+\.(jpe?g|png|webp|avif|gif|glb|gltf|ply|splat|ksplat|spz)$ {
+    location ~* ^/static/[^?]+\.(jpe?g|png|webp|avif|gif|mp4|webm|glb|gltf|ply|splat|ksplat|spz)$ {
       limit_except GET HEAD { deny all; }
       # Photos are cached for a week by browsers, Cloudflare and the shop's image resizer.
       # Medusa itself sends max-age=0, which made every resize fetch the original again.

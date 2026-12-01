@@ -21,9 +21,9 @@ const PATTERNS = { slug: /^[a-z0-9-]{1,80}$/, key: /^[a-z0-9_]{1,60}$/ }
 /** The value as it will be sent: trimmed, and empty optional boxes as null. */
 function normalize(f: FieldDef, raw: any) {
   let v = raw
-  if (typeof v === "string" && ["email", "text", "url", "image"].includes(f.kind)) v = v.trim()
+  if (typeof v === "string" && ["email", "text", "url", "image", "video"].includes(f.kind)) v = v.trim()
   // An empty optional box is saved as "no value", which the server accepts where "" would be refused.
-  const emptyIsNull = f.nullable || ["url", "image", "datetime", "date", "email"].includes(f.kind)
+  const emptyIsNull = f.nullable || ["url", "image", "video", "datetime", "date", "email"].includes(f.kind)
   if (emptyIsNull && v === "") v = null
   return v
 }
@@ -32,7 +32,7 @@ function normalize(f: FieldDef, raw: any) {
 function problem(f: FieldDef, v: any): [string, Record<string, unknown>?] | null {
   if (v === null || v === undefined || v === "") return f.required ? ["rr.required_short"] : null
   if (f.kind === "email" && !EMAIL.test(v)) return ["rr.email_invalid"]
-  if ((f.kind === "url" || f.kind === "image") && !URLISH.test(v)) return ["rr.url_invalid"]
+  if ((f.kind === "url" || f.kind === "image" || f.kind === "video") && !URLISH.test(v)) return ["rr.url_invalid"]
   if (f.pattern && !PATTERNS[f.pattern].test(v)) return [f.pattern === "slug" ? "rr.handle_invalid" : "rr.key_invalid"]
   if (f.kind === "number") {
     if (Number.isNaN(v)) return ["rr.number_invalid"]
@@ -50,13 +50,16 @@ function toLocalInput(v: unknown): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
 }
 
-function ImageField({ id, value, onChange, onBlur, invalid }: {
-  id: string; value: string; onChange: (v: string) => void; onBlur: () => void; invalid: Record<string, unknown>
+const VIDEO_MAX_MB = 20
+
+function ImageField({ id, value, onChange, onBlur, invalid, video = false }: {
+  id: string; value: string; onChange: (v: string) => void; onBlur: () => void; invalid: Record<string, unknown>; video?: boolean
 }) {
   const { t } = useTranslation()
   const [uploading, setUploading] = useState(false)
   const upload = async (file: File) => {
     if (uploading) return
+    if (video && file.size > VIDEO_MAX_MB * 1024 * 1024) { toast.error(t("rr.video_too_big", { mb: VIDEO_MAX_MB })); return }
     setUploading(true)
     try {
       const fd = new FormData()
@@ -72,13 +75,14 @@ function ImageField({ id, value, onChange, onBlur, invalid }: {
   return (
     <div className="flex flex-col gap-y-2">
       {/* The whole picture, uncropped, so staff see what they are publishing (phone pictures are portrait). */}
-      {value ? <img src={value} alt="" className="max-h-56 w-full rounded-md bg-ui-bg-component object-contain" /> : null}
+      {value && video ? <video src={value} muted loop playsInline controls preload="metadata" className="max-h-56 w-full rounded-md bg-ui-bg-component object-contain" /> : null}
+      {value && !video ? <img src={value} alt="" className="max-h-56 w-full rounded-md bg-ui-bg-component object-contain" /> : null}
       <Input id={id} {...invalid} onBlur={onBlur} size="small" type="url" inputMode="url" value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" />
       <label className="self-start cursor-pointer rounded-md has-[:focus-visible]:shadow-borders-focus">
-        <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading}
+        <input type="file" accept={video ? "video/mp4,video/webm" : "image/jpeg,image/png,image/webp"} className="sr-only" disabled={uploading}
           onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         <span className="txt-compact-small-plus inline-flex items-center rounded-md bg-ui-button-neutral px-2 py-1 text-ui-fg-base shadow-buttons-neutral">
-          {uploading ? t("rr.uploading") : t("rr.upload_image")}
+          {uploading ? t("rr.uploading") : t(video ? "rr.upload_video" : "rr.upload_image")}
         </span>
       </label>
     </div>
@@ -109,6 +113,9 @@ function FieldInput({ def, value, error, onChange, onBlur }: {
       break
     case "image":
       control = <ImageField id={id} value={value ?? ""} onChange={onChange} onBlur={onBlur} invalid={inv} />
+      break
+    case "video":
+      control = <ImageField id={id} value={value ?? ""} onChange={onChange} onBlur={onBlur} invalid={inv} video />
       break
     case "number":
       control = def.nullable

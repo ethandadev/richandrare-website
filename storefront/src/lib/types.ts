@@ -65,6 +65,8 @@ export type HeroSlide = {
   id: string
   image_url: string
   mobile_image_url: string | null
+  video_url: string | null
+  mobile_video_url: string | null
   alt: string
   title: string
   text: string | null

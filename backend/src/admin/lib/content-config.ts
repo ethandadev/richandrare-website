@@ -1,4 +1,4 @@
-export type FieldKind = "text" | "email" | "textarea" | "markdown" | "image" | "url" | "bool" | "number" | "select" | "datetime" | "date"
+export type FieldKind = "text" | "email" | "textarea" | "markdown" | "image" | "video" | "url" | "bool" | "number" | "select" | "datetime" | "date"
 
 export type FieldDef = {
   key: string
@@ -48,6 +48,8 @@ export const TYPES: TypeDef[] = [
     fields: [
       { key: "image_url", label: "image", kind: "image", required: true, hint: "hero_image" },
       { key: "mobile_image_url", label: "mobile_image", kind: "image", hint: "hero_mobile" },
+      { key: "video_url", label: "video", kind: "video", hint: "hero_video" },
+      { key: "mobile_video_url", label: "mobile_video", kind: "video", hint: "hero_mobile_video" },
       { key: "alt", label: "alt", kind: "text", translatable: true, hint: "alt" },
       { key: "title", label: "title", kind: "text", translatable: true },
       { key: "text", label: "text", kind: "textarea", translatable: true, nullable: true },
