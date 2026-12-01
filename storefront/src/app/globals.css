@@ -106,6 +106,11 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--gold); }
 [id], .step h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
+/* Anything focused or scrolled to lands below the sticky header (WCAG focus not obscured). */
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+/* Han and kana have no italic: never slant them, keep the Latin italic where a font has one. */
+:lang(zh), :lang(ja) { font-synthesis-style: none; }
+:is(:lang(zh), :lang(ja)) :is(em, i, .footer-tagline) { font-style: normal; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .tabular, .price, time { font-variant-numeric: tabular-nums; }
 
@@ -524,7 +529,11 @@ body:has(.drawer) .lang-bar { display: none; }
   display: flex; gap: 16px; align-items: center; padding: 14px 18px; max-width: calc(100% - 32px);
   background: var(--ink); color: var(--paper); border-radius: var(--radius-sheet); box-shadow: 0 8px 24px rgba(16, 22, 31, 0.25);
   font-size: 0.9375rem;
+  /* Its natural width: centred with left 50%, it would otherwise shrink to half the screen and wrap. */
+  width: max-content;
 }
+.toast > span { text-wrap: balance; }
+.toast a, .toast-action { white-space: nowrap; }
 .toast a { color: inherit; }
 .toast-action {
   position: relative; appearance: none; background: none; border: 0; padding: 0; color: inherit; font: inherit;
