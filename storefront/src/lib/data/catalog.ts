@@ -99,6 +99,39 @@ export async function listProducts(locale: Locale, filter: ListFilter, opts: { c
   return attachPieces(out, locale)
 }
 
+/** Categories that exist for filtering but are not in the top menu or search suggestions (Ethan, 2026-11-30: no High Jewellery tab). */
+export const HIDDEN_FROM_NAV = new Set(["high-jewellery"])
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+const LATIN_WORD = /^[\p{Script=Latin}\p{N}'’-]+$/u
+
+/**
+ * How well a piece matches the search words: 0 when every word is a whole word of the title,
+ * a category or the collection ("ring" finds "Rings" but not "Earrings"); 1 when every word
+ * appears in those names some other way; 2 when the store matched it on other text, such as the description.
+ */
+function searchTier(p: Product, words: string[]): number {
+  const names = [p.title, p.collection?.title ?? "", ...(p.categories ?? []).map((c) => c.name)].join(" \n ").toLowerCase()
+  const whole = words.every((w) => {
+    if (!LATIN_WORD.test(w)) return names.includes(w) // CJK and other scripts have no spaces between words
+    const stem = w.replace(/(es|s)$/u, "")
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(stem.length >= 3 ? stem : w)}(s|es)?(?![\\p{L}\\p{N}])`, "u")
+    return re.test(names)
+  })
+  if (whole) return 0
+  return words.every((w) => names.includes(w)) ? 1 : 2
+}
+
+/** Search results with whole-word matches on title, category and collection first, then partial and description matches. */
+export async function searchProducts(locale: Locale, q: string): Promise<Product[]> {
+  const found = await listProducts(locale, { q })
+  const words = q.toLowerCase().split(/\s+/u).filter(Boolean)
+  return found
+    .map((p, i) => ({ p, i, tier: searchTier(p, words) }))
+    .sort((a, b) => a.tier - b.tier || a.i - b.i)
+    .map((x) => x.p)
+}
+
 export const getProduct = cache(async (handle: string, locale: Locale): Promise<Product | null> => {
   const region = await getRegion()
   const { products } = await medusa<{ products: Product[] }>("/store/products", {

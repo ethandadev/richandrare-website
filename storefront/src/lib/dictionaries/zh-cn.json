@@ -6,7 +6,7 @@
   },
   "nav": {
     "jewellery": "珠宝系列",
-    "high_jewellery": "高級珠宝",
+    "high_jewellery": "高级珠宝",
     "all_collections": "所有系列",
     "menu": "菜单",
     "close_menu": "关闭菜单",
@@ -15,10 +15,13 @@
     "wishlist": "心愿清单",
     "bag": "购物袋",
     "bag_count": "购物袋，{count} 件",
+    "bag_count_one": "购物袋，1 件",
     "language": "语言",
     "client_service": "客户服务",
     "skip": "跳至内容",
-    "rare_family": "Rare：高級珠宝",
+    "home": "Rich & Rare 珠宝，首页",
+    "main": "主菜单",
+    "rare_family": "Rare：高级珠宝",
     "rich_family": "Rich：日常珠宝"
   },
   "home": {
@@ -37,7 +40,7 @@
     "services_title": "Rich & Rare 服务",
     "previous": "上一个",
     "next": "下一个",
-    "rare_intro": "高級珠宝：主石、繁复的鑽石镶嵌与雕塑黄金。",
+    "rare_intro": "高级珠宝：主石、繁复的钻石镶嵌与雕塑黄金。",
     "rich_intro": "日常佩戴的黄金珠宝：古币、字母、吊饰与拼图链。"
   },
   "listing": {
@@ -55,7 +58,7 @@
     "loading": "加载中…",
     "error": "未能加载作品。",
     "retry": "重试",
-    "collection_family_rare": "属于 Rare 高級珠宝",
+    "collection_family_rare": "属于 Rare 高级珠宝",
     "collection_family_rich": "属于 Rich 日常珠宝"
   },
   "product": {
@@ -144,10 +147,11 @@
     "marketing": "通过邮件通知我新系列及活动，可随时取消订阅。",
     "privacy": "我们只会使用你的资料处理订单，详见隐私政策。",
     "terms": "付款即表示你同意我们的销售条款。",
+    "terms_order": "下单即表示你同意我们的销售条款。",
     "order_summary": "订单摘要",
     "test_mode": "测试模式：不会收取真实款项。请使用卡号 4242 4242 4242 4242，任何未来日期及任何安全码。",
-    "no_stripe": "信用卡付款尚未接通。在此測試网站，你可以下測試订单而无需付款。",
-    "place_test_order": "下測試订单",
+    "no_stripe": "信用卡付款尚未接通。在此测试网站，你可以下测试订单而无需付款。",
+    "place_test_order": "下测试订单 {amount}",
     "errors": {
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
@@ -172,10 +176,12 @@
   "order": {
     "title": "感谢你的订购",
     "number": "订单编号 {number}",
-    "email_sent": "确认邮箱已发送至 {email}。",
+    "email_sent": "确认邮件已发送至 {email}。",
     "next": "订单发货时我们会通过邮件通知你。专属制作的作品会按各自显示的制作时间发货。",
+    "next_pickup": "订单可以取货时我们会通过邮件通知你。专属制作的作品会按各自显示的制作时间准备。",
     "continue": "继续购物",
-    "not_found": "找不到此订单。"
+    "not_found": "找不到此订单。",
+    "sign_in_details": "登录以查看完整订单"
   },
   "account": {
     "title": "我的账户",
@@ -210,8 +216,14 @@
       "invalid": "邮箱或密码不正确。",
       "exists": "此邮箱已有账户，请直接登录。",
       "password_short": "至少使用 10 个字符。",
-      "rate": "尝试次数过多，请稍后再试。"
-    }
+      "required": "请填写{field}",
+      "email": "请输入邮箱地址，例如 name@example.com",
+      "password_required": "请输入密码",
+      "link_expired": "此链接已过期或已使用。",
+      "rate": "尝试次数过多，请稍后再试。",
+      "generic": "出现错误，请再试一次。"
+    },
+    "request_new_link": "重新获取链接"
   },
   "wishlist": {
     "title": "心愿清单",
@@ -224,8 +236,9 @@
     "label": "搜索珠宝",
     "placeholder": "戒指、祖母绿、古币…",
     "submit": "搜索",
+    "result": "「{q}」共 1 件",
     "results": "「{q}」共 {count} 件",
-    "none": "没有符合「{q}」的作品。試試较短的词语，或按类别浏览。",
+    "none": "没有符合「{q}」的作品。试试较短的词语，或按类别浏览。",
     "prompt": "输入词语搜索所有作品。"
   },
   "service": {
@@ -236,7 +249,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "微信",
     "hours": "营业时间",
+    "address": "地址",
     "contact": "联系人",
+    "list_sep": "，",
     "map": "在地图中打开",
     "pickup": "可在此取货",
     "appointment_title": "预约",
@@ -254,13 +269,14 @@
     "sending": "发送中…",
     "sent": "感谢。我们已收到你的请求，会在一个工作日内回复。",
     "about_piece": "咨询作品：{name}",
+    "piece_name": "{name}（{number}）",
     "error": "未能发送，请再试一次或邮箱 cs@richandrare.com。"
   },
   "footer": {
     "service": "客户服务",
     "house": "品牌",
     "legal": "法律条款",
-    "press": "奖项与媒体",
+    "press": "媒体报道",
     "contact": "联系我们",
     "appointment": "预约",
     "theme": "外观",
@@ -271,18 +287,19 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "奖项与媒体",
+    "title": "媒体报道",
     "intro": "2022 年 6 月至 2023 年 10 月的媒体报道。"
   },
   "lang": {
     "suggest": "本网站也提供{language}版本。",
     "switch": "切换",
     "dismiss": "保持此语言",
-    "machine": "此语言版本由软件翻译，正在校对中。"
+    "machine": "此语言版本由软件翻译，正在校对中。",
+    "label": "语言"
   },
   "error": {
     "not_found_title": "找不到此页面",
-    "not_found_text": "作品可能已售出或移动，不妨浏览各系列。",
+    "not_found_text": "此网址可能已更改，不妨从各系列开始浏览。",
     "go_home": "返回首页",
     "title": "未能加载此页面",
     "text": "请再试一次。如问题持续，请发邮件至 cs@richandrare.com。",

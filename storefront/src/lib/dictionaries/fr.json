@@ -15,9 +15,12 @@
     "wishlist": "Liste d'envies",
     "bag": "Panier",
     "bag_count": "Panier, {count} pièces",
+    "bag_count_one": "Panier, 1 pièce",
     "language": "Langue",
     "client_service": "Service client",
     "skip": "Aller au contenu",
+    "home": "Rich & Rare Joaillerie, accueil",
+    "main": "Menu principal",
     "rare_family": "Rare : haute joaillerie",
     "rich_family": "Rich : bijoux du quotidien"
   },
@@ -144,10 +147,11 @@
     "marketing": "M'informer par e-mail des nouvelles collections et des événements. Désinscription possible à tout moment.",
     "privacy": "Nous utilisons vos coordonnées pour livrer votre commande. Voir notre politique de confidentialité.",
     "terms": "En payant, vous acceptez nos conditions de vente.",
+    "terms_order": "En passant cette commande, vous acceptez nos conditions de vente.",
     "order_summary": "Récapitulatif",
     "test_mode": "Mode test : aucun paiement réel n'est effectué. Utilisez la carte 4242 4242 4242 4242, une date future et n'importe quel cryptogramme.",
     "no_stripe": "Le paiement par carte n'est pas encore connecté. Sur ce site de test, vous pouvez passer une commande test sans payer.",
-    "place_test_order": "Passer une commande test",
+    "place_test_order": "Passer une commande test de {amount}",
     "errors": {
       "required": "{field} est obligatoire",
       "email": "Saisissez une adresse e-mail comme nom@exemple.com",
@@ -174,8 +178,10 @@
     "number": "Commande n° {number}",
     "email_sent": "Une confirmation a été envoyée à {email}.",
     "next": "Nous vous écrirons lorsque votre commande quittera notre boutique. Les pièces réalisées pour vous suivent le délai indiqué sur chaque pièce.",
+    "next_pickup": "Nous vous écrirons lorsque votre commande sera prête à être retirée. Les pièces réalisées pour vous suivent le délai indiqué sur chaque pièce.",
     "continue": "Continuer mes achats",
-    "not_found": "Cette commande est introuvable."
+    "not_found": "Cette commande est introuvable.",
+    "sign_in_details": "Connectez-vous pour voir la commande complète"
   },
   "account": {
     "title": "Votre compte",
@@ -210,8 +216,14 @@
       "invalid": "L'e-mail ou le mot de passe est incorrect.",
       "exists": "Un compte existe déjà pour cet e-mail. Connectez-vous.",
       "password_short": "Utilisez au moins 10 caractères.",
-      "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer."
-    }
+      "required": "{field} est obligatoire",
+      "email": "Saisissez une adresse e-mail comme nom@exemple.com",
+      "password_required": "Saisissez votre mot de passe",
+      "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
+      "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "request_new_link": "Demander un nouveau lien"
   },
   "wishlist": {
     "title": "Liste d'envies",
@@ -224,6 +236,7 @@
     "label": "Rechercher un bijou",
     "placeholder": "Bague, émeraude, pièce…",
     "submit": "Rechercher",
+    "result": "1 pièce pour « {q} »",
     "results": "{count} pièces pour « {q} »",
     "none": "Aucune pièce pour « {q} ». Essayez un mot plus court ou parcourez les catégories.",
     "prompt": "Saisissez un mot pour rechercher parmi toutes les pièces."
@@ -236,7 +249,9 @@
     "whatsapp": "WhatsApp",
     "wechat": "WeChat",
     "hours": "Horaires",
+    "address": "Adresse",
     "contact": "Contact",
+    "list_sep": ", ",
     "map": "Ouvrir dans Plans",
     "pickup": "Retrait des commandes possible ici",
     "appointment_title": "Prendre rendez-vous",
@@ -254,13 +269,14 @@
     "sending": "Envoi…",
     "sent": "Merci. Nous avons bien reçu votre demande et vous répondrons sous un jour ouvré.",
     "about_piece": "Au sujet de : {name}",
+    "piece_name": "{name} ({number})",
     "error": "Votre demande n'a pas pu être envoyée. Réessayez ou écrivez à cs@richandrare.com."
   },
   "footer": {
     "service": "Service client",
     "house": "La maison",
     "legal": "Mentions légales",
-    "press": "Prix et presse",
+    "press": "Presse",
     "contact": "Nous contacter",
     "appointment": "Prendre rendez-vous",
     "theme": "Apparence",
@@ -271,18 +287,19 @@
     "rights": "© {year} Rich & Rare"
   },
   "press": {
-    "title": "Prix et presse",
+    "title": "Presse",
     "intro": "Rich & Rare dans la presse, de juin 2022 à octobre 2023."
   },
   "lang": {
     "suggest": "Ce site existe aussi en {language}.",
     "switch": "Changer",
     "dismiss": "Rester dans cette langue",
-    "machine": "Cette version a été traduite par logiciel et est en cours de relecture."
+    "machine": "Cette version a été traduite par logiciel et est en cours de relecture.",
+    "label": "Langue"
   },
   "error": {
     "not_found_title": "Cette page n'existe pas",
-    "not_found_text": "La pièce a peut-être été vendue ou déplacée. Les collections sont un bon point de départ.",
+    "not_found_text": "Cette adresse a peut-être changé. Les collections sont un bon point de départ.",
     "go_home": "Retour à l'accueil",
     "title": "Cette page n'a pas pu être chargée",
     "text": "Veuillez réessayer. Si le problème persiste, écrivez à cs@richandrare.com.",

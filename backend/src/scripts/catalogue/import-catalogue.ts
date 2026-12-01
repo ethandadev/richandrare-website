@@ -17,6 +17,7 @@ import { JEWELLERY_MODULE } from "../../modules/jewellery"
 import { STAFF_MODULE } from "../../modules/staff"
 import { revalidateStorefront } from "../../lib/revalidate"
 import { parseSheet, type Row, type SheetIssue } from "./sheet"
+import { nameInventoryItems } from "./inventory-titles"
 
 /**
  * Loads the catalogue spreadsheet (see build-template.py) into Medusa.
@@ -274,6 +275,9 @@ export default async function importCatalogue({ container, args }: ExecArgs) {
         }
       }
     }
+
+    // ---- Stock item names (after renames and size changes) ---------------------------
+    if (!opts.dryRun) await nameInventoryItems(container, [product.id])
 
     // ---- Jewellery details ----------------------------------------------------------
     let [piece] = await jewellery.listPieces({ product_id: product.id }, { take: 1 })

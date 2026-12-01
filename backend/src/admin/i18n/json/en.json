@@ -103,7 +103,7 @@
     "piece": {
       "title": "Jewellery details",
       "none_yet": "No details yet.",
-      "placeholder_photos": "Watermarked photos",
+      "placeholder_photos": "Temporary photos",
       "item_number": "Item number",
       "family": "Family",
       "metal": "Metal and purity",
@@ -154,7 +154,13 @@
       "contact_by": "Contact by",
       "preferred": "Preferred date",
       "piece": "Open the piece",
-      "note": "Staff note"
+      "note": "Staff note",
+      "save_note": "Save note",
+      "c_email": "Email",
+      "c_phone": "Phone",
+      "c_whatsapp": "WhatsApp",
+      "c_wechat": "WeChat",
+      "language": "Language"
     },
     "staff": {
       "nav": "Staff and roles",
@@ -189,5 +195,11 @@
   "login": {
     "title": "Rich & Rare admin",
     "hint": "Staff sign-in"
+  },
+  "resetPassword": {
+    "hint": "We will email you a reset link."
+  },
+  "general": {
+    "of": "of"
   }
 }

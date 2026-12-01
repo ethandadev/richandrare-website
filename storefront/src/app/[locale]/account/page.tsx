@@ -49,9 +49,9 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
       <section className="account-section" aria-labelledby="orders-h">
         <h2 id="orders-h">{t.account.orders}</h2>
         {orders === null ? (
-          <div className="empty"><p>{t.bag.error}</p><Link className="btn btn--quiet" href={`/${locale}/account`}>{t.error.retry}</Link></div>
+          <div className="empty"><p>{t.bag.error}</p><Link className="more-link" href={`/${locale}/account`}>{t.error.retry}</Link></div>
         ) : orders.length === 0 ? (
-          <div className="empty"><p className="muted">{t.account.no_orders}</p><Link className="btn btn--quiet" href={`/${locale}/jewellery`}>{t.bag.empty_action}</Link></div>
+          <div className="empty"><p className="muted">{t.account.no_orders}</p><Link className="more-link" href={`/${locale}/jewellery`}>{t.bag.empty_action}</Link></div>
         ) : (
           <ul className="order-list">
             {orders.map((o) => (

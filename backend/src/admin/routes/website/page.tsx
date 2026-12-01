@@ -91,7 +91,7 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
   )
 }
 
-function Editor({ type, item, onClose, onSaved }: { type: TypeDef; item: Item | null; onClose: () => void; onSaved: () => void }) {
+function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: Item | null; title?: string; onClose: () => void; onSaved: () => void }) {
   const { t } = useTranslation()
   const [draft, setDraft] = useState<Record<string, any>>(() => {
     if (item) return { ...item }
@@ -159,7 +159,7 @@ function Editor({ type, item, onClose, onSaved }: { type: TypeDef; item: Item | 
   return (
     <Drawer open onOpenChange={(o) => !o && onClose()}>
       <Drawer.Content className="max-w-xl">
-        <Drawer.Header><Drawer.Title>{item ? t("rr.edit") : t("rr.add")}: {t(`rr.types.${type.key}`)}</Drawer.Title></Drawer.Header>
+        <Drawer.Header><Drawer.Title>{item ? t("rr.edit") : t("rr.add")}: {(item && title) || t(`rr.types.${type.key}`)}</Drawer.Title></Drawer.Header>
         <Drawer.Body className="overflow-y-auto">
           <Tabs defaultValue="en">
             <Tabs.List>
@@ -168,7 +168,7 @@ function Editor({ type, item, onClose, onSaved }: { type: TypeDef; item: Item | 
             </Tabs.List>
             <Tabs.Content value="en" className="pt-4">
               <form id="content-form" onSubmit={save} className="flex flex-col gap-y-4">
-                {type.fields.map((f) => (
+                {type.fields.filter((f) => !f.hidden && !(f.createOnly && item)).map((f) => (
                   <FieldInput key={f.key} def={f} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
                 ))}
               </form>
@@ -211,6 +211,23 @@ function TypeList({ type }: { type: TypeDef }) {
     api<{ items: Item[] }>(`/admin/content/${type.key}?limit=200`).then((r) => setItems(r.items)).catch((e) => setError(e.message))
   }, [type.key])
   useEffect(load, [load])
+  const [collectionTitles, setCollectionTitles] = useState<Record<string, string>>({})
+  useEffect(() => {
+    if (!type.collectionTitleFrom) return
+    api<{ collections: { handle: string; title: string }[] }>("/admin/collections?limit=200&fields=handle,title")
+      .then((r) => setCollectionTitles(Object.fromEntries(r.collections.map((c) => [c.handle, c.title]))))
+      .catch(() => {})
+  }, [type.collectionTitleFrom])
+  const rowTitle = (it: Item) => {
+    const v = String(it[type.titleKey] ?? "")
+    return type.collectionTitleFrom ? collectionTitles[it[type.collectionTitleFrom]] || v : v
+  }
+  const rowDetails = (it: Item) => {
+    if (!type.subtitleKey) return ""
+    const v = it[type.subtitleKey]
+    const opt = type.fields.find((f) => f.key === type.subtitleKey)?.options?.find((o) => o.value === v)
+    return opt ? t(`rr.fields.${opt.label}`) : String(v ?? "")
+  }
 
   return (
     <div className="flex flex-col gap-y-4 pt-4">
@@ -233,10 +250,11 @@ function TypeList({ type }: { type: TypeDef }) {
           <Table.Body>
             {items.map((it) => (
               <Table.Row key={it.id} className="cursor-pointer" onClick={() => setEditing(it)}>
-                <Table.Cell>{String(it[type.titleKey] ?? "")}</Table.Cell>
-                <Table.Cell className="max-w-[320px] truncate">{type.subtitleKey ? String(it[type.subtitleKey] ?? "") : ""}</Table.Cell>
+                <Table.Cell>{rowTitle(it)}</Table.Cell>
+                <Table.Cell className="max-w-[320px] truncate">{rowDetails(it)}</Table.Cell>
                 <Table.Cell>
                   <div className="flex gap-x-1">
+                    {type.alwaysLive ? <Badge size="2xsmall" color="green">{t("rr.live")}</Badge> : null}
                     {"is_active" in it ? <Badge size="2xsmall" color={it.is_active ? "green" : "grey"}>{t(it.is_active ? "rr.live" : "rr.hidden")}</Badge> : null}
                     {"is_published" in it ? <Badge size="2xsmall" color={it.is_published ? "green" : "grey"}>{t(it.is_published ? "rr.live" : "rr.hidden")}</Badge> : null}
                     {it.is_placeholder ? <Badge size="2xsmall" color="orange">{t("rr.placeholder")}</Badge> : null}
@@ -247,7 +265,7 @@ function TypeList({ type }: { type: TypeDef }) {
           </Table.Body>
         </Table></div>
       )}
-      {editing ? <Editor type={type} item={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={load} /> : null}
+      {editing ? <Editor type={type} item={editing === "new" ? null : editing} title={editing === "new" ? undefined : rowTitle(editing)} onClose={() => setEditing(null)} onSaved={load} /> : null}
     </div>
   )
 }

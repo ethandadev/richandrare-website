@@ -19,7 +19,7 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <span className="logo" role="img" aria-label="Rich & Rare Jewellery" />
+            <span className="logo" role="img" aria-label={t.meta.title} />
             {settings.tagline && <p className="footer-tagline">{settings.tagline}</p>}
             <ul>
               {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`} className="tabular">{phone}</a></li>}

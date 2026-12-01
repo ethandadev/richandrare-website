@@ -103,7 +103,7 @@
     "piece": {
       "title": "珠宝资料",
       "none_yet": "尚未填写。",
-      "placeholder_photos": "照片有水印",
+      "placeholder_photos": "暂用照片",
       "item_number": "货号",
       "family": "类别",
       "metal": "金属及成色",
@@ -154,7 +154,13 @@
       "contact_by": "联系方式",
       "preferred": "希望日期",
       "piece": "查看该件珠宝",
-      "note": "内部备注"
+      "note": "内部备注",
+      "save_note": "保存备注",
+      "c_email": "电子邮件",
+      "c_phone": "电话",
+      "c_whatsapp": "WhatsApp",
+      "c_wechat": "微信",
+      "language": "语言"
     },
     "staff": {
       "nav": "员工及权限",
@@ -189,5 +195,11 @@
   "login": {
     "title": "Rich & Rare 管理后台",
     "hint": "员工登录"
+  },
+  "general": {
+    "of": "/"
+  },
+  "resetPassword": {
+    "hint": "我们会通过电子邮件发送重置链接。"
   }
 }

@@ -22,7 +22,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
       <div className="wrap narrow-page">
         <h1>{t.wishlist.title}</h1>
         <p className="muted">{t.wishlist.signed_out}</p>
-        <Link className="btn" href={`/${locale}/account?next=wishlist`}>{t.account.sign_in}</Link>
+        <Link className="more-link" href={`/${locale}/account?next=wishlist`}>{t.account.sign_in}</Link>
       </div>
     )
   }
@@ -32,7 +32,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
     <div className="wrap">
       <header className="page-head"><h1>{t.wishlist.title}</h1></header>
       {products.length === 0 ? (
-        <div className="empty"><p className="muted">{t.wishlist.empty}</p><Link className="btn btn--quiet" href={`/${locale}/jewellery`}>{t.bag.empty_action}</Link></div>
+        <div className="empty"><p className="muted">{t.wishlist.empty}</p><Link className="more-link" href={`/${locale}/jewellery`}>{t.bag.empty_action}</Link></div>
       ) : (
         <ul className="grid">{products.map((p) => <ProductCard key={p.id} product={p} locale={locale} t={t} wished />)}</ul>
       )}
