@@ -3,6 +3,7 @@ import type { DetailWidgetProps, AdminProduct } from "@medusajs/framework/types"
 import { Badge, Button, Container, Heading, Input, Label, Select, Switch, Tabs, Text, Textarea, toast } from "@medusajs/ui"
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { errorText } from "../lib/access"
 import { api } from "../lib/api"
 import { formatDateTime } from "../lib/format"
 import { TranslationsEditor } from "../lib/translations-editor"
@@ -70,7 +71,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
       setDraft({ ...EMPTY, ...res.piece })
       toast.success(t("rr.saved"))
     } catch (err: any) {
-      toast.error(err.message)
+      toast.error(errorText(err, t))
     } finally {
       busy.current = false
       setSaving(false)

@@ -210,7 +210,9 @@
     "range_invalid": "请填写 {{min}} 至 {{max}} 之间的数字",
     "too_long": "不可超过 {{max}} 个字符",
     "invalid_value": "请检查此项",
-    "untitled": "未命名"
+    "untitled": "未命名",
+    "no_access": "你的角色不包括此项。如有需要，请联系店主。",
+    "read_only": "你的角色可以查看此项，但不能修改。"
   },
   "login": {
     "title": "Rich & Rare 管理后台",

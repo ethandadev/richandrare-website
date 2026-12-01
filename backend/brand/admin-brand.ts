@@ -59,6 +59,9 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
   ${AUTH} div.relative > div.absolute.right-0 > button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
   ${AUTH} span.txt-small a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 }
+/* View-only website forms: keep the values readable (disabled boxes fade them below 4.5:1) */
+fieldset.rr-readonly:disabled :is(input, textarea) { color: inherit; -webkit-text-fill-color: currentColor; opacity: 1; }
+:root[data-rr-hide~="staff"] nav a[href$="/app/staff"], :root[data-rr-hide~="appointments"] nav a[href$="/app/appointments"] { display: none !important; }
 `
   // English / Chinese switch on the sign-in, password reset and invite pages.
   // The admin reads its language from the "lng" cookie.
@@ -77,11 +80,25 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
     n=/Rich & Rare/.test(n)?n:n+" - Rich & Rare";
     if(n!==t)document.title=n;
   }
+  // Sidebar entries the signed-in role cannot open are left out (the server refuses them either way).
+  var acc=null,asking=false,askedAt=0;
+  function access(auth,root){
+    if(auth){acc=null;root.removeAttribute("data-rr-hide");return}
+    if(acc||asking||Date.now()-askedAt<5000)return;
+    asking=true;askedAt=Date.now();
+    fetch("/admin/me/access",{credentials:"include"}).then(function(r){return r.status===403?{}:r.ok?r.json():null}).then(function(a){
+      asking=false;if(!a)return;acc=a;var h=[];
+      if(!a.staff_roles&&!a.change_log)h.push("staff");
+      if(!a.appointments)h.push("appointments");
+      root.setAttribute("data-rr-hide",h.join(" "));
+    }).catch(function(){asking=false});
+  }
   function mount(){
     title();
     var p=location.pathname,root=document.documentElement;
     var auth=p.indexOf("/login")>-1?"login":p.indexOf("/reset-password")>-1?"reset":p.indexOf("/invite")>-1?"invite":"";
     if(root.getAttribute("data-rr-auth")!==(auth||null)){auth?root.setAttribute("data-rr-auth",auth):root.removeAttribute("data-rr-auth")}
+    access(auth,root);
     var b=document.querySelector(box);
     var el=document.getElementById("rr-lang");
     if(!auth||!b){if(el)el.remove();return}

@@ -84,5 +84,6 @@ export async function staffGuard(req: MedusaRequest, res: MedusaResponse, next: 
     return res.status(403).json({ type: "not_allowed", message: decision.reason })
   }
   if (isWrite) res.on("finish", () => log(res.statusCode, true))
+  ;(req as any).staff_role = who.role
   next()
 }

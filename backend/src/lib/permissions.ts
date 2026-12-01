@@ -78,6 +78,9 @@ const RULES: Record<string, Rule> = {
   // Website content
   "/admin/content": { read: ALL, write: OME },
 
+  // What the signed-in staff member may open, so the dashboard can leave out the rest
+  "/admin/me": { read: ALL, write: [] },
+
   // Harmless per-user UI state in the dashboard
   "/admin/views": { read: ALL, write: ALL },
   "/admin/notifications": { read: ALL, write: ALL },
@@ -169,4 +172,16 @@ export function decide(opts: {
   }
 
   return { allowed: true }
+}
+
+/** The house screens the dashboard shows, and whether this role may use each one. */
+export function accessFor(role: StaffRole | undefined, actorId: string) {
+  const can = (method: string, path: string) => decide({ role, method, path, actorId }).allowed
+  return {
+    role: role ?? null,
+    staff_roles: can("GET", "/admin/staff"),
+    change_log: can("GET", "/admin/audit"),
+    appointments: can("GET", "/admin/appointments"),
+    content_edit: can("POST", "/admin/content/pages"),
+  }
 }

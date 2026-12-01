@@ -2,6 +2,7 @@ import { Button, Input, Label, Text, Textarea, toast } from "@medusajs/ui"
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api, SITE_LOCALES } from "./api"
+import { errorText } from "./access"
 
 export type TrField = { key: string; label: string; multiline?: boolean }
 
@@ -43,7 +44,7 @@ export const TranslationsEditor = forwardRef<TranslationsHandle, {
         loaded.current = JSON.stringify(next)
         setRows(next)
       })
-      .catch((e) => toast.error(e.message))
+      .catch((e) => toast.error(errorText(e, t)))
       .finally(() => live && setLoading(false))
     return () => {
       live = false
@@ -78,7 +79,7 @@ export const TranslationsEditor = forwardRef<TranslationsHandle, {
       setRows(next)
       return true
     } catch (e: any) {
-      toast.error(e.message)
+      toast.error(errorText(e, t))
       return false
     } finally {
       busy.current = false

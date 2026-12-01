@@ -210,7 +210,9 @@
     "range_invalid": "Use a number from {{min}} to {{max}}",
     "too_long": "Keep it to {{max}} characters or fewer",
     "invalid_value": "Check this value",
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "no_access": "Your role does not include this. Ask the owner if you need it.",
+    "read_only": "Your role can view this but not change it."
   },
   "login": {
     "title": "Rich & Rare admin",

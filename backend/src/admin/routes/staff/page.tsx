@@ -4,6 +4,8 @@ import { Badge, Button, Container, Heading, Select, Table, Tabs, Text, toast } f
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
+import { errorText, useAccess } from "../../lib/access"
+import { LoadError } from "../../lib/load-error"
 import { formatDateTime } from "../../lib/format"
 
 const ROLES = ["owner", "manager", "sales", "editor"] as const
@@ -11,11 +13,11 @@ const ROLES = ["owner", "manager", "sales", "editor"] as const
 function StaffRoles() {
   const { t } = useTranslation()
   const [staff, setStaff] = useState<any[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<any>(null)
   const [saving, setSaving] = useState<string | null>(null)
   const load = useCallback(() => {
     setError(null)
-    api<{ staff: any[] }>("/admin/staff").then((r) => setStaff(r.staff)).catch((e) => setError(e.message))
+    api<{ staff: any[] }>("/admin/staff").then((r) => setStaff(r.staff)).catch((e) => setError(e))
   }, [])
   useEffect(load, [load])
 
@@ -27,13 +29,13 @@ function StaffRoles() {
       toast.success(t("rr.saved"))
       load()
     } catch (e: any) {
-      toast.error(e.message)
+      toast.error(errorText(e, t))
     } finally {
       setSaving(null)
     }
   }
 
-  if (error) return <div className="flex items-center gap-x-3 pt-4"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
+  if (error) return <LoadError error={error} onRetry={load} className="pt-4" />
   if (!staff) return <Text size="small" className="pt-4">{t("rr.loading")}</Text>
   return (
     <div className="flex flex-col gap-y-4 pt-4">
@@ -73,15 +75,15 @@ function ChangeLog() {
   const [count, setCount] = useState(0)
   const [offset, setOffset] = useState(0)
   const [refused, setRefused] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<any>(null)
   const load = useCallback(() => {
     setError(null)
     api<{ items: any[]; count: number }>(`/admin/audit?limit=50&offset=${offset}${refused ? "&refused=true" : ""}`)
       .then((r) => { setItems(r.items); setCount(r.count) })
-      .catch((e) => setError(e.message))
+      .catch((e) => setError(e))
   }, [offset, refused])
   useEffect(load, [load])
-  if (error) return <div className="flex items-center gap-x-3 pt-4"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
+  if (error) return <LoadError error={error} onRetry={load} className="pt-4" />
   if (!items) return <Text size="small" className="pt-4">{t("rr.loading")}</Text>
   return (
     <div className="flex flex-col gap-y-4 pt-4">
@@ -121,7 +123,11 @@ function ChangeLog() {
 
 const StaffPage = () => {
   const { t } = useTranslation()
-  const [tab, setTab] = useState(new URLSearchParams(window.location.search).get("tab") || "roles")
+  const access = useAccess()
+  const [asked, setTab] = useState(new URLSearchParams(window.location.search).get("tab") || "roles")
+  // Only the tabs this role can open; a link to another tab opens the first one it can.
+  const tabs = access ? [access.staff_roles && "roles", access.change_log && "log"].filter(Boolean) as string[] : []
+  const tab = tabs.includes(asked) ? asked : tabs[0]
   const change = (v: string) => {
     setTab(v)
     const u = new URL(window.location.href)
@@ -131,14 +137,18 @@ const StaffPage = () => {
   return (
     <Container className="flex flex-col gap-y-2 p-6">
       <Heading level="h1">{t("rr.staff.title")}</Heading>
-      <Tabs value={tab} onValueChange={change}>
-        <Tabs.List className="rr-tabs">
-          <Tabs.Trigger value="roles">{t("rr.staff.tab_roles")}</Tabs.Trigger>
-          <Tabs.Trigger value="log">{t("rr.staff.tab_log")}</Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="roles"><StaffRoles /></Tabs.Content>
-        <Tabs.Content value="log"><ChangeLog /></Tabs.Content>
-      </Tabs>
+      {!access ? <Text size="small">{t("rr.loading")}</Text> : !tab ? (
+        <Text size="small" className="text-ui-fg-subtle">{t("rr.no_access")}</Text>
+      ) : (
+        <Tabs value={tab} onValueChange={change}>
+          <Tabs.List className="rr-tabs">
+            {tabs.includes("roles") ? <Tabs.Trigger value="roles">{t("rr.staff.tab_roles")}</Tabs.Trigger> : null}
+            {tabs.includes("log") ? <Tabs.Trigger value="log">{t("rr.staff.tab_log")}</Tabs.Trigger> : null}
+          </Tabs.List>
+          {tabs.includes("roles") ? <Tabs.Content value="roles"><StaffRoles /></Tabs.Content> : null}
+          {tabs.includes("log") ? <Tabs.Content value="log"><ChangeLog /></Tabs.Content> : null}
+        </Tabs>
+      )}
     </Container>
   )
 }

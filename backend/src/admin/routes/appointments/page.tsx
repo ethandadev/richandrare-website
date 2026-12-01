@@ -4,6 +4,8 @@ import { Badge, Button, Container, Heading, Select, Table, Text, Textarea, toast
 import { Fragment, useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
+import { errorText } from "../../lib/access"
+import { LoadError } from "../../lib/load-error"
 import { formatDateTime, siteLanguageName } from "../../lib/format"
 
 const STATUSES = ["new", "contacted", "booked", "closed"] as const
@@ -14,14 +16,14 @@ const AppointmentsPage = () => {
   const params = new URLSearchParams(window.location.search)
   const [status, setStatus] = useState(params.get("status") || "all")
   const [items, setItems] = useState<any[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<any>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [notes, setNotes] = useState<Record<string, string>>({})
 
   const load = useCallback(() => {
     setError(null)
     const q = status === "all" ? "" : `&status=${status}`
-    api<{ items: any[] }>(`/admin/appointments?limit=100${q}`).then((r) => setItems(r.items)).catch((e) => setError(e.message))
+    api<{ items: any[] }>(`/admin/appointments?limit=100${q}`).then((r) => setItems(r.items)).catch((e) => setError(e))
   }, [status])
   useEffect(load, [load])
 
@@ -46,7 +48,7 @@ const AppointmentsPage = () => {
       toast.success(t("rr.saved"))
       load()
     } catch (e: any) {
-      toast.error(e.message)
+      toast.error(errorText(e, t))
     }
   }
 
@@ -56,16 +58,16 @@ const AppointmentsPage = () => {
         <div>
           <Heading level="h1">{t("rr.appointments.title")}</Heading>
         </div>
-        <Select value={status} onValueChange={changeFilter}>
+        {error?.status === 403 ? null : <Select value={status} onValueChange={changeFilter}>
           <Select.Trigger className="w-40" aria-label={t("rr.status")}><Select.Value /></Select.Trigger>
           <Select.Content>
             <Select.Item value="all">{t("rr.appointments.all")}</Select.Item>
             {STATUSES.map((s) => <Select.Item key={s} value={s}>{t(`rr.appointments.s_${s}`)}</Select.Item>)}
           </Select.Content>
-        </Select>
+        </Select>}
       </div>
       {error ? (
-        <div className="flex items-center gap-x-3"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
+        <LoadError error={error} onRetry={load} />
       ) : !items ? (
         <Text size="small">{t("rr.loading")}</Text>
       ) : items.length === 0 ? (

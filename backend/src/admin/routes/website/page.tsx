@@ -6,6 +6,8 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
+import { errorText, useAccess } from "../../lib/access"
+import { LoadError } from "../../lib/load-error"
 import { TYPES, type FieldDef, type TypeDef } from "../../lib/content-config"
 import { TranslationsEditor, type TranslationsHandle } from "../../lib/translations-editor"
 
@@ -62,7 +64,7 @@ function ImageField({ id, value, onChange, onBlur, invalid }: {
       const res = await api<{ files: { url: string }[] }>("/admin/uploads", { method: "POST", body: fd })
       onChange(res.files[0].url)
     } catch (e: any) {
-      toast.error(e.message)
+      toast.error(errorText(e, t))
     } finally {
       setUploading(false)
     }
@@ -144,7 +146,9 @@ function FieldInput({ def, value, error, onChange, onBlur }: {
   )
 }
 
-function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: Item | null; title?: string; onClose: () => void; onSaved: () => void }) {
+function Editor({ type, item, title, readOnly, onClose, onSaved }: {
+  type: TypeDef; item: Item | null; title?: string; readOnly: boolean; onClose: () => void; onSaved: () => void
+}) {
   const { t } = useTranslation()
   const [draft, setDraft] = useState<Record<string, any>>(() => {
     if (item) return { ...item }
@@ -214,7 +218,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
         refused.filter((r) => shown.some((f) => f.key === r.key))
           .map((r) => [r.key, r.code === "too_big" && r.max ? t("rr.too_long", { max: r.max }) : t("rr.invalid_value")])
       )
-      if (!showProblems(marked)) toast.error(err.status === 400 ? t("rr.invalid_value") : err.message)
+      if (!showProblems(marked)) toast.error(err.status === 400 ? t("rr.invalid_value") : errorText(err, t))
     } finally {
       busy.current = false
       setSaving(false)
@@ -236,7 +240,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
         onSaved()
         onClose()
       } catch (err: any) {
-        toast.error(err.message)
+        toast.error(errorText(err, t))
       } finally {
         setRemoving(false)
       }
@@ -266,24 +270,27 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
   return (
     <Drawer open onOpenChange={(o) => { if (!o) void requestClose() }}>
       <Drawer.Content className="max-w-xl">
-        <Drawer.Header><Drawer.Title>{item ? t("rr.edit") : t("rr.add")}: {(item && title) || t(`rr.types.${type.key}`)}</Drawer.Title></Drawer.Header>
+        <Drawer.Header><Drawer.Title>{readOnly ? "" : item ? `${t("rr.edit")}: ` : `${t("rr.add")}: `}{(item && title) || t(`rr.types.${type.key}`)}</Drawer.Title></Drawer.Header>
         <Drawer.Body className="overflow-y-auto">
           <Tabs value={tab} onValueChange={setTab}>
             <Tabs.List>
               <Tabs.Trigger value="en">{t("rr.english")}</Tabs.Trigger>
-              {item && trFields.length ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
+              {item && trFields.length && !readOnly ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
             </Tabs.List>
             <Tabs.Content value="en" forceMount className="pt-4 data-[state=inactive]:hidden">
-              <form id="content-form" onSubmit={save} className="flex flex-col gap-y-4">
+              {readOnly ? <Text size="small" className="text-ui-fg-subtle mb-4">{t("rr.read_only")}</Text> : null}
+              <form id="content-form" onSubmit={save}>
+                <fieldset disabled={readOnly} className="rr-readonly flex flex-col gap-y-4 text-ui-fg-base">
                 {shown.map((f) => (
                   <FieldInput key={f.key} def={f} value={draft[f.key]} error={errors[f.key]}
                     onChange={(v) => { setDraft((d) => ({ ...d, [f.key]: v })); recheck(f, v, false) }}
                     onBlur={() => recheck(f, draft[f.key], true)} />
                 ))}
+                </fieldset>
               </form>
               {!item && trFields.length ? <Text size="small" className="text-ui-fg-subtle mt-4">{t("rr.translations.after_save")}</Text> : null}
             </Tabs.Content>
-            {item ? (
+            {item && !readOnly ? (
               <Tabs.Content value="tr" forceMount className="pt-4 data-[state=inactive]:hidden">
                 <TranslationsEditor ref={tr} embedded reference={type.entity} referenceId={item.id} fields={trFields} english={draft} />
               </Tabs.Content>
@@ -291,7 +298,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
           </Tabs>
         </Drawer.Body>
         <Drawer.Footer className="flex items-center justify-between">
-          {item ? (
+          {item && !readOnly ? (
             <button type="button" onPointerDown={startHold} onPointerUp={cancelHold} onPointerLeave={cancelHold}
               onKeyDown={(e) => (e.key === " " || e.key === "Enter") && !e.repeat && startHold()} onKeyUp={cancelHold}
               className="rr-hold txt-compact-small-plus text-ui-fg-error rounded-md border border-ui-border-base px-3 py-1.5 relative overflow-hidden"
@@ -302,7 +309,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
           ) : <span />}
           <div className="flex gap-x-2">
             <Button variant="secondary" size="small" type="button" onClick={() => void requestClose()}>{t("rr.close")}</Button>
-            <Button size="small" type="button" onClick={() => save()} isLoading={saving} aria-disabled={saving}>{saving ? t("rr.saving") : t("rr.save")}</Button>
+            {readOnly ? null : <Button size="small" type="button" onClick={() => save()} isLoading={saving} aria-disabled={saving}>{saving ? t("rr.saving") : t("rr.save")}</Button>}
           </div>
         </Drawer.Footer>
       </Drawer.Content>
@@ -313,7 +320,9 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
 function TypeList({ type }: { type: TypeDef }) {
   const { t } = useTranslation()
   const [items, setItems] = useState<Item[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<any>(null)
+  const access = useAccess()
+  const readOnly = access ? !access.content_edit : false
   const [editing, setEditing] = useState<Item | null | "new">(null)
   // Closing the drawer puts focus back on the row (or Add) that opened it, so keyboard users keep their place.
   const returnTo = useRef<HTMLElement | null>(null)
@@ -328,7 +337,7 @@ function TypeList({ type }: { type: TypeDef }) {
   }
   const load = useCallback(() => {
     setError(null)
-    api<{ items: Item[] }>(`/admin/content/${type.key}?limit=200`).then((r) => setItems(r.items)).catch((e) => setError(e.message))
+    api<{ items: Item[] }>(`/admin/content/${type.key}?limit=200`).then((r) => setItems(r.items)).catch((e) => setError(e))
   }, [type.key])
   useEffect(load, [load])
   const [collectionTitles, setCollectionTitles] = useState<Record<string, string>>({})
@@ -351,11 +360,15 @@ function TypeList({ type }: { type: TypeDef }) {
 
   return (
     <div className="flex flex-col gap-y-4 pt-4">
-      <div className="flex items-center justify-between">
-        <Button size="small" variant="secondary" aria-haspopup="dialog" onClick={(e) => open("new", e.currentTarget)}>{t("rr.add")}</Button>
-      </div>
+      {readOnly ? (
+        <Text size="small" className="text-ui-fg-subtle">{t("rr.read_only")}</Text>
+      ) : (
+        <div className="flex items-center justify-between">
+          <Button size="small" variant="secondary" aria-haspopup="dialog" onClick={(e) => open("new", e.currentTarget)}>{t("rr.add")}</Button>
+        </div>
+      )}
       {error ? (
-        <div className="flex items-center gap-x-3"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
+        <LoadError error={error} onRetry={load} />
       ) : !items ? (
         <Text size="small">{t("rr.loading")}</Text>
       ) : items.length === 0 ? (
@@ -391,7 +404,7 @@ function TypeList({ type }: { type: TypeDef }) {
           </Table.Body>
         </Table></div>
       )}
-      {editing ? <Editor type={type} item={editing === "new" ? null : editing} title={editing === "new" ? undefined : rowTitle(editing)} onClose={close} onSaved={load} /> : null}
+      {editing ? <Editor type={type} readOnly={readOnly} item={editing === "new" ? null : editing} title={editing === "new" ? undefined : rowTitle(editing)} onClose={close} onSaved={load} /> : null}
     </div>
   )
 }
