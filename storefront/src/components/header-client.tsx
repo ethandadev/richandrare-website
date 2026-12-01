@@ -275,7 +275,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
             <ul className="drawer-secondary">
               <li><Link href={href("/account")}>{t.account}</Link></li>
               <li><Link href={href("/client-service")}>{t.client_service}</Link></li>
-              <li><Suspense fallback={null}><LangSelect locale={locale} label={t.language} /></Suspense></li>
+              <li><Suspense fallback={null}><LangSelect locale={locale} label={t.language} variant="inline" /></Suspense></li>
             </ul>
           </div>
         </>
