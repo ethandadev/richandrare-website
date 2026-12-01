@@ -1,0 +1,2 @@
+/* The Bodoni italic is a separate font that is not preloaded (see app/[locale]/layout.tsx). */
+.site-footer .footer-tagline { font-family: var(--font-display-italic), var(--serif); }

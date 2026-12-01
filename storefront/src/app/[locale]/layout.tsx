@@ -14,8 +14,11 @@ import { LangBar } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
 
 // High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
-const display = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" })
-const instrument = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-instrument", display: "swap" })
+// `subsets` only picks which files are preloaded: accented letters outside basic Latin still load when a page uses them.
+const display = Bodoni_Moda({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display", display: "swap" })
+// The italic is used for one line in the footer, so it loads when needed instead of competing with the first paint.
+const displayItalic = Bodoni_Moda({ subsets: ["latin"], style: "italic", axes: ["opsz"], variable: "--font-display-italic", display: "swap", preload: false })
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" })
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8000"
 
@@ -73,7 +76,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const heroTone = home.hero_slides[0]?.tone ?? "dark"
 
   return (
-    <html lang={HTML_LANG[locale]} className={`${display.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} className={`${display.variable} ${displayItalic.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

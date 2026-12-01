@@ -6,6 +6,7 @@ import type { Page } from "@/lib/types"
 import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
 import { LangSelect } from "./lang-select"
+import "./site-footer.css"
 
 type Props = { locale: Locale; t: Dictionary; pages: Pick<Page, "handle" | "title" | "footer_group">[]; settings: Record<string, string> }
 
