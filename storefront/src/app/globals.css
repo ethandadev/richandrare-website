@@ -201,7 +201,6 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 40;
   background: var(--paper); color: var(--ink);
   border-bottom: 1px solid var(--line);
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 .site-header[data-over-hero="true"] { background: transparent; border-bottom-color: transparent; }
 .site-header[data-over-hero="true"][data-tone="light"] { color: #ffffff; }

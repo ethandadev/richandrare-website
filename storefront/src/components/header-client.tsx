@@ -8,6 +8,7 @@ import type { Dictionary } from "@/lib/dictionary"
 import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons"
 import { LangSelect } from "./lang-select"
 import { useFocusTrap } from "./use-focus-trap"
+import { usePresence } from "./use-presence"
 
 export type NavCollection = { handle: string; title: string; family: "rich" | "rare"; thumb: string | null }
 
@@ -129,6 +130,10 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
     megaTimer.current = setTimeout(() => setMega(open), open ? 120 : 220)
   }
 
+  // Panels stay in the page for their closing animation (see styles/motion.css).
+  const megaState = usePresence(mega, 150)
+  const drawerState = usePresence(drawer, 200)
+
   const overHero = isHome && !scrolled && !mega && !hovered && !drawer
   const rare = collections.filter((c) => c.family === "rare")
   const rich = collections.filter((c) => c.family === "rich")
@@ -199,11 +204,13 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
             </li>
           ))}
         </ul>
-        {mega && (
+        {megaState && (
           <div
             id="mega-jewellery"
             ref={megaRef}
             className="mega"
+            data-state={megaState}
+            inert={megaState === "closing"}
             onMouseEnter={() => hoverOpen(true)}
             onMouseLeave={() => hoverOpen(false)}
             onKeyDown={onMegaKey}
@@ -247,10 +254,10 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
         )}
       </nav>
 
-      {drawer && (
+      {drawerState && (
         <>
-          <div className="drawer-backdrop" onClick={closeDrawer} />
-          <div ref={drawerRef} className="drawer" role="dialog" aria-modal="true" aria-label={t.menu}>
+          <div className="drawer-backdrop" data-state={drawerState} onClick={closeDrawer} />
+          <div ref={drawerRef} className="drawer" data-state={drawerState} inert={drawerState === "closing"} role="dialog" aria-modal="true" aria-label={t.menu}>
             <div className="drawer-head">
               <span className="logo" style={{ width: 160 }} />
               <button type="button" className="icon-btn" aria-label={t.close_menu} onClick={closeDrawer}><CloseIcon /></button>
