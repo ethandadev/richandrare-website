@@ -815,14 +815,27 @@ a[href^="tel:"] { white-space: nowrap; }
 .h-tile span { font-family: var(--serif); font-size: 1.0625rem; }
 .h-tile:hover span { text-decoration: underline; text-underline-offset: 5px; }
 
-.h-feature { position: relative; height: min(88svh, 900px); min-height: 460px; overflow: hidden; background: #111; color: #fff; }
-.h-feature img { object-fit: cover; }
-.h-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%); }
-.h-feature-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(40px, 8vh, 88px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 var(--gutter); }
+/* The workshop picture is very wide. On phones and upright tablets it keeps a landscape frame above the words,
+   so the piece being worked on is whole and sharp; on wide screens it runs full-bleed with the words over its lower edge. */
+.h-feature { position: relative; overflow: hidden; background: #111; color: #fff; }
+.h-feature-pic { position: relative; aspect-ratio: 4 / 3; }
+.h-feature-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #111, rgba(17,17,17,0) 30%); }
+.h-feature img { object-fit: cover; object-position: 30% 50%; }
+.h-feature-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px var(--gutter) 36px; }
 .h-feature-copy h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; color: #fff; }
 
 .h-boutique-list { display: grid; gap: 40px; text-align: center; justify-items: center; }
 @media (min-width: 720px) { .h-boutique-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) {
+  .h-feature-pic { aspect-ratio: 16 / 9; }
+  .h-feature img { object-position: 50% 50%; }
+}
+@media (min-width: 1000px) {
+  .h-feature { height: min(88svh, 900px); min-height: 460px; }
+  .h-feature-pic { position: absolute; inset: 0; aspect-ratio: auto; }
+  .h-feature-pic::after { background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%); }
+  .h-feature-copy { position: absolute; left: 0; right: 0; bottom: clamp(40px, 8vh, 88px); padding: 0 var(--gutter); }
+}
 .h-boutique-list h3 { font-size: var(--step-2); font-weight: 400; margin-bottom: 10px; }
 .h-boutique-list p { margin: 0 0 4px; max-width: 34ch; }
 .h-boutique-list .with-icon { margin-top: 12px; }

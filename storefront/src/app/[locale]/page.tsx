@@ -140,7 +140,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <section className="h-feature" aria-labelledby="craft-title">
-        <Image src="/images/craft.webp" alt="" fill sizes="100vw" />
+        {/* Below 1000px the picture sits in a landscape frame and is cropped at the sides, so it is drawn wider than the screen. */}
+        <div className="h-feature-pic">
+          <Image src="/images/craft.webp" alt="" fill sizes="(max-width: 719px) 160vw, (max-width: 999px) 120vw, 100vw" />
+        </div>
         <div className="h-feature-copy">
           <h2 id="craft-title">{t.home.craft_title}</h2>
           <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>
