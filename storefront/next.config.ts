@@ -19,7 +19,7 @@ function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | nul
     "script-src": ["'self'", "'unsafe-inline'", ...(opts.dev ? ["'unsafe-eval'"] : []), ...stripe, "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"],
     "style-src": ["'self'", "'unsafe-inline'"],
     // In development photos come from the backend over plain http (localhost).
-    // OpenStreetMap tiles draw the boutique maps on the client service page.
+    // https: already covers the OpenStreetMap tiles of the boutique maps; listed to keep that dependency visible.
     "img-src": ["'self'", "data:", "blob:", "https:", "https://tile.openstreetmap.org", ...(opts.dev && opts.devBackend ? [opts.devBackend] : [])],
     "font-src": ["'self'", "data:"],
     "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],

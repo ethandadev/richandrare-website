@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { directionLinks, type BoutiqueMapLabels } from "@/components/boutique-map"
 import Image from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
@@ -29,6 +30,9 @@ function pickSelected(products: Product[], order: string[]): Product[] {
   }
   return out.slice(0, 8)
 }
+
+/** Only the link address is used here: the right map service for each store (Amap in mainland China). */
+const NO_LABELS: BoutiqueMapLabels = { google: "", apple: "", amap: "", alt: "" }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
@@ -155,7 +159,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <h3>{b.name}</h3>
               <p>{b.address}</p>
               <p className="muted">{b.hours}</p>
-              {b.map_url && <a className="with-icon" href={b.map_url} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>}
+              <a className="with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>
             </div>
           ))}
         </div>

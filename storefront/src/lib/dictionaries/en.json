@@ -256,7 +256,7 @@
     "directions_google": "Directions in Google Maps",
     "directions_apple": "Directions in Apple Maps",
     "directions_amap": "Directions in Amap",
-    "map_alt": "Map of the {name} location",
+    "map_alt": "Map showing the {name} boutique",
     "pickup": "Orders can be collected here",
     "appointment_title": "Book an appointment",
     "appointment_intro": "Visit a boutique, or have a video call if you are abroad. We will reply to confirm a time.",

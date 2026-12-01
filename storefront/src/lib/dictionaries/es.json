@@ -256,7 +256,7 @@
     "directions_google": "Cómo llegar con Google Maps",
     "directions_apple": "Cómo llegar con Mapas de Apple",
     "directions_amap": "Cómo llegar con Amap",
-    "map_alt": "Mapa de la ubicación: {name}",
+    "map_alt": "Mapa con la ubicación de {name}",
     "pickup": "Aquí se pueden recoger los pedidos",
     "appointment_title": "Pedir cita",
     "appointment_intro": "Visita una boutique, o haz una videollamada si estás en el extranjero. Te responderemos para confirmar la hora.",
