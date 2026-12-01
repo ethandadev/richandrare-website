@@ -19,7 +19,8 @@ function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | nul
     "script-src": ["'self'", "'unsafe-inline'", ...(opts.dev ? ["'unsafe-eval'"] : []), ...stripe, "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"],
     "style-src": ["'self'", "'unsafe-inline'"],
     // In development photos come from the backend over plain http (localhost).
-    "img-src": ["'self'", "data:", "blob:", "https:", ...(opts.dev && opts.devBackend ? [opts.devBackend] : [])],
+    // OpenStreetMap tiles draw the boutique maps on the client service page.
+    "img-src": ["'self'", "data:", "blob:", "https:", "https://tile.openstreetmap.org", ...(opts.dev && opts.devBackend ? [opts.devBackend] : [])],
     "font-src": ["'self'", "data:"],
     "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],
     "connect-src": ["'self'", "https://api.stripe.com", "https://cloudflareinsights.com", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.dev ? ["ws:"] : [])],
