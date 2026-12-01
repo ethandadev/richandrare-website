@@ -7,6 +7,8 @@
 .bmap-frame:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .bmap-picture { width: 100%; height: 100%; object-fit: cover; }
 .bmap-tiles { position: absolute; inset: 0; display: block; filter: grayscale(1) contrast(0.92) brightness(1.04); }
+.bmap[data-failed] { display: none; }
+.bmap-tiles img[data-failed] { visibility: hidden; }
 .bmap-tiles img {
   position: absolute; width: 256px; height: 256px; max-width: none;
   user-select: none; -webkit-user-drag: none; pointer-events: none;

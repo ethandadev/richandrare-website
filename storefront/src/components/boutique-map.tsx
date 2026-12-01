@@ -1,5 +1,6 @@
 import type { Boutique } from "@/lib/types"
 import type { Locale } from "@/lib/i18n"
+import { MapTiles } from "./map-tiles"
 import "./boutique-map.css"
 
 /**
@@ -107,13 +108,7 @@ export function BoutiqueMap({ boutique: b, locale, labels }: { boutique: Boutiqu
     figure = (
       <figure className="bmap">
         <a className="bmap-frame" href={primary.href} target="_blank" rel="noopener noreferrer" aria-label={frameLabel}>
-          <span className="bmap-tiles" role="img" aria-label={alt}>
-            {tilesAround(c).map((t) => (
-              // eslint-disable-next-line @next/next/no-img-element -- map tiles, placed by hand
-              <img key={t.key} src={t.src} alt="" width={TILE} height={TILE} loading="lazy" decoding="async" draggable={false}
-                style={{ left: `calc(50% + ${t.left}px)`, top: `calc(50% + ${t.top}px)` }} />
-            ))}
-          </span>
+          <MapTiles tiles={tilesAround(c)} size={TILE} label={alt} />
           <svg className="bmap-pin" viewBox="0 0 24 32" width="24" height="32" aria-hidden>
             <path d="M12 31s10-10.2 10-18.5A10 10 0 0 0 2 12.5C2 20.8 12 31 12 31Z" />
             <circle cx="12" cy="12.5" r="3.6" />
