@@ -21,8 +21,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {}
   const img = p.thumbnail || p.images?.[0]?.url
   // A piece without photographs shares the house picture, still under its own name.
+  // Many pieces share a name ("Collector ring"), so the tab title carries the item number too.
+  const ref = p.piece?.item_number ? fill((await getDictionary(locale as Locale)).product.item_number, { number: p.piece.item_number }) : ""
+  const cjk = /^(zh|ja)/.test(locale)
   return pageMeta(locale as Locale, `/p/${handle}`, {
-    title: p.title,
+    title: ref ? (cjk ? `${p.title}（${ref}）` : `${p.title} (${ref})`) : p.title,
     description: p.description?.slice(0, 160),
     images: img ? [{ url: img, width: 1200, height: 1200, alt: p.title }] : undefined,
   })

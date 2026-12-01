@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n"
 import type { Dictionary } from "@/lib/dictionary"
 import type { Product } from "@/lib/types"
 import { productState } from "@/lib/data/catalog"
-import { money } from "@/lib/format"
+import { fill, money } from "@/lib/format"
 import { WishButton } from "./wish-button"
 import { CardPlate } from "./card-plate"
 import "./product-card.css"
@@ -21,7 +21,10 @@ export function ProductCard({ product, locale, t, wished, eager, sizes = "(min-w
         <CardPlate src={img ?? undefined} second={second} title={product.title} sizes={sizes} eager={eager} noPhoto={t.product.photo_to_follow} />
         <div className="meta">
           <span className="title">{product.title}</span>
-          {product.collection && <span className="sub">{product.collection.title}</span>}
+          {/* The item number tells apart pieces that share a name. The line is always there so prices line up across a row. */}
+          {product.piece?.item_number
+            ? <span className="sub tabular">{fill(t.product.item_number, { number: product.piece.item_number })}</span>
+            : product.collection ? <span className="sub">{product.collection.title}</span> : <span className="sub" aria-hidden>{"\u00a0"}</span>}
           <span className="price">
             {s.onRequest ? t.product.price_on_request : money(s.price, locale, s.currency)}
             {s.sample && !s.onRequest && <span className="sample-flag">{t.product.sample_price}</span>}

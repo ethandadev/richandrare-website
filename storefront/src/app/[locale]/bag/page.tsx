@@ -71,6 +71,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
                 <div className="info">
                   <Link className="title" href={href(`/p/${item.product_handle}`)}>{item.product_title}</Link>
                   {item.title && item.title !== "Default" && item.title !== item.product_title && <span className="muted">{item.title}</span>}
+                  {piece?.item_number && <span className="muted small tabular">{fill(t.product.item_number, { number: piece.item_number })}</span>}
                   <span className="muted small">{inStock ? t.bag.in_stock_line : fill(t.bag.lead_time_line, { min, max })}</span>
                   <BagLineControls lineId={item.id} variantId={item.variant_id} quantity={item.quantity} name={item.product_title} locale={locale}
                     labels={{

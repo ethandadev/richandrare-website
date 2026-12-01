@@ -32,6 +32,7 @@ type Strings = {
   order_date: string
   items: string
   quantity: string
+  item_number: string
   subtotal: string
   discount: string
   delivery: string
@@ -74,6 +75,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "Date",
     items: "Your pieces",
     quantity: "Quantity {n}",
+    item_number: "Item {number}",
     subtotal: "Subtotal",
     discount: "Discount",
     delivery: "Delivery",
@@ -114,6 +116,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "日期",
     items: "您的作品",
     quantity: "數量 {n}",
+    item_number: "貨號 {number}",
     subtotal: "小計",
     discount: "折扣",
     delivery: "送貨",
@@ -154,6 +157,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "日期",
     items: "您的作品",
     quantity: "数量 {n}",
+    item_number: "货号 {number}",
     subtotal: "小计",
     discount: "折扣",
     delivery: "配送",
@@ -194,6 +198,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "Date",
     items: "Vos pièces",
     quantity: "Quantité {n}",
+    item_number: "Réf. {number}",
     subtotal: "Sous-total",
     discount: "Remise",
     delivery: "Livraison",
@@ -234,6 +239,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "Fecha",
     items: "Tus piezas",
     quantity: "Cantidad {n}",
+    item_number: "Ref. {number}",
     subtotal: "Subtotal",
     discount: "Descuento",
     delivery: "Envío",
@@ -274,6 +280,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_date: "日付",
     items: "ご注文の品",
     quantity: "数量 {n}",
+    item_number: "品番 {number}",
     subtotal: "小計",
     discount: "割引",
     delivery: "配送",

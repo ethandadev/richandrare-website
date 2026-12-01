@@ -8,6 +8,7 @@ import { medusa } from "@/lib/medusa"
 import { getCustomer } from "@/lib/data/customer"
 import { getLastOrderId } from "@/lib/data/session"
 import { fill, money, shortDate } from "@/lib/format"
+import { getPieces } from "@/lib/data/catalog"
 
 export const dynamic = "force-dynamic"
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,7 +28,7 @@ type Order = {
   total: number
   item_total: number
   shipping_total: number
-  items: { id: string; product_title: string; quantity: number; total: number; thumbnail: string | null }[]
+  items: { id: string; product_id: string | null; product_title: string; quantity: number; total: number; thumbnail: string | null }[]
   shipping_address: { address_1: string | null; address_2: string | null; city: string | null; postal_code: string | null; country_code: string | null } | null
   shipping_methods: { name: string; data?: Record<string, unknown> | null }[]
 }
@@ -80,7 +81,8 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         )}
       </div>
     )
-  }
+  }  const pieces = await getPieces([...new Set(order.items.map((i) => i.product_id).filter((x): x is string => !!x))], locale).catch(() => new Map())
+
 
   const methodName = order.shipping_methods?.[0]?.name ?? ""
   // Checkout stores the choice on the shipping method (the store API hides order metadata);
@@ -121,7 +123,10 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         {order.items.map((i) => (
           <li key={i.id}>
             <div className="plate">{i.thumbnail && <Image src={i.thumbnail} alt="" width={128} height={128} />}</div>
-            <div><span className="title">{i.product_title}</span>{i.quantity > 1 && <span className="muted small"> × {i.quantity}</span>}</div>
+            <div>
+              <span className="title">{i.product_title}</span>{i.quantity > 1 && <span className="muted small"> × {i.quantity}</span>}
+              {i.product_id && pieces.get(i.product_id)?.item_number && <span className="line-ref muted small tabular">{fill(t.product.item_number, { number: pieces.get(i.product_id)!.item_number! })}</span>}
+            </div>
             <span className="tabular">{money(i.total, locale, order.currency_code)}</span>
           </li>
         ))}

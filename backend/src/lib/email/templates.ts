@@ -82,7 +82,7 @@ export type OrderEmailData = {
   email: string
   currency: string
   /** Line amounts before any discount, so the rows add up to the subtotal. */
-  items: { title: string; subtitle?: string | null; quantity: number; total: number }[]
+  items: { title: string; subtitle?: string | null; ref?: string | null; quantity: number; total: number }[]
   subtotal: number
   discount: number
   shipping: number
@@ -107,6 +107,7 @@ export function orderPlaced(l: EmailLocale, d: OrderEmailData, brand: Brand): Re
       return `<tr><td style="padding:12px 0;vertical-align:top;border-bottom:1px solid ${LINE}">
 <div style="font-family:${SERIF};font-size:17px;color:${INK}">${esc(i.title)}</div>
 ${i.subtitle ? `<div style="font-size:13px;color:${INK_2}">${esc(i.subtitle)}</div>` : ""}
+${i.ref ? `<div style="font-size:13px;color:${INK_2};font-variant-numeric:tabular-nums">${esc(fill(t.item_number, { number: i.ref }))}</div>` : ""}
 <div style="font-size:13px;color:${INK_2}">${esc(fill(t.quantity, { n: i.quantity }))}</div>
 </td><td align="right" style="padding:12px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid ${LINE};font-variant-numeric:tabular-nums">${m(i.total)}</td></tr>`
     })
@@ -148,7 +149,7 @@ ${d.orderUrl ? button(t.view_order, d.orderUrl) : ""}`
     `${t.order_number}: #${d.number}`,
     `${t.order_date}: ${date}`,
     "",
-    ...d.items.map((i) => `${i.title}${i.subtitle ? ` (${i.subtitle})` : ""}  x${i.quantity}  ${money(i.total, d.currency, l)}`),
+    ...d.items.map((i) => `${i.title}${i.subtitle ? ` (${i.subtitle})` : ""}${i.ref ? ` (${fill(t.item_number, { number: i.ref })})` : ""}  x${i.quantity}  ${money(i.total, d.currency, l)}`),
     "",
     `${t.subtotal}: ${money(d.subtotal, d.currency, l)}`,
     ...(d.discount > 0 ? [`${t.discount}: -${money(d.discount, d.currency, l)}`] : []),
@@ -205,7 +206,7 @@ ${button(t.exists_button, signInUrl)}
 export function staffOrder(d: OrderEmailData, customerName: string, adminUrl: string | null, brand: Brand): Rendered {
   const m = (v: number) => money(v, d.currency, "en")
   const subject = `New order #${d.number} / 新訂單 #${d.number}: ${m(d.total)}`
-  const rows = d.items.map((i) => `<li>${esc(i.title)}${i.subtitle ? ` (${esc(i.subtitle)})` : ""} × ${i.quantity}: ${esc(m(i.total))}</li>`).join("")
+  const rows = d.items.map((i) => `<li>${esc(i.title)}${i.subtitle ? ` (${esc(i.subtitle)})` : ""}${i.ref ? ` [${esc(i.ref)}]` : ""} × ${i.quantity}: ${esc(m(i.total))}</li>`).join("")
   const body = `${heading(`New order #${d.number} / 新訂單`)}
 <p style="margin:0 0 16px">${esc(customerName)} &lt;${esc(d.email)}&gt;</p>
 <ul style="margin:0 0 16px;padding-left:20px">${rows}</ul>
@@ -217,7 +218,7 @@ ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
   const text = [
     `New order #${d.number} / 新訂單`,
     `${customerName} <${d.email}>`,
-    ...d.items.map((i) => `- ${i.title}${i.subtitle ? ` (${i.subtitle})` : ""} x${i.quantity}: ${m(i.total)}`),
+    ...d.items.map((i) => `- ${i.title}${i.subtitle ? ` (${i.subtitle})` : ""}${i.ref ? ` [${i.ref}]` : ""} x${i.quantity}: ${m(i.total)}`),
     ...(d.discount > 0 ? [`Discount / 折扣: -${m(d.discount)}`] : []),
     `Total / 總計: ${m(d.total)}`,
     d.pickup ? "Collect at Wyndham Street / 雲咸街店取貨" : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].join(", ")}` : "",

@@ -2,6 +2,7 @@ import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { orderPlaced, staffOrder, type OrderEmailData } from "../lib/email/templates"
 import { toEmailLocale } from "../lib/email/strings"
+import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { isSingleEmail } from "../lib/email/escape"
 import { adminUrl, brand, sendAll, sendEmail, staffInboxes, storefrontUrl } from "../lib/email/send"
 
@@ -16,7 +17,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     fields: [
       "id", "display_id", "email", "currency_code", "locale", "created_at", "metadata",
       "item_subtotal", "discount_total", "shipping_total", "tax_total", "total",
-      "items.title", "items.product_title", "items.variant_title", "items.quantity", "items.subtotal",
+      "items.title", "items.product_id", "items.product_title", "items.variant_title", "items.quantity", "items.subtotal",
       "shipping_address.*", "shipping_methods.shipping_option_id", "shipping_methods.name",
       "shipping_methods.data",
     ],
@@ -24,6 +25,20 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
   })
   const order = data[0] as any
   if (!order) return
+
+  // The item number tells apart pieces that share a name ("Collector ring").
+  const productIds = [...new Set((order.items ?? []).map((i: any) => i.product_id).filter(Boolean))] as string[]
+  const refs = new Map<string, string>()
+  if (productIds.length) {
+    try {
+      const jewellery = container.resolve(JEWELLERY_MODULE) as any
+      for (const p of await jewellery.listPieces({ product_id: productIds }, { select: ["product_id", "item_number"] })) {
+        if (p.item_number) refs.set(p.product_id, p.item_number)
+      }
+    } catch (e) {
+      logger.warn(`Item numbers for order ${order.id}: ${(e as Error).message}`)
+    }
+  }
 
   const meta = (order.metadata ?? {}) as Record<string, unknown>
   const locale = toEmailLocale(meta.locale ?? order.locale)
@@ -38,6 +53,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     items: (order.items ?? []).map((i: any) => ({
       title: i.product_title || i.title,
       subtitle: i.variant_title && i.variant_title !== "Default variant" && i.variant_title !== i.product_title ? i.variant_title : null,
+      ref: (i.product_id && refs.get(i.product_id)) || null,
       quantity: num(i.quantity),
       // Rows show the price before discounts; the discount gets its own line under the subtotal.
       total: num(i.subtotal),

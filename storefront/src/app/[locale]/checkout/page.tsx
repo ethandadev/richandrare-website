@@ -8,7 +8,8 @@ import { getDictionary } from "@/lib/dictionary"
 import { getCart } from "@/lib/data/cart"
 import { getCustomer } from "@/lib/data/customer"
 import { getSettings } from "@/lib/data/content"
-import { money } from "@/lib/format"
+import { fill, money } from "@/lib/format"
+import { getPieces } from "@/lib/data/catalog"
 import { CheckoutForm } from "@/components/checkout-form"
 
 export const dynamic = "force-dynamic"
@@ -43,6 +44,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   }
   const ready = !!cart.email && !!method
   const total = money(cart.total, locale, cart.currency_code)
+  const pieces = await getPieces([...new Set(cart.items.map((i) => i.product_id))], locale).catch(() => new Map())
   const countries = countryList((cart.region?.countries ?? []).map((c) => c.iso_2), locale)
 
   return (
@@ -74,6 +76,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
                 <div>
                   <span className="title">{i.product_title}</span>
                   {i.quantity > 1 && <span className="muted small"> × {i.quantity}</span>}
+                  {pieces.get(i.product_id)?.item_number && <span className="line-ref muted small tabular">{fill(t.product.item_number, { number: pieces.get(i.product_id)!.item_number! })}</span>}
                 </div>
                 <span className="tabular">{money(i.total, locale, cart.currency_code)}</span>
               </li>
