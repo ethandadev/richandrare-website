@@ -16,12 +16,35 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a)
 /**
  * Light snowfall drawn on a canvas over the home picture. Off with reduced motion,
  * paused when the picture is off screen or the tab is hidden, and capped at about
- * 30 frames a second so it stays cheap on phones.
+ * 30 frames a second so it stays cheap on phones. It starts once the page has
+ * loaded and the browser is idle, so it never competes with the first paint.
  */
 export function Snowfall() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    let stop: (() => void) | undefined
+    let cancel = () => {}
+    const begin = () => { stop = start() }
+    const later = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(begin, { timeout: 1500 })
+        cancel = () => window.cancelIdleCallback(id)
+      } else {
+        const id = window.setTimeout(begin, 300)
+        cancel = () => window.clearTimeout(id)
+      }
+    }
+    if (document.readyState === "complete") later()
+    else window.addEventListener("load", later, { once: true })
+    return () => {
+      window.removeEventListener("load", later)
+      cancel()
+      stop?.()
+    }
+  }, [])
+
+  function start(): (() => void) | undefined {
     const canvas = ref.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
@@ -120,7 +143,7 @@ export function Snowfall() {
       window.removeEventListener("pointermove", onPointer)
       motion.removeEventListener("change", update)
     }
-  }, [])
+  }
 
   return <canvas ref={ref} className="snowfall" aria-hidden="true" />
 }

@@ -228,6 +228,24 @@
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_audit_entry_deleted_at\" ON \"audit_entry\" (\"deleted_at\") WHERE deleted_at IS NULL"
         },
         {
+          "keyName": "IDX_audit_entry_created_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_audit_entry_created_at\" ON \"audit_entry\" (\"created_at\") WHERE deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_audit_entry_actor_email_created_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_audit_entry_actor_email_created_at\" ON \"audit_entry\" (\"actor_email\", \"created_at\") WHERE deleted_at IS NULL"
+        },
+        {
           "keyName": "audit_entry_pkey",
           "columnNames": [
             "id"

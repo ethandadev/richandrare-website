@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google"
+import { Instrument_Sans } from "next/font/google"
+import localFont from "next/font/local"
 import "../globals.css"
 import "@/styles/motion.css"
 import { HTML_LANG, isLocale, LOCALES, type Locale } from "@/lib/i18n"
@@ -16,10 +17,30 @@ import { ToastProvider } from "@/components/toast"
 import { motionScript } from "@/lib/motion-script"
 
 // High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
-// `subsets` only picks which files are preloaded: accented letters outside basic Latin still load when a page uses them.
-const display = Bodoni_Moda({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display", display: "swap" })
+// Self-hosted Latin files with the weight fixed at 400, the only weight the site sets in Bodoni: about half
+// the size of Google's files with every weight (scripts/make-fonts.py). Chinese and Japanese text uses the
+// system serif fonts named in globals.css, so no large CJK font is ever downloaded.
+// next/font needs the options written out, so the Latin range is repeated in both.
+const display = localFont({
+  src: "../../fonts/bodoni-moda-latin.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-display",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+})
 // The italic is used for one line in the footer, so it loads when needed instead of competing with the first paint.
-const displayItalic = Bodoni_Moda({ subsets: ["latin"], style: "italic", axes: ["opsz"], variable: "--font-display-italic", display: "swap", preload: false })
+const displayItalic = localFont({
+  src: "../../fonts/bodoni-moda-italic-latin.woff2",
+  weight: "400",
+  style: "italic",
+  variable: "--font-display-italic",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
+})
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" })
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8000"

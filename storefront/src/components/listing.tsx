@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Suspense } from "react"
 import type { Locale } from "@/lib/i18n"
 import type { Dictionary } from "@/lib/dictionary"
 import type { Product } from "@/lib/types"
@@ -94,11 +95,16 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
         ) : <span />}
         <div className="toolbar-right">
           <span className="count tabular" aria-live="polite">{count}</span>
-          <SortSelect label={t.listing.sort} value={query.sort || "newest"} options={[
-            { value: "newest", label: t.listing.sort_newest },
-            { value: "price_asc", label: t.listing.sort_price_asc },
-            { value: "price_desc", label: t.listing.sort_price_desc },
-          ]} />
+          {/* Only the sort menu reads the address bar, so only it sits in a boundary. Wrapping the
+              whole grid let React send the footer before the grid on slow phones, and the footer
+              then jumped down the page. */}
+          <Suspense>
+            <SortSelect label={t.listing.sort} value={query.sort || "newest"} options={[
+              { value: "newest", label: t.listing.sort_newest },
+              { value: "price_asc", label: t.listing.sort_price_asc },
+              { value: "price_desc", label: t.listing.sort_price_desc },
+            ]} />
+          </Suspense>
         </div>
       </div>
       {visible.length === 0 ? (

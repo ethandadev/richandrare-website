@@ -8,8 +8,11 @@ import { search } from "../search"
 const CATALOG_TTL = 60
 const PRODUCT_FIELDS =
   "id,handle,title,subtitle,description,thumbnail,created_at,metadata,*images,*collection,*categories,*options,*options.values,*variants,*variants.options,*variants.options.option,*variants.calculated_price,+variants.inventory_quantity"
+// Only what a product card and the list filters use. Stock is left out: cards show no stock, and
+// counting it costs the backend an inventory lookup per piece. (Categories must stay whole: the
+// store API drops a narrowed category list.)
 const CARD_FIELDS =
-  "id,handle,title,thumbnail,created_at,metadata,*images,*collection,*categories,*variants,*variants.calculated_price,+variants.inventory_quantity"
+  "id,handle,title,thumbnail,created_at,metadata,images.id,images.url,collection.id,collection.handle,collection.title,*categories,variants.id,variants.manage_inventory,*variants.calculated_price"
 
 export const getRegion = cache(async () => {
   const { regions } = await medusa<{ regions: { id: string; currency_code: string; countries: { iso_2: string; display_name: string }[] }[] }>(

@@ -32,6 +32,9 @@ server {
     limit_except GET HEAD { deny all; }
     location ~* ^/static/[^?]+\.(jpe?g|png|webp|avif|gif|glb|gltf|ply|splat|ksplat|spz)$ {
       limit_except GET HEAD { deny all; }
+      # Photos are cached for a week by browsers, Cloudflare and the shop's image resizer.
+      # Medusa itself sends max-age=0, which made every resize fetch the original again.
+      expires 7d;
       set $upstream backend_pool;
       include /etc/nginx/snippets/proxy.conf;
     }
