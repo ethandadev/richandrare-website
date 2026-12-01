@@ -12,13 +12,14 @@ const isProd = process.env.NODE_ENV === "production"
  * blocks plugins and <base> tricks, stops forms posting elsewhere and keeps the
  * shop out of other sites' frames.
  */
-function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | null } = {}) {
+function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | null; devBackend?: string | null } = {}) {
   const stripe = ["https://js.stripe.com", "https://*.js.stripe.com"]
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": ["'self'", "'unsafe-inline'", ...(opts.dev ? ["'unsafe-eval'"] : []), ...stripe, "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:", "https:"],
+    // In development photos come from the backend over plain http (localhost).
+    "img-src": ["'self'", "data:", "blob:", "https:", ...(opts.dev && opts.devBackend ? [opts.devBackend] : [])],
     "font-src": ["'self'", "data:"],
     "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],
     "connect-src": ["'self'", "https://api.stripe.com", "https://cloudflareinsights.com", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.dev ? ["ws:"] : [])],
@@ -35,7 +36,7 @@ function contentSecurityPolicy(opts: { dev?: boolean; assetOrigin?: string | nul
 }
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy({ dev: !isProd, assetOrigin: assets?.origin ?? null }) },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy({ dev: !isProd, assetOrigin: assets?.origin ?? null, devBackend: backend.protocol === "http:" ? backend.origin : null }) },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
