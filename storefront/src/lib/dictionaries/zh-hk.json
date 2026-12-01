@@ -99,7 +99,8 @@
     "size": "尺寸",
     "choose_size": "選擇尺寸",
     "size_guide": "尺寸指南",
-    "error_add": "未能加入購物袋，請再試一次。"
+    "error_add": "未能加入購物袋，請再試一次。",
+    "wishlist_error": "未能更新心願清單，請再試一次。"
   },
   "bag": {
     "title": "購物袋",
@@ -120,7 +121,8 @@
     "gift_wrap": "禮品包裝",
     "continue": "繼續購物",
     "error": "未能載入購物袋。",
-    "updated": "購物袋已更新"
+    "updated": "購物袋已更新",
+    "error_update": "未能儲存這項更改，請檢查網絡連線後再試。"
   },
   "checkout": {
     "title": "結帳",

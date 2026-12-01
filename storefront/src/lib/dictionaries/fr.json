@@ -99,7 +99,8 @@
     "size": "Taille",
     "choose_size": "Choisir une taille",
     "size_guide": "Guide des tailles",
-    "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer."
+    "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer.",
+    "wishlist_error": "Votre liste d'envies n'a pas pu être mise à jour. Veuillez réessayer."
   },
   "bag": {
     "title": "Votre panier",
@@ -120,7 +121,8 @@
     "gift_wrap": "Emballage cadeau",
     "continue": "Continuer mes achats",
     "error": "Votre panier n'a pas pu être chargé.",
-    "updated": "Votre panier a été mis à jour"
+    "updated": "Votre panier a été mis à jour",
+    "error_update": "Cette modification n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez."
   },
   "checkout": {
     "title": "Commande",

@@ -99,7 +99,8 @@
     "size": "Size",
     "choose_size": "Choose a size",
     "size_guide": "Size guide",
-    "error_add": "The piece could not be added to your bag. Please try again."
+    "error_add": "The piece could not be added to your bag. Please try again.",
+    "wishlist_error": "Your wish list could not be updated. Please try again."
   },
   "bag": {
     "title": "Your bag",
@@ -120,7 +121,8 @@
     "gift_wrap": "Gift packaging",
     "continue": "Continue shopping",
     "error": "Your bag could not be loaded.",
-    "updated": "Your bag has been updated"
+    "updated": "Your bag has been updated",
+    "error_update": "This change could not be saved. Check your connection and try again."
   },
   "checkout": {
     "title": "Checkout",

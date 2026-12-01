@@ -99,7 +99,8 @@
     "size": "Talla",
     "choose_size": "Elige una talla",
     "size_guide": "Guía de tallas",
-    "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo."
+    "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo.",
+    "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo."
   },
   "bag": {
     "title": "Tu cesta",
@@ -120,7 +121,8 @@
     "gift_wrap": "Envoltorio de regalo",
     "continue": "Seguir comprando",
     "error": "No se ha podido cargar tu cesta.",
-    "updated": "Tu cesta se ha actualizado"
+    "updated": "Tu cesta se ha actualizado",
+    "error_update": "No se ha podido guardar este cambio. Comprueba tu conexión e inténtalo de nuevo."
   },
   "checkout": {
     "title": "Finalizar compra",

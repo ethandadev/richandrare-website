@@ -99,7 +99,8 @@
     "size": "尺寸",
     "choose_size": "选择尺寸",
     "size_guide": "尺寸指南",
-    "error_add": "未能加入购物袋，请再试一次。"
+    "error_add": "未能加入购物袋，请再试一次。",
+    "wishlist_error": "未能更新心愿清单，请再试一次。"
   },
   "bag": {
     "title": "购物袋",
@@ -120,7 +121,8 @@
     "gift_wrap": "礼品包装",
     "continue": "继续购物",
     "error": "未能加载购物袋。",
-    "updated": "购物袋已更新"
+    "updated": "购物袋已更新",
+    "error_update": "未能保存这项更改，请检查网络连接后再试。"
   },
   "checkout": {
     "title": "结账",
