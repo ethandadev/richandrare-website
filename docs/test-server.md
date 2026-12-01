@@ -4,7 +4,7 @@ A private test copy at test.richandrare.hk, on a server that already runs other
 sites behind its own Caddy. Same images and deploy script as production, with
 three differences set in `deploy/test/compose.test.yml`:
 
-- nginx listens on `127.0.0.1:8443` only. The server's Caddy owns 80 and 443 and
+- nginx listens on `127.0.0.1:18443` only. The server's Caddy owns 80 and 443 and
   forwards the three test hosts to it (`deploy/test/Caddyfile.snippet`).
 - The backend runs with `NODE_ENV=staging`: no email or Stripe keys needed,
   sample prices and the test payment option allowed. Cloudflare Access at the

@@ -6,7 +6,7 @@ test.richandrare.hk, test-api.richandrare.hk, test-admin.richandrare.hk {
 	request_body {
 		max_size 25MB
 	}
-	reverse_proxy https://127.0.0.1:8443 {
+	reverse_proxy https://127.0.0.1:18443 {
 		header_up Host {host}
 		transport http {
 			tls_server_name {http.request.host}
