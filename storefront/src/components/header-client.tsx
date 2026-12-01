@@ -212,7 +212,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
             <div className="wrap mega-grid">
               <div className="mega-rare">
                 <h2>Rare</h2>
-                <p>{t.rare_family}</p>
+                <p>{withoutFamily(t.rare_family)}</p>
                 <ul>
                   {rare.map((c) => (
                     <li key={c.handle}>
@@ -227,7 +227,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
               <div className="mega-rule" />
               <div className="mega-rich">
                 <h2>Rich</h2>
-                <p>{t.rich_family}</p>
+                <p>{withoutFamily(t.rich_family)}</p>
                 <ul>
                   {rich.map((c) => (
                     <li key={c.handle}>
@@ -282,4 +282,10 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
       )}
     </header>
   )
+}
+
+/** "Rare: high jewellery" reads "High jewellery" under the "Rare" heading of the mega menu. */
+function withoutFamily(label: string) {
+  const rest = label.replace(/^(Rare|Rich)\s*[:：]\s*/, "")
+  return rest.charAt(0).toLocaleUpperCase() + rest.slice(1)
 }

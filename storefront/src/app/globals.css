@@ -101,7 +101,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent); }
-[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+[id], .step h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .tabular, .price, time { font-variant-numeric: tabular-nums; }
 
@@ -251,13 +251,13 @@ p { margin: 0 0 1em; }
   background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line);
   padding: 32px 0 40px;
 }
-.mega-grid { display: grid; grid-template-columns: 3fr 1px 5fr; gap: 40px; }
+.mega-grid { display: grid; grid-template-columns: minmax(0, 3fr) 1px minmax(0, 5fr); gap: 40px; }
 .mega-rule { background: var(--line); }
 .mega h2 { font-size: var(--step-1); margin-bottom: 4px; }
 .mega p { color: var(--ink-2); font-size: var(--step--1); margin-bottom: 20px; }
 .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px 24px; }
-.mega-rare ul { grid-template-columns: repeat(3, 1fr); }
-.mega-rich ul { grid-template-columns: repeat(5, 1fr); }
+.mega-rare ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mega-rich ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mega a { display: block; text-decoration: none; }
 .mega a:hover span { text-decoration: underline; }
 .mega .thumb { aspect-ratio: 1; background: var(--plate); margin-bottom: 8px; overflow: hidden; }
@@ -558,6 +558,8 @@ body:has(.drawer) .lang-bar { display: none; }
 .mega .mega-foot a:hover { color: var(--accent); }
 .drawer-secondary { margin-top: 24px !important; display: grid; gap: 4px; }
 .drawer-secondary a { display: block; padding: 10px 0; text-decoration: none; color: var(--ink-2); }
+.drawer-secondary .lang-select select { padding-left: 0; color: var(--ink-2); }
+.notice-title { display: block; margin-bottom: 4px; }
 
 .card .price { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .sample-flag { font-size: 0.75rem; color: var(--ink-2); }
