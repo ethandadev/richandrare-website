@@ -18,7 +18,7 @@ export function ProductCard({ product, locale, t, wished, eager, sizes = "(min-w
   return (
     <li className="card">
       <Link className="card-link" href={`/${locale}/p/${product.handle}`}>
-        <CardPlate src={img ?? undefined} second={second} title={product.title} sizes={sizes} eager={eager} />
+        <CardPlate src={img ?? undefined} second={second} title={product.title} sizes={sizes} eager={eager} noPhoto={t.product.photo_to_follow} />
         <div className="meta">
           <span className="title">{product.title}</span>
           {product.collection && <span className="sub">{product.collection.title}</span>}

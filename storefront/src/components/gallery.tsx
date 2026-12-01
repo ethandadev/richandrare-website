@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { ChevronIcon, CloseIcon } from "./icons"
 import { useFocusTrap } from "./use-focus-trap"
 
-type Labels = { zoom: string; close: string; previous: string; next: string; photo_of: string }
+type Labels = { zoom: string; close: string; previous: string; next: string; photo_of: string; no_photo: string }
 
 export function Gallery({ images, name, labels, placeholder }: { images: string[]; name: string; labels: Labels; placeholder?: string }) {
   const [i, setI] = useState(0)
@@ -55,7 +55,7 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
   }
 
   const alt = (k: number) => labels.photo_of.replace("{n}", String(k + 1)).replace("{total}", String(n)).replace("{name}", name)
-  if (!n) return <div className="gallery"><div className="gallery-main" /></div>
+  if (!n) return <div className="gallery"><div className="gallery-main"><p className="plate-empty">{labels.no_photo}</p></div></div>
 
   return (
     <div className="gallery">

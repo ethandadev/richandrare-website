@@ -100,7 +100,8 @@
     "choose_size": "Elige una talla",
     "size_guide": "Guía de tallas",
     "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo.",
-    "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo."
+    "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo.",
+    "photo_to_follow": "Fotografía próximamente"
   },
   "bag": {
     "title": "Tu cesta",

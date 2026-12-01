@@ -100,7 +100,8 @@
     "choose_size": "Choose a size",
     "size_guide": "Size guide",
     "error_add": "The piece could not be added to your bag. Please try again.",
-    "wishlist_error": "Your wish list could not be updated. Please try again."
+    "wishlist_error": "Your wish list could not be updated. Please try again.",
+    "photo_to_follow": "Photograph to follow"
   },
   "bag": {
     "title": "Your bag",

@@ -960,3 +960,11 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 }
 .main-nav a:hover, .main-nav button.nav-trigger:hover { color: var(--gold); }
 .site-header[data-over-hero="true"]:not(:hover, :focus-within) .main-nav a:hover { color: inherit; }
+
+/* A piece without photographs yet: the house mark and one quiet line on the plate. The plate is white in
+   both themes, so the colours are fixed rather than taken from the theme. */
+.plate-empty { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; text-align: center; color: #4e5868; }
+.plate-empty::before { content: ""; width: 30px; aspect-ratio: 43 / 57; background: #1b2638; -webkit-mask: url(/amp.png) center / contain no-repeat; mask: url(/amp.png) center / contain no-repeat; }
+.card .plate-empty::before { width: 22px; }
+.line .plate:empty, .mini-lines .plate:empty { position: relative; }
+.line .plate:empty::after, .mini-lines .plate:empty::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; aspect-ratio: 43 / 57; background: #1b2638; -webkit-mask: url(/amp.png) center / contain no-repeat; mask: url(/amp.png) center / contain no-repeat; }

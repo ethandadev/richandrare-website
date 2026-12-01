@@ -100,7 +100,8 @@
     "choose_size": "选择尺寸",
     "size_guide": "尺寸指南",
     "error_add": "未能加入购物袋，请再试一次。",
-    "wishlist_error": "未能更新心愿清单，请再试一次。"
+    "wishlist_error": "未能更新心愿清单，请再试一次。",
+    "photo_to_follow": "照片稍后提供"
   },
   "bag": {
     "title": "购物袋",
