@@ -7,7 +7,7 @@ import { getCart } from "@/lib/data/cart"
 import { getPieces, getStock, hasStock } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
-import { BagLineControls } from "@/components/bag-line"
+import { BagHeading, BagLineControls } from "@/components/bag-line"
 
 export const dynamic = "force-dynamic"
 
@@ -41,7 +41,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
   if (!cart || !cart.items.length) {
     return (
       <div className="wrap narrow-page">
-        <h1>{t.bag.title}</h1>
+        <BagHeading>{t.bag.title}</BagHeading>
         <p className="muted">{t.bag.empty}</p>
         <Link className="more-link" href={href("/jewellery")}>{t.bag.empty_action}</Link>
       </div>
@@ -72,7 +72,11 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
                   <Link className="title" href={href(`/p/${item.product_handle}`)}>{item.product_title}</Link>
                   {item.title && item.title !== "Default" && item.title !== item.product_title && <span className="muted">{item.title}</span>}
                   <span className="muted small">{inStock ? t.bag.in_stock_line : fill(t.bag.lead_time_line, { min, max })}</span>
-                  <BagLineControls lineId={item.id} quantity={item.quantity} labels={{ quantity: t.bag.quantity, remove: t.bag.remove, removing: t.bag.removing, error: t.bag.error_update }} />
+                  <BagLineControls lineId={item.id} variantId={item.variant_id} quantity={item.quantity} name={item.product_title} locale={locale}
+                    labels={{
+                      quantity: t.bag.quantity, remove: t.bag.remove, removing: t.bag.removing, error: t.bag.error_update,
+                      removed: t.bag.removed, undo: t.bag.undo, updated: t.bag.updated, restore_error: t.bag.restore_error,
+                    }} />
                 </div>
                 <span className="price tabular">{money(item.total, locale, cart.currency_code)}</span>
               </li>

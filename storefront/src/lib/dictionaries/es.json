@@ -123,8 +123,11 @@
     "gift_wrap": "Envoltorio de regalo",
     "continue": "Seguir comprando",
     "error": "No se ha podido cargar tu cesta.",
-    "updated": "Tu cesta se ha actualizado",
-    "error_update": "No se ha podido guardar este cambio. Comprueba tu conexión e inténtalo de nuevo."
+    "updated": "Cantidad actualizada",
+    "error_update": "No se ha podido guardar este cambio. Comprueba tu conexión e inténtalo de nuevo.",
+    "removed": "Se ha quitado {name}",
+    "undo": "Deshacer",
+    "restore_error": "No se ha podido volver a añadir la pieza. Añádela de nuevo desde su página."
   },
   "checkout": {
     "title": "Finalizar compra",

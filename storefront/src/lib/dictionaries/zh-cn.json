@@ -123,8 +123,11 @@
     "gift_wrap": "礼品包装",
     "continue": "继续购物",
     "error": "未能加载购物袋。",
-    "updated": "购物袋已更新",
-    "error_update": "未能保存这项更改，请检查网络连接后再试。"
+    "updated": "数量已更新",
+    "error_update": "未能保存这项更改，请检查网络连接后再试。",
+    "removed": "已移除 {name}",
+    "undo": "撤销",
+    "restore_error": "未能放回此作品，请到作品页面重新加入。"
   },
   "checkout": {
     "title": "结账",

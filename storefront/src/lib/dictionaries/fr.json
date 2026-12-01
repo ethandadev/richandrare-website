@@ -123,8 +123,11 @@
     "gift_wrap": "Emballage cadeau",
     "continue": "Continuer mes achats",
     "error": "Votre panier n'a pas pu être chargé.",
-    "updated": "Votre panier a été mis à jour",
-    "error_update": "Cette modification n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez."
+    "updated": "Quantité mise à jour",
+    "error_update": "Cette modification n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez.",
+    "removed": "Retrait effectué : {name}",
+    "undo": "Annuler",
+    "restore_error": "Impossible de remettre cette pièce. Ajoutez-la de nouveau depuis sa page."
   },
   "checkout": {
     "title": "Commande",

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
 import { usePresence } from "./use-presence"
 
-type Toast = { id: number; text: string; link?: { href: string; label: string } }
+type Toast = { id: number; text: string; link?: { href: string; label: string }; action?: { label: string; run: () => void } }
 const Ctx = createContext<(t: Omit<Toast, "id">) => void>(() => {})
 
 export const useToast = () => useContext(Ctx)
@@ -70,6 +70,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div className="toast" key={shown.id} data-state={state} inert={state === "closing"} onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}>
             <span>{shown.text}</span>
             {shown.link && <Link href={shown.link.href}>{shown.link.label}</Link>}
+            {shown.action && (
+              <button type="button" className="toast-action" onClick={() => { const a = shown.action!; setToast(null); a.run() }}>{shown.action.label}</button>
+            )}
           </div>
         )}
       </div>

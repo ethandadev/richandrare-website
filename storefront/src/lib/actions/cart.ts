@@ -49,6 +49,24 @@ export async function addToBag(variantId: string, localeRaw: string): Promise<Re
   }
 }
 
+/** Undo after Remove: puts the piece back at the quantity it had. */
+export async function restoreLine(variantId: string, quantity: number, localeRaw: string): Promise<Result> {
+  const locale: Locale = isLocale(localeRaw) ? localeRaw : "en"
+  if (!ID.test(variantId)) return { ok: false, error: "invalid" }
+  const q = Math.max(1, Math.min(MAX_QTY, Math.floor(Number(quantity) || 1)))
+  try {
+    const cartId = await ensureCart(locale)
+    const cart = await getCart(locale)
+    const line = cart?.items.find((i) => i.variant_id === variantId)
+    if (line) await medusa(`/store/carts/${cartId}/line-items/${line.id}`, { method: "POST", body: { quantity: Math.min(MAX_QTY, Math.max(line.quantity, q)) }, auth: true })
+    else await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: q }, auth: true })
+    revalidatePath("/", "layout")
+    return { ok: true }
+  } catch (e) {
+    return { ok: false, error: e instanceof MedusaError ? e.message : "error" }
+  }
+}
+
 export async function updateLine(lineId: string, quantity: number): Promise<Result> {
   const cartId = await getCartId()
   if (!cartId || !ID.test(lineId)) return { ok: false, error: "invalid" }

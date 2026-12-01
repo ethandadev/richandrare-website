@@ -123,8 +123,11 @@
     "gift_wrap": "Gift packaging",
     "continue": "Continue shopping",
     "error": "Your bag could not be loaded.",
-    "updated": "Your bag has been updated",
-    "error_update": "This change could not be saved. Check your connection and try again."
+    "updated": "Quantity updated",
+    "error_update": "This change could not be saved. Check your connection and try again.",
+    "removed": "{name} removed",
+    "undo": "Undo",
+    "restore_error": "The piece could not be put back. Add it again from its page."
   },
   "checkout": {
     "title": "Checkout",

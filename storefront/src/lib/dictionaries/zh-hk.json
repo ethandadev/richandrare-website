@@ -123,8 +123,11 @@
     "gift_wrap": "禮品包裝",
     "continue": "繼續購物",
     "error": "未能載入購物袋。",
-    "updated": "購物袋已更新",
-    "error_update": "未能儲存這項更改，請檢查網絡連線後再試。"
+    "updated": "數量已更新",
+    "error_update": "未能儲存這項更改，請檢查網絡連線後再試。",
+    "removed": "已移除 {name}",
+    "undo": "復原",
+    "restore_error": "未能放回此作品，請到作品頁面重新加入。"
   },
   "checkout": {
     "title": "結帳",
