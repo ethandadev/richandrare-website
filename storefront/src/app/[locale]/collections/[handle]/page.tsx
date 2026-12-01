@@ -58,6 +58,7 @@ export default async function CollectionPage({ params, searchParams }: Params) {
             chipLabel={t.listing.filter_collection}
             match={(p, v) => !!p.categories?.some((c) => c.handle === v)}
             wished={new Set(wish)}
+            editorial={story?.thumbnail_url ? [{ src: story.thumbnail_url, placeholder: story.is_placeholder }] : []}
           />
         </Suspense>
       </div>

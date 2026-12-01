@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
+import { getCategories, getCollections, getCollectionStories, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
 
@@ -18,14 +18,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoryPage({ params, searchParams }: Params) {
   const { locale: raw, handle } = await params
   const locale = raw as Locale
-  const [t, categories, collections, query, wish] = await Promise.all([
-    getDictionary(locale), getCategories(locale), getCollections(locale), searchParams, getWishlistIds(),
+  const [t, categories, collections, stories, query, wish] = await Promise.all([
+    getDictionary(locale), getCategories(locale), getCollections(locale), getCollectionStories(locale), searchParams, getWishlistIds(),
   ])
   const cat = categories.find((c) => c.handle === handle)
   if (!cat) notFound()
   const products = await listProducts(locale, { category_id: cat.id })
   const present = new Set(products.map((p) => p.collection?.handle).filter(Boolean))
   const chips = collections.filter((c) => present.has(c.handle)).map((c) => ({ value: c.handle, label: c.title }))
+  // Tiles between the pieces: the photograph of each collection in this category, the best represented first.
+  const perCollection = new Map<string, number>()
+  for (const p of products) if (p.collection) perCollection.set(p.collection.handle, (perCollection.get(p.collection.handle) ?? 0) + 1)
+  const editorial = collections
+    .filter((c) => perCollection.has(c.handle))
+    .sort((a, b) => (perCollection.get(b.handle) ?? 0) - (perCollection.get(a.handle) ?? 0))
+    .flatMap((c) => {
+      const s = stories.find((x) => x.collection_handle === c.handle)
+      return s?.thumbnail_url
+        ? [{ src: s.thumbnail_url, href: `/${locale}/collections/${c.handle}`, caption: c.title, placeholder: s.is_placeholder, chip: c.handle }]
+        : []
+    })
 
   return (
     <div className="wrap">
@@ -43,6 +55,7 @@ export default async function CategoryPage({ params, searchParams }: Params) {
           chipLabel={t.listing.filter_collection}
           match={(p, v) => p.collection?.handle === v}
           wished={new Set(wish)}
+          editorial={editorial}
         />
       </Suspense>
     </div>
