@@ -41,6 +41,9 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
     country_code: isPickup ? "" : a?.country_code || "",
     method: (isPickup ? "pickup" : "insured") as "pickup" | "insured",
     gift_message: String(cart.metadata?.gift_message ?? ""),
+    // Ticks given earlier come back after a refresh, so pressing Change and Continue never drops them.
+    duties_ack: !isPickup && typeof cart.metadata?.duties_acknowledged === "string" && cart.metadata.duties_acknowledged !== "not_needed",
+    marketing: cart.metadata?.marketing_opt_in === true,
   }
   const ready = !!cart.email && !!method
   const total = money(cart.total, locale, cart.currency_code)

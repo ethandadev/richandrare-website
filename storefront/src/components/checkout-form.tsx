@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { loadStripe } from "@stripe/stripe-js/pure"
 import type { Stripe } from "@stripe/stripe-js"
@@ -43,7 +44,27 @@ export function CheckoutForm(props: Props) {
   const [v, setV] = useState<AddressInput>({ ...EMPTY, ...initial })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
-  const [step, setStep] = useState<"delivery" | "payment">(props.ready ? "payment" : "delivery")
+  // The step lives in the address (?step=delivery or ?step=payment), so the browser's Back button moves
+  // between the two steps. With no step in the address, a bag with saved delivery details opens on payment.
+  const router = useRouter()
+  const pathname = usePathname()
+  const params = useSearchParams()
+  const saved = useRef(props.ready)
+  const asked = params.get("step")
+  const step: "delivery" | "payment" = (asked === "payment" || (!asked && props.ready)) && saved.current ? "payment" : "delivery"
+  const setStep = (next: "delivery" | "payment") => {
+    const q = new URLSearchParams(params.toString())
+    q.set("step", next)
+    router.push(`${pathname}?${q}`, { scroll: false })
+  }
+  // Write the opening step into the address, so Back from payment returns to delivery.
+  useEffect(() => {
+    if (asked) return
+    const q = new URLSearchParams(params.toString())
+    q.set("step", step)
+    router.replace(`${pathname}?${q}`, { scroll: false })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [saving, setSaving] = useState(false)
   const busy = useRef(false)
   const formAlert = useRef<HTMLParagraphElement>(null)
@@ -117,7 +138,7 @@ export function CheckoutForm(props: Props) {
     const res = await saveDelivery({ ...v, email: v.email.trim() }, locale).catch(() => ({ ok: false as const, errors: { form: "network" } as FieldErrors }))
     busy.current = false
     setSaving(false)
-    if (res.ok) setStep("payment")
+    if (res.ok) { saved.current = true; setStep("payment") }
     else if (res.errors.form === "empty") window.location.assign(`/${locale}/bag`) // the bag emptied in another tab
     else {
       setErrors(res.errors)
@@ -251,6 +272,30 @@ export function CheckoutForm(props: Props) {
   )
 }
 
+/** The card form in the shop's own colours and type, read from the page so it follows the light or dark theme. */
+function stripeAppearance() {
+  const css = getComputedStyle(document.documentElement)
+  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
+  const paper = v("--paper", "#ffffff")
+  const dark = css.colorScheme === "dark" || paper.toLowerCase() === "#10161f"
+  const focus = v("--focus", "#86652b")
+  const line = v("--field-line", "#848d9a")
+  return {
+    theme: dark ? ("night" as const) : ("stripe" as const),
+    variables: {
+      colorPrimary: focus, colorBackground: paper, colorText: v("--ink", "#1b2638"), colorTextSecondary: v("--ink-2", "#4f5b6b"),
+      colorDanger: v("--alert", "#a1312b"), fontFamily: '"Instrument Sans", system-ui, sans-serif', fontSizeBase: "16px", borderRadius: "2px", spacingUnit: "4px",
+    },
+    rules: {
+      ".Input": { border: `1px solid ${line}`, boxShadow: "none", padding: "12px 14px" },
+      ".Input:focus": { borderColor: focus, boxShadow: `0 0 0 1px ${focus}` },
+      ".Label": { fontSize: "0.875rem" },
+      ".Tab": { border: `1px solid ${line}`, boxShadow: "none" },
+      ".Tab--selected": { borderColor: focus, boxShadow: `0 0 0 1px ${focus}` },
+    },
+  }
+}
+
 function Payment(props: Props) {
   const { t, locale } = props
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle")
@@ -286,7 +331,7 @@ function Payment(props: Props) {
           <button type="button" className="btn btn--quiet btn--small" onClick={load}>{props.t.retry}</button>
         </div>
       ) : session?.provider.startsWith("pp_stripe") && session.clientSecret && STRIPE_KEY ? (
-        <Elements stripe={getStripe()} options={{ clientSecret: session.clientSecret, locale: (locale.startsWith("zh") ? (locale === "zh-cn" ? "zh" : "zh-HK") : locale) as never, appearance: { theme: "stripe", variables: { colorPrimary: "#0e5361", colorText: "#1b2638", borderRadius: "2px", fontFamily: "system-ui, sans-serif" } } }}>
+        <Elements stripe={getStripe()} options={{ clientSecret: session.clientSecret, locale: (locale.startsWith("zh") ? (locale === "zh-cn" ? "zh" : "zh-HK") : locale) as never, appearance: stripeAppearance(), fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" }] }}>
           {STRIPE_KEY.startsWith("pk_test") && <p className="notice small">{t.test_mode}</p>}
           <StripePay {...props} />
         </Elements>
