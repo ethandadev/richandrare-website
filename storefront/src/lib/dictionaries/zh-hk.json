@@ -228,7 +228,10 @@
       "rate": "嘗試次數過多，請稍後再試。",
       "generic": "發生錯誤，請再試一次。"
     },
-    "request_new_link": "重新索取連結"
+    "request_new_link": "重新索取連結",
+    "sending": "發送中…",
+    "saving": "儲存中…",
+    "back_to_sign_in": "返回登入"
   },
   "wishlist": {
     "title": "心願清單",

@@ -228,7 +228,10 @@
       "rate": "尝试次数过多，请稍后再试。",
       "generic": "出现错误，请再试一次。"
     },
-    "request_new_link": "重新获取链接"
+    "request_new_link": "重新获取链接",
+    "sending": "发送中…",
+    "saving": "保存中…",
+    "back_to_sign_in": "返回登录"
   },
   "wishlist": {
     "title": "心愿清单",

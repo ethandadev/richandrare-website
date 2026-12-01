@@ -228,7 +228,10 @@
       "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     },
-    "request_new_link": "Demander un nouveau lien"
+    "request_new_link": "Demander un nouveau lien",
+    "sending": "Envoi…",
+    "saving": "Enregistrement…",
+    "back_to_sign_in": "Retour à la connexion"
   },
   "wishlist": {
     "title": "Liste d'envies",

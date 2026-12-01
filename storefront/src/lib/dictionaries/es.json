@@ -228,7 +228,10 @@
       "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
       "generic": "Algo ha fallado. Inténtalo de nuevo."
     },
-    "request_new_link": "Pedir un enlace nuevo"
+    "request_new_link": "Pedir un enlace nuevo",
+    "sending": "Enviando…",
+    "saving": "Guardando…",
+    "back_to_sign_in": "Volver a iniciar sesión"
   },
   "wishlist": {
     "title": "Lista de deseos",

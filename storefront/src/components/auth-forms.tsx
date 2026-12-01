@@ -24,29 +24,42 @@ function Field({ id, label, type = "text", value, onChange, error, onBlur, auto,
   )
 }
 
-function useBusy() {
+/** One request at a time. A dropped connection calls onError instead of failing silently. */
+function useBusy(onError?: () => void) {
   const ref = useRef(false)
   const [busy, setBusy] = useState(false)
   const run = async (fn: () => Promise<void>) => {
     if (ref.current) return
     ref.current = true
     setBusy(true)
-    try { await fn() } finally { ref.current = false; setBusy(false) }
+    try { await fn() } catch (e) {
+      if (typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT")) throw e
+      onError?.()
+    } finally { ref.current = false; setBusy(false) }
   }
   return [busy, run] as const
+}
+
+/** Moves focus to the first field that has an error, in form order. */
+const focusFirst = (order: [string, string | undefined][]) => {
+  const hit = order.find(([, e]) => e)
+  if (hit) document.getElementById(hit[0])?.focus()
 }
 
 export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: string }) {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [err, setErr] = useState<{ email?: string; password?: string; form?: string }>({})
-  const [busy, run] = useBusy()
+  const [busy, run] = useBusy(() => setErr({ form: t.errors.generic }))
   const router = useRouter()
   const emailErr = (v: string) => (EMAIL.test(v.trim()) ? undefined : t.errors.email)
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
       const ee = emailErr(email)
-      if (ee || !password) { setErr({ email: ee, password: !password ? t.errors.password_required : undefined }); return }
+      if (ee || !password) {
+        const pe = !password ? t.errors.password_required : undefined
+        setErr({ email: ee, password: pe }); focusFirst([["si-email", ee], ["si-pw", pe]]); return
+      }
       const res = await signIn(email.trim(), password)
       if (res.ok) { router.push(next === "wishlist" ? `/${locale}/wishlist` : `/${locale}/account`); router.refresh() }
       else setErr({ form: res.error === "rate" ? t.errors.rate : t.errors.invalid })
@@ -67,7 +80,7 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
 export function RegisterForm({ t, locale }: { t: T; locale: string }) {
   const [v, setV] = useState({ first_name: "", last_name: "", email: "", password: "" })
   const [err, setErr] = useState<Record<string, string | undefined>>({})
-  const [busy, run] = useBusy()
+  const [busy, run] = useBusy(() => setErr({ form: t.errors.generic }))
   const router = useRouter()
   const check = (k: string, val: string) =>
     k === "email" ? (EMAIL.test(val.trim()) ? undefined : t.errors.email)
@@ -79,7 +92,7 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
       const errs = Object.fromEntries((Object.keys(v) as (keyof typeof v)[]).map((k) => [k, check(k, v[k])]))
       setErr(errs)
-      if (Object.values(errs).some(Boolean)) return
+      if (Object.values(errs).some(Boolean)) { focusFirst([["r-first", errs.first_name], ["r-last", errs.last_name], ["r-email", errs.email], ["r-pw", errs.password]]); return }
       const res = await register(v)
       if (res.ok) { router.push(`/${locale}/account`); router.refresh() }
       else if (res.error === "email") setErr({ email: t.errors.email })
@@ -99,12 +112,14 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
 }
 
 export function SignOutButton({ t, locale }: { t: T; locale: string }) {
-  const [busy, run] = useBusy()
+  const [failed, setFailed] = useState(false)
+  const [busy, run] = useBusy(() => setFailed(true))
   const router = useRouter()
   return (
     <button type="button" className="btn btn--quiet btn--small" aria-disabled={busy || undefined}
-      onClick={() => run(async () => { await signOut(locale); router.push(`/${locale}`); router.refresh() })}>
+      onClick={() => run(async () => { setFailed(false); await signOut(locale); router.push(`/${locale}`); router.refresh() })}>
       {t.sign_out}
+      {failed && <span className="sr-only" role="alert">{t.errors.generic}</span>}
     </button>
   )
 }
@@ -113,15 +128,19 @@ export function ResetRequestForm({ t, locale }: { t: T; locale: string }) {
   const [email, setEmail] = useState("")
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState<string>()
-  const [busy, run] = useBusy()
-  if (sent) return <p className="notice" role="status">{t.reset_sent}</p>
+  const [formErr, setFormErr] = useState(false)
+  const [busy, run] = useBusy(() => setFormErr(true))
+  if (sent) return <div className="auth-form"><p className="notice" role="status">{t.reset_sent}</p><Link className="more-link" href={`/${locale}/account`}>{t.back_to_sign_in}</Link></div>
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
-      if (!EMAIL.test(email.trim())) { setErr(t.errors.email); return }
+      setFormErr(false)
+      if (!EMAIL.test(email.trim())) { setErr(t.errors.email); document.getElementById("rs-email")?.focus(); return }
       await requestPasswordReset(email.trim(), locale); setSent(true)
     }) }}>
+      {formErr && <p className="notice notice--alert" role="alert">{t.errors.generic}</p>}
       <Field id="rs-email" label={t.email} type="email" auto="email" inputMode="email" value={email} onChange={(v) => { setEmail(v); if (err) setErr(EMAIL.test(v.trim()) ? undefined : t.errors.email) }} error={err} />
-      <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{t.reset_send}</button>
+      <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.sending : t.reset_send}</button>
+      <Link className="small" href={`/${locale}/account`}>{t.back_to_sign_in}</Link>
     </form>
   )
 }
@@ -131,7 +150,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
   const [done, setDone] = useState(false)
   const [err, setErr] = useState<string>()
   const [expired, setExpired] = useState(false)
-  const [busy, run] = useBusy()
+  const [busy, run] = useBusy(() => setErr(t.errors.generic))
   if (expired) {
     return (
       <div className="auth-form">
@@ -143,7 +162,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
   if (done) return <div className="auth-form"><p className="notice" role="status">{t.password_changed}</p><Link className="btn" href={`/${locale}/account`}>{t.sign_in}</Link></div>
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
-      if (pw.length < 10) { setErr(t.errors.password_short); return }
+      if (pw.length < 10) { setErr(t.errors.password_short); document.getElementById("np")?.focus(); return }
       const res = await resetPassword(token, email, pw)
       if (res.ok) setDone(true)
       else if (res.error === "password_short") setErr(t.errors.password_short)
@@ -151,7 +170,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
       else setErr(res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>
       <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
-      <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{t.set_password}</button>
+      <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.saving : t.set_password}</button>
     </form>
   )
 }

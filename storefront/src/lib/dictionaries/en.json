@@ -228,7 +228,10 @@
       "rate": "Too many attempts. Please wait a few minutes and try again.",
       "generic": "Something went wrong. Please try again."
     },
-    "request_new_link": "Request a new link"
+    "request_new_link": "Request a new link",
+    "sending": "Sending…",
+    "saving": "Saving…",
+    "back_to_sign_in": "Back to sign in"
   },
   "wishlist": {
     "title": "Wish list",
