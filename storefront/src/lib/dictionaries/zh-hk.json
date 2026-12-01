@@ -101,7 +101,8 @@
     "size_guide": "尺寸指南",
     "error_add": "未能加入購物袋，請再試一次。",
     "wishlist_error": "未能更新心願清單，請再試一次。",
-    "photo_to_follow": "相片稍後提供"
+    "photo_to_follow": "相片稍後提供",
+    "bag_limit": "每件作品網上最多可訂購 5 件。如需更多，請聯絡客戶服務。"
   },
   "bag": {
     "title": "購物袋",
@@ -163,7 +164,8 @@
       "generic": "出現問題，你的信用卡沒有被扣款，請再試一次。",
       "payment_failed": "付款未能完成：{reason}",
       "bag_changed": "付款期間購物袋有變動，請檢查後再付款。",
-      "confirm_failed": "付款已完成，但未能確認訂單。請勿再次付款。請再試一次，或電郵至 cs@richandrare.com。"
+      "confirm_failed": "付款已完成，但未能確認訂單。請勿再次付款。請再試一次，或電郵至 cs@richandrare.com。",
+      "delivery": "未能儲存送貨資料，請再試一次。"
     },
     "method_insured": "投保送貨",
     "method_insured_note": "免費，收貨時需簽收。",
@@ -197,7 +199,9 @@
     "status_delivered": "已送達",
     "status_cancelled": "已取消",
     "back": "返回我的帳戶",
-    "delivery_free": "免費"
+    "delivery_free": "免費",
+    "details_in_email": "完整訂單資料載於該電郵。",
+    "help": "對此訂單有疑問？請聯絡客戶服務"
   },
   "account": {
     "title": "我的帳戶",

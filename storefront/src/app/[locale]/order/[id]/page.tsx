@@ -62,15 +62,21 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
 
   // Full details only for the browser that placed the order (short-lived cookie) or the signed-in customer who owns it.
   const placedHere = (await getLastOrderId()) === order.id
-  const owner = !placedHere && order.customer_id ? (await getCustomer().catch(() => null))?.id === order.customer_id : false
+  const viewer = placedHere ? null : await getCustomer().catch(() => null)
+  const owner = !!viewer && !!order.customer_id && viewer.id === order.customer_id
   if (!placedHere && !owner) {
     return (
       <div className="wrap order-page">
         <span className="order-mark" aria-hidden />
         <h1>{t.order.title}</h1>
         <p className="tabular">{fill(t.order.number, { number: order.display_id })}</p>
-        <p className="muted">{fill(t.order.email_sent, { email: maskEmail(order.email) })}</p>
-        <p><Link className="link-btn" href={`/${locale}/account`}>{t.order.sign_in_details}</Link></p>
+        <p className="muted">{fill(t.order.email_sent, { email: maskEmail(order.email) })} {t.order.details_in_email}</p>
+        {/* Signing in helps only someone not yet signed in; it brings them back here. Otherwise the boutique can help. */}
+        {viewer ? (
+          <p><Link className="link-btn" href={`/${locale}/client-service`}>{t.order.help}</Link></p>
+        ) : (
+          <p><Link className="link-btn" href={`/${locale}/account?next=${order.id}`}>{t.order.sign_in_details}</Link></p>
+        )}
       </div>
     )
   }

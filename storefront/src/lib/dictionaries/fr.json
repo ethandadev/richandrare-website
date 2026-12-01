@@ -101,7 +101,8 @@
     "size_guide": "Guide des tailles",
     "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer.",
     "wishlist_error": "Votre liste d'envies n'a pas pu être mise à jour. Veuillez réessayer.",
-    "photo_to_follow": "Photographie à venir"
+    "photo_to_follow": "Photographie à venir",
+    "bag_limit": "Vous pouvez commander jusqu'à 5 exemplaires de chaque pièce en ligne. Au-delà, contactez le service client."
   },
   "bag": {
     "title": "Votre panier",
@@ -163,7 +164,8 @@
       "generic": "Une erreur est survenue. Votre carte n'a pas été débitée. Veuillez réessayer.",
       "payment_failed": "Le paiement n'a pas abouti : {reason}",
       "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau.",
-      "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com."
+      "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com.",
+      "delivery": "Vos informations de livraison n'ont pas pu être enregistrées. Veuillez réessayer."
     },
     "method_insured": "Livraison assurée",
     "method_insured_note": "Gratuite. Signature à la livraison.",
@@ -197,7 +199,9 @@
     "status_delivered": "Livrée",
     "status_cancelled": "Annulée",
     "back": "Retour à votre compte",
-    "delivery_free": "Offerte"
+    "delivery_free": "Offerte",
+    "details_in_email": "Le détail complet figure dans cet e-mail.",
+    "help": "Une question sur cette commande ? Contactez le service client"
   },
   "account": {
     "title": "Votre compte",

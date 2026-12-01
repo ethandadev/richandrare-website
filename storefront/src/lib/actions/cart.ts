@@ -36,9 +36,9 @@ export async function addToBag(variantId: string, localeRaw: string): Promise<Re
     const cart = await getCart(locale)
     const line = cart?.items.find((i) => i.variant_id === variantId)
     if (line) {
-      if (line.quantity < MAX_QTY) {
-        await medusa(`/store/carts/${cartId}/line-items/${line.id}`, { method: "POST", body: { quantity: line.quantity + 1 }, auth: true })
-      }
+      // At the limit nothing is added, and the shopper is told so rather than shown "Added".
+      if (line.quantity >= MAX_QTY) return { ok: false, error: "limit" }
+      await medusa(`/store/carts/${cartId}/line-items/${line.id}`, { method: "POST", body: { quantity: line.quantity + 1 }, auth: true })
     } else {
       await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: 1 }, auth: true })
     }

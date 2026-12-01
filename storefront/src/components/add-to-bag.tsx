@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { addToBag } from "@/lib/actions/cart"
 import { useToast } from "./toast"
 
-type Labels = { add: string; adding: string; added: string; view_bag: string; error: string; size: string; choose_size: string }
+type Labels = { add: string; adding: string; added: string; view_bag: string; error: string; limit: string; size: string; choose_size: string }
 
 export function AddToBag({ variants, locale, labels }: { variants: { id: string; label: string }[]; locale: string; labels: Labels }) {
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0].id : "")
@@ -24,7 +24,7 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
     setError(null)
     setState("adding")
     // A dropped connection throws instead of returning; treat it as a failed add so the button recovers.
-    const res = await addToBag(variant, locale).catch(() => ({ ok: false as const }))
+    const res = await addToBag(variant, locale).catch(() => ({ ok: false as const, error: "network" }))
     running.current = false
     if (res.ok) {
       setState("added")
@@ -32,7 +32,7 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
       setTimeout(() => setState("idle"), 2400)
     } else {
       setState("idle")
-      setError(labels.error)
+      setError(res.error === "limit" ? labels.limit : labels.error)
     }
   }
 

@@ -101,7 +101,8 @@
     "size_guide": "Size guide",
     "error_add": "The piece could not be added to your bag. Please try again.",
     "wishlist_error": "Your wish list could not be updated. Please try again.",
-    "photo_to_follow": "Photograph to follow"
+    "photo_to_follow": "Photograph to follow",
+    "bag_limit": "You can order up to 5 of each piece online. For more, contact client service."
   },
   "bag": {
     "title": "Your bag",
@@ -163,7 +164,8 @@
       "generic": "Something went wrong. Your card has not been charged. Please try again.",
       "payment_failed": "The payment did not go through: {reason}",
       "bag_changed": "Your bag changed while you were paying. Please check it and pay again.",
-      "confirm_failed": "Your payment went through, but the order could not be confirmed. Please do not pay again. Try again, or write to cs@richandrare.com."
+      "confirm_failed": "Your payment went through, but the order could not be confirmed. Please do not pay again. Try again, or write to cs@richandrare.com.",
+      "delivery": "We could not save your delivery details. Please try again."
     },
     "method_insured": "Insured delivery",
     "method_insured_note": "Free. Signature on delivery.",
@@ -197,7 +199,9 @@
     "status_delivered": "Delivered",
     "status_cancelled": "Cancelled",
     "back": "Back to your account",
-    "delivery_free": "Free"
+    "delivery_free": "Free",
+    "details_in_email": "The full details are in that email.",
+    "help": "Questions about this order? Contact client service"
   },
   "account": {
     "title": "Your account",

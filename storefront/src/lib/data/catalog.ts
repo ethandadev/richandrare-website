@@ -143,10 +143,22 @@ export const getProduct = cache(async (handle: string, locale: Locale): Promise<
 })
 
 /** Price, stock and lead time of a product, as the storefront shows them. */
+/** The one stock rule for the product page, bag and checkout: in stock when the boutique holds enough of it. */
+export function hasStock(v: { manage_inventory?: boolean; inventory_quantity?: number | null } | undefined, quantity = 1): boolean {
+  return !v?.manage_inventory || (v.inventory_quantity ?? 0) >= quantity
+}
+
+/** Stock for the pieces in a bag, by variant (a cart line does not carry the boutique's count). */
+export async function getStock(productIds: string[], locale: Locale): Promise<Map<string, { manage_inventory: boolean; inventory_quantity: number }>> {
+  if (!productIds.length) return new Map()
+  const products = await listProducts(locale, { id: productIds }, { fields: "id,*variants,+variants.inventory_quantity" })
+  return new Map(products.flatMap((p) => (p.variants ?? []).map((v: any) => [v.id, { manage_inventory: !!v.manage_inventory, inventory_quantity: v.inventory_quantity ?? 0 }] as const)))
+}
+
 export function productState(p: Product) {
   const v = p.variants?.[0]
   const price = v?.calculated_price?.calculated_amount ?? null
-  const inStock = !v?.manage_inventory || (v.inventory_quantity ?? 0) > 0
+  const inStock = hasStock(v)
   const onRequest = !!p.piece?.price_on_request || price === null
   return {
     price,

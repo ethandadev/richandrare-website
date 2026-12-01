@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getProduct, listProducts, productState } from "@/lib/data/catalog"
+import { HIDDEN_FROM_NAV, getProduct, listProducts, productState } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
 import { fill, money } from "@/lib/format"
@@ -36,7 +36,8 @@ export default async function ProductPage({ params }: Params) {
   const s = productState(product)
   const piece = product.piece
   const images = product.images?.map((i) => i.url) ?? (product.thumbnail ? [product.thumbnail] : [])
-  const category = product.categories?.[0]
+  // The kind of piece (Rings, Earrings...) for the breadcrumb, never a category kept out of the menu.
+  const category = product.categories?.find((c) => !HIDDEN_FROM_NAV.has(c.handle))
   const href = (p: string) => `/${locale}${p}`
   const related = product.collection
     ? (await listProducts(locale, { collection_id: product.collection.id })).filter((p) => p.id !== product.id).slice(0, 4)
@@ -104,7 +105,7 @@ export default async function ProductPage({ params }: Params) {
             <AddToBag
               variants={variants}
               locale={locale}
-              labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, size: t.product.size, choose_size: t.product.choose_size }}
+              labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, limit: t.product.bag_limit, size: t.product.size, choose_size: t.product.choose_size }}
             />
           )}
           <div className="buy-links">
@@ -113,7 +114,7 @@ export default async function ProductPage({ params }: Params) {
             ) : (
               <Link href={enquire}>{t.product.enquire}</Link>
             )}
-            {category?.handle === "rings" && <Link href={href("/info/size-guide")}>{t.product.size_guide}</Link>}
+            {product.categories?.some((c) => c.handle === "rings") && <Link href={href("/info/size-guide")}>{t.product.size_guide}</Link>}
           </div>
 
           {(product.metadata?.facts_draft === true || piece?.contains_antique) && (

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
+import { HIDDEN_FROM_NAV, getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
 import { pageMeta } from "@/lib/seo"
@@ -33,7 +33,7 @@ export default async function CollectionPage({ params, searchParams }: Params) {
   const story = stories.find((s) => s.collection_handle === handle)
   const products = await listProducts(locale, { collection_id: col.id })
   const present = new Set(products.flatMap((p) => p.categories?.map((c) => c.handle) ?? []))
-  const chips = categories.filter((c) => present.has(c.handle)).map((c) => ({ value: c.handle, label: c.name }))
+  const chips = categories.filter((c) => present.has(c.handle) && !HIDDEN_FROM_NAV.has(c.handle)).map((c) => ({ value: c.handle, label: c.name }))
   const family = (col.metadata?.family as string) ?? story?.family
 
   return (

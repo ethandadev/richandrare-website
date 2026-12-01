@@ -101,7 +101,8 @@
     "size_guide": "Guía de tallas",
     "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo.",
     "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo.",
-    "photo_to_follow": "Fotografía próximamente"
+    "photo_to_follow": "Fotografía próximamente",
+    "bag_limit": "Puedes pedir hasta 5 unidades de cada pieza en línea. Para más, contacta con atención al cliente."
   },
   "bag": {
     "title": "Tu cesta",
@@ -163,7 +164,8 @@
       "generic": "Algo ha fallado. No se ha cobrado nada en tu tarjeta. Inténtalo de nuevo.",
       "payment_failed": "El pago no se ha completado: {reason}",
       "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar.",
-      "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com."
+      "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com.",
+      "delivery": "No hemos podido guardar tus datos de entrega. Inténtalo de nuevo."
     },
     "method_insured": "Envío asegurado",
     "method_insured_note": "Gratis. Firma en la entrega.",
@@ -197,7 +199,9 @@
     "status_delivered": "Entregado",
     "status_cancelled": "Cancelado",
     "back": "Volver a tu cuenta",
-    "delivery_free": "Gratis"
+    "delivery_free": "Gratis",
+    "details_in_email": "Los detalles completos están en ese correo.",
+    "help": "¿Preguntas sobre este pedido? Contacta con atención al cliente"
   },
   "account": {
     "title": "Tu cuenta",

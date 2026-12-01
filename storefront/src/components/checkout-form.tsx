@@ -46,6 +46,7 @@ export function CheckoutForm(props: Props) {
   const [step, setStep] = useState<"delivery" | "payment">(props.ready ? "payment" : "delivery")
   const [saving, setSaving] = useState(false)
   const busy = useRef(false)
+  const formAlert = useRef<HTMLParagraphElement>(null)
   const stepChanged = useRef(false)
 
   // When the step changes, bring its heading into view and move focus there; the form above it shrinks on phones.
@@ -117,7 +118,12 @@ export function CheckoutForm(props: Props) {
     busy.current = false
     setSaving(false)
     if (res.ok) setStep("payment")
-    else setErrors(res.errors)
+    else if (res.errors.form === "empty") window.location.assign(`/${locale}/bag`) // the bag emptied in another tab
+    else {
+      setErrors(res.errors)
+      // The notice sits above the form; move to it so a keyboard or screen reader user hears it.
+      if (res.errors.form) requestAnimationFrame(() => formAlert.current?.focus())
+    }
   }
 
   const field = (k: keyof AddressInput, opts: { label: string; type?: string; auto?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]; required?: boolean; wide?: boolean }) => {
@@ -162,7 +168,7 @@ export function CheckoutForm(props: Props) {
 
   return (
     <form onSubmit={submit} noValidate>
-      {errors.form && <p className="notice notice--alert" role="alert">{t.errors.generic}</p>}
+      {errors.form && <p ref={formAlert} tabIndex={-1} className="notice notice--alert" role="alert">{t.errors.delivery}</p>}
       <section className="step">
         <h2>{t.contact}</h2>
         <div className="form-grid form-grid--2">

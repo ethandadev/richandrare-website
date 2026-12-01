@@ -602,6 +602,8 @@ main { min-height: 60vh; }
   text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; font-size: 0.9375rem; letter-spacing: 0.02em;
 }
 .more-link:hover { color: var(--gold); }
+/* In a column the link keeps its own width, so its line is as long as the words, not the column. */
+.summary > .more-link { justify-self: start; align-self: flex-start; width: fit-content; }
 /* Sign out sits in a shared form component; it reads as a text link here. */
 .account-head .btn {
   min-height: 44px; padding: 0; background: none; border: 0; box-shadow: none; color: inherit;

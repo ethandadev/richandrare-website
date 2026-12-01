@@ -61,7 +61,11 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
         setErr({ email: ee, password: pe }); focusFirst([["si-email", ee], ["si-pw", pe]]); return
       }
       const res = await signIn(email.trim(), password)
-      if (res.ok) { router.push(next === "wishlist" ? `/${locale}/wishlist` : `/${locale}/account`); router.refresh() }
+      if (res.ok) {
+        // Back to where sign-in was asked for: the wish list, or an order opened from its link.
+        const dest = next === "wishlist" ? "/wishlist" : next && /^order_[A-Za-z0-9]{10,40}$/.test(next) ? `/order/${next}` : "/account"
+        router.push(`/${locale}${dest}`); router.refresh()
+      }
       else setErr({ form: res.error === "rate" ? t.errors.rate : t.errors.invalid })
     }) }}>
       <h2>{t.sign_in}</h2>

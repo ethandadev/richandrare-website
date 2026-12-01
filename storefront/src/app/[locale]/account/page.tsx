@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
-import type { Locale } from "@/lib/i18n"
+import { HTML_LANG, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCustomer, getOrders } from "@/lib/data/customer"
 import { fill, money, shortDate } from "@/lib/format"
@@ -68,16 +68,21 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
           </ul>
         )}
       </section>
-      <section className="account-section" aria-labelledby="addr-h">
-        <h2 id="addr-h">{t.account.addresses}</h2>
-        {customer.addresses.length === 0 ? <p className="muted">{t.account.no_addresses}</p> : (
+      {/* Checkout does not save addresses yet, so the section shows only when the account has some (added by staff). */}
+      {customer.addresses.length > 0 && (
+        <section className="account-section" aria-labelledby="addr-h">
+          <h2 id="addr-h">{t.account.addresses}</h2>
           <ul className="addr-list">
             {customer.addresses.map((a) => (
-              <li key={a.id}>{a.first_name} {a.last_name}<br />{a.address_1}{a.address_2 ? `, ${a.address_2}` : ""}<br />{a.city} {a.postal_code ?? ""} {a.country_code.toUpperCase()}</li>
+              <li key={a.id}>
+                {a.first_name} {a.last_name}<br />
+                {a.address_1}{a.address_2 ? `, ${a.address_2}` : ""}<br />
+                {[a.city, a.postal_code, a.country_code ? new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" }).of(a.country_code.toUpperCase()) : ""].filter(Boolean).join(" ")}
+              </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   )
 }

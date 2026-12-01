@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCart } from "@/lib/data/cart"
-import { getPieces } from "@/lib/data/catalog"
+import { getPieces, getStock, hasStock } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
 import { BagLineControls } from "@/components/bag-line"
@@ -48,7 +48,8 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
     )
   }
 
-  const pieces = await getPieces([...new Set(cart.items.map((i) => i.product_id))], locale)
+  const productIds = [...new Set(cart.items.map((i) => i.product_id))]
+  const [pieces, stock] = await Promise.all([getPieces(productIds, locale), getStock(productIds, locale).catch(() => new Map())])
   const count = cart.items.reduce((n, i) => n + i.quantity, 0)
   const sample = cart.items.some((i) => i.product?.metadata?.sample_price === true)
 
@@ -59,7 +60,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
         <ul className="lines">
           {cart.items.map((item) => {
             const piece = pieces.get(item.product_id)
-            const inStock = !item.variant?.manage_inventory || (item.variant.inventory_quantity ?? 0) >= item.quantity
+            const inStock = hasStock(stock.get(item.variant_id) ?? item.variant, item.quantity)
             const min = piece?.lead_time_min_weeks ?? 3
             const max = piece?.lead_time_max_weeks ?? 4
             return (
