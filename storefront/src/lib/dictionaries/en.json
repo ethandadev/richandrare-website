@@ -293,10 +293,10 @@
     "appointment_title": "Book an appointment",
     "appointment_intro": "Visit a boutique, or have a video call if you are abroad. We will reply to confirm a time.",
     "name": "Name",
-    "kind": "How would you like to meet?",
-    "kind_boutique": "At a boutique",
+    "kind": "What would you like to do?",
+    "kind_boutique": "Visit a boutique",
     "kind_video": "Video call",
-    "kind_enquiry": "Just a question",
+    "kind_enquiry": "Ask a question",
     "boutique": "Boutique",
     "preferred_date": "Preferred day and time (optional)",
     "contact_by": "Contact me by",
@@ -308,7 +308,13 @@
     "piece_name": "{name} ({number})",
     "error": "Your request could not be sent. Please try again, or email cs@richandrare.com.",
     "phone_needed": "Add a number so we can contact you this way.",
-    "wechat_id": "Phone or WeChat ID"
+    "wechat_id": "Phone or WeChat ID",
+    "enquiry_title": "Ask about this piece",
+    "enquiry_intro": "Ask us anything about it, or book a visit to see it in person. We reply within one working day.",
+    "question": "Your question",
+    "send_question": "Send question",
+    "busy": "Too many requests from this connection. Please email cs@richandrare.com.",
+    "check": "Please complete the check above the button, then send again."
   },
   "footer": {
     "service": "Client service",

@@ -23,7 +23,7 @@ export const StoreAppointmentSchema = z.object({
 export async function POST(req: MedusaRequest<z.infer<typeof StoreAppointmentSchema>>, res: MedusaResponse) {
   const body = req.validatedBody
   const ok = await verifyTurnstile(body.turnstile_token, clientIp(req))
-  if (!ok) return res.status(400).json({ type: "invalid_data", message: "Please complete the check and try again." })
+  if (!ok) return res.status(400).json({ type: "captcha_failed", message: "Please complete the check and try again." })
   const { turnstile_token, ...data } = body
   const content: ContentModuleService = req.scope.resolve(CONTENT_MODULE)
   const appt = await content.createAppointments({ ...data, status: "new" } as any)

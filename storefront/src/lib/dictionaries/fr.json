@@ -293,10 +293,10 @@
     "appointment_title": "Prendre rendez-vous",
     "appointment_intro": "Venez en boutique, ou prenez un appel vidéo si vous êtes à l'étranger. Nous vous répondrons pour confirmer l'horaire.",
     "name": "Nom",
-    "kind": "Comment souhaitez-vous nous rencontrer ?",
-    "kind_boutique": "En boutique",
+    "kind": "Que souhaitez-vous faire ?",
+    "kind_boutique": "Venir en boutique",
     "kind_video": "Appel vidéo",
-    "kind_enquiry": "Simple question",
+    "kind_enquiry": "Poser une question",
     "boutique": "Boutique",
     "preferred_date": "Jour et heure souhaités (facultatif)",
     "contact_by": "Me contacter par",
@@ -308,7 +308,13 @@
     "piece_name": "{name} ({number})",
     "error": "Votre demande n'a pas pu être envoyée. Réessayez ou écrivez à cs@richandrare.com.",
     "phone_needed": "Indiquez un numéro pour que nous puissions vous contacter de cette façon.",
-    "wechat_id": "Téléphone ou identifiant WeChat"
+    "wechat_id": "Téléphone ou identifiant WeChat",
+    "enquiry_title": "Une question sur cette pièce",
+    "enquiry_intro": "Posez-nous toutes vos questions, ou prenez rendez-vous pour la voir en boutique. Nous répondons sous un jour ouvré.",
+    "question": "Votre question",
+    "send_question": "Envoyer la question",
+    "busy": "Trop de demandes depuis cette connexion. Écrivez-nous à cs@richandrare.com.",
+    "check": "Terminez la vérification au-dessus du bouton, puis envoyez à nouveau."
   },
   "footer": {
     "service": "Service client",

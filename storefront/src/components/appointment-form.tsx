@@ -8,6 +8,7 @@ type Labels = {
   name: string; email: string; phone: string; optional: string; kind: string; kind_boutique: string; kind_video: string; kind_enquiry: string
   boutique: string; preferred_date: string; contact_by: string; message: string; send: string; sending: string; sent: string; error: string
   phone_needed: string; wechat_id: string
+  question: string; send_question: string; busy: string; check: string
   about_piece: string | null; required: string; email_invalid: string; whatsapp: string; wechat: string
 }
 type Kind = AppointmentInput["kind"]
@@ -31,7 +32,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
   const [date, setDate] = useState("")
   const [contact, setContact] = useState<Contact>("email")
   const [message, setMessage] = useState("")
-  const [err, setErr] = useState<{ name?: string; email?: string; phone?: string; form?: string }>({})
+  const [err, setErr] = useState<{ name?: string; email?: string; phone?: string; message?: string; form?: string }>({})
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const running = useRef(false)
@@ -51,14 +52,16 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
   const emailErr = (v: string) => (EMAIL.test(v.trim()) ? undefined : l.email_invalid)
   // Phone, WhatsApp and WeChat need a number or ID to reach the client.
   const phoneErr = (v: string, by: Contact = contact) => (by === "email" || v.trim() ? undefined : l.phone_needed)
+  // A question needs the question itself; for a visit or a call the message is optional.
+  const messageErr = (v: string, k: Kind = kind) => (k !== "enquiry" || v.trim() ? undefined : l.required.replace("{field}", l.question))
   const formErr = useRef<HTMLParagraphElement>(null)
   useEffect(() => { if (err.form) formErr.current?.focus() }, [err.form])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (running.current) return
-    const ne = nameErr(name), ee = emailErr(email), pe = phoneErr(phone)
-    if (ne || ee || pe) { setErr({ name: ne, email: ee, phone: pe }); document.getElementById(ne ? "ap-name" : ee ? "ap-email" : "ap-phone")?.focus(); return }
+    const ne = nameErr(name), ee = emailErr(email), pe = phoneErr(phone), me = messageErr(message)
+    if (ne || ee || pe || me) { setErr({ name: ne, email: ee, phone: pe, message: me }); document.getElementById(ne ? "ap-name" : ee ? "ap-email" : pe ? "ap-phone" : "ap-msg")?.focus(); return }
     running.current = true
     setBusy(true)
     try {
@@ -68,7 +71,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
       })
       if (res.ok) setDone(true)
       else {
-        const next = { name: res.errors.name ? l.required.replace("{field}", l.name) : undefined, email: res.errors.email ? l.email_invalid : undefined, phone: res.errors.phone ? l.phone_needed : undefined, form: res.errors.form ? l.error : undefined }
+        const next = { name: res.errors.name ? l.required.replace("{field}", l.name) : undefined, email: res.errors.email ? l.email_invalid : undefined, phone: res.errors.phone ? l.phone_needed : undefined, form: res.errors.form === "busy" ? l.busy : res.errors.form === "check" ? l.check : res.errors.form ? l.error : undefined }
         setErr(next)
         if (!next.form) document.getElementById(next.name ? "ap-name" : next.email ? "ap-email" : "ap-phone")?.focus()
         if (widgetId.current) window.turnstile?.reset(widgetId.current)
@@ -94,7 +97,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
         <legend className="label">{l.kind}</legend>
         {(["boutique", "video", "enquiry"] as Kind[]).map((k) => (
           <label key={k}>
-            <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} />
+            <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => { setKind(k); if (err.message) setErr((x) => ({ ...x, message: messageErr(message, k) })) }} />
             <span>{k === "boutique" ? l.kind_boutique : k === "video" ? l.kind_video : l.kind_enquiry}</span>
           </label>
         ))}
@@ -153,14 +156,17 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
       )}
 
       <div className="field">
-        <label htmlFor="ap-msg">{l.message}</label>
-        <textarea id="ap-msg" className="textarea" maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
+        <label htmlFor="ap-msg">{kind === "enquiry" ? l.question : l.message}</label>
+        <textarea id="ap-msg" className="textarea" maxLength={2000} value={message} aria-invalid={!!err.message} aria-describedby={err.message ? "ap-msg-e" : undefined}
+          onChange={(e) => { setMessage(e.target.value); if (err.message) setErr((x) => ({ ...x, message: messageErr(e.target.value) })) }}
+          onBlur={() => { if (err.message) setErr((x) => ({ ...x, message: messageErr(message) })) }} />
+        {err.message && <span id="ap-msg-e" className="field-error">{err.message}</span>}
       </div>
 
       {SITE_KEY && <div ref={widget} className="appt-captcha" />}
 
       {err.form && <p ref={formErr} tabIndex={-1} className="notice notice--alert" role="alert">{err.form}</p>}
-      <button type="submit" className="btn" aria-disabled={busy || undefined}>{busy ? l.sending : l.send}</button>
+      <button type="submit" className="btn" aria-disabled={busy || undefined}>{busy ? l.sending : kind === "enquiry" ? l.send_question : l.send}</button>
     </form>
   )
 }

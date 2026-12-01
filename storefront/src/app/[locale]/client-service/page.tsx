@@ -73,8 +73,8 @@ export default async function ClientServicePage({ params, searchParams }: {
 
       <section className="section appt" id="appointment" aria-labelledby="appointment-title">
         <div className="appt-intro">
-          <h2 id="appointment-title">{s.appointment_title}</h2>
-          <p>{s.appointment_intro}</p>
+          <h2 id="appointment-title">{product ? s.enquiry_title : s.appointment_title}</h2>
+          <p>{product ? s.enquiry_intro : s.appointment_intro}</p>
         </div>
         <AppointmentForm
           locale={locale}
@@ -86,6 +86,7 @@ export default async function ClientServicePage({ params, searchParams }: {
             preferred_date: s.preferred_date, contact_by: s.contact_by, message: s.message, send: s.send, sending: s.sending,
             sent: s.sent, error: s.error, about_piece: pieceName ? s.about_piece.replace("{name}", pieceName) : null,
             required: t.checkout.errors.required, email_invalid: t.checkout.errors.email, whatsapp: s.whatsapp, wechat: s.wechat, phone_needed: s.phone_needed, wechat_id: s.wechat_id,
+            question: s.question, send_question: s.send_question, busy: s.busy, check: s.check,
           }}
         />
       </section>

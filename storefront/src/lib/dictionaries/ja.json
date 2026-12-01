@@ -293,10 +293,10 @@
     "appointment_title": "来店予約",
     "appointment_intro": "ブティックへのご来店、または海外の方はビデオ通話をご予約いただけます。時間を確認のうえご連絡します。",
     "name": "お名前",
-    "kind": "ご希望の方法",
-    "kind_boutique": "ブティックで",
+    "kind": "ご希望の内容",
+    "kind_boutique": "ブティックへ来店",
     "kind_video": "ビデオ通話",
-    "kind_enquiry": "質問のみ",
+    "kind_enquiry": "お問い合わせ",
     "boutique": "ブティック",
     "preferred_date": "ご希望の日時（任意）",
     "contact_by": "連絡方法",
@@ -308,7 +308,13 @@
     "piece_name": "{name}（{number}）",
     "error": "送信できませんでした。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。",
     "phone_needed": "この方法でご連絡するため、番号をご入力ください。",
-    "wechat_id": "電話番号またはWeChat ID"
+    "wechat_id": "電話番号またはWeChat ID",
+    "enquiry_title": "この作品へのお問い合わせ",
+    "enquiry_intro": "この作品について何でもお尋ねください。実際にご覧になりたい場合は、来店のご予約も承ります。1営業日以内にご返信します。",
+    "question": "ご質問",
+    "send_question": "質問を送信",
+    "busy": "この接続からのリクエストが多すぎます。cs@richandrare.com までメールでご連絡ください。",
+    "check": "送信ボタンの上にある確認を完了してから、もう一度送信してください。"
   },
   "footer": {
     "service": "カスタマーサービス",

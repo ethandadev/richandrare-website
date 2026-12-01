@@ -210,7 +210,13 @@ export async function requestAppointment(input: AppointmentInput): Promise<{ ok:
       turnstile_token: input.turnstile_token || null,
     })
     return { ok: true }
-  } catch {
+  } catch (e) {
+    // Say what the shopper can do about it: fix the email, finish the check, or write instead of retrying.
+    if (e instanceof MedusaError) {
+      if (e.status === 429) return { ok: false, errors: { form: "busy" } }
+      if (e.type === "captcha_failed") return { ok: false, errors: { form: "check" } }
+      if (e.status === 400 && /email/i.test(e.message)) return { ok: false, errors: { email: "email" } }
+    }
     return { ok: false, errors: { form: "error" } }
   }
 }
