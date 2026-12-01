@@ -42,13 +42,19 @@ const AppointmentsPage = () => {
     window.history.replaceState(null, "", u)
   }
 
-  const update = async (id: string, body: Record<string, unknown>) => {
+  // One change at a time per request: the pressed button shows it is saving and ignores repeat presses.
+  const [busy, setBusy] = useState<string | null>(null)
+  const update = async (id: string, body: Record<string, unknown>, which: string) => {
+    if (busy) return
+    setBusy(which)
     try {
       await api(`/admin/appointments/${id}`, { method: "POST", json: body })
       toast.success(t("rr.saved"))
       load()
     } catch (e: any) {
       toast.error(errorText(e, t))
+    } finally {
+      setBusy(null)
     }
   }
 
@@ -114,9 +120,9 @@ const AppointmentsPage = () => {
                         {a.message ? <Text size="small" className="whitespace-pre-wrap">{a.message}</Text> : null}
                         <Textarea rows={2} aria-label={t("rr.appointments.note")} placeholder={t("rr.appointments.note")} defaultValue={a.staff_note || ""} onChange={(e) => setNotes((n) => ({ ...n, [a.id]: e.target.value }))} />
                         <div className="flex flex-wrap gap-2">
-                          <Button size="small" variant="primary" disabled={notes[a.id] === undefined || notes[a.id] === (a.staff_note || "")} onClick={() => update(a.id, { staff_note: notes[a.id] })}>{t("rr.appointments.save_note")}</Button>
+                          <Button size="small" variant="primary" disabled={notes[a.id] === undefined || notes[a.id] === (a.staff_note || "")} isLoading={busy === `${a.id}:note`} aria-disabled={!!busy} onClick={() => update(a.id, { staff_note: notes[a.id] }, `${a.id}:note`)}>{t("rr.appointments.save_note")}</Button>
                           {STATUSES.filter((s) => s !== a.status).map((s) => (
-                            <Button key={s} size="small" variant="secondary" onClick={() => update(a.id, { status: s, staff_note: notes[a.id] ?? a.staff_note })}>{t(`rr.appointments.mark_${s}`)}</Button>
+                            <Button key={s} size="small" variant="secondary" isLoading={busy === `${a.id}:${s}`} aria-disabled={!!busy} onClick={() => update(a.id, { status: s, staff_note: notes[a.id] ?? a.staff_note }, `${a.id}:${s}`)}>{t(`rr.appointments.mark_${s}`)}</Button>
                           ))}
                         </div>
                       </div>

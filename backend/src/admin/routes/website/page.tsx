@@ -71,12 +71,15 @@ function ImageField({ id, value, onChange, onBlur, invalid }: {
   }
   return (
     <div className="flex flex-col gap-y-2">
-      {value ? <img src={value} alt="" className="h-32 w-full rounded-md object-cover" style={{ aspectRatio: "16 / 9" }} /> : null}
+      {/* The whole picture, uncropped, so staff see what they are publishing (phone pictures are portrait). */}
+      {value ? <img src={value} alt="" className="max-h-56 w-full rounded-md bg-ui-bg-component object-contain" /> : null}
       <Input id={id} {...invalid} onBlur={onBlur} size="small" type="url" inputMode="url" value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" />
-      <label className="txt-compact-small text-ui-fg-interactive cursor-pointer">
+      <label className="self-start cursor-pointer rounded-md has-[:focus-visible]:shadow-borders-focus">
         <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading}
           onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
-        {uploading ? t("rr.uploading") : t("rr.upload_image")}
+        <span className="txt-compact-small-plus inline-flex items-center rounded-md bg-ui-button-neutral px-2 py-1 text-ui-fg-base shadow-buttons-neutral">
+          {uploading ? t("rr.uploading") : t("rr.upload_image")}
+        </span>
       </label>
     </div>
   )
@@ -301,7 +304,7 @@ function Editor({ type, item, title, readOnly, onClose, onSaved }: {
           {item && !readOnly ? (
             <button type="button" onPointerDown={startHold} onPointerUp={cancelHold} onPointerLeave={cancelHold}
               onKeyDown={(e) => (e.key === " " || e.key === "Enter") && !e.repeat && startHold()} onKeyUp={cancelHold}
-              className="rr-hold txt-compact-small-plus text-ui-fg-error rounded-md border border-ui-border-base px-3 py-1.5 relative overflow-hidden"
+              className="rr-hold txt-compact-small-plus text-ui-fg-error rounded-md border border-ui-border-base h-7 inline-flex items-center px-2 relative overflow-hidden outline-hidden focus-visible:shadow-borders-focus"
               aria-label={t("rr.hold_to_delete")}>
               <span aria-hidden className="absolute inset-y-0 left-0 bg-ui-bg-highlight" style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1.2s linear" : "none" }} />
               <span className="relative">{removing ? t("rr.deleting") : t("rr.hold_to_delete")}</span>
