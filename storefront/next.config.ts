@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Photos are at most 2400 px wide, so screen widths stop there (Next's default list goes to 3840).
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2400],
+    // A resized photo is kept for a week, so the server rarely re-encodes AVIF. Photos uploaded in the
+    // admin get a new address each time. A catalogue photo overwritten in place under static/products
+    // shows after a week, or at once after "Purge everything" in Cloudflare and a storefront restart.
+    minimumCacheTTL: 604800,
     remotePatterns: [
       { protocol: backend.protocol.replace(":", "") as "http" | "https", hostname: backend.hostname, port: backend.port, pathname: "/static/**" },
       ...(assets ? [{ protocol: assets.protocol.replace(":", "") as "http" | "https", hostname: assets.hostname, pathname: "/**" }] : []),
