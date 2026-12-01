@@ -290,6 +290,8 @@ p { margin: 0 0 1em; }
 /* Language suggestion */
 .lang-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(16, 22, 31, 0.08); font-size: var(--step--1); }
 .lang-bar-close { margin-left: auto; }
+/* The page ends above the fixed bar, so the footer's last row (language and appearance) is never underneath it. */
+body { padding-bottom: var(--lang-bar-h, 0px); }
 /* The open menu drawer owns the screen; the bar would cover its last items. */
 body:has(.drawer) .lang-bar { display: none; }
 .lang-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; padding-top: 6px; padding-bottom: 6px; }

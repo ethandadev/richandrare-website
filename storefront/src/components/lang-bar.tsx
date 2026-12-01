@@ -1,17 +1,26 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { LOCALE_NAMES, matchLocale, type Locale } from "@/lib/i18n"
+import { HTML_LANG, matchLocale, type Locale } from "@/lib/i18n"
 import type { Dictionary } from "@/lib/dictionary"
 import { rememberLocale, switchPath } from "./lang-select"
 
 const MACHINE: Locale[] = ["fr", "es", "ja"]
 
-/** Suggests the visitor's own language once; never switches by itself. Also flags machine-drafted languages. */
-export function LangBar({ locale, t, closeLabel }: { locale: Locale; t: Dictionary["lang"]; closeLabel: string }) {
+/** The offer to switch, written in the language it offers ("本網站亦提供繁體中文版本。" / "切換"). */
+export type LangOffers = Record<Locale, { suggest: string; switch: string }>
+
+/**
+ * Suggests the visitor's own language once; never switches by itself. Also flags machine-drafted languages.
+ * The offer is for someone who may not read this page, so it is written and marked in their language;
+ * "Stay in this language" is for someone who does, so it stays in the page's language.
+ * While shown, the bar's height is published as --lang-bar-h so the page can end above it.
+ */
+export function LangBar({ locale, t, closeLabel, offers }: { locale: Locale; t: Dictionary["lang"]; closeLabel: string; offers: LangOffers }) {
   const [suggest, setSuggest] = useState<Locale | null>(null)
   const [noteHidden, setNoteHidden] = useState(true)
+  const bar = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
   const router = useRouter()
 
@@ -39,7 +48,23 @@ export function LangBar({ locale, t, closeLabel }: { locale: Locale; t: Dictiona
   }
 
   const showNote = MACHINE.includes(locale) && !noteHidden
-  if (!suggest && !showNote) return null
+  const shown = !!suggest || showNote
+
+  useEffect(() => {
+    const el = bar.current
+    if (!shown || !el) return
+    const root = document.documentElement
+    const publish = () => root.style.setProperty("--lang-bar-h", `${Math.ceil(el.getBoundingClientRect().height)}px`)
+    publish()
+    const ro = new ResizeObserver(publish)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty("--lang-bar-h")
+    }
+  }, [shown])
+
+  if (!shown) return null
   const close = () => {
     if (suggest) dismiss()
     try {
@@ -48,22 +73,22 @@ export function LangBar({ locale, t, closeLabel }: { locale: Locale; t: Dictiona
     setNoteHidden(true)
   }
   return (
-    <div className="lang-bar" role="region" aria-label={t.label}>
+    <div ref={bar} className="lang-bar" role="region" aria-label={t.label}>
       <div className="wrap">
         {showNote && <span>{t.machine}</span>}
         {suggest && (
           <>
-            <span lang={suggest}>{t.suggest.replace("{language}", LOCALE_NAMES[suggest])}</span>
+            <span lang={HTML_LANG[suggest]}>{offers[suggest].suggest}</span>
             <button
               type="button"
               className="link-btn"
-              lang={suggest}
+              lang={HTML_LANG[suggest]}
               onClick={() => {
                 rememberLocale(suggest)
                 router.push(switchPath(pathname, suggest))
               }}
             >
-              {t.switch}: {LOCALE_NAMES[suggest]}
+              {offers[suggest].switch}
             </button>
           </>
         )}

@@ -4,7 +4,7 @@ import { Instrument_Sans } from "next/font/google"
 import localFont from "next/font/local"
 import "../globals.css"
 import "@/styles/motion.css"
-import { HTML_LANG, isLocale, LOCALES, type Locale } from "@/lib/i18n"
+import { HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCategories, getCollections, getCollectionStories } from "@/lib/data/catalog"
 import { getFooterPages, getHomeContent, getSettings } from "@/lib/data/content"
@@ -12,7 +12,7 @@ import { getCart } from "@/lib/data/cart"
 import { getWishlistIds } from "@/lib/data/customer"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { LangBar } from "@/components/lang-bar"
+import { LangBar, type LangOffers } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
 import { motionScript } from "@/lib/motion-script"
 
@@ -95,6 +95,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     getWishlistIds(),
     getHomeContent(locale),
   ])
+  // Each language's own offer to switch to it, named in that language.
+  const offers = Object.fromEntries(
+    await Promise.all(LOCALES.map(async (l) => {
+      const d = (await getDictionary(l)).lang
+      return [l, { suggest: d.suggest.replace("{language}", LOCALE_NAMES[l]), switch: d.switch }] as const
+    }))
+  ) as LangOffers
   const bagCount = cart?.items.reduce((n, i) => n + i.quantity, 0) ?? 0
   const heroTone = home.hero_slides[0]?.tone ?? "dark"
 
@@ -107,7 +114,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <ToastProvider>
           <a className="skip" href="#main">{t.nav.skip}</a>
-          <LangBar locale={locale} t={t.lang} closeLabel={t.common.close} />
           <SiteHeader
             locale={locale}
             t={t.nav}
@@ -120,6 +126,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           />
           <main id="main" tabIndex={-1}>{children}</main>
           <SiteFooter locale={locale} t={t} pages={pages} settings={settings} />
+          {/* Fixed to the bottom of the screen, so it comes last: Tab reaches it after the footer, not before the header. */}
+          <LangBar locale={locale} t={t.lang} closeLabel={t.common.close} offers={offers} />
         </ToastProvider>
       </body>
     </html>
