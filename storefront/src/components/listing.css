@@ -4,8 +4,9 @@
 .grid > .editorial { grid-column: span 2; grid-row: span 2; display: grid; min-width: 0; }
 .editorial-link, .editorial > .editorial-pic { min-height: 0; }
 .editorial-link { display: grid; grid-template-rows: minmax(0, 1fr) auto; color: inherit; text-decoration: none; }
-.editorial-pic { position: relative; min-height: 0; overflow: hidden; background: var(--paper-2); }
-.editorial-pic img { object-fit: cover; }
+.editorial-pic { position: relative; min-height: 0; overflow: hidden; background: var(--card-plate, #f4f4f2); }
+/* Collection pictures are shot on white: multiply lets the white take the plate colour, like the cards beside them. */
+.editorial-pic img { object-fit: cover; mix-blend-mode: multiply; }
 /* Two across, the tile is the full width with nothing beside it, so it carries its own portrait shape. */
 @media (max-width: 999px) {
   .grid > .editorial { grid-row: auto; }
