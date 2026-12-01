@@ -1,7 +1,8 @@
 import Link from "next/link"
+import { countryName } from "@/lib/countries"
 import Image from "next/image"
 import type { Metadata } from "next"
-import { HTML_LANG, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCustomer, getOrders } from "@/lib/data/customer"
 import { fill, money, shortDate } from "@/lib/format"
@@ -77,7 +78,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
               <li key={a.id}>
                 {a.first_name} {a.last_name}<br />
                 {a.address_1}{a.address_2 ? `, ${a.address_2}` : ""}<br />
-                {[a.city, a.postal_code, a.country_code ? new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" }).of(a.country_code.toUpperCase()) : ""].filter(Boolean).join(" ")}
+                {[a.city, a.postal_code, a.country_code ? countryName(a.country_code, locale) : ""].filter(Boolean).join(" ")}
               </li>
             ))}
           </ul>

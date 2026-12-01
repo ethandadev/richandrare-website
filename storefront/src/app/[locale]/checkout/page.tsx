@@ -1,8 +1,9 @@
 import Link from "next/link"
+import { countryList } from "@/lib/countries"
 import Image from "next/image"
 import { redirect } from "next/navigation"
 import type { Metadata } from "next"
-import { HTML_LANG, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCart } from "@/lib/data/cart"
 import { getCustomer } from "@/lib/data/customer"
@@ -42,10 +43,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   }
   const ready = !!cart.email && !!method
   const total = money(cart.total, locale, cart.currency_code)
-  const regionNames = new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" })
-  const countries = (cart.region?.countries ?? [])
-    .map((c) => ({ code: c.iso_2, name: regionNames.of(c.iso_2.toUpperCase()) ?? c.iso_2 }))
-    .sort((x, y) => x.name.localeCompare(y.name, HTML_LANG[locale]))
+  const countries = countryList((cart.region?.countries ?? []).map((c) => c.iso_2), locale)
 
   return (
     <div className="wrap">

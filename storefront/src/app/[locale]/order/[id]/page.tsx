@@ -1,7 +1,8 @@
 import Link from "next/link"
+import { countryName } from "@/lib/countries"
 import Image from "next/image"
 import type { Metadata } from "next"
-import { HTML_LANG, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { medusa } from "@/lib/medusa"
 import { getCustomer } from "@/lib/data/customer"
@@ -87,7 +88,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   const chosen = order.shipping_methods?.[0]?.data?.delivery
   const pickup = chosen ? chosen === "pickup" : /pickup|collect/i.test(methodName)
   const a = order.shipping_address
-  const country = a?.country_code ? new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" }).of(a.country_code.toUpperCase()) : ""
+  const country = a?.country_code ? countryName(a.country_code, locale) : ""
   const address = [a?.address_1, a?.address_2, a?.city, a?.postal_code, country].filter(Boolean).join(", ")
 
   // The thank-you page is for the browser that has just paid; a later visit from the account reads as a record.
