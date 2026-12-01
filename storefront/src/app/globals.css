@@ -771,6 +771,7 @@ a[href^="tel:"] { white-space: nowrap; }
 
 .carousel { position: relative; }
 .carousel-track {
+/* A scroller clips whatever leaves its box, focus rings included: 6px of padding, taken back by the margin, leaves room for them. */
   list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; gap: 16px;
   grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
@@ -785,10 +786,14 @@ a[href^="tel:"] { white-space: nowrap; }
   transition: transform 100ms ease, box-shadow 100ms ease;
 }
 .carousel-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(27, 38, 56, 0.08); }
+.carousel-btn:hover { color: var(--gold); }
 .carousel-btn--prev { left: -22px; }
 .carousel-btn--next { right: -22px; }
 .carousel-btn[hidden] { display: none; }
 @media (max-width: 719px) { .carousel-btn { display: none; } }
+/* At either end the arrow steps out of sight but stays in the page, so keyboard focus is never dropped; with focus on it, it shows dimmed. */
+.carousel-btn[aria-disabled="true"] { opacity: 0; pointer-events: none; cursor: default; box-shadow: none; }
+.carousel-btn[aria-disabled="true"]:focus-visible { opacity: 1; color: var(--line-strong); border-color: var(--line); }
 
 .h-creations .card .plate { background: var(--tile); }
 .h-creations .card .plate img { mix-blend-mode: multiply; padding: 8%; }
