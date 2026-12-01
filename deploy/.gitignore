@@ -3,3 +3,4 @@
 env/*.env
 certs/*
 !certs/README.md
+compose.override.yml

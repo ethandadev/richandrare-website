@@ -23,7 +23,13 @@ load_env() {
   done < "$file"
 }
 
-dc() { docker compose --project-directory "$DEPLOY_DIR" -f "$DEPLOY_DIR/compose.yml" "$@"; }
+# deploy/compose.override.yml, when present, adjusts the stack for one server
+# (for example the test server in deploy/test/). It is never committed.
+dc() {
+  local files=(-f "$DEPLOY_DIR/compose.yml")
+  [[ -e "$DEPLOY_DIR/compose.override.yml" ]] && files+=(-f "$DEPLOY_DIR/compose.override.yml")
+  docker compose --project-directory "$DEPLOY_DIR" "${files[@]}" "$@"
+}
 
 # Set KEY=value in deploy/.env, adding it if missing.
 set_env_value() {
