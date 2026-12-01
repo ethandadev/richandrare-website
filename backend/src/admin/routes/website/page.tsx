@@ -64,7 +64,9 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
       control = <ImageField id={id} value={value ?? ""} onChange={onChange} />
       break
     case "number":
-      control = <Input id={id} size="small" type="number" value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
+      control = def.nullable
+        ? <Input id={id} size="small" type="number" step={def.step ?? "1"} value={value ?? ""} onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))} />
+        : <Input id={id} size="small" type="number" step={def.step ?? "1"} value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
       break
     case "datetime":
       control = <Input id={id} size="small" type="datetime-local" value={value ? String(value).slice(0, 16) : ""} onChange={(e) => onChange(e.target.value ? new Date(e.target.value).toISOString() : null)} />
@@ -96,7 +98,7 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
   const [draft, setDraft] = useState<Record<string, any>>(() => {
     if (item) return { ...item }
     const d: Record<string, any> = {}
-    for (const f of type.fields) d[f.key] = f.kind === "bool" ? f.key !== "is_placeholder" : f.kind === "number" ? 0 : f.kind === "select" ? f.options![0].value : ""
+    for (const f of type.fields) d[f.key] = f.kind === "bool" ? f.key !== "is_placeholder" : f.kind === "number" ? (f.nullable ? null : 0) : f.kind === "select" ? f.options![0].value : ""
     return d
   })
   const [saving, setSaving] = useState(false)

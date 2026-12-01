@@ -11,3 +11,19 @@ describe("links staff can enter in website content", () => {
     for (const v of ["javascript:alert(1)", "data:text/html,x", "//evil.example", "/\\evil.example", "https://", "/a b"]) expect({ v, ok: link(v) }).toEqual({ v, ok: false })
   })
 })
+
+describe("boutique map fields", () => {
+  const boutique = CONTENT_TYPES["boutiques"].schema
+  const base = { handle: "hong-kong", name: "Hong Kong", address: "12 Wyndham Street", hours: "11:30 to 19:30" }
+
+  it("accepts coordinates, an empty map, and a map picture", () => {
+    expect(boutique.safeParse({ ...base, latitude: 22.28091, longitude: 114.15638 }).success).toBe(true)
+    expect(boutique.safeParse({ ...base, latitude: null, longitude: null, map_image_url: null }).success).toBe(true)
+    expect(boutique.safeParse({ ...base, map_image_url: "https://cdn.example.com/map.png" }).success).toBe(true)
+  })
+
+  it("refuses coordinates off the globe", () => {
+    expect(boutique.safeParse({ ...base, latitude: 122.28, longitude: 114.15 }).success).toBe(false)
+    expect(boutique.safeParse({ ...base, latitude: 22.28, longitude: 214.15 }).success).toBe(false)
+  })
+})

@@ -8,6 +8,10 @@ export type FieldDef = {
   translatable?: boolean
   options?: { value: string; label: string }[]
   hint?: string
+  /** Number fields only: may be left empty (null) instead of 0. */
+  nullable?: boolean
+  /** Number fields only: the input step (default 1). */
+  step?: string
   /** Shown only when adding a row; existing rows keep their value. */
   createOnly?: boolean
   /** Never shown; the stored value is kept as it is. */
@@ -82,6 +86,9 @@ export const TYPES: TypeDef[] = [
       { key: "email", label: "email", kind: "text" },
       { key: "map_url", label: "map_url", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
+      { key: "map_image_url", label: "map_image", kind: "image", hint: "map_image" },
+      { key: "latitude", label: "latitude", kind: "number", nullable: true, step: "any", hint: "coordinates" },
+      { key: "longitude", label: "longitude", kind: "number", nullable: true, step: "any", hint: "coordinates" },
       { key: "accepts_pickup", label: "accepts_pickup", kind: "bool" },
       { key: "rank", label: "rank", kind: "number" },
       { key: "is_active", label: "is_active", kind: "bool" },
