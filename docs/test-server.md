@@ -30,7 +30,8 @@ ln -s test/compose.test.yml compose.override.yml
 cp .env.template .env && cp env/backend.env.template env/backend.env && cp env/storefront.env.template env/storefront.env
 chmod 600 .env env/*.env
 # .env: SITE_DOMAIN=test.richandrare.hk, API_DOMAIN=test-api.richandrare.hk,
-# ADMIN_DOMAIN=test-admin.richandrare.hk, ORIGIN_PULL_VERIFY=off, passwords.
+# ADMIN_DOMAIN=test-admin.richandrare.hk, ORIGIN_PULL_VERIFY=off, passwords,
+# PRE_DEPLOY_BACKUP=off (test data is throwaway, so no age key is needed).
 # env/backend.env: JWT_SECRET, COOKIE_SECRET, REVALIDATE_SECRET.
 # certs/: a self-signed origin.pem/origin.key; copy origin.pem to cloudflare-origin-pull-ca.pem.
 STATE_DIR=/var/lib/richandrare-test scripts/deploy.sh origin/main
