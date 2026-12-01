@@ -117,6 +117,16 @@ export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rar
  * leave out sanctioned countries and war zones such as North Korea and Ukraine.
  * Staff can change the list in the admin (Settings > Regions).
  */
+/** Alt text for the home picture: two tiger cubs on a snowy Shanghai rooftop beside an open ring box. */
+export const HERO_ALT: Record<"en" | keyof T, string> = {
+  en: "Two tiger cubs in the snow on a Shanghai rooftop, beside an open box of gemstone rings, with the Pudong skyline across the river",
+  "zh-HK": "上海天台的雪地上，兩隻小老虎伏在一盒打開的寶石戒指旁，對岸是浦東天際線",
+  "zh-CN": "上海天台的雪地上，两只小老虎伏在一盒打开的宝石戒指旁，对岸是浦东天际线",
+  "fr-FR": "Deux bébés tigres dans la neige sur un toit de Shanghai, près d'un écrin ouvert de bagues en pierres de couleur, face aux tours de Pudong",
+  "es-ES": "Dos cachorros de tigre en la nieve sobre una azotea de Shanghái, junto a un estuche abierto de anillos con piedras, frente a los rascacielos de Pudong",
+  "ja-JP": "上海の屋上の雪の中、宝石のリングが並ぶ開いたケースのそばにいる2頭の子トラ。川の向こうに浦東の高層ビル群",
+}
+
 export const DELIVERY_COUNTRIES = [
   "hk", "mo", "cn", "tw", "jp", "kr", "sg", "my", "th", "ph", "id", "vn", "in",
   "ae", "sa", "qa", "kw", "bh", "om",

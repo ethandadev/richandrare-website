@@ -23,7 +23,7 @@ import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { CONTENT_MODULE } from "../modules/content"
 import { SITE_LOCALES } from "../lib/locale"
 import { nameInventoryItems } from "./catalogue/inventory-titles"
-import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, PAGES, PRESS, SETTINGS } from "./data/site-content"
+import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, HERO_ALT, PAGES, PRESS, SETTINGS } from "./data/site-content"
 import { samplePricesAllowed } from "../lib/cart-rules"
 import { draftDescription, draftStones, METALS, OTHER_LOCALES, pieceTitle } from "./data/piece-words"
 
@@ -278,6 +278,129 @@ export default async function seed({ container }: ExecArgs) {
     input: { collections: COLLECTIONS.map((c) => ({ title: c.title, handle: c.handle, metadata: { family: c.family, rank: c.rank } })) },
   })
   const collId = new Map(colls.map((c) => [c.handle, c.id]))
+  for (const c of COLLECTIONS) {
+    await addTranslations("product_collection", collId.get(c.handle)!, Object.fromEntries(Object.entries(c.tr).map(([l, title]) => [l, { title: title! }])))
+  }
+
+  // ---- Products ---------------------------------------------------------------------
+  logger.info(`Products (${catalog.products.length})${samplePrices ? " with sample prices" : ""}`)
+  const metalOf = (p: CatalogItem) => ("metal_web" in p ? p.metal_web ?? null : p.metal_draft)
+  const titleFor = (p: CatalogItem) => {
+    const coll = COLLECTIONS.find((c) => c.handle === p.collection)
+    const t = coll ? `${coll.title} ${p.noun}` : p.noun
+    return t.charAt(0).toUpperCase() + t.slice(1)
+  }
+  const jewellery: any = container.resolve(JEWELLERY_MODULE)
+  const batchSize = 25
+  for (let i = 0; i < catalog.products.length; i += batchSize) {
+    const batch = catalog.products.slice(i, i + batchSize)
+    const { result: created } = await createProductsWorkflow(container).run({
+      input: {
+        products: batch.map((p) => ({
+          title: titleFor(p),
+          handle: `${p.collection ?? "rr"}-${p.slug}`,
+          description: p.description_web ?? p.description_draft,
+          status: ProductStatus.PUBLISHED,
+          collection_id: p.collection ? collId.get(p.collection) : undefined,
+          category_ids: p.categories.map((h) => catId.get(h)!).filter(Boolean),
+          thumbnail: p.images[0] ? asset(p.images[0]) : undefined,
+          images: p.images.map((url) => ({ url: asset(url) })),
+          shipping_profile_id: profile.id,
+          sales_channels: [{ id: channel.id }],
+          metadata: {
+            source_folder: p.folder,
+            // Names and descriptions were drafted from the photos and still need the store team's facts.
+            facts_draft: true,
+            ...(samplePrices ? { sample_price: true } : {}),
+          },
+          options: [{ title: "Piece", values: ["Standard"] }],
+          variants: [
+            {
+              title: "Standard",
+              sku: `RR-${p.slug}`.toUpperCase(),
+              options: { Piece: "Standard" },
+              manage_inventory: true,
+              // Every piece stays orderable; at zero stock the lead time shows instead.
+              allow_backorder: true,
+              prices: samplePrices ? [{ currency_code: "hkd", amount: 100 }] : [],
+            },
+          ],
+        })),
+      },
+    })
+    for (const [j, prod] of created.entries()) {
+      const p = batch[j]
+      const piece = await jewellery.createPieces({
+        product_id: prod.id,
+        item_number: p.item_number,
+        family: p.family,
+        metal: metalOf(p),
+        stones: "stones_web" in p ? p.stones_web : p.stones_draft,
+        contains_antique: p.collection === "ancient",
+        appointment_only: false,
+        photos_are_placeholders: p.watermarked,
+        price_on_request: !samplePrices,
+        lead_time_min_weeks: 3,
+        lead_time_max_weeks: 4,
+      })
+      await link.create({ [Modules.PRODUCT]: { product_id: prod.id }, [JEWELLERY_MODULE]: { piece_id: piece.id } })
+      const coll = COLLECTIONS.find((c) => c.handle === p.collection)
+      const metal = metalOf(p)
+      const stones = "stones_web" in p ? p.stones_web : null
+      await addTranslations("product", prod.id, Object.fromEntries(OTHER_LOCALES.map((l) => {
+        const title = pieceTitle(l, p.noun, coll)
+        const description = draftDescription(l, p.description_web)
+        const tr = { ...(title ? { title } : {}), ...(description ? { description } : {}) }
+        return [l, Object.keys(tr).length ? tr : undefined]
+      })))
+      await addTranslations("piece", piece.id, Object.fromEntries(OTHER_LOCALES.map((l) => {
+        const tr = {
+          ...(metal && METALS[metal] ? { metal: METALS[metal][l] } : {}),
+          ...(draftStones(l, stones) ? { stones: draftStones(l, stones)! } : {}),
+        }
+        return [l, Object.keys(tr).length ? tr : undefined]
+      })))
+    }
+    await nameInventoryItems(container, created.map((p) => p.id))
+  }
+
+  // Stock of 1 for every piece at the boutique (staff correct it in the admin).
+  const { data: items } = await query.graph({ entity: "inventory_item", fields: ["id"] })
+  for (let i = 0; i < items.length; i += 100) {
+    await createInventoryLevelsWorkflow(container).run({
+      input: {
+        inventory_levels: items.slice(i, i + 100).map((it: any) => ({ location_id: location.id, inventory_item_id: it.id, stocked_quantity: 1 })),
+      },
+    })
+  }
+
+  // ---- Website content -------------------------------------------------------------
+  logger.info("Website content")
+  const content: any = container.resolve(CONTENT_MODULE)
+  const site = catalog.site
+  const [slide] = await content.createHeroSlides([
+    {
+      image_url: await siteAsset(site.hero_desktop),
+      mobile_image_url: await siteAsset(site.hero_mobile),
+      alt: HERO_ALT.en,
+      title: "Collector",
+      text: "Emeralds set in white gold and diamonds, from our high jewellery.",
+      button_label: "Discover the collection",
+      link: "/collections/collector",
+      tone: "dark",
+      is_placeholder: false,
+      is_active: true,
+      rank: 0,
+    },
+  ])
+  await addTranslations("hero_slide", slide.id, {
+    "zh-HK": { alt: HERO_ALT["zh-HK"], title: "收藏家系列", text: "白金與鑽石鑲嵌的祖母綠，來自我們的高級珠寶。", button_label: "探索系列" },
+    "zh-CN": { alt: HERO_ALT["zh-CN"], title: "收藏家系列", text: "白金与钻石镶嵌的祖母绿，来自我们的高级珠宝。", button_label: "探索系列" },
+    "fr-FR": { alt: HERO_ALT["fr-FR"], text: "Des émeraudes serties d'or blanc et de diamants, issues de notre haute joaillerie.", button_label: "Découvrir la collection" },
+    "es-ES": { alt: HERO_ALT["es-ES"], text: "Esmeraldas engastadas en oro blanco y diamantes, de nuestra alta joyería.", button_label: "Descubrir la colección" },
+    "ja-JP": { alt: HERO_ALT["ja-JP"], text: "ホワイトゴールドとダイヤモンドにセットしたエメラルド。ハイジュエリーより。", button_label: "コレクションを見る" },
+  })
+
   for (const c of COLLECTIONS) {
     await addTranslations("product_collection", collId.get(c.handle)!, Object.fromEntries(Object.entries(c.tr).map(([l, title]) => [l, { title: title! }])))
   }
