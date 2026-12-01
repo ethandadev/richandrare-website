@@ -64,8 +64,9 @@ const nextConfig: NextConfig = {
       { protocol: backend.protocol.replace(":", "") as "http" | "https", hostname: backend.hostname, port: backend.port, pathname: "/static/**" },
       ...(assets ? [{ protocol: assets.protocol.replace(":", "") as "http" | "https", hostname: assets.hostname, pathname: "/**" }] : []),
     ],
-    // Local development and the local preview serve photos from localhost.
-    dangerouslyAllowLocalIP: !isProd || localPreview,
+    // Local development and the local preview serve photos from localhost. The test server
+    // (deploy/test/compose.test.yml) resolves its photo host to nginx inside Docker. Production never sets it.
+    dangerouslyAllowLocalIP: !isProd || localPreview || process.env.IMAGES_ALLOW_LOCAL_IP === "true",
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]

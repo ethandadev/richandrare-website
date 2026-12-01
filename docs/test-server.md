@@ -37,6 +37,11 @@ chmod 600 .env env/*.env
 STATE_DIR=/var/lib/richandrare-test scripts/deploy.sh origin/main
 ```
 
+Photos: the image resizer fetches them from test-api, which Cloudflare Access
+guards. The overlay gives nginx that name inside Docker so the fetch stays local.
+deploy.sh reloads nginx but does not recreate it, so after changing the overlay's
+proxy settings run `docker compose up -d --no-deps --force-recreate proxy` once.
+
 Then add `deploy/test/Caddyfile.snippet` to the server's Caddyfile, validate and reload Caddy.
 
 Not set up on the test server: the Cloudflare-only firewall, backups and the

@@ -33,6 +33,10 @@ services:
       NODE_ENV: staging
 
   storefront:
+    build:
+      args:
+        # Next.js refuses to resize photos from private addresses unless told to.
+        IMAGES_ALLOW_LOCAL_IP: "true"
     environment:
       # nginx uses the self-signed test certificate, so the resizer must trust it.
       NODE_EXTRA_CA_CERTS: /run/test-origin.pem
