@@ -16,5 +16,10 @@ const Appointment = model.define("appointment_request", {
   status: model.enum(["new", "contacted", "booked", "closed"]).default("new"),
   staff_note: model.text().nullable(),
 })
+  // The admin lists requests newest first, optionally only one status.
+  .indexes([
+    { on: ["created_at"], where: "deleted_at IS NULL" },
+    { on: ["status", "created_at"], where: "deleted_at IS NULL" },
+  ])
 
 export default Appointment

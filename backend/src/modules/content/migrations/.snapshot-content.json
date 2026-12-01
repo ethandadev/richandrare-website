@@ -290,6 +290,24 @@
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_appointment_request_deleted_at\" ON \"appointment_request\" (\"deleted_at\") WHERE deleted_at IS NULL"
         },
         {
+          "keyName": "IDX_appointment_request_created_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_appointment_request_created_at\" ON \"appointment_request\" (\"created_at\") WHERE deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_appointment_request_status_created_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_appointment_request_status_created_at\" ON \"appointment_request\" (\"status\", \"created_at\") WHERE deleted_at IS NULL"
+        },
+        {
           "keyName": "appointment_request_pkey",
           "columnNames": [
             "id"
