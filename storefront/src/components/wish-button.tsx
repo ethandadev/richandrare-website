@@ -21,6 +21,11 @@ export function WishButton({ productId, initial, labels, locale, className = "ic
       aria-disabled={pending || undefined}
       onClick={() => {
         if (busy.current) return
+        // Signed out: nothing to save yet, so the heart stays as it is and the sign-in link takes focus.
+        if (document.documentElement.dataset.signedIn !== "true") {
+          toast({ text: labels.signIn, link: { href: `/${locale}/account?next=wishlist`, label: labels.signInLink }, focus: true })
+          return
+        }
         busy.current = true
         const next = !on
         setOn(next)
@@ -32,7 +37,7 @@ export function WishButton({ productId, initial, labels, locale, className = "ic
           setPending(false)
           if (!res?.ok) {
             setOn(!next)
-            if (res && !res.signedIn) toast({ text: labels.signIn, link: { href: `/${locale}/account?next=wishlist`, label: labels.signInLink } })
+            if (res && !res.signedIn) toast({ text: labels.signIn, link: { href: `/${locale}/account?next=wishlist`, label: labels.signInLink }, focus: true })
             else toast({ text: labels.error })
           }
         })()

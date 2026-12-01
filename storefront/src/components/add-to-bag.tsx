@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import Link from "next/link"
 import { addToBag } from "@/lib/actions/cart"
 import { useToast } from "./toast"
 
@@ -10,6 +11,7 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0].id : "")
   const [state, setState] = useState<"idle" | "adding" | "added">("idle")
   const [error, setError] = useState<string | null>(null)
+  const [inBag, setInBag] = useState(false)
   const running = useRef(false)
   const toast = useToast()
 
@@ -28,6 +30,7 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
     running.current = false
     if (res.ok) {
       setState("added")
+      setInBag(true)
       toast({ text: labels.added, link: { href: `/${locale}/bag`, label: labels.view_bag } })
       setTimeout(() => setState("idle"), 2400)
     } else {
@@ -51,6 +54,8 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
         <span className="btn-label">{state === "adding" ? labels.adding : state === "added" ? labels.added : labels.add}</span>
       </button>
       {error && <p className="field-error" role="alert">{error}</p>}
+      {/* Right after the button, so keyboard users reach it at once; the message at the bottom of the screen is a reminder. */}
+      {inBag && <Link className="more-link small add-form-bag" href={`/${locale}/bag`}>{labels.view_bag}</Link>}
     </form>
   )
 }
