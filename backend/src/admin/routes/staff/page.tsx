@@ -3,6 +3,7 @@ import { ShieldCheck } from "@medusajs/icons"
 import { Badge, Button, Container, Heading, Select, Table, Tabs, Text, toast } from "@medusajs/ui"
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { Link } from "react-router-dom"
 import { api } from "../../lib/api"
 import { errorText, useAccess } from "../../lib/access"
 import { LoadError } from "../../lib/load-error"
@@ -39,14 +40,15 @@ function StaffRoles() {
   if (!staff) return <Text size="small" className="pt-4">{t("rr.loading")}</Text>
   return (
     <div className="flex flex-col gap-y-4 pt-4">
-      <Text size="small" className="text-ui-fg-subtle">{t("rr.staff.help")}</Text>
-      <ul className="txt-compact-small text-ui-fg-subtle list-disc pl-5">
-        {ROLES.map((r) => <li key={r}><strong>{t(`rr.staff.r_${r}`)}</strong>: {t(`rr.staff.d_${r}`)}</li>)}
-      </ul>
+      {/* New staff are invited from Medusa's own users screen, then given a role here. */}
+      <div className="flex justify-end">
+        <Button size="small" variant="secondary" asChild><Link to="/settings/users">{t("rr.staff.invite")}</Link></Button>
+      </div>
       <div className="rr-table"><Table>
         <Table.Header><Table.Row>
           <Table.HeaderCell>{t("rr.staff.person")}</Table.HeaderCell>
           <Table.HeaderCell>{t("rr.staff.role")}</Table.HeaderCell>
+          <Table.HeaderCell className="hidden md:table-cell">{t("rr.staff.can")}</Table.HeaderCell>
         </Table.Row></Table.Header>
         <Table.Body>
           {staff.map((s) => (
@@ -61,6 +63,7 @@ function StaffRoles() {
                   </Select.Content>
                 </Select>
               </Table.Cell>
+              <Table.Cell className="hidden md:table-cell text-ui-fg-subtle">{s.role && s.role !== "none" ? t(`rr.staff.d_${s.role}`) : "-"}</Table.Cell>
             </Table.Row>
           ))}
         </Table.Body>

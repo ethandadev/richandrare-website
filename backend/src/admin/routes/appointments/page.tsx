@@ -9,6 +9,7 @@ import { LoadError } from "../../lib/load-error"
 import { formatDateTime, siteLanguageName } from "../../lib/format"
 
 const STATUSES = ["new", "contacted", "booked", "closed"] as const
+const PAGE = 50
 const COLORS: Record<string, "blue" | "orange" | "green" | "grey"> = { new: "blue", contacted: "orange", booked: "green", closed: "grey" }
 
 const AppointmentsPage = () => {
@@ -16,6 +17,8 @@ const AppointmentsPage = () => {
   const params = new URLSearchParams(window.location.search)
   const [status, setStatus] = useState(params.get("status") || "all")
   const [items, setItems] = useState<any[] | null>(null)
+  const [count, setCount] = useState(0)
+  const [offset, setOffset] = useState(Math.max(0, Number(params.get("offset")) || 0))
   const [error, setError] = useState<any>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [notes, setNotes] = useState<Record<string, string>>({})
@@ -23,8 +26,10 @@ const AppointmentsPage = () => {
   const load = useCallback(() => {
     setError(null)
     const q = status === "all" ? "" : `&status=${status}`
-    api<{ items: any[] }>(`/admin/appointments?limit=100${q}`).then((r) => setItems(r.items)).catch((e) => setError(e))
-  }, [status])
+    api<{ items: any[]; count: number }>(`/admin/appointments?limit=${PAGE}&offset=${offset}${q}`)
+      .then((r) => { setItems(r.items); setCount(r.count) })
+      .catch((e) => setError(e))
+  }, [status, offset])
   useEffect(load, [load])
 
   // Boutique names by handle, so a request reads "Hong Kong boutique" rather than "hong-kong".
@@ -35,11 +40,22 @@ const AppointmentsPage = () => {
       .catch(() => {})
   }, [])
 
+  // The filter and the page live in the address, so a refresh or a shared link opens the same list.
+  const writeUrl = (next: { status?: string; offset?: number }) => {
+    const u = new URL(window.location.href)
+    if (next.status !== undefined) next.status === "all" ? u.searchParams.delete("status") : u.searchParams.set("status", next.status)
+    if (next.offset !== undefined) next.offset ? u.searchParams.set("offset", String(next.offset)) : u.searchParams.delete("offset")
+    window.history.replaceState(null, "", u)
+  }
   const changeFilter = (v: string) => {
     setStatus(v)
-    const u = new URL(window.location.href)
-    v === "all" ? u.searchParams.delete("status") : u.searchParams.set("status", v)
-    window.history.replaceState(null, "", u)
+    setOffset(0)
+    writeUrl({ status: v, offset: 0 })
+  }
+  const goTo = (o: number) => {
+    setOffset(o)
+    setOpen(null)
+    writeUrl({ offset: o })
   }
 
   // One change at a time per request: the pressed button shows it is saving and ignores repeat presses.
@@ -95,13 +111,13 @@ const AppointmentsPage = () => {
                       type="button"
                       aria-expanded={open === a.id}
                       aria-controls={`appt-${a.id}`}
-                      className="txt-compact-small rounded-xs text-left text-ui-fg-base outline-hidden focus-visible:shadow-borders-focus"
+                      className="txt-compact-small rounded-xs text-left text-ui-fg-subtle outline-hidden focus-visible:shadow-borders-focus"
                       onClick={(e) => { e.stopPropagation(); setOpen(open === a.id ? null : a.id) }}
                     >
                       {formatDateTime(a.created_at, i18n.language)}
                     </button>
                   </Table.Cell>
-                  <Table.Cell>{a.name}<br /><span className="text-ui-fg-subtle">{a.email}{a.phone ? ` · ${a.phone}` : ""}</span></Table.Cell>
+                  <Table.Cell><span className="text-ui-fg-base font-medium">{a.name}</span><br /><span className="text-ui-fg-subtle">{a.email}</span></Table.Cell>
                   <Table.Cell>{t(`rr.appointments.k_${a.kind}`)}{a.boutique_handle ? ` · ${boutiques[a.boutique_handle] || a.boutique_handle}` : ""}</Table.Cell>
                   <Table.Cell><Badge size="2xsmall" color={COLORS[a.status]}>{t(`rr.appointments.s_${a.status}`)}</Badge></Table.Cell>
                 </Table.Row>
@@ -116,6 +132,12 @@ const AppointmentsPage = () => {
                             siteLanguageName(a.locale) ? `${t("rr.appointments.language")}: ${siteLanguageName(a.locale)}` : null,
                           ].filter(Boolean).join(" · ")}
                         </Text>
+                        {/* Reach the client in one click, by the way they asked for. */}
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 txt-compact-small">
+                          <a className="text-ui-fg-interactive" href={`mailto:${a.email}`}>{a.email}</a>
+                          {a.phone ? <a className="text-ui-fg-interactive tabular-nums" href={`tel:${String(a.phone).replace(/[^\d+]/g, "")}`}>{a.phone}</a> : null}
+                          {a.phone && a.preferred_contact === "whatsapp" ? <a className="text-ui-fg-interactive" href={`https://wa.me/${String(a.phone).replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{t("rr.appointments.c_whatsapp")}</a> : null}
+                        </div>
                         {a.product_id ? <a className="txt-compact-small text-ui-fg-interactive" href={`/app/products/${a.product_id}`}>{t("rr.appointments.piece")}</a> : null}
                         {a.message ? <Text size="small" className="whitespace-pre-wrap">{a.message}</Text> : null}
                         <Textarea rows={2} aria-label={t("rr.appointments.note")} placeholder={t("rr.appointments.note")} defaultValue={a.staff_note || ""} onChange={(e) => setNotes((n) => ({ ...n, [a.id]: e.target.value }))} />
@@ -134,6 +156,15 @@ const AppointmentsPage = () => {
           </Table.Body>
         </Table></div>
       )}
+      {items && count > PAGE ? (
+        <div className="flex items-center justify-between">
+          <Text size="small" className="tabular-nums text-ui-fg-subtle">{offset + 1}–{Math.min(offset + PAGE, count)} / {count}</Text>
+          <div className="flex gap-x-2">
+            <Button size="small" variant="secondary" disabled={offset === 0} onClick={() => goTo(Math.max(0, offset - PAGE))}>{t("rr.prev")}</Button>
+            <Button size="small" variant="secondary" disabled={offset + PAGE >= count} onClick={() => goTo(offset + PAGE)}>{t("rr.next")}</Button>
+          </div>
+        </div>
+      ) : null}
     </Container>
   )
 }

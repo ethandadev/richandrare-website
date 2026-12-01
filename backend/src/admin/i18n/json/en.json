@@ -102,8 +102,8 @@
       "banner": "About 1900 × 900 px. No text on the image.",
       "page_handle": "e.g. delivery",
       "markdown": "## heading, - list",
-      "map_image": "Optional. Upload your own map picture and it replaces the drawn map on the site.",
-      "coordinates": "Decimal degrees as GPS or OpenStreetMap give them (not Amap or Baidu), e.g. 22.28091. Leave both empty for no drawn map."
+      "map_image": "Optional. Replaces the drawn map.",
+      "coordinates": "Decimal degrees, e.g. 22.28091, 114.15638 (not Amap or Baidu). Leave both empty for no map."
     },
     "piece": {
       "title": "Jewellery details",
@@ -129,12 +129,12 @@
       "photos_are_placeholders": "Photos are temporary",
       "photos_are_placeholders_hint": "Turn off when final photos are in.",
       "tab_3d": "3D view",
-      "model_hint": "Hidden on the site until signed off against the real piece.",
       "model_3d_url": "3D file link (GLB or splat)",
-      "sign_off": "Checked against the piece: sign off",
+      "sign_off": "Sign off",
       "withdraw": "Withdraw sign-off",
       "signed_off": "Signed off by {{who}} on {{when}}",
-      "not_signed_off": "Not signed off. Hidden on the site."
+      "not_signed_off": "Not signed off. Hidden on the site.",
+      "tab_details": "Details"
     },
     "appointments": {
       "nav": "Appointments",
@@ -172,7 +172,6 @@
       "title": "Staff and roles",
       "tab_roles": "Roles",
       "tab_log": "Change log",
-      "help": "Invite staff in Settings > Users, then give them a role.",
       "person": "Person",
       "role": "Role",
       "you": "You",
@@ -184,7 +183,9 @@
       "d_owner": "Everything, incl. staff and payouts",
       "d_manager": "Products, prices, orders, refunds, content",
       "d_sales": "Orders, shipping, stock",
-      "d_editor": "Texts, photos, translations. No prices or orders"
+      "d_editor": "Texts, photos, translations. No prices or orders",
+      "invite": "Invite staff",
+      "can": "Can work on"
     },
     "audit": {
       "show_refused": "Show refused only",

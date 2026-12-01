@@ -8,6 +8,9 @@ export type FieldDef = {
   translatable?: boolean
   options?: { value: string; label: string }[]
   hint?: string
+  /** Fields with the same row name sit side by side; the first one's rowHint shows once under the row. */
+  row?: string
+  rowHint?: string
   /** May be left empty: an empty box is saved as null (numbers: instead of 0). */
   nullable?: boolean
   /** Number fields only: the input step (default 1). */
@@ -92,8 +95,8 @@ export const TYPES: TypeDef[] = [
       { key: "map_url", label: "map_url", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
       { key: "map_image_url", label: "map_image", kind: "image", hint: "map_image" },
-      { key: "latitude", label: "latitude", kind: "number", nullable: true, step: "any", hint: "coordinates", min: -90, max: 90 },
-      { key: "longitude", label: "longitude", kind: "number", nullable: true, step: "any", hint: "coordinates", min: -180, max: 180 },
+      { key: "latitude", label: "latitude", kind: "number", nullable: true, step: "any", row: "coordinates", rowHint: "coordinates", min: -90, max: 90 },
+      { key: "longitude", label: "longitude", kind: "number", nullable: true, step: "any", row: "coordinates", min: -180, max: 180 },
       { key: "accepts_pickup", label: "accepts_pickup", kind: "bool" },
       { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_active", label: "is_active", kind: "bool" },

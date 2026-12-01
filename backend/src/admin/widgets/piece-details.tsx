@@ -95,6 +95,8 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
         : <Input id={`p-${k}`} size="small" value={draft[k] ?? ""} onChange={(e) => set(k, e.target.value)} />}
     </div>
   )
+  // Sign-off is for the link as saved, so it waits until the field matches it.
+  const linkSaved = (draft.model_3d_url || "") === (piece?.model_3d_url || "")
   const toggle = (k: string) => (
     <div className="flex items-center justify-between gap-x-4">
       <div>
@@ -115,7 +117,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
         {!piece && <Text size="small" className="text-ui-fg-subtle mb-4">{t("rr.piece.none_yet")}</Text>}
         <Tabs defaultValue="facts">
           <Tabs.List>
-            <Tabs.Trigger value="facts">{t("rr.english")}</Tabs.Trigger>
+            <Tabs.Trigger value="facts">{t("rr.piece.tab_details")}</Tabs.Trigger>
             {piece ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
             <Tabs.Trigger value="3d">{t("rr.piece.tab_3d")}</Tabs.Trigger>
           </Tabs.List>
@@ -177,10 +179,13 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
             </Tabs.Content>
           ) : null}
           <Tabs.Content value="3d" forceMount className="data-[state=inactive]:hidden pt-4 flex flex-col gap-y-4">
-            <Text size="small" className="text-ui-fg-subtle">{t("rr.piece.model_hint")}</Text>
             <div className="flex flex-col gap-y-1">
               <Label htmlFor="p-3d" size="small">{t("rr.piece.model_3d_url")}</Label>
-              <Input id="p-3d" size="small" value={draft.model_3d_url ?? ""} onChange={(e) => set("model_3d_url", e.target.value)} placeholder="https://" />
+              <div className="flex items-center gap-x-2">
+                <Input id="p-3d" size="small" className="flex-1" value={draft.model_3d_url ?? ""} onChange={(e) => set("model_3d_url", e.target.value)} placeholder="https://" />
+                {/* Saves the link only; signing off is a separate step once the saved link has been checked. */}
+                <Button size="small" variant="secondary" disabled={linkSaved} onClick={() => save()} isLoading={saving} aria-disabled={saving}>{t("rr.save")}</Button>
+              </div>
             </div>
             {piece?.model_3d_signed_off_at ? (
               <div className="flex items-center justify-between">
@@ -190,7 +195,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
             ) : (
               <div className="flex items-center justify-between">
                 <Text size="small" className="text-ui-fg-subtle">{t("rr.piece.not_signed_off")}</Text>
-                <Button size="small" variant="secondary" disabled={!draft.model_3d_url} onClick={() => save(undefined, { model_3d_sign_off: true })} aria-disabled={saving}>{t("rr.piece.sign_off")}</Button>
+                <Button size="small" variant="secondary" disabled={!draft.model_3d_url || !linkSaved} onClick={() => save(undefined, { model_3d_sign_off: true })} aria-disabled={saving}>{t("rr.piece.sign_off")}</Button>
               </div>
             )}
           </Tabs.Content>
@@ -200,6 +205,8 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
   )
 }
 
-export const config = defineWidgetConfig({ zone: "product.details.after" })
+// Medusa 2.23 places widgets after its own sections and ignores .before/.after; staff can move this card
+// to the top once with the page's layout button, and the choice is kept for them.
+export const config = defineWidgetConfig({ zone: "product.details", id: "rr:piece-details" })
 
 export default PieceDetailsWidget

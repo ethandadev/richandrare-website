@@ -284,11 +284,23 @@ function Editor({ type, item, title, readOnly, onClose, onSaved }: {
               {readOnly ? <Text size="small" className="text-ui-fg-subtle mb-4">{t("rr.read_only")}</Text> : null}
               <form id="content-form" onSubmit={save}>
                 <fieldset disabled={readOnly} className="rr-readonly flex flex-col gap-y-4 text-ui-fg-base">
-                {shown.map((f) => (
-                  <FieldInput key={f.key} def={f} value={draft[f.key]} error={errors[f.key]}
-                    onChange={(v) => { setDraft((d) => ({ ...d, [f.key]: v })); recheck(f, v, false) }}
-                    onBlur={() => recheck(f, draft[f.key], true)} />
-                ))}
+                {shown.map((f, i) => {
+                  const input = (d: FieldDef) => (
+                    <FieldInput key={d.key} def={d} value={draft[d.key]} error={errors[d.key]}
+                      onChange={(v) => { setDraft((x) => ({ ...x, [d.key]: v })); recheck(d, v, false) }}
+                      onBlur={() => recheck(d, draft[d.key], true)} />
+                  )
+                  if (!f.row) return input(f)
+                  // A row of fields (latitude and longitude) is drawn once, from its first field.
+                  if (shown[i - 1]?.row === f.row) return null
+                  const row = shown.filter((d) => d.row === f.row)
+                  return (
+                    <div key={f.row} className="flex flex-col gap-y-1">
+                      <div className="grid grid-cols-2 gap-x-4">{row.map(input)}</div>
+                      {f.rowHint ? <Text size="xsmall" className="text-ui-fg-subtle">{t(`rr.hints.${f.rowHint}`)}</Text> : null}
+                    </div>
+                  )
+                })}
                 </fieldset>
               </form>
               {!item && trFields.length ? <Text size="small" className="text-ui-fg-subtle mt-4">{t("rr.translations.after_save")}</Text> : null}

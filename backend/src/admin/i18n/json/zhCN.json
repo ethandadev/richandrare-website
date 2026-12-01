@@ -102,8 +102,8 @@
       "banner": "约 1900 × 900 像素，图上不加文字。",
       "page_handle": "例：delivery",
       "markdown": "## 标题，- 列表",
-      "map_image": "可选。上传自己的地图图片后，网站上会用它替换自动绘制的地图。",
-      "coordinates": "十进制度数，按 GPS 或 OpenStreetMap 的数值填写（不是高德或百度的坐标），例如 31.20692。两项都留空则不绘制地图。"
+      "map_image": "可选。会替换自动绘制的地图。",
+      "coordinates": "十进制度数，例如 31.20692, 121.44520（不是高德或百度的坐标）。两项留空则不显示地图。"
     },
     "piece": {
       "title": "珠宝资料",
@@ -129,12 +129,12 @@
       "photos_are_placeholders": "照片为暂用",
       "photos_are_placeholders_hint": "正式照片上传后关闭。",
       "tab_3d": "3D 展示",
-      "model_hint": "与实物核对确认前，网站不会显示。",
       "model_3d_url": "3D 文件链接（GLB 或 splat）",
-      "sign_off": "已与实物核对：确认",
+      "sign_off": "确认",
       "withdraw": "撤回确认",
       "signed_off": "由 {{who}} 于 {{when}} 确认",
-      "not_signed_off": "未确认，网站不显示。"
+      "not_signed_off": "未确认，网站不显示。",
+      "tab_details": "资料"
     },
     "appointments": {
       "nav": "预约",
@@ -172,7 +172,6 @@
       "title": "员工及权限",
       "tab_roles": "权限",
       "tab_log": "修改记录",
-      "help": "先在「设置 > 用户」邀请员工，再设置权限。",
       "person": "员工",
       "role": "权限",
       "you": "你",
@@ -184,7 +183,9 @@
       "d_owner": "全部，包括员工及收款",
       "d_manager": "产品、价格、订单、退款、网站内容",
       "d_sales": "订单、发货、库存",
-      "d_editor": "文字、照片、翻译，不含价格及订单"
+      "d_editor": "文字、照片、翻译，不含价格及订单",
+      "invite": "邀请员工",
+      "can": "可处理"
     },
     "audit": {
       "show_refused": "只显示被拒绝",
