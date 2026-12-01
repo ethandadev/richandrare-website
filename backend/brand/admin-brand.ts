@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { motionCss, motionScript } from "./admin-motion"
 
 /**
  * Puts the Rich & Rare logo in the admin: on the sign-in, password reset and
@@ -89,7 +90,7 @@ ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; te
     transformIndexHtml(html: string) {
       return html
         .replace(/<link[^>]+rel="icon"[^>]*>/g, "")
-        .replace("</head>", `<link rel="icon" type="image/png" href="${icon}"><title>Rich &amp; Rare admin</title><style>${css}</style><script>${script}</script></head>`)
+        .replace("</head>", `<link rel="icon" type="image/png" href="${icon}"><title>Rich &amp; Rare admin</title><style>${css}${motionCss}</style><script>${script}${motionScript}</script></head>`)
     },
   }
 }
