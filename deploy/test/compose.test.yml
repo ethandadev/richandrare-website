@@ -14,6 +14,13 @@ services:
     volumes:
       # Trust the visitor address that the server's own proxy passes on.
       - ./test/realip-local.conf:/etc/nginx/snippets/cloudflare-realip.conf:ro
+    networks: !override
+      edge:
+        # The shop's image resizer fetches photos from https://API_DOMAIN. On the
+        # test server that host is behind Cloudflare Access, which turns the fetch
+        # into a sign-in redirect (400 on every /_next/image). This alias keeps the
+        # fetch inside Docker, straight to nginx.
+        aliases: [test-api.richandrare.hk]
 
   backend:
     environment:
@@ -24,3 +31,10 @@ services:
   worker:
     environment:
       NODE_ENV: staging
+
+  storefront:
+    environment:
+      # nginx uses the self-signed test certificate, so the resizer must trust it.
+      NODE_EXTRA_CA_CERTS: /run/test-origin.pem
+    volumes:
+      - ./certs/origin.pem:/run/test-origin.pem:ro
