@@ -67,6 +67,8 @@ services:
       MEDUSA_BACKEND_URL: http://localhost:9000
       NEXT_PUBLIC_SITE_URL: http://localhost:8000
       NEXT_TELEMETRY_DISABLED: "1"
+      # The shop runs as a production build here, on plain http://localhost (see storefront/next.config.ts).
+      PREVIEW_ON_LOCALHOST: "true"
     volumes:
       - ../storefront:/app
       - storefront_modules:/app/node_modules
