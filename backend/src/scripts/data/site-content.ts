@@ -183,6 +183,9 @@ export const BOUTIQUES = [
     contact_phone: null,
     email: "cs@richandrare.com",
     map_url: "https://www.google.com/maps/search/?api=1&query=12+Wyndham+Street+Central+Hong+Kong",
+    // WGS84. Hong Kong Government Address Lookup Service (als.gov.hk), 12 Wyndham Street (Hang Shun Building).
+    latitude: 22.28091,
+    longitude: 114.15638,
     accepts_pickup: true,
     rank: 0,
     tr: {
@@ -203,6 +206,10 @@ export const BOUTIQUES = [
     contact_phone: "+86 184 2015 7035",
     email: null,
     map_url: "https://www.google.com/maps/search/?api=1&query=Lane+336+West+Jianguo+Road+Xuhui+Shanghai",
+    // WGS84, estimated: the neighbouring No. 326-328 converted from GCJ-02, then nudged to the
+    // lane 336 entrance. Not surveyed; staff can correct it in the admin.
+    latitude: 31.20692,
+    longitude: 121.45281,
     accepts_pickup: false,
     rank: 1,
     tr: {
