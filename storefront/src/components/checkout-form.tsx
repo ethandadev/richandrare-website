@@ -71,7 +71,7 @@ export function CheckoutForm(props: Props) {
     if (code === "email") return t.errors.email
     if (code === "country") return t.errors.country
     if (code === "duties") return t.duties_ack_required
-    return t.errors.required.replace("{field}", label[k as string] ?? "")
+    return (k === "country_code" ? t.errors.choose : t.errors.required).replace("{field}", label[k as string] ?? "")
   }
 
   const check = (k: keyof AddressInput, val: AddressInput): string | undefined => {

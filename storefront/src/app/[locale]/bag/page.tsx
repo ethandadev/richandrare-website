@@ -86,7 +86,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
         </ul>
         <aside className="summary" aria-label={t.checkout.order_summary}>
           <dl className="totals">
-            <dt>{t.bag.subtotal} <span className="muted small">({count})</span></dt>
+            <dt>{t.bag.subtotal}<span className="muted small">{fill(t.bag.count_paren, { count })}</span></dt>
             <dd>{money(cart.item_total, locale, cart.currency_code)}</dd>
             <dt>{t.bag.delivery}</dt>
             <dd>{t.bag.free}</dd>

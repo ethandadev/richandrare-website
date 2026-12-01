@@ -127,7 +127,8 @@
     "error_update": "変更を保存できませんでした。接続を確認して、もう一度お試しください。",
     "removed": "{name}を削除しました",
     "undo": "元に戻す",
-    "restore_error": "アイテムを戻せませんでした。商品ページからもう一度追加してください。"
+    "restore_error": "アイテムを戻せませんでした。商品ページからもう一度追加してください。",
+    "count_paren": "（{count}点）"
   },
   "checkout": {
     "title": "購入手続き",
@@ -168,7 +169,8 @@
       "payment_failed": "お支払いが完了しませんでした：{reason}",
       "bag_changed": "お支払い中にバッグの内容が変わりました。ご確認のうえ、もう一度お支払いください。",
       "confirm_failed": "お支払いは完了しましたが、ご注文を確定できませんでした。再度お支払いにならないでください。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。",
-      "delivery": "お届け先情報を保存できませんでした。もう一度お試しください。"
+      "delivery": "お届け先情報を保存できませんでした。もう一度お試しください。",
+      "choose": "{field}を選択してください"
     },
     "method_insured": "保険付き配送",
     "method_insured_note": "無料。受け取り時に署名が必要です。",
@@ -357,6 +359,8 @@
     "close": "閉じる",
     "required": "必須",
     "optional": "任意",
-    "draft_page": "下書き"
+    "draft_page": "下書き",
+    "optional_paren": "（任意）",
+    "noscript": "バッグへの追加、ログイン、お支払いには JavaScript が必要です。ブラウザで有効にするか、cs@richandrare.com までご連絡ください。"
   }
 }

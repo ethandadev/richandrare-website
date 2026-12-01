@@ -92,7 +92,8 @@ export function BoutiqueMap({ boutique: b, locale, labels }: { boutique: Boutiqu
   const c = coordsOf(b)
   const alt = labels.alt.replace("{name}", b.name)
   const primary = links[0]
-  const frameLabel = `${alt}. ${primary.label}`
+  // Two sentences, joined with the full stop of the page language.
+  const frameLabel = /^(zh|ja)/.test(locale) ? `${alt}。${primary.label}` : `${alt}. ${primary.label}`
 
   let figure = null
   if (b.map_image_url) {

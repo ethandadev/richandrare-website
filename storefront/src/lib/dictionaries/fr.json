@@ -127,7 +127,8 @@
     "error_update": "Cette modification n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez.",
     "removed": "Retrait effectué : {name}",
     "undo": "Annuler",
-    "restore_error": "Impossible de remettre cette pièce. Ajoutez-la de nouveau depuis sa page."
+    "restore_error": "Impossible de remettre cette pièce. Ajoutez-la de nouveau depuis sa page.",
+    "count_paren": " ({count})"
   },
   "checkout": {
     "title": "Commande",
@@ -161,14 +162,15 @@
     "no_stripe": "Le paiement par carte n'est pas encore connecté. Sur ce site de test, vous pouvez passer une commande test sans payer.",
     "place_test_order": "Passer une commande test de {amount}",
     "errors": {
-      "required": "{field} est obligatoire",
+      "required": "Champ obligatoire : {field}",
       "email": "Saisissez une adresse e-mail comme nom@exemple.com",
       "country": "Nous ne livrons pas encore dans ce pays. Écrivez à cs@richandrare.com.",
       "generic": "Une erreur est survenue. Votre carte n'a pas été débitée. Veuillez réessayer.",
       "payment_failed": "Le paiement n'a pas abouti : {reason}",
       "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau.",
       "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com.",
-      "delivery": "Vos informations de livraison n'ont pas pu être enregistrées. Veuillez réessayer."
+      "delivery": "Vos informations de livraison n'ont pas pu être enregistrées. Veuillez réessayer.",
+      "choose": "Choisissez un pays ou une région"
     },
     "method_insured": "Livraison assurée",
     "method_insured_note": "Gratuite. Signature à la livraison.",
@@ -239,7 +241,7 @@
       "invalid": "L'e-mail ou le mot de passe est incorrect.",
       "exists": "Un compte existe déjà pour cet e-mail. Connectez-vous.",
       "password_short": "Utilisez au moins 10 caractères.",
-      "required": "{field} est obligatoire",
+      "required": "Champ obligatoire : {field}",
       "email": "Saisissez une adresse e-mail comme nom@exemple.com",
       "password_required": "Saisissez votre mot de passe",
       "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
@@ -357,6 +359,8 @@
     "close": "Fermer",
     "required": "obligatoire",
     "optional": "facultatif",
-    "draft_page": "Brouillon"
+    "draft_page": "Brouillon",
+    "optional_paren": " (facultatif)",
+    "noscript": "L'ajout au panier, la connexion et le paiement nécessitent JavaScript. Activez-le dans votre navigateur, ou écrivez à cs@richandrare.com."
   }
 }

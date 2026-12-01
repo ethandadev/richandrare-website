@@ -127,7 +127,8 @@
     "error_update": "未能保存这项更改，请检查网络连接后再试。",
     "removed": "已移除 {name}",
     "undo": "撤销",
-    "restore_error": "未能放回此作品，请到作品页面重新加入。"
+    "restore_error": "未能放回此作品，请到作品页面重新加入。",
+    "count_paren": "（{count} 件）"
   },
   "checkout": {
     "title": "结账",
@@ -168,7 +169,8 @@
       "payment_failed": "付款未能完成：{reason}",
       "bag_changed": "付款期间购物袋有变动，请检查后再付款。",
       "confirm_failed": "付款已完成，但未能确认订单。请勿再次付款。请再试一次，或发送邮件至 cs@richandrare.com。",
-      "delivery": "未能保存送货信息，请再试一次。"
+      "delivery": "未能保存送货信息，请再试一次。",
+      "choose": "请选择{field}"
     },
     "method_insured": "保价配送",
     "method_insured_note": "免费，收货时需签收。",
@@ -357,6 +359,8 @@
     "close": "关闭",
     "required": "必填",
     "optional": "可选",
-    "draft_page": "草稿"
+    "draft_page": "草稿",
+    "optional_paren": "（可选）",
+    "noscript": "加入购物袋、登录及付款需要 JavaScript。请在浏览器中启用，或发邮件至 cs@richandrare.com。"
   }
 }

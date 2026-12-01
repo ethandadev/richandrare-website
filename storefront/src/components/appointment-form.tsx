@@ -8,7 +8,7 @@ type Labels = {
   name: string; email: string; phone: string; optional: string; kind: string; kind_boutique: string; kind_video: string; kind_enquiry: string
   boutique: string; preferred_date: string; contact_by: string; message: string; send: string; sending: string; sent: string; error: string
   phone_needed: string; wechat_id: string
-  question: string; send_question: string; busy: string; check: string
+  optional_paren: string; question: string; send_question: string; busy: string; check: string
   about_piece: string | null; required: string; email_invalid: string; whatsapp: string; wechat: string
 }
 type Kind = AppointmentInput["kind"]
@@ -129,7 +129,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
           {err.email && <span id="ap-email-e" className="field-error">{err.email}</span>}
         </div>
         <div className="field">
-          <label htmlFor="ap-phone">{contact === "wechat" ? l.wechat_id : l.phone}{contact === "email" && <> <span className="muted">({l.optional})</span></>}</label>
+          <label htmlFor="ap-phone">{contact === "wechat" ? l.wechat_id : l.phone}{contact === "email" && <span className="muted">{l.optional_paren}</span>}</label>
           <input id="ap-phone" className="input" type={contact === "wechat" ? "text" : "tel"} inputMode={contact === "wechat" ? "text" : "tel"} autoComplete="tel" value={phone}
             aria-invalid={!!err.phone} aria-describedby={err.phone ? "ap-phone-e" : undefined}
             onChange={(e) => { setPhone(e.target.value); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(e.target.value) })) }}

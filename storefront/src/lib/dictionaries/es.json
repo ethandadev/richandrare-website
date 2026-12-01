@@ -127,7 +127,8 @@
     "error_update": "No se ha podido guardar este cambio. Comprueba tu conexión e inténtalo de nuevo.",
     "removed": "Se ha quitado {name}",
     "undo": "Deshacer",
-    "restore_error": "No se ha podido volver a añadir la pieza. Añádela de nuevo desde su página."
+    "restore_error": "No se ha podido volver a añadir la pieza. Añádela de nuevo desde su página.",
+    "count_paren": " ({count})"
   },
   "checkout": {
     "title": "Finalizar compra",
@@ -168,7 +169,8 @@
       "payment_failed": "El pago no se ha completado: {reason}",
       "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar.",
       "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com.",
-      "delivery": "No hemos podido guardar tus datos de entrega. Inténtalo de nuevo."
+      "delivery": "No hemos podido guardar tus datos de entrega. Inténtalo de nuevo.",
+      "choose": "Elige un país o una región"
     },
     "method_insured": "Envío asegurado",
     "method_insured_note": "Gratis. Firma en la entrega.",
@@ -357,6 +359,8 @@
     "close": "Cerrar",
     "required": "obligatorio",
     "optional": "opcional",
-    "draft_page": "Borrador"
+    "draft_page": "Borrador",
+    "optional_paren": " (opcional)",
+    "noscript": "Para añadir a la cesta, iniciar sesión y pagar se necesita JavaScript. Actívalo en tu navegador o escribe a cs@richandrare.com."
   }
 }

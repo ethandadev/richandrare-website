@@ -61,7 +61,7 @@ export default async function ClientServicePage({ params, searchParams }: {
                 <dd>{b.hours}</dd>
                 {b.phone && (<><dt>{s.phone}</dt><dd className="tabular"><a href={tel(b.phone)}>{b.phone}</a></dd></>)}
                 {b.contact_phone && (
-                  <><dt>{s.contact}</dt><dd className="tabular">{b.contact_name && <span>{b.contact_name}{s.list_sep}</span>}<a href={tel(b.contact_phone)}>{b.contact_phone}</a></dd></>
+                  <><dt>{b.contact_name ? s.contact : s.phone}</dt><dd className="tabular">{b.contact_name && <span>{b.contact_name}{s.list_sep}</span>}<a href={tel(b.contact_phone)}>{b.contact_phone}</a></dd></>
                 )}
                 {b.email && (<><dt>{s.email}</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd></>)}
               </dl>
@@ -86,7 +86,7 @@ export default async function ClientServicePage({ params, searchParams }: {
             preferred_date: s.preferred_date, contact_by: s.contact_by, message: s.message, send: s.send, sending: s.sending,
             sent: s.sent, error: s.error, about_piece: pieceName ? s.about_piece.replace("{name}", pieceName) : null,
             required: t.checkout.errors.required, email_invalid: t.checkout.errors.email, whatsapp: s.whatsapp, wechat: s.wechat, phone_needed: s.phone_needed, wechat_id: s.wechat_id,
-            question: s.question, send_question: s.send_question, busy: s.busy, check: s.check,
+            optional_paren: t.common.optional_paren, question: s.question, send_question: s.send_question, busy: s.busy, check: s.check,
           }}
         />
       </section>

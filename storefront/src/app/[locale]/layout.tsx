@@ -103,7 +103,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const offers = Object.fromEntries(
     await Promise.all(LOCALES.map(async (l) => {
       const d = (await getDictionary(l)).lang
-      return [l, { suggest: d.suggest.replace("{language}", LOCALE_NAMES[l]), switch: d.switch }] as const
+      // French and Spanish write language names in lower case inside a sentence ("en français").
+      const name = l === "fr" || l === "es" ? LOCALE_NAMES[l].toLocaleLowerCase(l) : LOCALE_NAMES[l]
+      return [l, { suggest: d.suggest.replace("{language}", name), switch: d.switch }] as const
     }))
   ) as LangOffers
   const bagCount = cart?.items.reduce((n, i) => n + i.quantity, 0) ?? 0
@@ -118,6 +120,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <ToastProvider closeLabel={t.common.close}>
           <a className="skip" href="#main">{t.nav.skip}</a>
+          <noscript><p className="noscript-note">{t.common.noscript}</p></noscript>
           <SiteHeader
             locale={locale}
             t={t.nav}

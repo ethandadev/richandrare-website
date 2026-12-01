@@ -36,6 +36,8 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
   const navListRef = useRef<HTMLUListElement>(null)
   const focusIntoMega = useRef(false)
   const menuBtn = useRef<HTMLButtonElement>(null)
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const drawerRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -154,9 +156,14 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
     >
       <div className="wrap header-top">
         <div className="header-left">
-          <button ref={menuBtn} type="button" className="icon-btn only-mobile" aria-label={t.menu} aria-expanded={drawer} onClick={() => setDrawer(true)}>
-            <MenuIcon />
-          </button>
+          {/* Until the page's scripts have started (or without them) the menu is a plain link to all jewellery. */}
+          {ready ? (
+            <button ref={menuBtn} type="button" className="icon-btn only-mobile" aria-label={t.menu} aria-expanded={drawer} onClick={() => setDrawer(true)}>
+              <MenuIcon />
+            </button>
+          ) : (
+            <Link className="icon-btn only-mobile" href={href("/jewellery")} aria-label={t.menu}><MenuIcon /></Link>
+          )}
           <Link className="icon-btn only-mobile" href={href("/search")} aria-label={t.search}><SearchIcon /></Link>
           <span className="only-desktop">
             <Suspense fallback={null}><LangSelect locale={locale} label={t.language} /></Suspense>
