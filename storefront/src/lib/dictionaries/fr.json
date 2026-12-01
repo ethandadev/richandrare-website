@@ -288,7 +288,8 @@
   },
   "press": {
     "title": "Presse",
-    "intro": "Rich & Rare dans la presse, de juin 2022 à octobre 2023."
+    "intro": "Rich & Rare dans la presse, de juin 2022 à octobre 2023.",
+    "portrait_alt": "Elsa Zhao, fondatrice de Rich & Rare"
   },
   "lang": {
     "suggest": "Ce site existe aussi en {language}.",
