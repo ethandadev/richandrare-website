@@ -5,13 +5,15 @@ import { getDictionary } from "@/lib/dictionary"
 import { getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
+import { pageMeta } from "@/lib/seo"
 
 type Params = { params: Promise<{ locale: string; handle: string }>; searchParams: Promise<ListingQuery> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, handle } = await params
-  const cat = (await getCategories(locale as Locale)).find((c) => c.handle === handle)
-  return cat ? { title: cat.name } : {}
+  const [cats, t] = await Promise.all([getCategories(locale as Locale), getDictionary(locale as Locale)])
+  const cat = cats.find((c) => c.handle === handle)
+  return cat ? pageMeta(locale as Locale, `/c/${handle}`, { title: cat.name, description: t.meta.description }) : {}
 }
 
 export default async function CategoryPage({ params, searchParams }: Params) {

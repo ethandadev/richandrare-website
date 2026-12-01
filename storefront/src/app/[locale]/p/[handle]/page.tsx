@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { HTML_LANG, type Locale } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getProduct, listProducts, productState } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
@@ -11,6 +11,7 @@ import { Gallery } from "@/components/gallery"
 import { AddToBag } from "@/components/add-to-bag"
 import { WishButton } from "@/components/wish-button"
 import { ProductCard } from "@/components/product-card"
+import { pageMeta } from "@/lib/seo"
 
 type Params = { params: Promise<{ locale: string; handle: string }> }
 
@@ -19,15 +20,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await getProduct(handle, locale as Locale)
   if (!p) return {}
   const img = p.thumbnail || p.images?.[0]?.url
-  const description = p.description?.slice(0, 160) || undefined
   // A piece without photographs shares the house picture, still under its own name.
-  const images = img ? [{ url: img, width: 1200, height: 1200, alt: p.title }] : [{ url: "/og.jpg", width: 1200, height: 630, alt: "Rich & Rare Jewellery" }]
-  return {
+  return pageMeta(locale as Locale, `/p/${handle}`, {
     title: p.title,
-    description,
-    openGraph: { type: "website", siteName: "Rich & Rare", locale: HTML_LANG[locale as Locale].replace(/-/g, "_"), title: p.title, description, images },
-    twitter: { card: "summary_large_image", title: p.title, description, images: images.map((i) => i.url) },
-  }
+    description: p.description?.slice(0, 160),
+    images: img ? [{ url: img, width: 1200, height: 1200, alt: p.title }] : undefined,
+  })
 }
 
 export default async function ProductPage({ params }: Params) {

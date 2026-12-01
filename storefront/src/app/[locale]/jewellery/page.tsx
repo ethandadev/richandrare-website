@@ -4,11 +4,12 @@ import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCollections, getCollectionStories } from "@/lib/data/catalog"
+import { pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getDictionary(locale as Locale)
-  return { title: t.nav.jewellery }
+  return pageMeta(locale as Locale, "/jewellery", { title: t.nav.jewellery, description: t.meta.description })
 }
 
 export default async function JewelleryPage({ params }: { params: Promise<{ locale: string }> }) {

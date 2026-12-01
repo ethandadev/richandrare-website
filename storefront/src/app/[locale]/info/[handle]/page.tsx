@@ -4,13 +4,14 @@ import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getPage } from "@/lib/data/content"
 import { renderMarkdown } from "@/lib/markdown"
+import { pageMeta } from "@/lib/seo"
 
 type Params = { params: Promise<{ locale: string; handle: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, handle } = await params
   const page = await getPage(handle, locale as Locale)
-  return page ? { title: page.title, description: page.seo_description ?? undefined } : {}
+  return page ? pageMeta(locale as Locale, `/info/${handle}`, { title: page.title, description: page.seo_description }) : {}
 }
 
 export default async function InfoPage({ params }: Params) {

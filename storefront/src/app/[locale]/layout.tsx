@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE),
     title: { default: t.meta.title, template: `%s | ${t.meta.title}` },
     description: t.meta.description,
-    alternates: { languages: Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], `/${l}`])) },
+    // Each public page sets its own language links and canonical address (lib/seo.ts).
     openGraph: {
       type: "website",
       siteName: "Rich & Rare",

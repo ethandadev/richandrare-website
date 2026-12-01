@@ -5,11 +5,12 @@ import { getBoutiques, getSettings } from "@/lib/data/content"
 import { getProduct } from "@/lib/data/catalog"
 import { AppointmentForm } from "@/components/appointment-form"
 import { BoutiqueMap } from "@/components/boutique-map"
+import { pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getDictionary(locale as Locale)
-  return { title: t.service.title, description: t.service.intro }
+  return pageMeta(locale as Locale, "/client-service", { title: t.service.title, description: t.service.intro })
 }
 
 const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`

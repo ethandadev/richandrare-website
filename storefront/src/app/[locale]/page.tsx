@@ -13,11 +13,13 @@ import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
 import { Snowfall } from "@/components/snowfall"
 import type { HeroSlide, Product } from "@/lib/types"
+import { pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  const t = await getDictionary(isLocale(locale) ? locale : "en")
-  return { title: { absolute: t.meta.title } }
+  const l = isLocale(locale) ? locale : "en"
+  const t = await getDictionary(l)
+  return pageMeta(l, "/", { title: t.meta.title, absoluteTitle: true, description: t.meta.description })
 }
 
 /** Staff can mark pieces as featured; until they do, the first piece of each collection is shown. */

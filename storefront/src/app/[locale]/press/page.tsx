@@ -3,10 +3,12 @@ import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getPress } from "@/lib/data/content"
+import { pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: (await getDictionary(locale as Locale)).press.title }
+  const t = await getDictionary(locale as Locale)
+  return pageMeta(locale as Locale, "/press", { title: t.press.title, description: t.meta.description })
 }
 
 export default async function PressPage({ params }: { params: Promise<{ locale: string }> }) {

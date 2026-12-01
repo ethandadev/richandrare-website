@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/dictionary"
 import { getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
+import { pageMeta } from "@/lib/seo"
 
 type Params = { params: Promise<{ locale: string; handle: string }>; searchParams: Promise<ListingQuery> }
 
@@ -14,7 +15,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const [collections, stories] = await Promise.all([getCollections(locale as Locale), getCollectionStories(locale as Locale)])
   const col = collections.find((c) => c.handle === handle)
   const story = stories.find((s) => s.collection_handle === handle)
-  return col ? { title: col.title, description: story?.story } : {}
+  if (!col) return {}
+  const banner = story?.banner_url ? [{ url: story.banner_url, alt: col.title }] : undefined
+  return pageMeta(locale as Locale, `/collections/${handle}`, { title: col.title, description: story?.story, images: banner })
 }
 
 export default async function CollectionPage({ params, searchParams }: Params) {
