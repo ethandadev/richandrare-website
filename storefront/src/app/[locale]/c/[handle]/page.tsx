@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
+import { getCategories, getCollections, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
 
@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoryPage({ params, searchParams }: Params) {
   const { locale: raw, handle } = await params
   const locale = raw as Locale
+  // Started now, so the piece list below does not wait for it after the categories.
+  getRegion().catch(() => {})
   const [t, categories, collections, query, wish] = await Promise.all([
     getDictionary(locale), getCategories(locale), getCollections(locale), searchParams, getWishlistIds(),
   ])

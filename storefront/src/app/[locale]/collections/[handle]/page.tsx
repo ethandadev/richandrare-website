@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCategories, getCollections, getCollectionStories, listProducts } from "@/lib/data/catalog"
+import { getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
 
@@ -12,14 +12,17 @@ type Params = { params: Promise<{ locale: string; handle: string }>; searchParam
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, handle } = await params
-  const col = (await getCollections(locale as Locale)).find((c) => c.handle === handle)
-  const story = (await getCollectionStories(locale as Locale)).find((s) => s.collection_handle === handle)
+  const [collections, stories] = await Promise.all([getCollections(locale as Locale), getCollectionStories(locale as Locale)])
+  const col = collections.find((c) => c.handle === handle)
+  const story = stories.find((s) => s.collection_handle === handle)
   return col ? { title: col.title, description: story?.story } : {}
 }
 
 export default async function CollectionPage({ params, searchParams }: Params) {
   const { locale: raw, handle } = await params
   const locale = raw as Locale
+  // Started now, so the piece list below does not wait for it after the collections.
+  getRegion().catch(() => {})
   const [t, collections, stories, categories, query, wish] = await Promise.all([
     getDictionary(locale), getCollections(locale), getCollectionStories(locale), getCategories(locale), searchParams, getWishlistIds(),
   ])

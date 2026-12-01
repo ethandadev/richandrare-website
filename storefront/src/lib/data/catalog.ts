@@ -48,19 +48,20 @@ export const getCollectionStories = cache(async (locale: Locale): Promise<Collec
 })
 
 export async function getPieces(productIds: string[], locale: Locale): Promise<Map<string, Piece>> {
-  const map = new Map<string, Piece>()
-  for (let i = 0; i < productIds.length; i += 100) {
-    const ids = productIds.slice(i, i + 100)
-    if (!ids.length) continue
-    const { pieces } = await medusa<{ pieces: Piece[] }>("/store/pieces", {
-      query: { product_id: ids.join(",") },
-      locale,
-      revalidate: CATALOG_TTL,
-      tags: ["products"],
-    })
-    for (const p of pieces) map.set(p.product_id, p)
-  }
-  return map
+  const chunks: string[][] = []
+  for (let i = 0; i < productIds.length; i += 100) chunks.push(productIds.slice(i, i + 100))
+  // Asked for together, not one chunk after another.
+  const results = await Promise.all(
+    chunks.map((ids) =>
+      medusa<{ pieces: Piece[] }>("/store/pieces", {
+        query: { product_id: ids.join(",") },
+        locale,
+        revalidate: CATALOG_TTL,
+        tags: ["products"],
+      })
+    )
+  )
+  return new Map(results.flatMap(({ pieces }) => pieces.map((p) => [p.product_id, p] as const)))
 }
 
 async function attachPieces(products: Product[], locale: Locale): Promise<Product[]> {
@@ -73,14 +74,14 @@ type ListFilter = { category_id?: string; collection_id?: string; q?: string; id
 /** Every published piece matching the filter (the catalogue is a few hundred pieces, so lists are fetched whole and sorted here). */
 export async function listProducts(locale: Locale, filter: ListFilter, opts: { cards?: boolean } = { cards: true }): Promise<Product[]> {
   const region = await getRegion()
-  const out: Product[] = []
-  let offset = 0
-  for (;;) {
+  const PAGE = 100
+  // Each page brings its own pieces, so one page's details load while other pages are still coming.
+  const page = async (offset: number) => {
     const { products, count } = await medusa<{ products: Product[]; count: number }>("/store/products", {
       query: {
         fields: opts.cards ? CARD_FIELDS : PRODUCT_FIELDS,
         region_id: region.id,
-        limit: 100,
+        limit: PAGE,
         offset,
         order: "-created_at",
         ...(filter.category_id ? { "category_id[]": [filter.category_id] } : {}),
@@ -92,11 +93,15 @@ export async function listProducts(locale: Locale, filter: ListFilter, opts: { c
       revalidate: filter.q ? undefined : CATALOG_TTL,
       tags: ["products"],
     })
-    out.push(...products)
-    offset += products.length
-    if (!products.length || offset >= count || out.length >= 1000) break
+    return { products: await attachPieces(products, locale), count }
   }
-  return attachPieces(out, locale)
+  const first = await page(0)
+  // The first page gives the total; the other pages (up to 1000 pieces) are asked for together.
+  const rest: Promise<{ products: Product[] }>[] = []
+  if (first.products.length === PAGE) {
+    for (let offset = PAGE; offset < Math.min(first.count, 1000); offset += PAGE) rest.push(page(offset))
+  }
+  return [first, ...(await Promise.all(rest))].flatMap((r) => r.products)
 }
 
 /** Categories that exist for filtering but are not in the top menu or search suggestions (Ethan, 2026-11-30: no High Jewellery tab). */
