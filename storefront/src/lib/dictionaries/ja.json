@@ -41,7 +41,8 @@
     "previous": "前へ",
     "next": "次へ",
     "rare_intro": "ハイジュエリー：センターストーン、豊かなダイヤモンド、彫刻的なゴールド。",
-    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。"
+    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。",
+    "map_label": "地図で見る：{name}（新しいタブで開きます）"
   },
   "listing": {
     "pieces": "{count}点",
@@ -252,7 +253,7 @@
     "address": "住所",
     "contact": "担当者",
     "list_sep": "、",
-    "map": "地図で開く",
+    "map": "地図で見る",
     "directions_google": "Google マップで経路を見る",
     "directions_apple": "Apple マップで経路を見る",
     "directions_amap": "高徳地図（Amap）で経路を見る",

@@ -4,6 +4,7 @@ import Image, { getImageProps } from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
+import { fill } from "@/lib/format"
 import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
 import { getHomeContent, getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
@@ -103,7 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 70vw" />
             ))}
           </Carousel>
-          <p className="h-more"><Link href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
+          <p className="h-more"><Link className="more-link" href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
         </section>
       )}
 
@@ -171,24 +172,25 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <h2 id="boutiques-title" className="h-title">{t.home.boutiques_title}</h2>
         <div className="h-boutique-list">
           {home.boutiques.map((b) => (
-            <div key={b.id}>
+            <div key={b.id} className="h-boutique">
               <h3>{b.name}</h3>
               <p>{b.address}</p>
               <p className="muted">{b.hours}</p>
-              <a className="with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>
+              <a className="more-link with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer" aria-label={fill(t.home.map_label, { name: b.name })}>
+                <PinIcon />{t.service.map}
+              </a>
             </div>
           ))}
         </div>
-        <p className="h-more"><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></p>
       </section>
 
       <nav className="h-services" aria-labelledby="services-title">
         <h2 id="services-title" className="h-title">{t.home.services_title}</h2>
         <ul className="wrap">
-          <li><Link href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
-          <li><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>
-          <li><Link href={href("/info/returns")}>{t.home.service_returns}</Link></li>
-          <li><Link href={href("/info/care")}>{t.home.service_care}</Link></li>
+          <li><Link className="more-link" href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
+          <li><Link className="more-link" href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>
+          <li><Link className="more-link" href={href("/info/returns")}>{t.home.service_returns}</Link></li>
+          <li><Link className="more-link" href={href("/info/care")}>{t.home.service_care}</Link></li>
         </ul>
       </nav>
     </>

@@ -772,9 +772,10 @@ a[href^="tel:"] { white-space: nowrap; }
 .h-block { padding-block: clamp(64px, 9vw, 128px); }
 .h-block + .h-block { padding-top: 0; }
 .h-title { text-align: center; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 400; margin: 0 0 clamp(28px, 4vw, 48px); }
-.h-more { text-align: center; margin: clamp(28px, 4vw, 40px) 0 0; }
-.h-more a, .h-link { font-size: 0.9375rem; letter-spacing: 0.02em; text-underline-offset: 6px; }
-.h-link { text-decoration: underline; text-decoration-thickness: 1px; }
+.h-more { text-align: center; margin: clamp(18px, 3vw, 30px) 0 0; }
+/* "Discover" under the two pictures is the house link at text height: the whole picture is the
+   hit area, so the word needs no 44px box and its line sits right under it (see Drawn lines). */
+.h-link { font-size: 0.9375rem; letter-spacing: 0.02em; --line-y: 100%; }
 
 .carousel { position: relative; }
 /* A scroller clips whatever leaves its box, focus rings included: 6px of padding, taken back by the margin, leaves room for them. */
@@ -793,14 +794,15 @@ a[href^="tel:"] { white-space: nowrap; }
   transition: transform 100ms ease, box-shadow 100ms ease, opacity 200ms ease;
 }
 .carousel-btn:hover { color: var(--gold); }
+.carousel-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(27, 38, 56, 0.08); }
 .carousel-btn--prev { left: -22px; }
 .carousel-btn--next { right: -22px; }
 .carousel-btn[hidden] { display: none; }
 /* At either end the arrow steps out of sight but stays in the page, so keyboard focus is never dropped; with focus on it, it shows dimmed. */
 .carousel-btn[aria-disabled="true"] { opacity: 0; pointer-events: none; cursor: default; box-shadow: none; }
 .carousel-btn[aria-disabled="true"]:focus-visible { opacity: 1; color: var(--line-strong); border-color: var(--line); }
+@media (max-width: 719px) { .carousel-btn { display: none; } }
 
-.carousel-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(27, 38, 56, 0.08); }
 .h-creations .card .plate { background: var(--tile); }
 .h-creations .card .plate img { mix-blend-mode: multiply; padding: 8%; }
 .h-creations .card .meta { text-align: center; justify-items: center; }
@@ -808,8 +810,14 @@ a[href^="tel:"] { white-space: nowrap; }
 
 .h-pair { display: grid; }
 @media (min-width: 720px) { .h-pair { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 719px) { .carousel-btn { display: none; } }
 .h-pair-item { display: grid; justify-items: center; gap: 6px; color: var(--ink); text-decoration: none; padding-bottom: clamp(40px, 5vw, 64px); }
+/* Edge to edge, so the focus ring is drawn inside the item, over the picture: a gold line on a paper band, legible on any photo. */
+.h-pair-item { position: relative; }
+.h-pair-item:focus-visible { outline: none; }
+.h-pair-item:focus-visible::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 6px var(--focus);
+}
 .h-pair-pic { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; background: var(--paper-2); }
 @media (min-width: 720px) { .h-pair-pic { aspect-ratio: 1; } }
 .h-pair-pic img { object-fit: cover; transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
@@ -818,13 +826,6 @@ a[href^="tel:"] { white-space: nowrap; }
 
 .h-tile { display: grid; gap: 14px; justify-items: center; color: var(--ink); text-decoration: none; }
 .h-tile-pic { position: relative; width: 100%; aspect-ratio: 1; background: var(--tile); overflow: hidden; }
-/* Edge to edge, so the focus ring is drawn inside the item, over the picture: a gold line on a paper band, legible on any photo. */
-.h-pair-item { position: relative; }
-.h-pair-item:focus-visible { outline: none; }
-.h-pair-item:focus-visible::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 6px var(--focus);
-}
 .h-tile-pic img { object-fit: contain; mix-blend-mode: multiply; padding: 10%; }
 .h-tile span { font-family: var(--serif); font-size: 1.0625rem; }
 .h-tile:hover span { text-decoration: underline; text-underline-offset: 5px; }
@@ -837,9 +838,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .h-feature img { object-fit: cover; object-position: 30% 50%; }
 .h-feature-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px var(--gutter) 36px; }
 .h-feature-copy h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; color: #fff; }
-
-.h-boutique-list { display: grid; gap: 40px; text-align: center; justify-items: center; }
-@media (min-width: 720px) { .h-boutique-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 720px) {
   .h-feature-pic { aspect-ratio: 16 / 9; }
   .h-feature img { object-position: 50% 50%; }
@@ -850,14 +848,28 @@ a[href^="tel:"] { white-space: nowrap; }
   .h-feature-pic::after { background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%); }
   .h-feature-copy { position: absolute; left: 0; right: 0; bottom: clamp(40px, 8vh, 88px); padding: 0 var(--gutter); }
 }
-.h-boutique-list h3 { font-size: var(--step-2); font-weight: 400; margin-bottom: 10px; }
-.h-boutique-list p { margin: 0 0 4px; max-width: 34ch; }
-.h-boutique-list .with-icon { margin-top: 12px; }
 
-.h-services { background: var(--paper-2); padding-block: clamp(48px, 6vw, 80px); }
-.h-services ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; }
+/* Each boutique's lines share rows across the two columns, so hours and map links line up when one address wraps. */
+.h-boutique-list { display: grid; gap: 40px; text-align: center; }
+.h-boutique { display: grid; justify-items: center; align-content: start; }
+@media (min-width: 720px) {
+  .h-boutique-list { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); gap: 0 40px; }
+  .h-boutique { grid-row: span 4; grid-template-rows: subgrid; }
+}
+/* One step under the section title. */
+.h-boutique-list h3 { font-size: var(--step-1); font-weight: 400; margin-bottom: 10px; }
+@media (min-width: 720px) { .h-boutique-list h3 { font-size: var(--step-2); } }
+.h-boutique-list p { margin: 0 0 4px; max-width: 34ch; }
+/* The pin sits in the link's left padding, so the drawn line runs under the words only. */
+.h-boutique-list a.more-link.with-icon { position: relative; margin-top: 4px; padding-left: 24px; background-origin: content-box; }
+.h-boutique-list .with-icon svg { position: absolute; left: 0; top: 50%; margin-top: -9px; }
+
+/* On the page's own ground with a hairline above, so it reads as the last section of the page and not as the top of the footer. */
+.h-services { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); }
+.h-services .h-title { padding-inline: var(--gutter); }
+.h-services ul { list-style: none; margin: 0 auto; padding-block: 0; display: grid; gap: 4px 20px; text-align: center; }
+@media (min-width: 600px) { .h-services ul { grid-template-columns: 1fr 1fr; gap: 12px 20px; } }
 @media (min-width: 900px) { .h-services ul { grid-template-columns: repeat(4, 1fr); } }
-.h-services a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); }
 .h-tiles--photo .h-tile-pic img { object-fit: cover; mix-blend-mode: normal; padding: 0; }
 
 /* Display type: Bodoni reads best a touch tighter at large sizes and with its optical size following the font size. */
@@ -900,7 +912,7 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 
 /* Text that gains a line only on hover. */
 :is(.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip,
-    .mega a span, .family .name, .card .title, .h-tile span, .line .info .title, .h-more a) {
+    .mega a span, .family .name, .card .title, .h-tile span, .line .info .title) {
   text-decoration: none !important;
   background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(100% - 0.1em) / 0 1px;
   transition: background-size var(--draw), color 200ms ease;
@@ -918,19 +930,22 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
   background-origin: content-box; background-clip: content-box;
 }
 
-/* Links that always carry a line: on hover the line runs out to the right and draws back in from the left, in gold. */
+/* Links that always carry a line: on hover the line runs out to the right and draws back in from the left, in gold.
+   The line sits 10px above the bottom of a 44px link, which is just under the words; a link that is only
+   as tall as its text sets --line-y instead (.h-link). */
 :is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn) {
   text-decoration: none !important;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 10px) / 100% 1px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 var(--line-y, calc(100% - 10px)) / 100% 1px;
 }
-:is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn):hover { color: var(--gold); animation: rr-redraw 560ms cubic-bezier(0.4, 0, 0.2, 1); }
+:is(.more-link, .mega .mega-foot a, .account-head .btn):hover,
+.h-pair-item:is(:hover, :focus-visible) .h-link { color: var(--gold); animation: rr-redraw 560ms cubic-bezier(0.4, 0, 0.2, 1); }
 .hero-link::after { transform-origin: right; }
 .hero-link:hover::after { transform: scaleX(1); animation: rr-redraw-scale 560ms cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes rr-redraw {
-  0% { background-size: 100% 1px; background-position: 100% calc(100% - 10px); }
-  45% { background-size: 0 1px; background-position: 100% calc(100% - 10px); }
-  46% { background-size: 0 1px; background-position: 0 calc(100% - 10px); }
-  100% { background-size: 100% 1px; background-position: 0 calc(100% - 10px); }
+  0% { background-size: 100% 1px; background-position: 100% var(--line-y, calc(100% - 10px)); }
+  45% { background-size: 0 1px; background-position: 100% var(--line-y, calc(100% - 10px)); }
+  46% { background-size: 0 1px; background-position: 0 var(--line-y, calc(100% - 10px)); }
+  100% { background-size: 100% 1px; background-position: 0 var(--line-y, calc(100% - 10px)); }
 }
 @keyframes rr-redraw-scale {
   0% { transform: scaleX(1); transform-origin: right; }
@@ -940,8 +955,8 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 }
 @media (prefers-reduced-motion: reduce) {
   .main-nav a::after, .main-nav button.nav-trigger::after { transition: none; }
-  :is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn, .hero-link):hover,
-  .hero-link:hover::after { animation: none; }
+  :is(.more-link, .mega .mega-foot a, .account-head .btn, .hero-link):hover,
+  .h-pair-item:is(:hover, :focus-visible) .h-link, .hero-link:hover::after { animation: none; }
 }
 .main-nav a:hover, .main-nav button.nav-trigger:hover { color: var(--gold); }
 .site-header[data-over-hero="true"]:not(:hover, :focus-within) .main-nav a:hover { color: inherit; }

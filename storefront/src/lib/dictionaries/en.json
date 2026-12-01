@@ -41,7 +41,8 @@
     "previous": "Previous",
     "next": "Next",
     "rare_intro": "High jewellery: centre stones, heavy diamond work and sculpted gold.",
-    "rich_intro": "Gold jewellery for every day: coins, letters, charms and puzzle links."
+    "rich_intro": "Gold jewellery for every day: coins, letters, charms and puzzle links.",
+    "map_label": "View on map: {name} (opens in a new tab)"
   },
   "listing": {
     "pieces": "{count} pieces",
@@ -252,7 +253,7 @@
     "address": "Address",
     "contact": "Contact",
     "list_sep": ", ",
-    "map": "Open in Maps",
+    "map": "View on map",
     "directions_google": "Directions in Google Maps",
     "directions_apple": "Directions in Apple Maps",
     "directions_amap": "Directions in Amap",
