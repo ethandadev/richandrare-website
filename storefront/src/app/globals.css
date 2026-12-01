@@ -886,3 +886,61 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 .mega-rich .thumb { background: var(--plate); }
 .mega-rich .thumb img { object-fit: contain; }
 
+/* Drawn lines. Hover and current-page lines draw in from the left and leave to the right,
+   instead of switching on. One 1px line made from a background gradient so it can be animated. */
+:root { --draw: 320ms cubic-bezier(0.4, 0, 0.2, 1); }
+.main-nav a, .main-nav button.nav-trigger { position: relative; border-bottom: 0 !important; }
+.main-nav a::after, .main-nav button.nav-trigger::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform var(--draw);
+}
+.main-nav a:hover::after, .main-nav button.nav-trigger:hover::after,
+.main-nav [aria-current="page"]::after, .main-nav button[aria-expanded="true"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* Text that gains a line only on hover. */
+:is(.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip,
+    .mega a span, .family .name, .card .title, .h-tile span, .line .info .title, .h-more a) {
+  text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(100% - 0.1em) / 0 1px;
+  transition: background-size var(--draw), color 200ms ease;
+}
+.family .name, .card .title { width: fit-content; }
+:is(.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip, .line .info .title, .h-more a):is(:hover, :focus-visible),
+.mega a:is(:hover, :focus-visible) span, .family a:is(:hover, :focus-visible) .name, .card a.card-link:is(:hover, :focus-visible) .title,
+.h-tile:is(:hover, :focus-visible) span, .chip[aria-current="true"] {
+  background-size: 100% 1px; background-position: 0 calc(100% - 0.1em);
+}
+.site-footer a:hover, .service-strip a:hover, .drawer-secondary a:hover, .chip:hover, .h-more a:hover,
+.mega a:hover span, .h-tile:hover span, .family a:hover .name, .card a.card-link:hover .title { color: var(--gold); }
+/* The header and footer bars sit on padding, so the line runs under the words, not the hit area. */
+.header-left .text-link, .header-right .text-link, .site-footer a, .service-strip a, .drawer-secondary a, .chip {
+  background-origin: content-box; background-clip: content-box;
+}
+
+/* Links that always carry a line: on hover the line runs out to the right and draws back in from the left, in gold. */
+:is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn) {
+  text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 10px) / 100% 1px;
+}
+:is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn):hover { color: var(--gold); animation: rr-redraw 560ms cubic-bezier(0.4, 0, 0.2, 1); }
+.hero-link::after { transform-origin: right; }
+.hero-link:hover::after { transform: scaleX(1); animation: rr-redraw-scale 560ms cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes rr-redraw {
+  0% { background-size: 100% 1px; background-position: 100% calc(100% - 10px); }
+  45% { background-size: 0 1px; background-position: 100% calc(100% - 10px); }
+  46% { background-size: 0 1px; background-position: 0 calc(100% - 10px); }
+  100% { background-size: 100% 1px; background-position: 0 calc(100% - 10px); }
+}
+@keyframes rr-redraw-scale {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  46% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a::after, .main-nav button.nav-trigger::after { transition: none; }
+  :is(.more-link, .h-link, .mega .mega-foot a, .account-head .btn, .hero-link):hover,
+  .hero-link:hover::after { animation: none; }
+}
+.main-nav a:hover, .main-nav button.nav-trigger:hover { color: var(--gold); }
+.site-header[data-over-hero="true"]:not(:hover, :focus-within) .main-nav a:hover { color: inherit; }
