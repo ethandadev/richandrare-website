@@ -1,3 +1,47 @@
+/* ---------- Product grid and card ----------
+   Large square pictures on a quiet plate, two across on phones and four on wide screens,
+   with the name, a second line and the price centred below. */
+.grid {
+  list-style: none; margin: 0; padding: 0 0 32px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 12px;
+}
+@media (min-width: 720px) { .grid { gap: 56px 24px; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 72px 32px; } }
+
+/* The plate is the same pale neutral in both themes, so photos shot on white sit on it the same way. */
+:root { --card-plate: #f4f4f2; }
+
+.card { position: relative; }
+.card a.card-link { display: block; text-decoration: none; color: inherit; }
+.card .plate { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--plate); }
+.grid .card .plate { background: var(--card-plate); }
+.card .plate img { width: 100%; height: 100%; object-fit: contain; }
+.grid .card .plate img { padding: 6%; }
+
+/* Hover crossfade: the first photo gives way to the second over 400ms. Only once the second has loaded. */
+.card .plate img.alt-view { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms ease; }
+.card .plate img.main-view { transition: opacity 400ms ease; }
+@media (hover: hover) {
+  .card:hover .plate[data-alt="ready"] img.main-view { opacity: 0; }
+  .card:hover .plate[data-alt="ready"] img.alt-view { opacity: 1; }
+}
+
+.card .meta {
+  padding: 18px 8px 0; display: grid; gap: 4px; justify-items: center; text-align: center;
+  font-size: 0.9375rem; line-height: 1.45;
+}
+.card .title { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.3; }
+.card .sub { color: var(--ink-2); font-size: var(--step--1); letter-spacing: 0.02em; }
+.card .price { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; align-items: baseline; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.card .sample-flag { flex-basis: 100%; font-size: 0.75rem; color: var(--ink-2); }
+
+/* Wish-list heart: top right of the picture, a full 44px target. Photos are always on a light plate, so it stays navy. */
+.card .wish { position: absolute; top: 4px; right: 4px; z-index: 2; color: #1b2638; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card .plate img.alt-view, .card .plate img.main-view { transition: none; }
+}
+
 /* The second view only shows on hover. Without a mouse it never shows, so it is not
    rendered at all, and phones do not download a second photo for every piece. */
 @media (hover: none) {

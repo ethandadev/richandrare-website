@@ -6,11 +6,26 @@ import { productState } from "@/lib/data/catalog"
 import { fill } from "@/lib/format"
 import { ProductCard } from "./product-card"
 import { SortSelect } from "./sort-select"
+import { FadeImage } from "./fade-image"
+import "./listing.css"
 
 export type ListingQuery = { sort?: string; filter?: string; show?: string }
 export type Chip = { value: string; label: string }
+/**
+ * A large picture that breaks up the grid. Only real photographs from the catalogue
+ * (a collection's own pictures), never made-up copy: the caption, when there is one, is a collection name.
+ * With `chip`, the tile shows only when no filter or that filter is chosen.
+ */
+export type Editorial = { src: string; href?: string; caption?: string; placeholder?: boolean; chip?: string }
 
 const PAGE = 24
+/*
+ * Where tiles go, counted in pieces before them. The grid is two across on phones and four on wide
+ * screens, and a tile spans two columns and two rows, so it starts at an even place: a multiple of
+ * four for the left half, two past one for the right half. 6, 20, 34 ... alternate right and left.
+ */
+const FIRST_TILE = 6
+const TILE_EVERY = 14
 
 export function sortProducts(list: Product[], sort?: string) {
   const price = (p: Product) => {
@@ -34,10 +49,11 @@ type Props = {
   wished: Set<string>
   /** Load the first row at once. Off below a banner, which is the larger picture and should load first. */
   eagerFirstRow?: boolean
+  editorial?: Editorial[]
 }
 
 /** Filter, sort and "show more" all live in the address, so refresh and back keep the view. */
-export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true }: Props) {
+export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true, editorial = [] }: Props) {
   const filter = chips.some((c) => c.value === query.filter) ? query.filter : undefined
   const filtered = filter ? products.filter((p) => match(p, filter)) : products
   const sorted = sortProducts(filtered, query.sort)
@@ -51,6 +67,16 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
     const s = p.toString()
     return `${basePath}${s ? `?${s}` : ""}`
   }
+  const tiles = editorial.filter((e) => !e.chip || !filter || e.chip === filter)
+  const items: ({ kind: "piece"; product: Product; index: number } | { kind: "tile"; tile: Editorial; side: "left" | "right" })[] = []
+  visible.forEach((product, index) => {
+    const n = items.length - index // tiles placed so far
+    // A tile needs four pieces after it to fill the two rows beside it.
+    if (n < tiles.length && index === FIRST_TILE + n * TILE_EVERY && visible.length - index >= 4) {
+      items.push({ kind: "tile", tile: tiles[n], side: index % 4 === 0 ? "left" : "right" })
+    }
+    items.push({ kind: "piece", product, index })
+  })
   const count = sorted.length === 1 ? t.listing.piece : fill(t.listing.pieces, { count: sorted.length })
 
   return (
@@ -82,9 +108,13 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
         </div>
       ) : (
         <ul className="grid">
-          {visible.map((p, i) => (
-            <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} eager={eagerFirstRow && i < 4} />
-          ))}
+          {items.map((it) =>
+            it.kind === "piece" ? (
+              <ProductCard key={it.product.id} product={it.product} locale={locale} t={t} wished={wished.has(it.product.id)} eager={eagerFirstRow && it.index < 4} />
+            ) : (
+              <EditorialTile key={`tile-${it.tile.src}`} tile={it.tile} side={it.side} placeholderLabel={t.common.placeholder_photo} />
+            )
+          )}
         </ul>
       )}
       {sorted.length > visible.length && (
@@ -94,5 +124,25 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
         </div>
       )}
     </>
+  )
+}
+
+function EditorialTile({ tile, side, placeholderLabel }: { tile: Editorial; side: "left" | "right"; placeholderLabel: string }) {
+  const pic = (
+    <div className="editorial-pic">
+      <FadeImage src={tile.src} alt="" fill sizes="(min-width: 1000px) 50vw, 100vw" />
+      {tile.placeholder && <span className="placeholder-flag">{placeholderLabel}</span>}
+    </div>
+  )
+  // Without a link the picture is there for mood only, so screen readers skip it.
+  return tile.href ? (
+    <li className="editorial" data-side={side}>
+      <Link className="editorial-link" href={tile.href}>
+        {pic}
+        {tile.caption && <span className="editorial-caption">{tile.caption}</span>}
+      </Link>
+    </li>
+  ) : (
+    <li className="editorial" data-side={side} aria-hidden="true">{pic}</li>
   )
 }
