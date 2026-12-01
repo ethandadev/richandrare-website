@@ -3,6 +3,9 @@
  * A name is the collection plus the kind of piece ("Collector ring"). Collection names stay in English
  * where the house has no translated name for them, as on the English site.
  */
+import fs from "fs"
+import path from "path"
+
 export type OtherLocale = "zh-HK" | "zh-CN" | "fr-FR" | "es-ES" | "ja-JP"
 export const OTHER_LOCALES: OtherLocale[] = ["zh-HK", "zh-CN", "fr-FR", "es-ES", "ja-JP"]
 
@@ -39,4 +42,15 @@ export function pieceTitle(locale: OtherLocale, noun: string, collection?: { tit
   if (locale === "zh-HK" || locale === "zh-CN") return name ? `${name}${word}` : `${collection.title} ${word}`
   if (locale === "ja-JP") return `${name ?? collection.title} ${word}`
   return `${word} ${name ?? collection.title}`
+}
+
+/** Draft translations of the public descriptions and stones lines, keyed by the English text, for staff to check. */
+const DRAFTS: { descriptions: Record<string, Record<OtherLocale, string>>; stones: Record<string, Record<OtherLocale, string>> } =
+  JSON.parse(fs.readFileSync(path.join(__dirname, "piece-text-tr.json"), "utf8"))
+
+export function draftDescription(locale: OtherLocale, english: string | null | undefined): string | null {
+  return (english && DRAFTS.descriptions[english]?.[locale]) || null
+}
+export function draftStones(locale: OtherLocale, english: string | null | undefined): string | null {
+  return (english && DRAFTS.stones[english]?.[locale]) || null
 }

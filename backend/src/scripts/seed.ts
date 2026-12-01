@@ -25,7 +25,7 @@ import { SITE_LOCALES } from "../lib/locale"
 import { nameInventoryItems } from "./catalogue/inventory-titles"
 import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, PAGES, PRESS, SETTINGS } from "./data/site-content"
 import { samplePricesAllowed } from "../lib/cart-rules"
-import { METALS, OTHER_LOCALES, pieceTitle } from "./data/piece-words"
+import { draftDescription, draftStones, METALS, OTHER_LOCALES, pieceTitle } from "./data/piece-words"
 
 type CatalogItem = {
   slug: string
@@ -346,13 +346,20 @@ export default async function seed({ container }: ExecArgs) {
       await link.create({ [Modules.PRODUCT]: { product_id: prod.id }, [JEWELLERY_MODULE]: { piece_id: piece.id } })
       const coll = COLLECTIONS.find((c) => c.handle === p.collection)
       const metal = metalOf(p)
+      const stones = "stones_web" in p ? p.stones_web : null
       await addTranslations("product", prod.id, Object.fromEntries(OTHER_LOCALES.map((l) => {
         const title = pieceTitle(l, p.noun, coll)
-        return [l, title ? { title } : undefined]
+        const description = draftDescription(l, p.description_web)
+        const tr = { ...(title ? { title } : {}), ...(description ? { description } : {}) }
+        return [l, Object.keys(tr).length ? tr : undefined]
       })))
-      if (metal && METALS[metal]) {
-        await addTranslations("piece", piece.id, Object.fromEntries(OTHER_LOCALES.map((l) => [l, { metal: METALS[metal][l] }])))
-      }
+      await addTranslations("piece", piece.id, Object.fromEntries(OTHER_LOCALES.map((l) => {
+        const tr = {
+          ...(metal && METALS[metal] ? { metal: METALS[metal][l] } : {}),
+          ...(draftStones(l, stones) ? { stones: draftStones(l, stones)! } : {}),
+        }
+        return [l, Object.keys(tr).length ? tr : undefined]
+      })))
     }
     await nameInventoryItems(container, created.map((p) => p.id))
   }

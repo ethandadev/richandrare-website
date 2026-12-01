@@ -1,0 +1,938 @@
+{
+ "note": "Draft translations of piece descriptions and stones, made with software for staff to check. Keyed by the English text.",
+ "descriptions": {
+  "Yellow gold curb-chain Y necklace with a pavé letter drop spelling R-A-R-E. Also made in white gold.": {
+   "zh-HK": "黃色K金粗邊鏈Y字形項鏈，墜飾以密鑲鑽石字母拼出R-A-R-E。另有白色K金款式。",
+   "zh-CN": "黄色K金粗边链Y字形项链，坠饰以密镶钻石字母拼出R-A-R-E。另有白色K金款式。",
+   "fr-FR": "Collier en Y en or jaune à maille gourmette, avec une pampille de lettres pavées formant R-A-R-E. Existe aussi en or blanc.",
+   "es-ES": "Collar en Y de oro amarillo con cadena barbada y un colgante de letras en pavé que forma R-A-R-E. También en oro blanco.",
+   "ja-JP": "イエローゴールドのカーブチェーンのYネックレス。パヴェのレターチャームでR-A-R-Eを綴ります。ホワイトゴールドもございます。"
+  },
+  "White gold curb-chain Y necklace with a pavé letter drop spelling R-A-R-E. Also made in yellow gold.": {
+   "zh-HK": "白色K金粗邊鏈Y字形項鏈，墜飾以密鑲鑽石字母拼出R-A-R-E。另有黃色K金款式。",
+   "zh-CN": "白色K金粗边链Y字形项链，坠饰以密镶钻石字母拼出R-A-R-E。另有黄色K金款式。",
+   "fr-FR": "Collier en Y en or blanc à maille gourmette, avec une pampille de lettres pavées formant R-A-R-E. Existe aussi en or jaune.",
+   "es-ES": "Collar en Y de oro blanco con cadena barbada y un colgante de letras en pavé que forma R-A-R-E. También en oro amarillo.",
+   "ja-JP": "ホワイトゴールドのカーブチェーンのYネックレス。パヴェのレターチャームでR-A-R-Eを綴ります。イエローゴールドもございます。"
+  },
+  "Yellow gold tennis-style bracelet with pavé letters RARE at the centre and a box clasp. Pairs with the RICH bracelet.": {
+   "zh-HK": "黃色K金網球式手鏈，中央以密鑲鑽石字母拼出RARE，配盒式扣。可與RICH手鏈配搭。",
+   "zh-CN": "黄色K金网球式手链，中央以密镶钻石字母拼出RARE，配盒式扣。可与RICH手链搭配。",
+   "fr-FR": "Bracelet style tennis en or jaune, lettres pavées RARE au centre et fermoir à boîte. S'accorde avec le bracelet RICH.",
+   "es-ES": "Pulsera tipo tenis de oro amarillo con las letras RARE en pavé en el centro y cierre de caja. Combina con la pulsera RICH.",
+   "ja-JP": "イエローゴールドのテニスブレスレット。中央にパヴェのRAREの文字、ボックスクラスプ付き。RICHブレスレットと合わせて。"
+  },
+  "Yellow gold tennis-style bracelet with pavé letters RICH at the centre and a box clasp. Pairs with the RARE bracelet.": {
+   "zh-HK": "黃色K金網球式手鏈，中央以密鑲鑽石字母拼出RICH，配盒式扣。可與RARE手鏈配搭。",
+   "zh-CN": "黄色K金网球式手链，中央以密镶钻石字母拼出RICH，配盒式扣。可与RARE手链搭配。",
+   "fr-FR": "Bracelet style tennis en or jaune, lettres pavées RICH au centre et fermoir à boîte. S'accorde avec le bracelet RARE.",
+   "es-ES": "Pulsera tipo tenis de oro amarillo con las letras RICH en pavé en el centro y cierre de caja. Combina con la pulsera RARE.",
+   "ja-JP": "イエローゴールドのテニスブレスレット。中央にパヴェのRICHの文字、ボックスクラスプ付き。RAREブレスレットと合わせて。"
+  },
+  "Yellow gold curb-link drop earrings ending in a polished gothic RR monogram.": {
+   "zh-HK": "黃色K金粗邊鏈吊墜耳環，末端為拋光哥德式RR字母標誌。",
+   "zh-CN": "黄色K金粗边链吊坠耳环，末端为抛光哥特式RR字母标志。",
+   "fr-FR": "Pendants d'oreilles en or jaune à maille gourmette, terminés par un monogramme RR gothique poli.",
+   "es-ES": "Pendientes largos de oro amarillo con eslabones barbados que terminan en un monograma RR gótico pulido.",
+   "ja-JP": "イエローゴールドのカーブリンクのドロップイヤリング。先端に磨き上げたゴシック体のRRモノグラム。"
+  },
+  "Yellow gold diamond line necklace with hanging pavé letters spelling RICH, RR and RARE.": {
+   "zh-HK": "黃色K金鑽石線鏈項鏈，垂掛密鑲鑽石字母，拼出RICH、RR及RARE。",
+   "zh-CN": "黄色K金钻石线链项链，垂挂密镶钻石字母，拼出RICH、RR及RARE。",
+   "fr-FR": "Collier rivière de diamants en or jaune, avec des lettres pavées suspendues formant RICH, RR et RARE.",
+   "es-ES": "Collar de línea de diamantes en oro amarillo con letras colgantes en pavé que forman RICH, RR y RARE.",
+   "ja-JP": "イエローゴールドのダイヤモンドラインネックレス。パヴェのレターチャームでRICH、RR、RAREを綴ります。"
+  },
+  "Yellow gold hinged bangle with a polished 3D letter R and a pavé-set half band.": {
+   "zh-HK": "黃色K金鉸鏈手鐲，飾以拋光立體字母R及半圈密鑲鑽石。",
+   "zh-CN": "黄色K金铰链手镯，饰以抛光立体字母R及半圈密镶钻石。",
+   "fr-FR": "Bracelet jonc articulé en or jaune avec une lettre R en relief polie et une demi-bande pavée.",
+   "es-ES": "Brazalete con bisagra de oro amarillo con una letra R pulida en 3D y media banda en pavé.",
+   "ja-JP": "イエローゴールドのヒンジバングル。磨き上げた立体のRと、半周のパヴェ。"
+  },
+  "Yellow gold bracelet of open oval links holding pearls, with cross-shaped spacers set with blue and red cabochons and small diamonds. The clasp holds a silver coin showing a seated figure on one side and the head of Herakles on the other.": {
+   "zh-HK": "黃色K金手鏈，以開口橢圓鏈節串起珍珠，十字形間隔鑲有藍色及紅色弧面寶石與小鑽石。扣上鑲一枚銀幣，一面為坐像，另一面為海格力斯頭像。",
+   "zh-CN": "黄色K金手链，以开口椭圆链节串起珍珠，十字形间隔镶有蓝色及红色弧面宝石与小钻石。扣上镶一枚银币，一面为坐像，另一面为赫拉克勒斯头像。",
+   "fr-FR": "Bracelet en or jaune à maillons ovales ouverts retenant des perles, avec des intercalaires en croix sertis de cabochons bleus et rouges et de petits diamants. Le fermoir porte une pièce d'argent montrant une figure assise d'un côté et la tête d'Héraclès de l'autre.",
+   "es-ES": "Pulsera de oro amarillo con eslabones ovalados abiertos que sujetan perlas y separadores en cruz con cabujones azules y rojos y pequeños diamantes. El cierre lleva una moneda de plata con una figura sentada en una cara y la cabeza de Heracles en la otra.",
+   "ja-JP": "パールを抱くオープンオーバルリンクのイエローゴールドブレスレット。十字形のスペーサーにブルーとレッドのカボション、メレダイヤモンドをセット。クラスプの銀貨は片面に座像、もう片面にヘラクレスの頭部。"
+  },
+  "Yellow gold ring: a silver coin with the head of Herakles in a polished bezel, flanked by step-cut diamonds, on a curb-link shank.": {
+   "zh-HK": "黃色K金戒指：拋光包鑲內嵌一枚海格力斯頭像銀幣，兩側為階梯式切割鑽石，戒圈為粗邊鏈。",
+   "zh-CN": "黄色K金戒指：抛光包镶内嵌一枚赫拉克勒斯头像银币，两侧为阶梯式切割钻石，戒圈为粗边链。",
+   "fr-FR": "Bague en or jaune : une pièce d'argent à la tête d'Héraclès dans un serti clos poli, encadrée de diamants taille à degrés, sur un anneau à maille gourmette.",
+   "es-ES": "Anillo de oro amarillo: una moneda de plata con la cabeza de Heracles en un engaste de bisel pulido, entre diamantes de talla escalonada, sobre un aro de eslabones barbados.",
+   "ja-JP": "イエローゴールドのリング。磨き上げたベゼルにヘラクレスの頭部の銀貨、両脇にステップカットダイヤモンド、カーブリンクのシャンク。"
+  },
+  "Yellow gold coin piece: a bronze coin in a reeded frame with four pearls at the compass points.": {
+   "zh-HK": "黃色K金錢幣飾品：坑紋邊框內嵌一枚銅幣，四個方位各鑲一顆珍珠。",
+   "zh-CN": "黄色K金钱币饰品：坑纹边框内嵌一枚铜币，四个方位各镶一颗珍珠。",
+   "fr-FR": "Pièce montée en or jaune : une pièce de bronze dans un cadre cannelé, avec quatre perles aux points cardinaux.",
+   "es-ES": "Pieza de moneda en oro amarillo: una moneda de bronce en un marco estriado con cuatro perlas en los puntos cardinales.",
+   "ja-JP": "イエローゴールドのコインジュエリー。リード加工のフレームに銅貨、東西南北に4粒のパール。"
+  },
+  "Yellow gold bar brooch: a bronze coin between two large mabé-style pearls, with small pearl ends.": {
+   "zh-HK": "黃色K金橫條胸針：銅幣兩側各配一顆大型馬貝珍珠，兩端飾以小珍珠。",
+   "zh-CN": "黄色K金横条胸针：铜币两侧各配一颗大型马贝珍珠，两端饰以小珍珠。",
+   "fr-FR": "Broche barrette en or jaune : une pièce de bronze entre deux grandes perles de style mabé, terminée par de petites perles.",
+   "es-ES": "Broche de barra de oro amarillo: una moneda de bronce entre dos grandes perlas tipo mabé, con pequeñas perlas en los extremos.",
+   "ja-JP": "イエローゴールドのバーブローチ。銅貨の両側に大粒のマベ風パール、両端に小粒のパール。"
+  },
+  "Yellow gold earrings with rope-twist lozenge frames and silver coins, on post backs.": {
+   "zh-HK": "黃色K金耳環，繩紋菱形框內嵌銀幣，耳針款。",
+   "zh-CN": "黄色K金耳环，绳纹菱形框内嵌银币，耳针款。",
+   "fr-FR": "Boucles d'oreilles en or jaune, cadres en losange torsadés retenant des pièces d'argent, sur tiges.",
+   "es-ES": "Pendientes de oro amarillo con marcos romboidales de cordón y monedas de plata, con cierre de presión.",
+   "ja-JP": "イエローゴールドのイヤリング。ロープツイストのひし形フレームに銀貨、ポストタイプ。"
+  },
+  "Yellow gold brooch: a cushion-shaped bronze coin in a diamond-set frame with diamond cluster points, a diamond drop and a pearl drop.": {
+   "zh-HK": "黃色K金胸針：枕形銅幣嵌於鑲鑽邊框，飾以鑽石簇尖角、一顆鑽石吊墜及一顆珍珠吊墜。",
+   "zh-CN": "黄色K金胸针：枕形铜币嵌于镶钻边框，饰以钻石簇尖角、一颗钻石吊坠及一颗珍珠吊坠。",
+   "fr-FR": "Broche en or jaune : une pièce de bronze coussin dans un cadre serti de diamants aux pointes de diamants en grappe, avec une goutte de diamant et une goutte de perle.",
+   "es-ES": "Broche de oro amarillo: una moneda de bronce en forma de cojín en un marco engastado con diamantes, puntas de racimos de diamantes, una gota de diamante y una gota de perla.",
+   "ja-JP": "イエローゴールドのブローチ。クッション形の銅貨をダイヤモンドのフレームに収め、四隅にダイヤモンドのクラスター、ダイヤモンドとパールのドロップ。"
+  },
+  "Yellow gold coin pendant: a silver coin with a female head in a diamond frame, with a pink pearl top, a green baguette, and drops of pink pearl, green cabochon and black onyx. The fold-down bail is engraved RICH&RARE Au750 with the stone weights. Matching earrings are available.": {
+   "zh-HK": "黃色K金錢幣吊墜：銀幣上刻女性頭像，嵌於鑽石邊框，頂部飾粉紅珍珠及綠色長方形寶石，下垂粉紅珍珠、綠色弧面寶石及黑縞瑪瑙。可摺式扣頭刻有RICH&RARE Au750及寶石重量。另有配套耳環。",
+   "zh-CN": "黄色K金钱币吊坠：银币上刻女性头像，嵌于钻石边框，顶部饰粉红珍珠及绿色长方形宝石，下垂粉红珍珠、绿色弧面宝石及黑缟玛瑙。可折式扣头刻有RICH&RARE Au750及宝石重量。另有配套耳环。",
+   "fr-FR": "Pendentif pièce en or jaune : une pièce d'argent à tête féminine dans un cadre de diamants, surmontée d'une perle rose et d'une baguette verte, avec des pampilles de perle rose, de cabochon vert et d'onyx noir. La bélière rabattable est gravée RICH&RARE Au750 et du poids des pierres. Boucles d'oreilles assorties disponibles.",
+   "es-ES": "Colgante de moneda en oro amarillo: una moneda de plata con una cabeza femenina en un marco de diamantes, con una perla rosa arriba, una baguette verde y gotas de perla rosa, cabujón verde y ónice negro. El asa plegable lleva grabado RICH&RARE Au750 y el peso de las piedras. Hay pendientes a juego.",
+   "ja-JP": "イエローゴールドのコインペンダント。女性の頭部の銀貨をダイヤモンドのフレームに収め、上部にピンクパールとグリーンバゲット、ピンクパール、グリーンカボション、ブラックオニキスのドロップ。折りたたみ式のバチカンにRICH&RARE Au750と石の重量を刻印。お揃いのイヤリングもございます。"
+  },
+  "Yellow gold drop earrings: silver coins in diamond frames with pink pearls, green baguettes, green cabochons and black onyx drops. A matching pendant is available.": {
+   "zh-HK": "黃色K金吊墜耳環：銀幣嵌於鑽石邊框，飾以粉紅珍珠、綠色長方形寶石、綠色弧面寶石及黑縞瑪瑙吊墜。另有配套吊墜。",
+   "zh-CN": "黄色K金吊坠耳环：银币嵌于钻石边框，饰以粉红珍珠、绿色长方形宝石、绿色弧面宝石及黑缟玛瑙吊坠。另有配套吊坠。",
+   "fr-FR": "Pendants d'oreilles en or jaune : pièces d'argent dans des cadres de diamants, avec perles roses, baguettes vertes, cabochons verts et gouttes d'onyx noir. Pendentif assorti disponible.",
+   "es-ES": "Pendientes largos de oro amarillo: monedas de plata en marcos de diamantes con perlas rosas, baguettes verdes, cabujones verdes y gotas de ónice negro. Hay un colgante a juego.",
+   "ja-JP": "イエローゴールドのドロップイヤリング。ダイヤモンドのフレームに銀貨、ピンクパール、グリーンバゲット、グリーンカボション、ブラックオニキスのドロップ。お揃いのペンダントもございます。"
+  },
+  "Yellow gold signet ring with black sides, a silver coin and an RR logo on the shoulders. The shank is engraved RICH&RARE Au750.": {
+   "zh-HK": "黃色K金印章戒指，兩側為黑色，戒面鑲銀幣，戒肩飾RR標誌。戒圈刻有RICH&RARE Au750。",
+   "zh-CN": "黄色K金印章戒指，两侧为黑色，戒面镶银币，戒肩饰RR标志。戒圈刻有RICH&RARE Au750。",
+   "fr-FR": "Chevalière en or jaune aux côtés noirs, avec une pièce d'argent et le logo RR sur les épaules. L'anneau est gravé RICH&RARE Au750.",
+   "es-ES": "Anillo sello de oro amarillo con laterales negros, una moneda de plata y el logotipo RR en los hombros. El aro lleva grabado RICH&RARE Au750.",
+   "ja-JP": "サイドがブラックのイエローゴールドのシグネットリング。銀貨と、ショルダーにRRロゴ。シャンクにRICH&RARE Au750の刻印。"
+  },
+  "Long ginkgo-leaf drop earrings: brushed yellow gold leaves with diamond-set veins and stems, on hook wires.": {
+   "zh-HK": "長款銀杏葉吊墜耳環：拉絲黃色K金葉片，葉脈與葉柄鑲鑽，耳鉤款。",
+   "zh-CN": "长款银杏叶吊坠耳环：拉丝黄色K金叶片，叶脉与叶柄镶钻，耳钩款。",
+   "fr-FR": "Longs pendants d'oreilles feuille de ginkgo : feuilles en or jaune brossé aux nervures et tiges serties de diamants, sur crochets.",
+   "es-ES": "Pendientes largos de hoja de ginkgo: hojas de oro amarillo cepillado con nervios y tallos engastados con diamantes, con gancho.",
+   "ja-JP": "ロングの銀杏の葉のドロップイヤリング。ブラッシュ仕上げのイエローゴールドの葉に、ダイヤモンドをセットした葉脈と茎。フックタイプ。"
+  },
+  "Schnauzer brooch in fully textured yellow gold, with black stone eyes.": {
+   "zh-HK": "雪納瑞胸針，全紋理黃色K金，配黑色寶石眼睛。",
+   "zh-CN": "雪纳瑞胸针，全纹理黄色K金，配黑色宝石眼睛。",
+   "fr-FR": "Broche schnauzer en or jaune entièrement texturé, aux yeux en pierre noire.",
+   "es-ES": "Broche de schnauzer en oro amarillo totalmente texturizado, con ojos de piedra negra.",
+   "ja-JP": "全面にテクスチャーを施したイエローゴールドのシュナウザーのブローチ。ブラックストーンの目。"
+  },
+  "Lion head with a full mane in textured yellow gold.": {
+   "zh-HK": "紋理黃色K金獅子頭，鬃毛豐盈。",
+   "zh-CN": "纹理黄色K金狮子头，鬃毛丰盈。",
+   "fr-FR": "Tête de lion à la crinière fournie en or jaune texturé.",
+   "es-ES": "Cabeza de león con melena completa en oro amarillo texturizado.",
+   "ja-JP": "豊かなたてがみのライオンの頭部。テクスチャーを施したイエローゴールド。"
+  },
+  "Brushed yellow gold domed button earrings with clip backs.": {
+   "zh-HK": "拉絲黃色K金圓頂鈕扣耳環，耳夾款。",
+   "zh-CN": "拉丝黄色K金圆顶纽扣耳环，耳夹款。",
+   "fr-FR": "Boucles d'oreilles bouton bombées en or jaune brossé, à clips.",
+   "es-ES": "Pendientes de botón abombados de oro amarillo cepillado, con clip.",
+   "ja-JP": "ブラッシュ仕上げのイエローゴールドのドーム形ボタンイヤリング。クリップタイプ。"
+  },
+  "Freeform blue-green opal in an organic, textured yellow gold bezel with diamond accents, on a yellow gold rope chain.": {
+   "zh-HK": "自然形態藍綠色蛋白石，嵌於有機紋理黃色K金包鑲，點綴鑽石，配黃色K金繩紋鏈。",
+   "zh-CN": "自然形态蓝绿色蛋白石，嵌于有机纹理黄色K金包镶，点缀钻石，配黄色K金绳纹链。",
+   "fr-FR": "Opale bleu-vert de forme libre dans un serti clos organique en or jaune texturé, rehaussé de diamants, sur une chaîne corde en or jaune.",
+   "es-ES": "Ópalo azul verdoso de forma libre en un bisel orgánico de oro amarillo texturizado con acentos de diamantes, en una cadena de cordón de oro amarillo.",
+   "ja-JP": "フリーフォームのブルーグリーンのオパールを、有機的なテクスチャーのイエローゴールドのベゼルに。ダイヤモンドのアクセント、イエローゴールドのロープチェーン。"
+  },
+  "Large freeform vivid blue opal in a textured yellow gold claw setting with diamond accents.": {
+   "zh-HK": "大顆自然形態鮮藍色蛋白石，以紋理黃色K金爪鑲，點綴鑽石。",
+   "zh-CN": "大颗自然形态鲜蓝色蛋白石，以纹理黄色K金爪镶，点缀钻石。",
+   "fr-FR": "Grande opale bleu vif de forme libre dans un serti à griffes en or jaune texturé, rehaussé de diamants.",
+   "es-ES": "Gran ópalo azul intenso de forma libre en un engaste de garras de oro amarillo texturizado con acentos de diamantes.",
+   "ja-JP": "大粒のフリーフォームの鮮やかなブルーのオパールを、テクスチャーを施したイエローゴールドの爪留めで。ダイヤモンドのアクセント。"
+  },
+  "Ginkgo-leaf drop earrings: two brushed yellow gold leaves per earring with diamond-set stems, on posts. The shorter of our two ginkgo designs.": {
+   "zh-HK": "銀杏葉吊墜耳環：每隻兩片拉絲黃色K金葉片，葉柄鑲鑽，耳針款。為我們兩款銀杏設計中較短的一款。",
+   "zh-CN": "银杏叶吊坠耳环：每只两片拉丝黄色K金叶片，叶柄镶钻，耳针款。为我们两款银杏设计中较短的一款。",
+   "fr-FR": "Pendants d'oreilles feuille de ginkgo : deux feuilles en or jaune brossé par boucle, aux tiges serties de diamants, sur tiges. Le plus court de nos deux modèles ginkgo.",
+   "es-ES": "Pendientes de hoja de ginkgo: dos hojas de oro amarillo cepillado por pendiente con tallos engastados con diamantes, con cierre de presión. El más corto de nuestros dos diseños de ginkgo.",
+   "ja-JP": "銀杏の葉のドロップイヤリング。片耳にブラッシュ仕上げのイエローゴールドの葉が2枚、ダイヤモンドをセットした茎。ポストタイプ。2種類の銀杏デザインのうち短いほうです。"
+  },
+  "Rabbit-head brooch: a brushed yellow gold rabbit bust with black eyes and a crown of diamond-set white gold roses.": {
+   "zh-HK": "兔頭胸針：拉絲黃色K金兔子胸像，黑色眼睛，頭戴鑲鑽白色K金玫瑰花冠。",
+   "zh-CN": "兔头胸针：拉丝黄色K金兔子胸像，黑色眼睛，头戴镶钻白色K金玫瑰花冠。",
+   "fr-FR": "Broche tête de lapin : un buste de lapin en or jaune brossé aux yeux noirs, coiffé d'une couronne de roses en or blanc serties de diamants.",
+   "es-ES": "Broche de cabeza de conejo: un busto de conejo en oro amarillo cepillado con ojos negros y una corona de rosas de oro blanco engastadas con diamantes.",
+   "ja-JP": "ウサギの頭部のブローチ。ブラッシュ仕上げのイエローゴールドのウサギに黒い目、ダイヤモンドをセットしたホワイトゴールドのバラの冠。"
+  },
+  "Ring: two yellow gold birds on a nest of diamond-set flowers around a pinkish-red stone, on a split textured yellow gold shank with diamonds.": {
+   "zh-HK": "戒指：兩隻黃色K金小鳥棲於鑲鑽花巢之上，圍繞一顆粉紅帶紅寶石，分叉紋理黃色K金戒圈鑲有鑽石。",
+   "zh-CN": "戒指：两只黄色K金小鸟栖于镶钻花巢之上，围绕一颗粉红带红宝石，分叉纹理黄色K金戒圈镶有钻石。",
+   "fr-FR": "Bague : deux oiseaux en or jaune sur un nid de fleurs serties de diamants autour d'une pierre rouge rosé, sur un anneau fendu en or jaune texturé serti de diamants.",
+   "es-ES": "Anillo: dos pájaros de oro amarillo sobre un nido de flores engastadas con diamantes alrededor de una piedra rojo rosado, en un aro abierto de oro amarillo texturizado con diamantes.",
+   "ja-JP": "リング。ピンクがかったレッドのストーンを囲むダイヤモンドの花の巣に、イエローゴールドの2羽の鳥。ダイヤモンドをセットした、テクスチャーのあるイエローゴールドのスプリットシャンク。"
+  },
+  "Ring: a white face disc showing two faces in profile, in a yellow gold bezel on a plain band.": {
+   "zh-HK": "戒指：白色圓盤上呈現兩張側臉，以黃色K金包鑲，配素身戒圈。",
+   "zh-CN": "戒指：白色圆盘上呈现两张侧脸，以黄色K金包镶，配素身戒圈。",
+   "fr-FR": "Bague : un disque blanc montrant deux visages de profil, dans un serti clos en or jaune sur un anneau uni.",
+   "es-ES": "Anillo: un disco blanco con dos rostros de perfil, en un bisel de oro amarillo sobre un aro liso.",
+   "ja-JP": "リング。2つの横顔を描いたホワイトのディスクをイエローゴールドのベゼルに、プレーンなバンド。"
+  },
+  "Drop earrings in white gold: a small face stud, a chain link and a larger face disc. Also made in yellow gold.": {
+   "zh-HK": "白色K金吊墜耳環：小臉譜耳釘、一節鏈環及較大的臉譜圓盤。另有黃色K金款式。",
+   "zh-CN": "白色K金吊坠耳环：小脸谱耳钉、一节链环及较大的脸谱圆盘。另有黄色K金款式。",
+   "fr-FR": "Pendants d'oreilles en or blanc : un petit clou visage, un maillon et un disque visage plus grand. Existe aussi en or jaune.",
+   "es-ES": "Pendientes largos de oro blanco: un pequeño botón con rostro, un eslabón y un disco con rostro más grande. También en oro amarillo.",
+   "ja-JP": "ホワイトゴールドのドロップイヤリング。小さなフェイスのスタッド、チェーンリンク、大きめのフェイスディスク。イエローゴールドもございます。"
+  },
+  "Ring: a matte yellow gold grinning face inside a black ring, framed by stepped crescent layers of diamond pavé and textured yellow gold.": {
+   "zh-HK": "戒指：啞光黃色K金笑臉置於黑色圓環內，外圍為層疊新月形密鑲鑽石與紋理黃色K金。",
+   "zh-CN": "戒指：哑光黄色K金笑脸置于黑色圆环内，外围为层叠新月形密镶钻石与纹理黄色K金。",
+   "fr-FR": "Bague : un visage souriant en or jaune mat dans un anneau noir, encadré de croissants étagés en pavage de diamants et en or jaune texturé.",
+   "es-ES": "Anillo: un rostro sonriente de oro amarillo mate dentro de un anillo negro, enmarcado por capas escalonadas en forma de media luna de pavé de diamantes y oro amarillo texturizado.",
+   "ja-JP": "リング。ブラックのリングの中に、マットなイエローゴールドの笑顔。段状の三日月形のダイヤモンドパヴェとテクスチャーのあるイエローゴールドで縁取り。"
+  },
+  "Pendant necklace: a smiling yellow gold face in an openwork leaf and flower frame with bezel-set diamonds, and a monogram station on the chain.": {
+   "zh-HK": "吊墜項鏈：黃色K金微笑臉譜嵌於鏤空葉片花朵框內，以包鑲鑽石點綴，鏈上設字母標誌飾件。",
+   "zh-CN": "吊坠项链：黄色K金微笑脸谱嵌于镂空叶片花朵框内，以包镶钻石点缀，链上设字母标志饰件。",
+   "fr-FR": "Collier pendentif : un visage souriant en or jaune dans un cadre ajouré de feuilles et de fleurs serti de diamants clos, avec une station monogramme sur la chaîne.",
+   "es-ES": "Collar con colgante: un rostro sonriente de oro amarillo en un marco calado de hojas y flores con diamantes en bisel, y un monograma en la cadena.",
+   "ja-JP": "ペンダントネックレス。透かしの葉と花のフレームに、イエローゴールドの笑顔とベゼルセッティングのダイヤモンド。チェーンにモノグラムのステーション。"
+  },
+  "Yellow gold smiling face in a flower-shaped frame set with bezel diamonds, on a necklace.": {
+   "zh-HK": "黃色K金微笑臉譜，嵌於包鑲鑽石的花形框內，配項鏈。",
+   "zh-CN": "黄色K金微笑脸谱，嵌于包镶钻石的花形框内，配项链。",
+   "fr-FR": "Visage souriant en or jaune dans un cadre en forme de fleur serti de diamants clos, sur un collier.",
+   "es-ES": "Rostro sonriente de oro amarillo en un marco con forma de flor con diamantes en bisel, en un collar.",
+   "ja-JP": "ベゼルセッティングのダイヤモンドを配した花形のフレームに、イエローゴールドの笑顔。ネックレス。"
+  },
+  "Drop earrings: a grinning yellow gold face in a rope frame with a halo of round diamonds and a three-diamond drop.": {
+   "zh-HK": "吊墜耳環：黃色K金笑臉嵌於繩紋框內，外圍一圈圓形鑽石，下垂三顆鑽石。",
+   "zh-CN": "吊坠耳环：黄色K金笑脸嵌于绳纹框内，外围一圈圆形钻石，下垂三颗钻石。",
+   "fr-FR": "Pendants d'oreilles : un visage souriant en or jaune dans un cadre torsadé, entouré de diamants ronds, avec une pampille de trois diamants.",
+   "es-ES": "Pendientes largos: un rostro sonriente de oro amarillo en un marco de cordón con un halo de diamantes redondos y una gota de tres diamantes.",
+   "ja-JP": "ドロップイヤリング。ロープのフレームにイエローゴールドの笑顔、ラウンドダイヤモンドのヘイローと3石のダイヤモンドのドロップ。"
+  },
+  "Brooch: a large oval deep-blue stone in a diamond pavé frame with a black enamel elliptical border.": {
+   "zh-HK": "胸針：大顆橢圓形深藍色寶石，嵌於密鑲鑽石框內，外圍為黑色琺瑯橢圓邊。",
+   "zh-CN": "胸针：大颗椭圆形深蓝色宝石，嵌于密镶钻石框内，外围为黑色珐琅椭圆边。",
+   "fr-FR": "Broche : une grande pierre ovale bleu profond dans un cadre en pavage de diamants, bordée d'une ellipse en émail noir.",
+   "es-ES": "Broche: una gran piedra oval azul intenso en un marco de pavé de diamantes con un borde elíptico de esmalte negro.",
+   "ja-JP": "ブローチ。大粒のオーバルのディープブルーのストーンをダイヤモンドパヴェのフレームに、ブラックエナメルの楕円の縁取り。"
+  },
+  "Bar brooch with a black onyx bar and diamond tassels holding a cushion mint-green stone in a halo of bezel-set diamonds.": {
+   "zh-HK": "橫條胸針：黑縞瑪瑙橫條配鑽石流蘇，垂掛一顆枕形薄荷綠寶石，外圍為包鑲鑽石光環。",
+   "zh-CN": "横条胸针：黑缟玛瑙横条配钻石流苏，垂挂一颗枕形薄荷绿宝石，外围为包镶钻石光环。",
+   "fr-FR": "Broche barrette : une barre d'onyx noir et des glands de diamants retenant une pierre vert menthe coussin dans un entourage de diamants sertis clos.",
+   "es-ES": "Broche de barra: una barra de ónice negro y borlas de diamantes que sujetan una piedra verde menta de talla cojín en un halo de diamantes en bisel.",
+   "ja-JP": "バーブローチ。ブラックオニキスのバーとダイヤモンドのタッセルに、ベゼルセッティングのダイヤモンドのヘイローに囲まれたクッションカットのミントグリーンのストーン。"
+  },
+  "Diamond line necklace with a heart-shaped red stone and black enamel and onyx links.": {
+   "zh-HK": "鑽石線鏈項鏈，配心形紅色寶石，以及黑色琺瑯與黑縞瑪瑙鏈節。",
+   "zh-CN": "钻石线链项链，配心形红色宝石，以及黑色珐琅与黑缟玛瑙链节。",
+   "fr-FR": "Collier rivière de diamants avec une pierre rouge en forme de cœur et des maillons en émail noir et onyx.",
+   "es-ES": "Collar de línea de diamantes con una piedra roja en forma de corazón y eslabones de esmalte negro y ónice.",
+   "ja-JP": "ハート形のレッドストーンと、ブラックエナメルとオニキスのリンクを配したダイヤモンドラインネックレス。"
+  },
+  "20-slot ring box: black quilted leather outside, navy velvet inside, a gold-tone push button and the brand debossed inside the lid.": {
+   "zh-HK": "20格戒指盒：外層黑色菱格皮革，內襯海軍藍絲絨，金色按鈕，盒蓋內壓印品牌標誌。",
+   "zh-CN": "20格戒指盒：外层黑色菱格皮革，内衬海军蓝丝绒，金色按钮，盒盖内压印品牌标志。",
+   "fr-FR": "Écrin à 20 bagues : cuir matelassé noir à l'extérieur, velours bleu marine à l'intérieur, bouton-poussoir doré et marque gaufrée dans le couvercle.",
+   "es-ES": "Caja para 20 anillos: piel acolchada negra por fuera, terciopelo azul marino por dentro, pulsador dorado y la marca grabada en el interior de la tapa.",
+   "ja-JP": "20本用リングボックス。外側はブラックのキルティングレザー、内側はネイビーのベルベット。ゴールドカラーのプッシュボタン、蓋の内側にブランドの型押し。"
+  },
+  "Small jewellery box in black leather with a navy lining, ring slots in the lid and a removable tray.": {
+   "zh-HK": "小型首飾盒，黑色皮革配海軍藍內襯，盒蓋設戒指格位，附可拆式托盤。",
+   "zh-CN": "小型首饰盒，黑色皮革配海军蓝内衬，盒盖设戒指格位，附可拆式托盘。",
+   "fr-FR": "Petit écrin à bijoux en cuir noir doublé de bleu marine, avec des fentes à bagues dans le couvercle et un plateau amovible.",
+   "es-ES": "Joyero pequeño de piel negra con forro azul marino, ranuras para anillos en la tapa y una bandeja extraíble.",
+   "ja-JP": "ネイビーの内張りのブラックレザーの小さなジュエリーボックス。蓋にリング用のスロット、取り外せるトレイ付き。"
+  },
+  "Large jewellery box in black quilted leather, with a mirrored lid, lift-out trays, a navy lining and a drawer with a gold-tone ring pull.": {
+   "zh-HK": "大型首飾盒，黑色菱格皮革，盒蓋附鏡，配可取出托盤、海軍藍內襯，以及金色環形拉手抽屜。",
+   "zh-CN": "大型首饰盒，黑色菱格皮革，盒盖附镜，配可取出托盘、海军蓝内衬，以及金色环形拉手抽屉。",
+   "fr-FR": "Grand écrin à bijoux en cuir matelassé noir, avec couvercle à miroir, plateaux amovibles, doublure bleu marine et un tiroir à anneau doré.",
+   "es-ES": "Joyero grande de piel acolchada negra con tapa con espejo, bandejas extraíbles, forro azul marino y un cajón con tirador de anilla dorado.",
+   "ja-JP": "ブラックのキルティングレザーの大きなジュエリーボックス。ミラー付きの蓋、取り出せるトレイ、ネイビーの内張り、ゴールドカラーのリング引き手の引き出し付き。"
+  },
+  "Zip pouch in navy suede with the debossed brand logo.": {
+   "zh-HK": "海軍藍麂皮拉鏈包，壓印品牌標誌。",
+   "zh-CN": "海军蓝麂皮拉链包，压印品牌标志。",
+   "fr-FR": "Pochette zippée en suède bleu marine, logo de la marque gaufré.",
+   "es-ES": "Bolsa con cremallera de ante azul marino con el logotipo de la marca grabado.",
+   "ja-JP": "ネイビーのスエードのジップポーチ。ブランドロゴの型押し。"
+  },
+  "Medium jewellery box in black quilted leather, with a mirrored lid, a navy compartment tray and gold-tone hinges.": {
+   "zh-HK": "中型首飾盒，黑色菱格皮革，盒蓋附鏡，配海軍藍分格托盤及金色鉸鏈。",
+   "zh-CN": "中型首饰盒，黑色菱格皮革，盒盖附镜，配海军蓝分格托盘及金色铰链。",
+   "fr-FR": "Écrin à bijoux moyen en cuir matelassé noir, avec couvercle à miroir, plateau à compartiments bleu marine et charnières dorées.",
+   "es-ES": "Joyero mediano de piel acolchada negra con tapa con espejo, bandeja con compartimentos azul marino y bisagras doradas.",
+   "ja-JP": "ブラックのキルティングレザーのミディアムジュエリーボックス。ミラー付きの蓋、ネイビーの仕切りトレイ、ゴールドカラーのヒンジ。"
+  },
+  "Medium jewellery box in white quilted leather, with a cream interior, a mirrored lid, gold-tone hinges and the brand stamped on the tray.": {
+   "zh-HK": "中型首飾盒，白色菱格皮革，米白色內裡，盒蓋附鏡，金色鉸鏈，托盤上印有品牌標誌。",
+   "zh-CN": "中型首饰盒，白色菱格皮革，米白色内里，盒盖附镜，金色铰链，托盘上印有品牌标志。",
+   "fr-FR": "Écrin à bijoux moyen en cuir matelassé blanc, intérieur crème, couvercle à miroir, charnières dorées et marque estampée sur le plateau.",
+   "es-ES": "Joyero mediano de piel acolchada blanca con interior crema, tapa con espejo, bisagras doradas y la marca estampada en la bandeja.",
+   "ja-JP": "ホワイトのキルティングレザーのミディアムジュエリーボックス。クリームの内装、ミラー付きの蓋、ゴールドカラーのヒンジ、トレイにブランドの刻印。"
+  },
+  "8-slot ring box: black leather outside, navy velvet inside with the logo in the lid, and a gold-tone push button.": {
+   "zh-HK": "8格戒指盒：外層黑色皮革，內襯海軍藍絲絨，盒蓋內有標誌，配金色按鈕。",
+   "zh-CN": "8格戒指盒：外层黑色皮革，内衬海军蓝丝绒，盒盖内有标志，配金色按钮。",
+   "fr-FR": "Écrin à 8 bagues : cuir noir à l'extérieur, velours bleu marine à l'intérieur avec le logo dans le couvercle, et bouton-poussoir doré.",
+   "es-ES": "Caja para 8 anillos: piel negra por fuera, terciopelo azul marino por dentro con el logotipo en la tapa y pulsador dorado.",
+   "ja-JP": "8本用リングボックス。外側はブラックレザー、内側はネイビーのベルベットで蓋にロゴ。ゴールドカラーのプッシュボタン。"
+  },
+  "White gold Y-shaped necklace: a paperclip chain with diamond-set puzzle-piece links and a drop.": {
+   "zh-HK": "白色K金Y字形項鏈：迴紋針鏈配鑲鑽拼圖鏈節及吊墜。",
+   "zh-CN": "白色K金Y字形项链：回形针链配镶钻拼图链节及吊坠。",
+   "fr-FR": "Collier en Y en or blanc : une chaîne trombone avec des maillons puzzle sertis de diamants et une pampille.",
+   "es-ES": "Collar en Y de oro blanco: una cadena clip con eslabones de puzle engastados con diamantes y un colgante.",
+   "ja-JP": "ホワイトゴールドのYネックレス。ペーパークリップチェーンに、ダイヤモンドをセットしたパズルピースのリンクとドロップ。"
+  },
+  "Schnauzer in textured yellow gold with black stone eyes. Wear it as a pendant or a brooch.": {
+   "zh-HK": "紋理黃色K金雪納瑞，配黑色寶石眼睛。可作吊墜或胸針佩戴。",
+   "zh-CN": "纹理黄色K金雪纳瑞，配黑色宝石眼睛。可作吊坠或胸针佩戴。",
+   "fr-FR": "Schnauzer en or jaune texturé aux yeux en pierre noire. Se porte en pendentif ou en broche.",
+   "es-ES": "Schnauzer en oro amarillo texturizado con ojos de piedra negra. Se lleva como colgante o como broche.",
+   "ja-JP": "テクスチャーを施したイエローゴールドのシュナウザー、ブラックストーンの目。ペンダントにもブローチにも。"
+  },
+  "Pumpkin carriage pendant: an openwork yellow gold carriage with a crown and a small diamond in the bail. Chain not included.": {
+   "zh-HK": "南瓜馬車吊墜：鏤空黃色K金馬車配皇冠，扣頭鑲一顆小鑽石。不附鏈。",
+   "zh-CN": "南瓜马车吊坠：镂空黄色K金马车配皇冠，扣头镶一颗小钻石。不附链。",
+   "fr-FR": "Pendentif carrosse citrouille : un carrosse ajouré en or jaune surmonté d'une couronne, avec un petit diamant sur la bélière. Chaîne non incluse.",
+   "es-ES": "Colgante de carroza calabaza: una carroza calada de oro amarillo con corona y un pequeño diamante en el asa. Cadena no incluida.",
+   "ja-JP": "パンプキンの馬車のペンダント。透かしのイエローゴールドの馬車に王冠、バチカンに小さなダイヤモンド。チェーンは付属しません。"
+  },
+  "Dragon and rose brooch: a matte pale yellow gold baby dragon with large dark eyes, mother-of-pearl wings and diamond-set ear edges, holding a diamond-set white gold rose. Set with topaz, mother-of-pearl, black agate and diamonds.": {
+   "zh-HK": "龍與玫瑰胸針：啞光淺黃色K金小龍，大眼深色，珍珠母翅膀，耳緣鑲鑽，手持一朵鑲鑽白色K金玫瑰。鑲有托帕石、珍珠母、黑瑪瑙及鑽石。",
+   "zh-CN": "龙与玫瑰胸针：哑光浅黄色K金小龙，大眼深色，珍珠母翅膀，耳缘镶钻，手持一朵镶钻白色K金玫瑰。镶有托帕石、珍珠母、黑玛瑙及钻石。",
+   "fr-FR": "Broche dragon et rose : un bébé dragon en or jaune pâle mat aux grands yeux sombres, aux ailes de nacre et aux oreilles bordées de diamants, tenant une rose en or blanc sertie de diamants. Sertie de topaze, nacre, agate noire et diamants.",
+   "es-ES": "Broche de dragón y rosa: un dragón bebé de oro amarillo pálido mate con grandes ojos oscuros, alas de nácar y bordes de las orejas engastados con diamantes, que sostiene una rosa de oro blanco con diamantes. Con topacio, nácar, ágata negra y diamantes.",
+   "ja-JP": "ドラゴンとバラのブローチ。大きな暗い目、マザーオブパールの翼、ダイヤモンドで縁取った耳を持つマットなペールイエローゴールドの子ドラゴンが、ダイヤモンドをセットしたホワイトゴールドのバラを抱えます。トパーズ、マザーオブパール、ブラックアゲート、ダイヤモンドをセット。"
+  },
+  "Red braided cord bracelet with a yellow gold dragon head over a carnelian bead, gold end caps, and a lobster clasp with an extension chain.": {
+   "zh-HK": "紅色編織繩手鏈，黃色K金龍頭伏於紅玉髓珠上，配金色端扣及龍蝦扣與延長鏈。",
+   "zh-CN": "红色编织绳手链，黄色K金龙头伏于红玉髓珠上，配金色端扣及龙虾扣与延长链。",
+   "fr-FR": "Bracelet en cordon tressé rouge avec une tête de dragon en or jaune sur une perle de cornaline, embouts dorés et fermoir mousqueton avec chaînette de rallonge.",
+   "es-ES": "Pulsera de cordón trenzado rojo con una cabeza de dragón de oro amarillo sobre una cuenta de cornalina, terminales de oro y cierre de mosquetón con cadena de extensión.",
+   "ja-JP": "レッドの編み紐のブレスレット。カーネリアンのビーズの上にイエローゴールドの龍の頭、ゴールドのエンドキャップ、延長チェーン付きのカニカン。"
+  },
+  "Antique silver coin showing a head in a lion-skin headdress, in a fluted yellow gold frame with round and baguette diamonds (0.433 ct). Wear it as a brooch or a pendant.": {
+   "zh-HK": "古董銀幣，刻有頭戴獅皮的頭像，嵌於凹槽黃色K金框內，配圓形及長方形鑽石（0.433卡）。可作胸針或吊墜佩戴。",
+   "zh-CN": "古董银币，刻有头戴狮皮的头像，嵌于凹槽黄色K金框内，配圆形及长方形钻石（0.433克拉）。可作胸针或吊坠佩戴。",
+   "fr-FR": "Pièce d'argent antique montrant une tête coiffée d'une peau de lion, dans un cadre cannelé en or jaune avec diamants ronds et baguettes (0,433 ct). Se porte en broche ou en pendentif.",
+   "es-ES": "Moneda antigua de plata con una cabeza tocada con piel de león, en un marco acanalado de oro amarillo con diamantes redondos y baguette (0,433 ct). Se lleva como broche o como colgante.",
+   "ja-JP": "獅子の皮をかぶった頭部のアンティーク銀貨を、フルート加工のイエローゴールドのフレームに。ラウンドとバゲットのダイヤモンド（0.433ct）。ブローチにもペンダントにも。"
+  },
+  "Matte yellow gold whale-tail motif on a post.": {
+   "zh-HK": "啞光黃色K金鯨尾造型，耳針款。",
+   "zh-CN": "哑光黄色K金鲸尾造型，耳针款。",
+   "fr-FR": "Motif queue de baleine en or jaune mat, sur tige.",
+   "es-ES": "Motivo de cola de ballena en oro amarillo mate, con cierre de presión.",
+   "ja-JP": "マットなイエローゴールドのクジラの尾のモチーフ。ポストタイプ。"
+  },
+  "Gold globe pendant: a spinning globe in a gimbal ring.": {
+   "zh-HK": "金色地球儀吊墜：可轉動的地球儀置於平衡環內。",
+   "zh-CN": "金色地球仪吊坠：可转动的地球仪置于平衡环内。",
+   "fr-FR": "Pendentif globe en or : un globe tournant dans un anneau à cardan.",
+   "es-ES": "Colgante de globo de oro: un globo giratorio dentro de un anillo cardán.",
+   "ja-JP": "ゴールドの地球儀のペンダント。ジンバルリングの中で回る地球儀。"
+  },
+  "Gold-bar charm stamped 發, FINE GOLD and RICH & RARE.": {
+   "zh-HK": "金條吊飾，印有「發」、FINE GOLD及RICH & RARE。",
+   "zh-CN": "金条吊饰，印有「发」、FINE GOLD及RICH & RARE。",
+   "fr-FR": "Breloque lingot d'or frappée 發, FINE GOLD et RICH & RARE.",
+   "es-ES": "Charm de lingote de oro con la inscripción 發, FINE GOLD y RICH & RARE.",
+   "ja-JP": "「發」、FINE GOLD、RICH & RAREの刻印入りのゴールドバーのチャーム。"
+  },
+  "Paperclip-chain bracelet with a row of plain and diamond-set puzzle links.": {
+   "zh-HK": "迴紋針鏈手鏈，配一排素身及鑲鑽拼圖鏈節。",
+   "zh-CN": "回形针链手链，配一排素身及镶钻拼图链节。",
+   "fr-FR": "Bracelet chaîne trombone avec une rangée de maillons puzzle unis et sertis de diamants.",
+   "es-ES": "Pulsera de cadena clip con una fila de eslabones de puzle lisos y engastados con diamantes.",
+   "ja-JP": "ペーパークリップチェーンのブレスレット。プレーンとダイヤモンドセットのパズルリンクが一列に。"
+  },
+  "Double-strand paperclip and belcher chain necklace with a bar of puzzle pieces.": {
+   "zh-HK": "雙層迴紋針鏈及貝爾徹鏈項鏈，配拼圖橫條。",
+   "zh-CN": "双层回形针链及贝尔彻链项链，配拼图横条。",
+   "fr-FR": "Collier double rang chaîne trombone et chaîne forçat, avec une barre de pièces de puzzle.",
+   "es-ES": "Collar de doble hilo con cadena clip y cadena forzada, con una barra de piezas de puzle.",
+   "ja-JP": "ペーパークリップチェーンとあずきチェーンの2連ネックレス。パズルピースのバー付き。"
+  },
+  "Asymmetric puzzle stud earrings, one set with diamonds and one plain.": {
+   "zh-HK": "不對稱拼圖耳釘，一隻鑲鑽，一隻素身。",
+   "zh-CN": "不对称拼图耳钉，一只镶钻，一只素身。",
+   "fr-FR": "Clous d'oreilles puzzle asymétriques, l'un serti de diamants, l'autre uni.",
+   "es-ES": "Pendientes de botón de puzle asimétricos, uno con diamantes y otro liso.",
+   "ja-JP": "アシンメトリーのパズルのスタッドイヤリング。片方はダイヤモンドセット、片方はプレーン。"
+  },
+  "White gold chain bracelet with a single plain puzzle piece and a logo tag.": {
+   "zh-HK": "白色K金鏈手鏈，配一塊素身拼圖及標誌吊牌。",
+   "zh-CN": "白色K金链手链，配一块素身拼图及标志吊牌。",
+   "fr-FR": "Bracelet chaîne en or blanc avec une seule pièce de puzzle unie et une plaque logo.",
+   "es-ES": "Pulsera de cadena de oro blanco con una sola pieza de puzle lisa y una placa con el logotipo.",
+   "ja-JP": "ホワイトゴールドのチェーンブレスレット。プレーンなパズルピースひとつとロゴタグ。"
+  },
+  "Yellow gold chain bracelet with a single plain puzzle piece and a logo tag.": {
+   "zh-HK": "黃色K金鏈手鏈，配一塊素身拼圖及標誌吊牌。",
+   "zh-CN": "黄色K金链手链，配一块素身拼图及标志吊牌。",
+   "fr-FR": "Bracelet chaîne en or jaune avec une seule pièce de puzzle unie et une plaque logo.",
+   "es-ES": "Pulsera de cadena de oro amarillo con una sola pieza de puzle lisa y una placa con el logotipo.",
+   "ja-JP": "イエローゴールドのチェーンブレスレット。プレーンなパズルピースひとつとロゴタグ。"
+  }
+ },
+ "stones": {
+  "antique silver coin with an applied gold RR monogram": {
+   "zh-HK": "古董銀幣，飾以金色RR字母標誌",
+   "zh-CN": "古董银币，饰以金色RR字母标志",
+   "fr-FR": "pièce d'argent antique ornée d'un monogramme RR en or",
+   "es-ES": "moneda antigua de plata con un monograma RR de oro aplicado",
+   "ja-JP": "アンティーク銀貨、ゴールドのRRモノグラム付き"
+  },
+  "black inlay": {
+   "zh-HK": "黑色鑲嵌",
+   "zh-CN": "黑色镶嵌",
+   "fr-FR": "incrustation noire",
+   "es-ES": "incrustación negra",
+   "ja-JP": "ブラックインレイ"
+  },
+  "black inlay, blue stone, diamond pavé": {
+   "zh-HK": "黑色鑲嵌、藍色寶石、密鑲鑽石",
+   "zh-CN": "黑色镶嵌、蓝色宝石、密镶钻石",
+   "fr-FR": "incrustation noire, pierre bleue, pavage de diamants",
+   "es-ES": "incrustación negra, piedra azul, pavé de diamantes",
+   "ja-JP": "ブラックインレイ、ブルーストーン、ダイヤモンドパヴェ"
+  },
+  "black inlay, diamond pavé": {
+   "zh-HK": "黑色鑲嵌、密鑲鑽石",
+   "zh-CN": "黑色镶嵌、密镶钻石",
+   "fr-FR": "incrustation noire, pavage de diamants",
+   "es-ES": "incrustación negra, pavé de diamantes",
+   "ja-JP": "ブラックインレイ、ダイヤモンドパヴェ"
+  },
+  "black inlay; antique silver coin": {
+   "zh-HK": "黑色鑲嵌；古董銀幣",
+   "zh-CN": "黑色镶嵌；古董银币",
+   "fr-FR": "incrustation noire ; pièce d'argent antique",
+   "es-ES": "incrustación negra; moneda antigua de plata",
+   "ja-JP": "ブラックインレイ、アンティーク銀貨"
+  },
+  "black stone eyes": {
+   "zh-HK": "黑色寶石眼睛",
+   "zh-CN": "黑色宝石眼睛",
+   "fr-FR": "yeux en pierre noire",
+   "es-ES": "ojos de piedra negra",
+   "ja-JP": "ブラックストーンの目"
+  },
+  "blue and pink-red stones, diamond in the bail": {
+   "zh-HK": "藍色及粉紅色寶石，扣頭鑲鑽石",
+   "zh-CN": "蓝色及粉红色宝石，扣头镶钻石",
+   "fr-FR": "pierres bleues et rose-rouge, diamant sur la bélière",
+   "es-ES": "piedras azules y rosa rojizo, diamante en el asa",
+   "ja-JP": "ブルーとピンクレッドのストーン、バチカンにダイヤモンド"
+  },
+  "blue cabochons, diamond pavé, black enamel": {
+   "zh-HK": "藍色弧面寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "蓝色弧面宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "cabochons bleus, pavage de diamants, émail noir",
+   "es-ES": "cabujones azules, pavé de diamantes, esmalte negro",
+   "ja-JP": "ブルーカボション、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "blue cabochons; green inlay; diamond pavé; antique bronze coin": {
+   "zh-HK": "藍色弧面寶石；綠色鑲嵌；密鑲鑽石；古董銅幣",
+   "zh-CN": "蓝色弧面宝石；绿色镶嵌；密镶钻石；古董铜币",
+   "fr-FR": "cabochons bleus ; incrustation verte ; pavage de diamants ; pièce de bronze antique",
+   "es-ES": "cabujones azules; incrustación verde; pavé de diamantes; moneda antigua de bronce",
+   "ja-JP": "ブルーカボション、グリーンインレイ、ダイヤモンドパヴェ、アンティーク銅貨"
+  },
+  "blue sapphires; small diamonds; antique silver coin": {
+   "zh-HK": "藍寶石；小鑽石；古董銀幣",
+   "zh-CN": "蓝宝石；小钻石；古董银币",
+   "fr-FR": "saphirs bleus ; petits diamants ; pièce d'argent antique",
+   "es-ES": "zafiros azules; diamantes pequeños; moneda antigua de plata",
+   "ja-JP": "ブルーサファイア、メレダイヤモンド、アンティーク銀貨"
+  },
+  "blue stone eyes, diamonds": {
+   "zh-HK": "藍色寶石眼睛、鑽石",
+   "zh-CN": "蓝色宝石眼睛、钻石",
+   "fr-FR": "yeux en pierre bleue, diamants",
+   "es-ES": "ojos de piedra azul, diamantes",
+   "ja-JP": "ブルーストーンの目、ダイヤモンド"
+  },
+  "blue stone, diamond pavé": {
+   "zh-HK": "藍色寶石、密鑲鑽石",
+   "zh-CN": "蓝色宝石、密镶钻石",
+   "fr-FR": "pierre bleue, pavage de diamants",
+   "es-ES": "piedra azul, pavé de diamantes",
+   "ja-JP": "ブルーストーン、ダイヤモンドパヴェ"
+  },
+  "blue stone, diamond pavé, black enamel": {
+   "zh-HK": "藍色寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "蓝色宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "pierre bleue, pavage de diamants, émail noir",
+   "es-ES": "piedra azul, pavé de diamantes, esmalte negro",
+   "ja-JP": "ブルーストーン、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "blue stone, diamonds": {
+   "zh-HK": "藍色寶石、鑽石",
+   "zh-CN": "蓝色宝石、钻石",
+   "fr-FR": "pierre bleue, diamants",
+   "es-ES": "piedra azul, diamantes",
+   "ja-JP": "ブルーストーン、ダイヤモンド"
+  },
+  "blue-green stone, diamonds": {
+   "zh-HK": "藍綠色寶石、鑽石",
+   "zh-CN": "蓝绿色宝石、钻石",
+   "fr-FR": "pierre bleu-vert, diamants",
+   "es-ES": "piedra azul verdosa, diamantes",
+   "ja-JP": "ブルーグリーンのストーン、ダイヤモンド"
+  },
+  "blue-green stone, diamonds, black enamel": {
+   "zh-HK": "藍綠色寶石、鑽石、黑色琺瑯",
+   "zh-CN": "蓝绿色宝石、钻石、黑色珐琅",
+   "fr-FR": "pierre bleu-vert, diamants, émail noir",
+   "es-ES": "piedra azul verdosa, diamantes, esmalte negro",
+   "ja-JP": "ブルーグリーンのストーン、ダイヤモンド、ブラックエナメル"
+  },
+  "blue-green stones, pear and round diamonds": {
+   "zh-HK": "藍綠色寶石、梨形及圓形鑽石",
+   "zh-CN": "蓝绿色宝石、梨形及圆形钻石",
+   "fr-FR": "pierres bleu-vert, diamants poire et ronds",
+   "es-ES": "piedras azul verdoso, diamantes de talla pera y redondos",
+   "ja-JP": "ブルーグリーンのストーン、ペアシェイプとラウンドのダイヤモンド"
+  },
+  "diamond pavé": {
+   "zh-HK": "密鑲鑽石",
+   "zh-CN": "密镶钻石",
+   "fr-FR": "pavage de diamants",
+   "es-ES": "pavé de diamantes",
+   "ja-JP": "ダイヤモンドパヴェ"
+  },
+  "diamond pavé, black enamel, blue stones": {
+   "zh-HK": "密鑲鑽石、黑色琺瑯、藍色寶石",
+   "zh-CN": "密镶钻石、黑色珐琅、蓝色宝石",
+   "fr-FR": "pavage de diamants, émail noir, pierres bleues",
+   "es-ES": "pavé de diamantes, esmalte negro, piedras azules",
+   "ja-JP": "ダイヤモンドパヴェ、ブラックエナメル、ブルーストーン"
+  },
+  "diamond pavé, black stone eyes": {
+   "zh-HK": "密鑲鑽石、黑色寶石眼睛",
+   "zh-CN": "密镶钻石、黑色宝石眼睛",
+   "fr-FR": "pavage de diamants, yeux en pierre noire",
+   "es-ES": "pavé de diamantes, ojos de piedra negra",
+   "ja-JP": "ダイヤモンドパヴェ、ブラックストーンの目"
+  },
+  "diamond pavé, blue stones": {
+   "zh-HK": "密鑲鑽石、藍色寶石",
+   "zh-CN": "密镶钻石、蓝色宝石",
+   "fr-FR": "pavage de diamants, pierres bleues",
+   "es-ES": "pavé de diamantes, piedras azules",
+   "ja-JP": "ダイヤモンドパヴェ、ブルーストーン"
+  },
+  "diamond pavé; black border; antique bronze coins": {
+   "zh-HK": "密鑲鑽石；黑色邊框；古董銅幣",
+   "zh-CN": "密镶钻石；黑色边框；古董铜币",
+   "fr-FR": "pavage de diamants ; bordure noire ; pièces de bronze antiques",
+   "es-ES": "pavé de diamantes; borde negro; monedas antiguas de bronce",
+   "ja-JP": "ダイヤモンドパヴェ、ブラックの縁取り、アンティーク銅貨"
+  },
+  "diamond pavé; green cabochon; antique silver coin": {
+   "zh-HK": "密鑲鑽石；綠色弧面寶石；古董銀幣",
+   "zh-CN": "密镶钻石；绿色弧面宝石；古董银币",
+   "fr-FR": "pavage de diamants ; cabochon vert ; pièce d'argent antique",
+   "es-ES": "pavé de diamantes; cabujón verde; moneda antigua de plata",
+   "ja-JP": "ダイヤモンドパヴェ、グリーンカボション、アンティーク銀貨"
+  },
+  "diamonds": {
+   "zh-HK": "鑽石",
+   "zh-CN": "钻石",
+   "fr-FR": "diamants",
+   "es-ES": "diamantes",
+   "ja-JP": "ダイヤモンド"
+  },
+  "diamonds, black inlay": {
+   "zh-HK": "鑽石、黑色鑲嵌",
+   "zh-CN": "钻石、黑色镶嵌",
+   "fr-FR": "diamants, incrustation noire",
+   "es-ES": "diamantes, incrustación negra",
+   "ja-JP": "ダイヤモンド、ブラックインレイ"
+  },
+  "diamonds, pinkish-red stone": {
+   "zh-HK": "鑽石、粉紅帶紅寶石",
+   "zh-CN": "钻石、粉红带红宝石",
+   "fr-FR": "diamants, pierre rouge rosé",
+   "es-ES": "diamantes, piedra rojo rosado",
+   "ja-JP": "ダイヤモンド、ピンクがかったレッドのストーン"
+  },
+  "diamonds; pink pearls; green baguette and cabochon; black onyx; antique silver coins": {
+   "zh-HK": "鑽石；粉紅珍珠；綠色長方形及弧面寶石；黑縞瑪瑙；古董銀幣",
+   "zh-CN": "钻石；粉红珍珠；绿色长方形及弧面宝石；黑缟玛瑙；古董银币",
+   "fr-FR": "diamants ; perles roses ; baguette et cabochon verts ; onyx noir ; pièces d'argent antiques",
+   "es-ES": "diamantes; perlas rosas; baguette y cabujón verdes; ónice negro; monedas antiguas de plata",
+   "ja-JP": "ダイヤモンド、ピンクパール、グリーンのバゲットとカボション、ブラックオニキス、アンティーク銀貨"
+  },
+  "diamonds; pink pearls; green baguette and green cabochon; black onyx; antique silver coin": {
+   "zh-HK": "鑽石；粉紅珍珠；綠色長方形寶石及綠色弧面寶石；黑縞瑪瑙；古董銀幣",
+   "zh-CN": "钻石；粉红珍珠；绿色长方形宝石及绿色弧面宝石；黑缟玛瑙；古董银币",
+   "fr-FR": "diamants ; perles roses ; baguette verte et cabochon vert ; onyx noir ; pièce d'argent antique",
+   "es-ES": "diamantes; perlas rosas; baguette verde y cabujón verde; ónice negro; moneda antigua de plata",
+   "ja-JP": "ダイヤモンド、ピンクパール、グリーンバゲット、グリーンカボション、ブラックオニキス、アンティーク銀貨"
+  },
+  "diamonds; small antique coins": {
+   "zh-HK": "鑽石；小型古董錢幣",
+   "zh-CN": "钻石；小型古董钱币",
+   "fr-FR": "diamants ; petites pièces antiques",
+   "es-ES": "diamantes; pequeñas monedas antiguas",
+   "ja-JP": "ダイヤモンド、小さなアンティークコイン"
+  },
+  "emerald, small green stones, diamonds": {
+   "zh-HK": "祖母綠、小綠色寶石、鑽石",
+   "zh-CN": "祖母绿、小绿色宝石、钻石",
+   "fr-FR": "émeraude, petites pierres vertes, diamants",
+   "es-ES": "esmeralda, pequeñas piedras verdes, diamantes",
+   "ja-JP": "エメラルド、小粒のグリーンストーン、ダイヤモンド"
+  },
+  "green cabochon; pearls; small diamonds; antique silver coins": {
+   "zh-HK": "綠色弧面寶石；珍珠；小鑽石；古董銀幣",
+   "zh-CN": "绿色弧面宝石；珍珠；小钻石；古董银币",
+   "fr-FR": "cabochon vert ; perles ; petits diamants ; pièces d'argent antiques",
+   "es-ES": "cabujón verde; perlas; diamantes pequeños; monedas antiguas de plata",
+   "ja-JP": "グリーンカボション、パール、メレダイヤモンド、アンティーク銀貨"
+  },
+  "green cabochons, diamond pavé, black enamel": {
+   "zh-HK": "綠色弧面寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "绿色弧面宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "cabochons verts, pavage de diamants, émail noir",
+   "es-ES": "cabujones verdes, pavé de diamantes, esmalte negro",
+   "ja-JP": "グリーンカボション、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "green cabochons; antique silver coins": {
+   "zh-HK": "綠色弧面寶石；古董銀幣",
+   "zh-CN": "绿色弧面宝石；古董银币",
+   "fr-FR": "cabochons verts ; pièces d'argent antiques",
+   "es-ES": "cabujones verdes; monedas antiguas de plata",
+   "ja-JP": "グリーンカボション、アンティーク銀貨"
+  },
+  "green centre stone, small green stones, diamonds": {
+   "zh-HK": "綠色主石、小綠色寶石、鑽石",
+   "zh-CN": "绿色主石、小绿色宝石、钻石",
+   "fr-FR": "pierre centrale verte, petites pierres vertes, diamants",
+   "es-ES": "piedra central verde, pequeñas piedras verdes, diamantes",
+   "ja-JP": "グリーンのセンターストーン、小粒のグリーンストーン、ダイヤモンド"
+  },
+  "green cushion centre stones, diamond pavé, small green stones": {
+   "zh-HK": "綠色枕形主石、密鑲鑽石、小綠色寶石",
+   "zh-CN": "绿色枕形主石、密镶钻石、小绿色宝石",
+   "fr-FR": "pierres centrales vertes taille coussin, pavage de diamants, petites pierres vertes",
+   "es-ES": "piedras centrales verdes de talla cojín, pavé de diamantes, pequeñas piedras verdes",
+   "ja-JP": "グリーンのクッションカットのセンターストーン、ダイヤモンドパヴェ、小粒のグリーンストーン"
+  },
+  "green stone, baguette and round diamonds, black enamel": {
+   "zh-HK": "綠色寶石、長方形及圓形鑽石、黑色琺瑯",
+   "zh-CN": "绿色宝石、长方形及圆形钻石、黑色珐琅",
+   "fr-FR": "pierre verte, diamants baguette et ronds, émail noir",
+   "es-ES": "piedra verde, diamantes baguette y redondos, esmalte negro",
+   "ja-JP": "グリーンストーン、バゲットとラウンドのダイヤモンド、ブラックエナメル"
+  },
+  "green stone, diamond pavé, black enamel": {
+   "zh-HK": "綠色寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "绿色宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "pierre verte, pavage de diamants, émail noir",
+   "es-ES": "piedra verde, pavé de diamantes, esmalte negro",
+   "ja-JP": "グリーンストーン、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "green stone, diamonds, black enamel": {
+   "zh-HK": "綠色寶石、鑽石、黑色琺瑯",
+   "zh-CN": "绿色宝石、钻石、黑色珐琅",
+   "fr-FR": "pierre verte, diamants, émail noir",
+   "es-ES": "piedra verde, diamantes, esmalte negro",
+   "ja-JP": "グリーンストーン、ダイヤモンド、ブラックエナメル"
+  },
+  "green stone, diamonds, black inlay": {
+   "zh-HK": "綠色寶石、鑽石、黑色鑲嵌",
+   "zh-CN": "绿色宝石、钻石、黑色镶嵌",
+   "fr-FR": "pierre verte, diamants, incrustation noire",
+   "es-ES": "piedra verde, diamantes, incrustación negra",
+   "ja-JP": "グリーンストーン、ダイヤモンド、ブラックインレイ"
+  },
+  "green stones, diamond pavé, black enamel": {
+   "zh-HK": "綠色寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "绿色宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "pierres vertes, pavage de diamants, émail noir",
+   "es-ES": "piedras verdes, pavé de diamantes, esmalte negro",
+   "ja-JP": "グリーンストーン、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "large oval blue-green stone, diamonds": {
+   "zh-HK": "大顆橢圓形藍綠色寶石、鑽石",
+   "zh-CN": "大颗椭圆形蓝绿色宝石、钻石",
+   "fr-FR": "grande pierre ovale bleu-vert, diamants",
+   "es-ES": "gran piedra oval azul verdosa, diamantes",
+   "ja-JP": "大粒のオーバルのブルーグリーンストーン、ダイヤモンド"
+  },
+  "large oval pink stone, diamonds": {
+   "zh-HK": "大顆橢圓形粉紅寶石、鑽石",
+   "zh-CN": "大颗椭圆形粉红宝石、钻石",
+   "fr-FR": "grande pierre ovale rose, diamants",
+   "es-ES": "gran piedra oval rosa, diamantes",
+   "ja-JP": "大粒のオーバルのピンクストーン、ダイヤモンド"
+  },
+  "light green centre stone, rose-cut diamonds, small pink and white stones in the halo": {
+   "zh-HK": "淺綠色主石、玫瑰式切割鑽石，外圈鑲小粒粉紅及白色寶石",
+   "zh-CN": "浅绿色主石、玫瑰式切割钻石，外圈镶小粒粉红及白色宝石",
+   "fr-FR": "pierre centrale vert clair, diamants taille rose, petites pierres roses et blanches dans l'entourage",
+   "es-ES": "piedra central verde claro, diamantes de talla rosa, pequeñas piedras rosas y blancas en el halo",
+   "ja-JP": "ライトグリーンのセンターストーン、ローズカットダイヤモンド、ヘイローに小粒のピンクとホワイトのストーン"
+  },
+  "mint-green stone, diamonds": {
+   "zh-HK": "薄荷綠寶石、鑽石",
+   "zh-CN": "薄荷绿宝石、钻石",
+   "fr-FR": "pierre vert menthe, diamants",
+   "es-ES": "piedra verde menta, diamantes",
+   "ja-JP": "ミントグリーンのストーン、ダイヤモンド"
+  },
+  "mint-green stone, diamonds, black onyx": {
+   "zh-HK": "薄荷綠寶石、鑽石、黑縞瑪瑙",
+   "zh-CN": "薄荷绿宝石、钻石、黑缟玛瑙",
+   "fr-FR": "pierre vert menthe, diamants, onyx noir",
+   "es-ES": "piedra verde menta, diamantes, ónice negro",
+   "ja-JP": "ミントグリーンのストーン、ダイヤモンド、ブラックオニキス"
+  },
+  "oval pink-orange stone, pear diamonds, diamond pavé": {
+   "zh-HK": "橢圓形粉橙色寶石、梨形鑽石、密鑲鑽石",
+   "zh-CN": "椭圆形粉橙色宝石、梨形钻石、密镶钻石",
+   "fr-FR": "pierre ovale rose-orangé, diamants poire, pavage de diamants",
+   "es-ES": "piedra oval rosa anaranjado, diamantes de talla pera, pavé de diamantes",
+   "ja-JP": "オーバルのピンクオレンジのストーン、ペアシェイプダイヤモンド、ダイヤモンドパヴェ"
+  },
+  "oval pink-red stone, fancy-cut diamonds": {
+   "zh-HK": "橢圓形粉紅色寶石、花式切割鑽石",
+   "zh-CN": "椭圆形粉红色宝石、花式切割钻石",
+   "fr-FR": "pierre ovale rose-rouge, diamants de taille fantaisie",
+   "es-ES": "piedra oval rosa rojizo, diamantes de talla fantasía",
+   "ja-JP": "オーバルのピンクレッドのストーン、ファンシーカットダイヤモンド"
+  },
+  "pear blue-green stone, diamonds": {
+   "zh-HK": "梨形藍綠色寶石、鑽石",
+   "zh-CN": "梨形蓝绿色宝石、钻石",
+   "fr-FR": "pierre poire bleu-vert, diamants",
+   "es-ES": "piedra de talla pera azul verdosa, diamantes",
+   "ja-JP": "ペアシェイプのブルーグリーンストーン、ダイヤモンド"
+  },
+  "pear blue-green stone, diamonds, black inlay": {
+   "zh-HK": "梨形藍綠色寶石、鑽石、黑色鑲嵌",
+   "zh-CN": "梨形蓝绿色宝石、钻石、黑色镶嵌",
+   "fr-FR": "pierre poire bleu-vert, diamants, incrustation noire",
+   "es-ES": "piedra de talla pera azul verdosa, diamantes, incrustación negra",
+   "ja-JP": "ペアシェイプのブルーグリーンストーン、ダイヤモンド、ブラックインレイ"
+  },
+  "pear emeralds, diamonds": {
+   "zh-HK": "梨形祖母綠、鑽石",
+   "zh-CN": "梨形祖母绿、钻石",
+   "fr-FR": "émeraudes poire, diamants",
+   "es-ES": "esmeraldas de talla pera, diamantes",
+   "ja-JP": "ペアシェイプエメラルド、ダイヤモンド"
+  },
+  "pear ruby, diamonds": {
+   "zh-HK": "梨形紅寶石、鑽石",
+   "zh-CN": "梨形红宝石、钻石",
+   "fr-FR": "rubis poire, diamants",
+   "es-ES": "rubí de talla pera, diamantes",
+   "ja-JP": "ペアシェイプルビー、ダイヤモンド"
+  },
+  "pearl": {
+   "zh-HK": "珍珠",
+   "zh-CN": "珍珠",
+   "fr-FR": "perle",
+   "es-ES": "perla",
+   "ja-JP": "パール"
+  },
+  "pearls; antique bronze coin": {
+   "zh-HK": "珍珠；古董銅幣",
+   "zh-CN": "珍珠；古董铜币",
+   "fr-FR": "perles ; pièce de bronze antique",
+   "es-ES": "perlas; moneda antigua de bronce",
+   "ja-JP": "パール、アンティーク銅貨"
+  },
+  "pearls; blue cabochons; red stones; small diamonds; antique silver coin": {
+   "zh-HK": "珍珠；藍色弧面寶石；紅色寶石；小鑽石；古董銀幣",
+   "zh-CN": "珍珠；蓝色弧面宝石；红色宝石；小钻石；古董银币",
+   "fr-FR": "perles ; cabochons bleus ; pierres rouges ; petits diamants ; pièce d'argent antique",
+   "es-ES": "perlas; cabujones azules; piedras rojas; diamantes pequeños; moneda antigua de plata",
+   "ja-JP": "パール、ブルーカボション、レッドストーン、メレダイヤモンド、アンティーク銀貨"
+  },
+  "pearls; diamond pavé; green cabochon; antique coin": {
+   "zh-HK": "珍珠；密鑲鑽石；綠色弧面寶石；古董錢幣",
+   "zh-CN": "珍珠；密镶钻石；绿色弧面宝石；古董钱币",
+   "fr-FR": "perles ; pavage de diamants ; cabochon vert ; pièce antique",
+   "es-ES": "perlas; pavé de diamantes; cabujón verde; moneda antigua",
+   "ja-JP": "パール、ダイヤモンドパヴェ、グリーンカボション、アンティークコイン"
+  },
+  "pink cushion stone, marquise diamonds, diamond pavé": {
+   "zh-HK": "枕形粉紅寶石、馬眼形鑽石、密鑲鑽石",
+   "zh-CN": "枕形粉红宝石、马眼形钻石、密镶钻石",
+   "fr-FR": "pierre rose taille coussin, diamants marquise, pavage de diamants",
+   "es-ES": "piedra rosa de talla cojín, diamantes marquesa, pavé de diamantes",
+   "ja-JP": "クッションカットのピンクストーン、マーキスダイヤモンド、ダイヤモンドパヴェ"
+  },
+  "pink cushion stone, pear and marquise diamonds": {
+   "zh-HK": "枕形粉紅寶石、梨形及馬眼形鑽石",
+   "zh-CN": "枕形粉红宝石、梨形及马眼形钻石",
+   "fr-FR": "pierre rose taille coussin, diamants poire et marquise",
+   "es-ES": "piedra rosa de talla cojín, diamantes de talla pera y marquesa",
+   "ja-JP": "クッションカットのピンクストーン、ペアシェイプとマーキスのダイヤモンド"
+  },
+  "pink stone, diamonds": {
+   "zh-HK": "粉紅寶石、鑽石",
+   "zh-CN": "粉红宝石、钻石",
+   "fr-FR": "pierre rose, diamants",
+   "es-ES": "piedra rosa, diamantes",
+   "ja-JP": "ピンクストーン、ダイヤモンド"
+  },
+  "pink stone, yellow-green stone, diamonds, black enamel": {
+   "zh-HK": "粉紅寶石、黃綠色寶石、鑽石、黑色琺瑯",
+   "zh-CN": "粉红宝石、黄绿色宝石、钻石、黑色珐琅",
+   "fr-FR": "pierre rose, pierre vert-jaune, diamants, émail noir",
+   "es-ES": "piedra rosa, piedra verde amarillento, diamantes, esmalte negro",
+   "ja-JP": "ピンクストーン、イエローグリーンのストーン、ダイヤモンド、ブラックエナメル"
+  },
+  "pink stones, diamond pavé": {
+   "zh-HK": "粉紅寶石、密鑲鑽石",
+   "zh-CN": "粉红宝石、密镶钻石",
+   "fr-FR": "pierres roses, pavage de diamants",
+   "es-ES": "piedras rosas, pavé de diamantes",
+   "ja-JP": "ピンクストーン、ダイヤモンドパヴェ"
+  },
+  "pink-red pear cabochon; antique bronze coin": {
+   "zh-HK": "梨形粉紅色弧面寶石；古董銅幣",
+   "zh-CN": "梨形粉红色弧面宝石；古董铜币",
+   "fr-FR": "cabochon poire rose-rouge ; pièce de bronze antique",
+   "es-ES": "cabujón de talla pera rosa rojizo; moneda antigua de bronce",
+   "ja-JP": "ピンクレッドのペアシェイプカボション、アンティーク銅貨"
+  },
+  "red and green beads, diamonds in the bail": {
+   "zh-HK": "紅色及綠色珠子，扣頭鑲鑽石",
+   "zh-CN": "红色及绿色珠子，扣头镶钻石",
+   "fr-FR": "perles rouges et vertes, diamants sur la bélière",
+   "es-ES": "cuentas rojas y verdes, diamantes en el asa",
+   "ja-JP": "レッドとグリーンのビーズ、バチカンにダイヤモンド"
+  },
+  "red pear stone; antique bronze coin": {
+   "zh-HK": "梨形紅色寶石；古董銅幣",
+   "zh-CN": "梨形红色宝石；古董铜币",
+   "fr-FR": "pierre rouge poire ; pièce de bronze antique",
+   "es-ES": "piedra roja de talla pera; moneda antigua de bronce",
+   "ja-JP": "レッドのペアシェイプストーン、アンティーク銅貨"
+  },
+  "red stone, diamonds": {
+   "zh-HK": "紅色寶石、鑽石",
+   "zh-CN": "红色宝石、钻石",
+   "fr-FR": "pierre rouge, diamants",
+   "es-ES": "piedra roja, diamantes",
+   "ja-JP": "レッドストーン、ダイヤモンド"
+  },
+  "red stone, diamonds, black enamel": {
+   "zh-HK": "紅色寶石、鑽石、黑色琺瑯",
+   "zh-CN": "红色宝石、钻石、黑色珐琅",
+   "fr-FR": "pierre rouge, diamants, émail noir",
+   "es-ES": "piedra roja, diamantes, esmalte negro",
+   "ja-JP": "レッドストーン、ダイヤモンド、ブラックエナメル"
+  },
+  "red stone, diamonds, black inlay": {
+   "zh-HK": "紅色寶石、鑽石、黑色鑲嵌",
+   "zh-CN": "红色宝石、钻石、黑色镶嵌",
+   "fr-FR": "pierre rouge, diamants, incrustation noire",
+   "es-ES": "piedra roja, diamantes, incrustación negra",
+   "ja-JP": "レッドストーン、ダイヤモンド、ブラックインレイ"
+  },
+  "red, blue and white stones": {
+   "zh-HK": "紅色、藍色及白色寶石",
+   "zh-CN": "红色、蓝色及白色宝石",
+   "fr-FR": "pierres rouges, bleues et blanches",
+   "es-ES": "piedras rojas, azules y blancas",
+   "ja-JP": "レッド、ブルー、ホワイトのストーン"
+  },
+  "rubies, diamond pavé, rose-cut diamonds": {
+   "zh-HK": "紅寶石、密鑲鑽石、玫瑰式切割鑽石",
+   "zh-CN": "红宝石、密镶钻石、玫瑰式切割钻石",
+   "fr-FR": "rubis, pavage de diamants, diamants taille rose",
+   "es-ES": "rubíes, pavé de diamantes, diamantes de talla rosa",
+   "ja-JP": "ルビー、ダイヤモンドパヴェ、ローズカットダイヤモンド"
+  },
+  "rubies, diamonds": {
+   "zh-HK": "紅寶石、鑽石",
+   "zh-CN": "红宝石、钻石",
+   "fr-FR": "rubis, diamants",
+   "es-ES": "rubíes, diamantes",
+   "ja-JP": "ルビー、ダイヤモンド"
+  },
+  "seed pearls; diamond pavé; small green stones; antique silver coin": {
+   "zh-HK": "小米珠；密鑲鑽石；小綠色寶石；古董銀幣",
+   "zh-CN": "小米珠；密镶钻石；小绿色宝石；古董银币",
+   "fr-FR": "semences de perles ; pavage de diamants ; petites pierres vertes ; pièce d'argent antique",
+   "es-ES": "aljófar; pavé de diamantes; pequeñas piedras verdes; moneda antigua de plata",
+   "ja-JP": "シードパール、ダイヤモンドパヴェ、小粒のグリーンストーン、アンティーク銀貨"
+  },
+  "small diamond eye": {
+   "zh-HK": "小鑽石眼睛",
+   "zh-CN": "小钻石眼睛",
+   "fr-FR": "œil en petit diamant",
+   "es-ES": "ojo de diamante pequeño",
+   "ja-JP": "小さなダイヤモンドの目"
+  },
+  "small diamonds": {
+   "zh-HK": "小鑽石",
+   "zh-CN": "小钻石",
+   "fr-FR": "petits diamants",
+   "es-ES": "diamantes pequeños",
+   "ja-JP": "メレダイヤモンド"
+  },
+  "step-cut green stones; diamond pavé; antique silver coin": {
+   "zh-HK": "階梯式切割綠色寶石；密鑲鑽石；古董銀幣",
+   "zh-CN": "阶梯式切割绿色宝石；密镶钻石；古董银币",
+   "fr-FR": "pierres vertes taille à degrés ; pavage de diamants ; pièce d'argent antique",
+   "es-ES": "piedras verdes de talla escalonada; pavé de diamantes; moneda antigua de plata",
+   "ja-JP": "ステップカットのグリーンストーン、ダイヤモンドパヴェ、アンティーク銀貨"
+  },
+  "teal-green stone, diamond pavé, black enamel": {
+   "zh-HK": "青綠色寶石、密鑲鑽石、黑色琺瑯",
+   "zh-CN": "青绿色宝石、密镶钻石、黑色珐琅",
+   "fr-FR": "pierre vert sarcelle, pavage de diamants, émail noir",
+   "es-ES": "piedra verde azulado, pavé de diamantes, esmalte negro",
+   "ja-JP": "ティールグリーンのストーン、ダイヤモンドパヴェ、ブラックエナメル"
+  },
+  "topaz, mother-of-pearl, black agate, diamonds": {
+   "zh-HK": "托帕石、珍珠母、黑瑪瑙、鑽石",
+   "zh-CN": "托帕石、珍珠母、黑玛瑙、钻石",
+   "fr-FR": "topaze, nacre, agate noire, diamants",
+   "es-ES": "topacio, nácar, ágata negra, diamantes",
+   "ja-JP": "トパーズ、マザーオブパール、ブラックアゲート、ダイヤモンド"
+  },
+  "trillion blue stone, diamonds": {
+   "zh-HK": "三角形藍色寶石、鑽石",
+   "zh-CN": "三角形蓝色宝石、钻石",
+   "fr-FR": "pierre bleue taille trillion, diamants",
+   "es-ES": "piedra azul de talla trillón, diamantes",
+   "ja-JP": "トリリアントカットのブルーストーン、ダイヤモンド"
+  },
+  "two mint-green stones, marquise and pear diamonds": {
+   "zh-HK": "兩顆薄荷綠寶石、馬眼形及梨形鑽石",
+   "zh-CN": "两颗薄荷绿宝石、马眼形及梨形钻石",
+   "fr-FR": "deux pierres vert menthe, diamants marquise et poire",
+   "es-ES": "dos piedras verde menta, diamantes marquesa y de talla pera",
+   "ja-JP": "ミントグリーンのストーン2石、マーキスとペアシェイプのダイヤモンド"
+  },
+  "white frame; small diamonds; antique bronze coin": {
+   "zh-HK": "白色邊框；小鑽石；古董銅幣",
+   "zh-CN": "白色边框；小钻石；古董铜币",
+   "fr-FR": "cadre blanc ; petits diamants ; pièce de bronze antique",
+   "es-ES": "marco blanco; diamantes pequeños; moneda antigua de bronce",
+   "ja-JP": "ホワイトのフレーム、メレダイヤモンド、アンティーク銅貨"
+  }
+ }
+}
