@@ -16,6 +16,11 @@ export type FieldDef = {
   createOnly?: boolean
   /** Never shown; the stored value is kept as it is. */
   hidden?: boolean
+  /** Text the server accepts only in this shape: "slug" a-z 0-9 -, "key" a-z 0-9 _. */
+  pattern?: "slug" | "key"
+  /** Number fields only: the range the server accepts. */
+  min?: number
+  max?: number
 }
 
 export type TypeDef = {
@@ -48,7 +53,7 @@ export const TYPES: TypeDef[] = [
       { key: "tone", label: "tone", kind: "select", options: [{ value: "light", label: "tone_light" }, { value: "dark", label: "tone_dark" }] },
       { key: "starts_at", label: "starts_at", kind: "datetime" },
       { key: "ends_at", label: "ends_at", kind: "datetime" },
-      { key: "rank", label: "rank", kind: "number" },
+      { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_active", label: "is_active", kind: "bool" },
       { key: "is_placeholder", label: "is_placeholder", kind: "bool", hint: "placeholder" },
     ],
@@ -61,12 +66,12 @@ export const TYPES: TypeDef[] = [
     collectionTitleFrom: "collection_handle",
     alwaysLive: true,
     fields: [
-      { key: "collection_handle", label: "collection_handle", kind: "text", required: true },
+      { key: "collection_handle", label: "collection_handle", kind: "text", required: true, pattern: "slug" },
       { key: "family", label: "family", kind: "select", options: [{ value: "rich", label: "family_rich" }, { value: "rare", label: "family_rare" }] },
       { key: "banner_url", label: "banner", kind: "image", hint: "banner" },
       { key: "thumbnail_url", label: "thumbnail", kind: "image" },
       { key: "story", label: "story", kind: "textarea", translatable: true },
-      { key: "rank", label: "rank", kind: "number" },
+      { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_placeholder", label: "is_placeholder", kind: "bool", hint: "placeholder" },
     ],
   },
@@ -76,7 +81,7 @@ export const TYPES: TypeDef[] = [
     titleKey: "name",
     subtitleKey: "address",
     fields: [
-      { key: "handle", label: "handle", kind: "text", required: true },
+      { key: "handle", label: "handle", kind: "text", required: true, pattern: "slug" },
       { key: "name", label: "name", kind: "text", required: true, translatable: true },
       { key: "address", label: "address", kind: "textarea", required: true, translatable: true },
       { key: "hours", label: "hours", kind: "text", required: true, translatable: true },
@@ -87,10 +92,10 @@ export const TYPES: TypeDef[] = [
       { key: "map_url", label: "map_url", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
       { key: "map_image_url", label: "map_image", kind: "image", hint: "map_image" },
-      { key: "latitude", label: "latitude", kind: "number", nullable: true, step: "any", hint: "coordinates" },
-      { key: "longitude", label: "longitude", kind: "number", nullable: true, step: "any", hint: "coordinates" },
+      { key: "latitude", label: "latitude", kind: "number", nullable: true, step: "any", hint: "coordinates", min: -90, max: 90 },
+      { key: "longitude", label: "longitude", kind: "number", nullable: true, step: "any", hint: "coordinates", min: -180, max: 180 },
       { key: "accepts_pickup", label: "accepts_pickup", kind: "bool" },
-      { key: "rank", label: "rank", kind: "number" },
+      { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_active", label: "is_active", kind: "bool" },
     ],
   },
@@ -100,7 +105,7 @@ export const TYPES: TypeDef[] = [
     titleKey: "title",
     subtitleKey: "handle",
     fields: [
-      { key: "handle", label: "handle", kind: "text", required: true, hint: "page_handle" },
+      { key: "handle", label: "handle", kind: "text", required: true, hint: "page_handle", pattern: "slug" },
       { key: "title", label: "title", kind: "text", required: true, translatable: true },
       { key: "body", label: "body", kind: "markdown", translatable: true, hint: "markdown" },
       { key: "seo_description", label: "seo_description", kind: "textarea", translatable: true, nullable: true },
@@ -108,7 +113,7 @@ export const TYPES: TypeDef[] = [
         { value: "service", label: "footer_service" }, { value: "house", label: "footer_house" },
         { value: "legal", label: "footer_legal" }, { value: "none", label: "footer_none" },
       ] },
-      { key: "rank", label: "rank", kind: "number" },
+      { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_published", label: "is_published", kind: "bool" },
     ],
   },
@@ -118,7 +123,7 @@ export const TYPES: TypeDef[] = [
     titleKey: "label",
     subtitleKey: "value",
     fields: [
-      { key: "key", label: "key", kind: "text", required: true, createOnly: true },
+      { key: "key", label: "key", kind: "text", required: true, createOnly: true, pattern: "key" },
       { key: "label", label: "name", kind: "text", required: true },
       { key: "value", label: "value", kind: "textarea", translatable: true },
       { key: "is_public", label: "is_public", kind: "bool", hidden: true },
@@ -135,7 +140,7 @@ export const TYPES: TypeDef[] = [
       { key: "published_on", label: "published_on", kind: "date" },
       { key: "url", label: "link", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
-      { key: "rank", label: "rank", kind: "number" },
+      { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_active", label: "is_active", kind: "bool" },
     ],
   },

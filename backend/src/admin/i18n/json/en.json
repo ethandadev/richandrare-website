@@ -200,7 +200,17 @@
     "unsaved_text": "Your changes on this item will be lost.",
     "unsaved_leave": "Leave",
     "unsaved_stay": "Keep editing",
-    "email_invalid": "Enter an email address, like name@richandrare.com"
+    "email_invalid": "Enter an email address, like name@richandrare.com",
+    "required_short": "Required",
+    "url_invalid": "Use a full address starting with https://, or a path starting with /",
+    "handle_invalid": "Use lowercase letters, numbers and hyphens only",
+    "key_invalid": "Use lowercase letters, numbers and underscores only",
+    "number_invalid": "Enter a number",
+    "whole_number": "Use a whole number",
+    "range_invalid": "Use a number from {{min}} to {{max}}",
+    "too_long": "Keep it to {{max}} characters or fewer",
+    "invalid_value": "Check this value",
+    "untitled": "Untitled"
   },
   "login": {
     "title": "Rich & Rare admin",

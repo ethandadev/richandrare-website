@@ -200,7 +200,17 @@
     "unsaved_text": "此项目的更改将会丢失。",
     "unsaved_leave": "离开",
     "unsaved_stay": "继续编辑",
-    "email_invalid": "请输入电子邮件地址，例如 name@richandrare.com"
+    "email_invalid": "请输入电子邮件地址，例如 name@richandrare.com",
+    "required_short": "必填",
+    "url_invalid": "请填写以 https:// 开头的完整网址，或以 / 开头的路径",
+    "handle_invalid": "只可使用小写字母、数字和连字符",
+    "key_invalid": "只可使用小写字母、数字和下划线",
+    "number_invalid": "请填写数字",
+    "whole_number": "请填写整数",
+    "range_invalid": "请填写 {{min}} 至 {{max}} 之间的数字",
+    "too_long": "不可超过 {{max}} 个字符",
+    "invalid_value": "请检查此项",
+    "untitled": "未命名"
   },
   "login": {
     "title": "Rich & Rare 管理后台",

@@ -12,6 +12,33 @@ import { TranslationsEditor, type TranslationsHandle } from "../../lib/translati
 type Item = Record<string, any> & { id: string }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
+// The same rules the server applies, so staff see every problem beside its box before saving.
+const URLISH = /^(https?:\/\/[^\s]+|\/(?![\/\\])[^\s]*)$/i
+const PATTERNS = { slug: /^[a-z0-9-]{1,80}$/, key: /^[a-z0-9_]{1,60}$/ }
+
+/** The value as it will be sent: trimmed, and empty optional boxes as null. */
+function normalize(f: FieldDef, raw: any) {
+  let v = raw
+  if (typeof v === "string" && ["email", "text", "url", "image"].includes(f.kind)) v = v.trim()
+  // An empty optional box is saved as "no value", which the server accepts where "" would be refused.
+  const emptyIsNull = f.nullable || ["url", "image", "datetime", "date", "email"].includes(f.kind)
+  if (emptyIsNull && v === "") v = null
+  return v
+}
+
+/** An i18n key and its values when the value would be refused, else null. */
+function problem(f: FieldDef, v: any): [string, Record<string, unknown>?] | null {
+  if (v === null || v === undefined || v === "") return f.required ? ["rr.required_short"] : null
+  if (f.kind === "email" && !EMAIL.test(v)) return ["rr.email_invalid"]
+  if ((f.kind === "url" || f.kind === "image") && !URLISH.test(v)) return ["rr.url_invalid"]
+  if (f.pattern && !PATTERNS[f.pattern].test(v)) return [f.pattern === "slug" ? "rr.handle_invalid" : "rr.key_invalid"]
+  if (f.kind === "number") {
+    if (Number.isNaN(v)) return ["rr.number_invalid"]
+    if (f.step !== "any" && !Number.isInteger(v)) return ["rr.whole_number"]
+    if ((f.min !== undefined && v < f.min) || (f.max !== undefined && v > f.max)) return ["rr.range_invalid", { min: f.min, max: f.max }]
+  }
+  return null
+}
 
 /** A stored UTC time as the value of a datetime-local box, in the browser's own time zone. */
 function toLocalInput(v: unknown): string {
@@ -21,7 +48,9 @@ function toLocalInput(v: unknown): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
 }
 
-function ImageField({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
+function ImageField({ id, value, onChange, onBlur, invalid }: {
+  id: string; value: string; onChange: (v: string) => void; onBlur: () => void; invalid: Record<string, unknown>
+}) {
   const { t } = useTranslation()
   const [uploading, setUploading] = useState(false)
   const upload = async (file: File) => {
@@ -41,7 +70,7 @@ function ImageField({ id, value, onChange }: { id: string; value: string; onChan
   return (
     <div className="flex flex-col gap-y-2">
       {value ? <img src={value} alt="" className="h-32 w-full rounded-md object-cover" style={{ aspectRatio: "16 / 9" }} /> : null}
-      <Input id={id} size="small" value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" />
+      <Input id={id} {...invalid} onBlur={onBlur} size="small" type="url" inputMode="url" value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" />
       <label className="txt-compact-small text-ui-fg-interactive cursor-pointer">
         <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading}
           onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
@@ -51,11 +80,13 @@ function ImageField({ id, value, onChange }: { id: string; value: string; onChan
   )
 }
 
-function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onChange: (v: any) => void }) {
+function FieldInput({ def, value, error, onChange, onBlur }: {
+  def: FieldDef; value: any; error?: string; onChange: (v: any) => void; onBlur: () => void
+}) {
   const { t } = useTranslation()
   const id = `f-${def.key}`
   const label = t(`rr.fields.${def.label}`)
-  const [emailBad, setEmailBad] = useState(false)
+  const inv = error ? { "aria-invalid": true as const, "aria-describedby": `${id}-e` } : {}
   const hint = def.hint ? <Text size="xsmall" className="text-ui-fg-subtle">{t(`rr.hints.${def.hint}`)}</Text> : null
   if (def.kind === "bool") {
     return (
@@ -69,33 +100,25 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
   switch (def.kind) {
     case "textarea":
     case "markdown":
-      control = <Textarea id={id} rows={def.kind === "markdown" ? 16 : 4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} className={def.kind === "markdown" ? "font-mono" : ""} />
+      control = <Textarea id={id} {...inv} onBlur={onBlur} rows={def.kind === "markdown" ? 16 : 4} value={value ?? ""} onChange={(e) => onChange(e.target.value)} className={def.kind === "markdown" ? "font-mono" : ""} />
       break
     case "image":
-      control = <ImageField id={id} value={value ?? ""} onChange={onChange} />
+      control = <ImageField id={id} value={value ?? ""} onChange={onChange} onBlur={onBlur} invalid={inv} />
       break
     case "number":
       control = def.nullable
-        ? <Input id={id} size="small" type="number" step={def.step ?? "1"} value={value ?? ""} onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))} />
-        : <Input id={id} size="small" type="number" step={def.step ?? "1"} value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
+        ? <Input id={id} {...inv} onBlur={onBlur} size="small" type="number" step={def.step ?? "1"} value={value ?? ""} onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))} />
+        : <Input id={id} {...inv} onBlur={onBlur} size="small" type="number" step={def.step ?? "1"} value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
       break
     case "datetime":
       // Shown and typed in local time, stored in UTC.
-      control = <Input id={id} size="small" type="datetime-local" value={toLocalInput(value)} onChange={(e) => onChange(e.target.value ? new Date(e.target.value).toISOString() : null)} />
+      control = <Input id={id} {...inv} onBlur={onBlur} size="small" type="datetime-local" value={toLocalInput(value)} onChange={(e) => onChange(e.target.value ? new Date(e.target.value).toISOString() : null)} />
       break
     case "date":
-      control = <Input id={id} size="small" type="date" value={value ? String(value).slice(0, 10) : ""} onChange={(e) => onChange(e.target.value ? `${e.target.value}T00:00:00.000Z` : null)} />
+      control = <Input id={id} {...inv} onBlur={onBlur} size="small" type="date" value={value ? String(value).slice(0, 10) : ""} onChange={(e) => onChange(e.target.value ? `${e.target.value}T00:00:00.000Z` : null)} />
       break
     case "email":
-      control = (
-        <>
-          <Input id={id} size="small" type="email" inputMode="email" autoComplete="off" value={value ?? ""} aria-invalid={emailBad || undefined}
-            aria-describedby={emailBad ? `${id}-e` : undefined}
-            onChange={(e) => { onChange(e.target.value); if (emailBad) setEmailBad(!!e.target.value.trim() && !EMAIL.test(e.target.value.trim())) }}
-            onBlur={(e) => setEmailBad(!!e.target.value.trim() && !EMAIL.test(e.target.value.trim()))} />
-          {emailBad ? <Text id={`${id}-e`} size="xsmall" className="text-ui-fg-error">{t("rr.email_invalid")}</Text> : null}
-        </>
-      )
+      control = <Input id={id} {...inv} onBlur={onBlur} size="small" type="email" inputMode="email" autoComplete="off" value={value ?? ""} onChange={(e) => onChange(e.target.value)} />
       break
     case "select":
       control = (
@@ -108,12 +131,14 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
       )
       break
     default:
-      control = <Input id={id} size="small" value={value ?? ""} onChange={(e) => onChange(e.target.value)} />
+      control = <Input id={id} {...inv} onBlur={onBlur} size="small" value={value ?? ""} onChange={(e) => onChange(e.target.value)}
+        {...(def.kind === "url" ? { type: "url", inputMode: "url" as const } : {})} />
   }
   return (
     <div className="flex flex-col gap-y-1">
       <Label htmlFor={id} size="small">{label}{def.required ? " *" : ""}</Label>
       {control}
+      {error ? <Text id={`${id}-e`} size="xsmall" className="text-ui-fg-error">{error}</Text> : null}
       {hint}
     </div>
   )
@@ -130,11 +155,33 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
   const [saving, setSaving] = useState(false)
   const [removing, setRemoving] = useState(false)
   const [tab, setTab] = useState("en")
+  const [errors, setErrors] = useState<Record<string, string>>({})
   const busy = useRef(false)
   const tr = useRef<TranslationsHandle>(null)
   const saved = useRef(JSON.stringify(draft))
   const prompt = usePrompt()
   const trFields = type.fields.filter((f) => f.translatable).map((f) => ({ key: f.key, label: t(`rr.fields.${f.label}`), multiline: f.kind !== "text" }))
+
+  const shown = type.fields.filter((f) => !f.hidden && !(f.createOnly && item))
+  /** Marks each refused box and moves to the first one. True when there was anything to show. */
+  const showProblems = (found: Record<string, string>) => {
+    setErrors(found)
+    const first = shown.find((f) => found[f.key])
+    if (!first) return false
+    setTab("en")
+    window.setTimeout(() => document.getElementById(`f-${first.key}`)?.focus(), 0)
+    return true
+  }
+  /** Leaving a box checks its format. An empty required box is only flagged on Save, or once it already shows an error. */
+  const recheck = (f: FieldDef, raw: any, onBlur: boolean) => {
+    const p = problem(f, normalize(f, raw))
+    setErrors((cur) => {
+      if (!cur[f.key] && (!onBlur || !p || p[0] === "rr.required_short")) return cur
+      const next = { ...cur }
+      if (p) next[f.key] = t(p[0], p[1] ?? {}); else delete next[f.key]
+      return next
+    })
+  }
 
   const save = async (e?: React.FormEvent) => {
     e?.preventDefault()
@@ -143,22 +190,15 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
     setSaving(true)
     try {
       const body: Record<string, any> = {}
-      for (const f of type.fields) {
-        let v = draft[f.key]
-        if (typeof v === "string" && (f.kind === "email" || f.kind === "text")) v = v.trim()
-        // An empty optional box is saved as "no value", which the server accepts where "" would be refused.
-        const emptyIsNull = f.nullable || ["url", "image", "datetime", "date", "email"].includes(f.kind)
-        if (emptyIsNull && v === "") v = null
-        if (f.required && (v === null || v === "")) {
-          setTab("en")
-          throw new Error(t("rr.required", { field: t(`rr.fields.${f.label}`) }))
-        }
-        if (f.kind === "email" && v && !EMAIL.test(v)) {
-          setTab("en")
-          throw new Error(`${t(`rr.fields.${f.label}`)}: ${t("rr.email_invalid")}`)
-        }
+      const found: Record<string, string> = {}
+      for (const f of shown) {
+        const v = normalize(f, draft[f.key])
+        const p = problem(f, v)
+        if (p) found[f.key] = t(p[0], p[1] ?? {})
         if (v !== undefined) body[f.key] = v
       }
+      for (const f of type.fields) if (!(f.key in body) && draft[f.key] !== undefined && !(item && f.createOnly)) body[f.key] = normalize(f, draft[f.key])
+      if (showProblems(found)) return
       const path = item ? `/admin/content/${type.key}/${item.id}` : `/admin/content/${type.key}`
       await api(path, { method: "POST", json: body })
       saved.current = JSON.stringify(draft)
@@ -168,7 +208,13 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
       onSaved()
       if (!item) onClose()
     } catch (err: any) {
-      toast.error(err.message)
+      // The server refused particular boxes: mark them, in the staff member's language, instead of its raw text.
+      const refused: { key: string; code: string; max?: number }[] = err.data?.fields ?? []
+      const marked = Object.fromEntries(
+        refused.filter((r) => shown.some((f) => f.key === r.key))
+          .map((r) => [r.key, r.code === "too_big" && r.max ? t("rr.too_long", { max: r.max }) : t("rr.invalid_value")])
+      )
+      if (!showProblems(marked)) toast.error(err.status === 400 ? t("rr.invalid_value") : err.message)
     } finally {
       busy.current = false
       setSaving(false)
@@ -229,8 +275,10 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
             </Tabs.List>
             <Tabs.Content value="en" forceMount className="pt-4 data-[state=inactive]:hidden">
               <form id="content-form" onSubmit={save} className="flex flex-col gap-y-4">
-                {type.fields.filter((f) => !f.hidden && !(f.createOnly && item)).map((f) => (
-                  <FieldInput key={f.key} def={f} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
+                {shown.map((f) => (
+                  <FieldInput key={f.key} def={f} value={draft[f.key]} error={errors[f.key]}
+                    onChange={(v) => { setDraft((d) => ({ ...d, [f.key]: v })); recheck(f, v, false) }}
+                    onBlur={() => recheck(f, draft[f.key], true)} />
                 ))}
               </form>
               {!item && trFields.length ? <Text size="small" className="text-ui-fg-subtle mt-4">{t("rr.translations.after_save")}</Text> : null}
@@ -267,6 +315,17 @@ function TypeList({ type }: { type: TypeDef }) {
   const [items, setItems] = useState<Item[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState<Item | null | "new">(null)
+  // Closing the drawer puts focus back on the row (or Add) that opened it, so keyboard users keep their place.
+  const returnTo = useRef<HTMLElement | null>(null)
+  const open = (it: Item | "new", from: HTMLElement | null) => {
+    returnTo.current = from
+    setEditing(it)
+  }
+  const close = () => {
+    setEditing(null)
+    // After the drawer's own focus handling, which would otherwise leave focus on the page body.
+    window.setTimeout(() => { if (returnTo.current?.isConnected) returnTo.current.focus() }, 60)
+  }
   const load = useCallback(() => {
     setError(null)
     api<{ items: Item[] }>(`/admin/content/${type.key}?limit=200`).then((r) => setItems(r.items)).catch((e) => setError(e.message))
@@ -293,7 +352,7 @@ function TypeList({ type }: { type: TypeDef }) {
   return (
     <div className="flex flex-col gap-y-4 pt-4">
       <div className="flex items-center justify-between">
-        <Button size="small" variant="secondary" onClick={() => setEditing("new")}>{t("rr.add")}</Button>
+        <Button size="small" variant="secondary" aria-haspopup="dialog" onClick={(e) => open("new", e.currentTarget)}>{t("rr.add")}</Button>
       </div>
       {error ? (
         <div className="flex items-center gap-x-3"><Text className="text-ui-fg-error">{error}</Text><Button size="small" variant="secondary" onClick={load}>{t("rr.retry")}</Button></div>
@@ -310,8 +369,14 @@ function TypeList({ type }: { type: TypeDef }) {
           </Table.Row></Table.Header>
           <Table.Body>
             {items.map((it) => (
-              <Table.Row key={it.id} className="cursor-pointer" onClick={() => setEditing(it)}>
-                <Table.Cell>{rowTitle(it)}</Table.Cell>
+              <Table.Row key={it.id} className="cursor-pointer" onClick={(e) => open(it, e.currentTarget.querySelector("button"))}>
+                <Table.Cell>
+                  <button type="button" aria-haspopup="dialog"
+                    className="txt-compact-small rounded-xs text-left text-ui-fg-base outline-hidden focus-visible:shadow-borders-focus"
+                    onClick={(e) => { e.stopPropagation(); open(it, e.currentTarget) }}>
+                    {rowTitle(it) || t("rr.untitled")}
+                  </button>
+                </Table.Cell>
                 <Table.Cell className="max-w-[320px] truncate">{rowDetails(it)}</Table.Cell>
                 <Table.Cell>
                   <div className="flex gap-x-1">
@@ -326,7 +391,7 @@ function TypeList({ type }: { type: TypeDef }) {
           </Table.Body>
         </Table></div>
       )}
-      {editing ? <Editor type={type} item={editing === "new" ? null : editing} title={editing === "new" ? undefined : rowTitle(editing)} onClose={() => setEditing(null)} onSaved={load} /> : null}
+      {editing ? <Editor type={type} item={editing === "new" ? null : editing} title={editing === "new" ? undefined : rowTitle(editing)} onClose={close} onSaved={load} /> : null}
     </div>
   )
 }

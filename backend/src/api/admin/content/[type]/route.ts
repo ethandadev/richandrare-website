@@ -24,7 +24,13 @@ export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse)
   const t = typeOrThrow(req.params.type)
   const parsed = t.schema.safeParse(req.body)
   if (!parsed.success) {
-    return res.status(400).json({ type: "invalid_data", message: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") })
+    // "fields" lets the admin mark each box that was refused, in the staff member's language.
+    const issues = parsed.error.issues as any[]
+    return res.status(400).json({
+      type: "invalid_data",
+      message: issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
+      fields: issues.map((i) => ({ key: String(i.path[0] ?? ""), code: i.code, max: i.code === "too_big" ? Number(i.maximum) : undefined })),
+    })
   }
   const service: any = req.scope.resolve(CONTENT_MODULE)
   const item = await service[t.create](parsed.data)

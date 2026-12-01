@@ -200,7 +200,17 @@
     "unsaved_text": "此項目的更改將會遺失。",
     "unsaved_leave": "離開",
     "unsaved_stay": "繼續編輯",
-    "email_invalid": "請輸入電郵地址，例如 name@richandrare.com"
+    "email_invalid": "請輸入電郵地址，例如 name@richandrare.com",
+    "required_short": "必填",
+    "url_invalid": "請填寫以 https:// 開頭的完整網址，或以 / 開頭的路徑",
+    "handle_invalid": "只可使用小寫字母、數字和連字號",
+    "key_invalid": "只可使用小寫字母、數字和底線",
+    "number_invalid": "請填寫數字",
+    "whole_number": "請填寫整數",
+    "range_invalid": "請填寫 {{min}} 至 {{max}} 之間的數字",
+    "too_long": "不可超過 {{max}} 個字元",
+    "invalid_value": "請檢查此項",
+    "untitled": "未命名"
   },
   "login": {
     "title": "Rich & Rare 管理後台",
