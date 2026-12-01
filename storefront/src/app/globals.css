@@ -218,8 +218,12 @@ p { margin: 0 0 1em; }
 /* The outer icons sit flush with the page edge; their 44px boxes reach into the gutter. */
 .header-left > .icon-btn:first-child { margin-left: -12px; }
 .header-right > .icon-btn:last-child { margin-right: -12px; }
+/* Same for the language picker: its words start on the content edge, its 8px of padding reaches into the gutter. */
+.header-left .lang-picker[data-variant="popover"], .footer-controls .lang-picker { margin-left: -8px; }
 @media (max-width: 999px) { .header-left, .header-right { gap: 0; } }
 @media (max-width: 399px) { .header-top .logo { width: 150px; } }
+/* At 320px two icons each side and a 150px logo need 302px of the 288 there are; the bag was pushed off the edge. */
+@media (max-width: 359px) { .header-top .logo { width: 124px; } }
 .header-left .text-link { font-size: var(--step--1); padding: 12px 8px; text-decoration: none; }
 .header-left .text-link:hover { text-decoration: underline; color: inherit; }
 .logo {
@@ -533,9 +537,10 @@ body:has(.drawer) .lang-bar { display: none; }
 /* Over the hero the count takes the header's own colour as its dot and the opposite for its number. */
 .site-header[data-over-hero="true"][data-tone="dark"]:not(:hover, :focus-within) .badge-count { background: #1b2638; color: #ffffff; }
 .site-header[data-over-hero="true"][data-tone="light"]:not(:hover, :focus-within) .badge-count { background: #ffffff; color: #1b2638; }
-.logo-link { display: block; padding: 8px 0; color: inherit; }
-.mega-foot { padding-top: 8px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 0.875rem; text-align: center; }
-.mega .mega-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; letter-spacing: 0.02em; }
+.logo-link { display: flex; align-items: center; min-height: 44px; color: inherit; }
+/* The rule starts and ends with the thumbnails above it: drawn in the content box, not as a border across the gutters. */
+.mega-foot { margin-top: 24px; background: linear-gradient(var(--line), var(--line)) top / 100% 1px no-repeat content-box; font-size: 0.875rem; text-align: center; }
+.mega .mega-foot a { margin-top: 8px; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; letter-spacing: 0.02em; }
 .mega .mega-foot a:hover { color: var(--gold); }
 .drawer-secondary { margin-top: 24px !important; display: grid; gap: 4px; }
 .drawer-secondary a { display: block; padding: 10px 0; text-decoration: none; color: var(--ink-2); }
