@@ -132,7 +132,7 @@ const StaffPage = () => {
     <Container className="flex flex-col gap-y-2 p-6">
       <Heading level="h1">{t("rr.staff.title")}</Heading>
       <Tabs value={tab} onValueChange={change}>
-        <Tabs.List>
+        <Tabs.List className="rr-tabs">
           <Tabs.Trigger value="roles">{t("rr.staff.tab_roles")}</Tabs.Trigger>
           <Tabs.Trigger value="log">{t("rr.staff.tab_log")}</Tabs.Trigger>
         </Tabs.List>

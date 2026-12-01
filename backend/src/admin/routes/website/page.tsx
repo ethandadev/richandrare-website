@@ -1,15 +1,25 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Window } from "@medusajs/icons"
 import {
-  Badge, Button, Container, Drawer, Heading, Input, Label, Select, Switch, Table, Tabs, Text, Textarea, toast,
+  Badge, Button, Container, Drawer, Heading, Input, Label, Select, Switch, Table, Tabs, Text, Textarea, toast, usePrompt,
 } from "@medusajs/ui"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api } from "../../lib/api"
 import { TYPES, type FieldDef, type TypeDef } from "../../lib/content-config"
-import { TranslationsEditor } from "../../lib/translations-editor"
+import { TranslationsEditor, type TranslationsHandle } from "../../lib/translations-editor"
 
 type Item = Record<string, any> & { id: string }
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
+
+/** A stored UTC time as the value of a datetime-local box, in the browser's own time zone. */
+function toLocalInput(v: unknown): string {
+  if (!v) return ""
+  const d = new Date(String(v))
+  if (Number.isNaN(d.getTime())) return ""
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
+}
 
 function ImageField({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
   const { t } = useTranslation()
@@ -45,6 +55,7 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
   const { t } = useTranslation()
   const id = `f-${def.key}`
   const label = t(`rr.fields.${def.label}`)
+  const [emailBad, setEmailBad] = useState(false)
   const hint = def.hint ? <Text size="xsmall" className="text-ui-fg-subtle">{t(`rr.hints.${def.hint}`)}</Text> : null
   if (def.kind === "bool") {
     return (
@@ -69,7 +80,22 @@ function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onCha
         : <Input id={id} size="small" type="number" step={def.step ?? "1"} value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />
       break
     case "datetime":
-      control = <Input id={id} size="small" type="datetime-local" value={value ? String(value).slice(0, 16) : ""} onChange={(e) => onChange(e.target.value ? new Date(e.target.value).toISOString() : null)} />
+      // Shown and typed in local time, stored in UTC.
+      control = <Input id={id} size="small" type="datetime-local" value={toLocalInput(value)} onChange={(e) => onChange(e.target.value ? new Date(e.target.value).toISOString() : null)} />
+      break
+    case "date":
+      control = <Input id={id} size="small" type="date" value={value ? String(value).slice(0, 10) : ""} onChange={(e) => onChange(e.target.value ? `${e.target.value}T00:00:00.000Z` : null)} />
+      break
+    case "email":
+      control = (
+        <>
+          <Input id={id} size="small" type="email" inputMode="email" autoComplete="off" value={value ?? ""} aria-invalid={emailBad || undefined}
+            aria-describedby={emailBad ? `${id}-e` : undefined}
+            onChange={(e) => { onChange(e.target.value); if (emailBad) setEmailBad(!!e.target.value.trim() && !EMAIL.test(e.target.value.trim())) }}
+            onBlur={(e) => setEmailBad(!!e.target.value.trim() && !EMAIL.test(e.target.value.trim()))} />
+          {emailBad ? <Text id={`${id}-e`} size="xsmall" className="text-ui-fg-error">{t("rr.email_invalid")}</Text> : null}
+        </>
+      )
       break
     case "select":
       control = (
@@ -103,7 +129,11 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
   })
   const [saving, setSaving] = useState(false)
   const [removing, setRemoving] = useState(false)
+  const [tab, setTab] = useState("en")
   const busy = useRef(false)
+  const tr = useRef<TranslationsHandle>(null)
+  const saved = useRef(JSON.stringify(draft))
+  const prompt = usePrompt()
   const trFields = type.fields.filter((f) => f.translatable).map((f) => ({ key: f.key, label: t(`rr.fields.${f.label}`), multiline: f.kind !== "text" }))
 
   const save = async (e?: React.FormEvent) => {
@@ -115,12 +145,25 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
       const body: Record<string, any> = {}
       for (const f of type.fields) {
         let v = draft[f.key]
-        if ((f.kind === "url" || f.kind === "image" || f.kind === "datetime") && v === "") v = null
-        if (f.required && (v === null || v === "")) throw new Error(t("rr.required", { field: t(`rr.fields.${f.label}`) }))
+        if (typeof v === "string" && (f.kind === "email" || f.kind === "text")) v = v.trim()
+        // An empty optional box is saved as "no value", which the server accepts where "" would be refused.
+        const emptyIsNull = f.nullable || ["url", "image", "datetime", "date", "email"].includes(f.kind)
+        if (emptyIsNull && v === "") v = null
+        if (f.required && (v === null || v === "")) {
+          setTab("en")
+          throw new Error(t("rr.required", { field: t(`rr.fields.${f.label}`) }))
+        }
+        if (f.kind === "email" && v && !EMAIL.test(v)) {
+          setTab("en")
+          throw new Error(`${t(`rr.fields.${f.label}`)}: ${t("rr.email_invalid")}`)
+        }
         if (v !== undefined) body[f.key] = v
       }
       const path = item ? `/admin/content/${type.key}/${item.id}` : `/admin/content/${type.key}`
       await api(path, { method: "POST", json: body })
+      saved.current = JSON.stringify(draft)
+      // One Save covers both tabs: other-language edits are kept while switching and saved here too.
+      if (tr.current?.dirty() && !(await tr.current.save({ quiet: true }))) return
       toast.success(t("rr.saved"))
       onSaved()
       if (!item) onClose()
@@ -158,17 +201,33 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
     setHolding(false)
   }
 
+  /** Closing with unsaved edits asks first, as Medusa's own drawers do. */
+  const requestClose = async () => {
+    const dirty = JSON.stringify(draft) !== saved.current || !!tr.current?.dirty()
+    if (dirty) {
+      const leave = await prompt({
+        title: t("rr.unsaved_title"),
+        description: t("rr.unsaved_text"),
+        confirmText: t("rr.unsaved_leave"),
+        cancelText: t("rr.unsaved_stay"),
+        variant: "confirmation",
+      })
+      if (!leave) return
+    }
+    onClose()
+  }
+
   return (
-    <Drawer open onOpenChange={(o) => !o && onClose()}>
+    <Drawer open onOpenChange={(o) => { if (!o) void requestClose() }}>
       <Drawer.Content className="max-w-xl">
         <Drawer.Header><Drawer.Title>{item ? t("rr.edit") : t("rr.add")}: {(item && title) || t(`rr.types.${type.key}`)}</Drawer.Title></Drawer.Header>
         <Drawer.Body className="overflow-y-auto">
-          <Tabs defaultValue="en">
+          <Tabs value={tab} onValueChange={setTab}>
             <Tabs.List>
               <Tabs.Trigger value="en">{t("rr.english")}</Tabs.Trigger>
               {item && trFields.length ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
             </Tabs.List>
-            <Tabs.Content value="en" className="pt-4">
+            <Tabs.Content value="en" forceMount className="pt-4 data-[state=inactive]:hidden">
               <form id="content-form" onSubmit={save} className="flex flex-col gap-y-4">
                 {type.fields.filter((f) => !f.hidden && !(f.createOnly && item)).map((f) => (
                   <FieldInput key={f.key} def={f} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
@@ -177,8 +236,8 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
               {!item && trFields.length ? <Text size="small" className="text-ui-fg-subtle mt-4">{t("rr.translations.after_save")}</Text> : null}
             </Tabs.Content>
             {item ? (
-              <Tabs.Content value="tr" className="pt-4">
-                <TranslationsEditor reference={type.entity} referenceId={item.id} fields={trFields} english={draft} />
+              <Tabs.Content value="tr" forceMount className="pt-4 data-[state=inactive]:hidden">
+                <TranslationsEditor ref={tr} embedded reference={type.entity} referenceId={item.id} fields={trFields} english={draft} />
               </Tabs.Content>
             ) : null}
           </Tabs>
@@ -194,8 +253,8 @@ function Editor({ type, item, title, onClose, onSaved }: { type: TypeDef; item: 
             </button>
           ) : <span />}
           <div className="flex gap-x-2">
-            <Drawer.Close asChild><Button variant="secondary" size="small">{t("rr.close")}</Button></Drawer.Close>
-            <Button size="small" type="submit" form="content-form" isLoading={saving} aria-disabled={saving}>{saving ? t("rr.saving") : t("rr.save")}</Button>
+            <Button variant="secondary" size="small" type="button" onClick={() => void requestClose()}>{t("rr.close")}</Button>
+            <Button size="small" type="button" onClick={() => save()} isLoading={saving} aria-disabled={saving}>{saving ? t("rr.saving") : t("rr.save")}</Button>
           </div>
         </Drawer.Footer>
       </Drawer.Content>
@@ -286,7 +345,7 @@ const WebsitePage = () => {
     <Container className="flex flex-col gap-y-2 p-6">
       <Heading level="h1">{t("rr.website.title")}</Heading>
       <Tabs value={tab} onValueChange={change}>
-        <Tabs.List>
+        <Tabs.List className="rr-tabs">
           {TYPES.map((ty) => <Tabs.Trigger key={ty.key} value={ty.key}>{t(`rr.types.${ty.key}`)}</Tabs.Trigger>)}
         </Tabs.List>
         {TYPES.map((ty) => <Tabs.Content key={ty.key} value={ty.key}><TypeList type={ty} /></Tabs.Content>)}

@@ -1,5 +1,5 @@
 import { Button, Input, Label, Text, Textarea, toast } from "@medusajs/ui"
-import { useEffect, useRef, useState } from "react"
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { api, SITE_LOCALES } from "./api"
 
@@ -7,18 +7,24 @@ export type TrField = { key: string; label: string; multiline?: boolean }
 
 type Row = { id?: string; locale_code: string; translations: Record<string, string> }
 
+/** For a form that saves the translations from its own Save button. */
+export type TranslationsHandle = { dirty: () => boolean; save: (opts?: { quiet?: boolean }) => Promise<boolean> }
+
 /**
  * One box per language for each translatable field. English is edited in the
  * main form; an empty box here means the site shows the English text.
+ * With `embedded`, the surrounding form's Save button saves these too (through the ref).
  */
-export function TranslationsEditor({ reference, referenceId, fields, english }: {
+export const TranslationsEditor = forwardRef<TranslationsHandle, {
   reference: string
   referenceId: string
   fields: TrField[]
   english: Record<string, string | null | undefined>
-}) {
+  embedded?: boolean
+}>(function TranslationsEditor({ reference, referenceId, fields, english, embedded }, ref) {
   const { t } = useTranslation()
   const [rows, setRows] = useState<Record<string, Row>>({})
+  const loaded = useRef("{}")
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const busy = useRef(false)
@@ -34,6 +40,7 @@ export function TranslationsEditor({ reference, referenceId, fields, english }: 
           const found = translations.find((x) => x.locale_code === l.code)
           next[l.code] = { id: found?.id, locale_code: l.code, translations: { ...(found?.translations || {}) } }
         }
+        loaded.current = JSON.stringify(next)
         setRows(next)
       })
       .catch((e) => toast.error(e.message))
@@ -46,8 +53,10 @@ export function TranslationsEditor({ reference, referenceId, fields, english }: 
   const set = (locale: string, key: string, value: string) =>
     setRows((r) => ({ ...r, [locale]: { ...r[locale], translations: { ...r[locale].translations, [key]: value } } }))
 
-  const save = async () => {
-    if (busy.current) return
+  const isDirty = () => JSON.stringify(rows) !== loaded.current
+
+  const save = async ({ quiet = false }: { quiet?: boolean } = {}): Promise<boolean> => {
+    if (busy.current) return false
     busy.current = true
     setSaving(true)
     try {
@@ -61,20 +70,23 @@ export function TranslationsEditor({ reference, referenceId, fields, english }: 
         }
       }
       await api("/admin/translations/batch", { method: "POST", json: { create, update, delete: [] } })
-      toast.success(t("rr.translations.saved"))
+      if (!quiet) toast.success(t("rr.translations.saved"))
       const fresh = await api<{ translations: any[] }>(`/admin/translations?reference_id=${encodeURIComponent(referenceId)}&limit=20`)
-      setRows((r) => {
-        const next = { ...r }
-        for (const tr of fresh.translations) if (next[tr.locale_code]) next[tr.locale_code].id = tr.id
-        return next
-      })
+      const next = { ...rows }
+      for (const tr of fresh.translations) if (next[tr.locale_code]) next[tr.locale_code] = { ...next[tr.locale_code], id: tr.id }
+      loaded.current = JSON.stringify(next)
+      setRows(next)
+      return true
     } catch (e: any) {
       toast.error(e.message)
+      return false
     } finally {
       busy.current = false
       setSaving(false)
     }
   }
+
+  useImperativeHandle(ref, () => ({ dirty: () => !loading && isDirty(), save }))
 
   if (loading) return <Text size="small" className="text-ui-fg-subtle">{t("rr.loading")}</Text>
 
@@ -101,11 +113,13 @@ export function TranslationsEditor({ reference, referenceId, fields, english }: 
           })}
         </fieldset>
       ))}
-      <div className="flex justify-end">
-        <Button size="small" onClick={save} isLoading={saving} aria-disabled={saving}>
-          {saving ? t("rr.saving") : t("rr.translations.save")}
-        </Button>
-      </div>
+      {embedded ? null : (
+        <div className="flex justify-end">
+          <Button size="small" onClick={() => save()} isLoading={saving} aria-disabled={saving}>
+            {saving ? t("rr.saving") : t("rr.translations.save")}
+          </Button>
+        </div>
+      )}
     </div>
   )
-}
+})

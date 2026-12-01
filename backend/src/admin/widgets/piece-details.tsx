@@ -57,9 +57,14 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
         contains_antique: !!draft.contains_antique,
         appointment_only: !!draft.appointment_only,
         photos_are_placeholders: !!draft.photos_are_placeholders,
-        ...extra,
+        model_3d_url: draft.model_3d_url || null,
       }
-      if ((draft.model_3d_url || null) !== (piece?.model_3d_url || null)) body.model_3d_url = draft.model_3d_url || null
+      // Only what changed is sent: a content editor may not touch price on request, so sending it
+      // unchanged would refuse every save of metal or care notes.
+      if (piece) {
+        for (const k of Object.keys(body)) if ((body[k] ?? null) === (piece[k] ?? null)) delete body[k]
+      } else if (!body.model_3d_url) delete body.model_3d_url
+      Object.assign(body, extra)
       const res = await api<{ piece: Piece }>(`/admin/pieces/${product.id}`, { method: "POST", json: body })
       setPiece(res.piece)
       setDraft({ ...EMPTY, ...res.piece })
@@ -113,7 +118,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
             {piece ? <Tabs.Trigger value="tr">{t("rr.other_languages")}</Tabs.Trigger> : null}
             <Tabs.Trigger value="3d">{t("rr.piece.tab_3d")}</Tabs.Trigger>
           </Tabs.List>
-          <Tabs.Content value="facts" className="pt-4">
+          <Tabs.Content value="facts" forceMount className="data-[state=inactive]:hidden pt-4">
             <form onSubmit={save} className="flex flex-col gap-y-4">
               <div className="grid grid-cols-2 gap-4">
                 {text("item_number")}
@@ -160,7 +165,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
             </form>
           </Tabs.Content>
           {piece ? (
-            <Tabs.Content value="tr" className="pt-4">
+            <Tabs.Content value="tr" forceMount className="data-[state=inactive]:hidden pt-4">
               <TranslationsEditor reference="piece" referenceId={piece.id} english={draft}
                 fields={[
                   { key: "metal", label: t("rr.piece.metal") },
@@ -170,7 +175,7 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
                 ]} />
             </Tabs.Content>
           ) : null}
-          <Tabs.Content value="3d" className="pt-4 flex flex-col gap-y-4">
+          <Tabs.Content value="3d" forceMount className="data-[state=inactive]:hidden pt-4 flex flex-col gap-y-4">
             <Text size="small" className="text-ui-fg-subtle">{t("rr.piece.model_hint")}</Text>
             <div className="flex flex-col gap-y-1">
               <Label htmlFor="p-3d" size="small">{t("rr.piece.model_3d_url")}</Label>

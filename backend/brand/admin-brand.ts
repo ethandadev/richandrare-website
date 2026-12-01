@@ -36,8 +36,19 @@ html[data-rr-auth="login"] ${AUTH} h1 { display: none; }
 ${AUTH} span.txt-small { color: var(--fg-subtle); }
 ${AUTH} span.txt-small a { color: var(--fg-base); text-decoration: underline; text-underline-offset: 3px; }
 /* Tables: full frame, so rows don't run edge to edge */
-.rr-table { border: 1px solid var(--border-base); border-radius: 8px; overflow: hidden; }
+.rr-table { border: 1px solid var(--border-base); border-radius: 8px; overflow-x: auto; overscroll-behavior-x: contain; }
 .rr-table tbody tr:last-child { border-bottom: 0; }
+/* Phones: a table wider than the screen scrolls sideways inside its frame, so every column and button stays reachable */
+@media (max-width: 640px) {
+  .rr-table table { min-width: max-content; }
+  .rr-table td, .rr-table th { white-space: nowrap; }
+}
+/* Page tabs (Website, Staff): one line that scrolls sideways when it does not fit */
+.rr-tabs { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+.rr-tabs::-webkit-scrollbar { display: none; }
+.rr-tabs > button { white-space: nowrap; flex-shrink: 0; }
+/* Tabs kept mounted so edits survive switching: only the chosen one is shown */
+[role="tabpanel"][data-state="inactive"] { display: none; }
 #rr-lang { display: flex; gap: 4px; justify-content: center; margin-top: 24px; }
 #rr-lang button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; color: var(--fg-subtle); background: none; border: 0; cursor: pointer; }
 #rr-lang button[aria-pressed="true"] { color: var(--fg-base); background: var(--bg-component); box-shadow: var(--borders-base); }

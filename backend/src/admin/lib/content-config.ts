@@ -1,4 +1,4 @@
-export type FieldKind = "text" | "textarea" | "markdown" | "image" | "url" | "bool" | "number" | "select" | "datetime"
+export type FieldKind = "text" | "email" | "textarea" | "markdown" | "image" | "url" | "bool" | "number" | "select" | "datetime" | "date"
 
 export type FieldDef = {
   key: string
@@ -8,7 +8,7 @@ export type FieldDef = {
   translatable?: boolean
   options?: { value: string; label: string }[]
   hint?: string
-  /** Number fields only: may be left empty (null) instead of 0. */
+  /** May be left empty: an empty box is saved as null (numbers: instead of 0). */
   nullable?: boolean
   /** Number fields only: the input step (default 1). */
   step?: string
@@ -42,8 +42,8 @@ export const TYPES: TypeDef[] = [
       { key: "mobile_image_url", label: "mobile_image", kind: "image", hint: "hero_mobile" },
       { key: "alt", label: "alt", kind: "text", translatable: true, hint: "alt" },
       { key: "title", label: "title", kind: "text", translatable: true },
-      { key: "text", label: "text", kind: "textarea", translatable: true },
-      { key: "button_label", label: "button_label", kind: "text", translatable: true },
+      { key: "text", label: "text", kind: "textarea", translatable: true, nullable: true },
+      { key: "button_label", label: "button_label", kind: "text", translatable: true, nullable: true },
       { key: "link", label: "link", kind: "url", hint: "link" },
       { key: "tone", label: "tone", kind: "select", options: [{ value: "light", label: "tone_light" }, { value: "dark", label: "tone_dark" }] },
       { key: "starts_at", label: "starts_at", kind: "datetime" },
@@ -80,10 +80,10 @@ export const TYPES: TypeDef[] = [
       { key: "name", label: "name", kind: "text", required: true, translatable: true },
       { key: "address", label: "address", kind: "textarea", required: true, translatable: true },
       { key: "hours", label: "hours", kind: "text", required: true, translatable: true },
-      { key: "phone", label: "phone", kind: "text" },
-      { key: "contact_name", label: "contact_name", kind: "text", translatable: true },
-      { key: "contact_phone", label: "contact_phone", kind: "text" },
-      { key: "email", label: "email", kind: "text" },
+      { key: "phone", label: "phone", kind: "text", nullable: true },
+      { key: "contact_name", label: "contact_name", kind: "text", translatable: true, nullable: true },
+      { key: "contact_phone", label: "contact_phone", kind: "text", nullable: true },
+      { key: "email", label: "email", kind: "email", nullable: true },
       { key: "map_url", label: "map_url", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
       { key: "map_image_url", label: "map_image", kind: "image", hint: "map_image" },
@@ -103,7 +103,7 @@ export const TYPES: TypeDef[] = [
       { key: "handle", label: "handle", kind: "text", required: true, hint: "page_handle" },
       { key: "title", label: "title", kind: "text", required: true, translatable: true },
       { key: "body", label: "body", kind: "markdown", translatable: true, hint: "markdown" },
-      { key: "seo_description", label: "seo_description", kind: "textarea", translatable: true },
+      { key: "seo_description", label: "seo_description", kind: "textarea", translatable: true, nullable: true },
       { key: "footer_group", label: "footer_group", kind: "select", options: [
         { value: "service", label: "footer_service" }, { value: "house", label: "footer_house" },
         { value: "legal", label: "footer_legal" }, { value: "none", label: "footer_none" },
@@ -132,7 +132,7 @@ export const TYPES: TypeDef[] = [
     fields: [
       { key: "publication", label: "publication", kind: "text", required: true },
       { key: "title", label: "title", kind: "text", translatable: true },
-      { key: "published_on", label: "published_on", kind: "datetime" },
+      { key: "published_on", label: "published_on", kind: "date" },
       { key: "url", label: "link", kind: "url" },
       { key: "image_url", label: "image", kind: "image" },
       { key: "rank", label: "rank", kind: "number" },

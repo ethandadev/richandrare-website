@@ -195,7 +195,12 @@
       "what": "What",
       "result": "Result",
       "refused": "Refused"
-    }
+    },
+    "unsaved_title": "Leave without saving?",
+    "unsaved_text": "Your changes on this item will be lost.",
+    "unsaved_leave": "Leave",
+    "unsaved_stay": "Keep editing",
+    "email_invalid": "Enter an email address, like name@richandrare.com"
   },
   "login": {
     "title": "Rich & Rare admin",

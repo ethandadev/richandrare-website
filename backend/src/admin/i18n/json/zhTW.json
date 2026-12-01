@@ -195,7 +195,12 @@
       "what": "操作",
       "result": "結果",
       "refused": "已拒絕"
-    }
+    },
+    "unsaved_title": "不儲存就離開？",
+    "unsaved_text": "此項目的更改將會遺失。",
+    "unsaved_leave": "離開",
+    "unsaved_stay": "繼續編輯",
+    "email_invalid": "請輸入電郵地址，例如 name@richandrare.com"
   },
   "login": {
     "title": "Rich & Rare 管理後台",

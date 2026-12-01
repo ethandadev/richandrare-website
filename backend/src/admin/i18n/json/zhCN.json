@@ -195,7 +195,12 @@
       "what": "操作",
       "result": "结果",
       "refused": "已拒绝"
-    }
+    },
+    "unsaved_title": "不保存就离开？",
+    "unsaved_text": "此项目的更改将会丢失。",
+    "unsaved_leave": "离开",
+    "unsaved_stay": "继续编辑",
+    "email_invalid": "请输入电子邮件地址，例如 name@richandrare.com"
   },
   "login": {
     "title": "Rich & Rare 管理后台",
