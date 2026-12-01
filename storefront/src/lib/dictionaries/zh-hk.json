@@ -187,7 +187,17 @@
     "next_pickup": "訂單可以取貨時我們會以電郵通知你。專屬製作的作品會按各自顯示的製作時間準備。",
     "continue": "繼續購物",
     "not_found": "找不到此訂單。",
-    "sign_in_details": "登入以查看完整訂單"
+    "sign_in_details": "登入以查看完整訂單",
+    "page_title": "您的訂單",
+    "detail_title": "訂單 {number}",
+    "placed_on": "下單日期：{date}",
+    "status_preparing": "準備中",
+    "status_shipped": "運送中",
+    "status_ready": "可以取貨",
+    "status_delivered": "已送達",
+    "status_cancelled": "已取消",
+    "back": "返回我的帳戶",
+    "delivery_free": "免費"
   },
   "account": {
     "title": "我的帳戶",

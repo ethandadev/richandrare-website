@@ -187,7 +187,17 @@
     "next_pickup": "订单可以取货时我们会通过邮件通知你。专属制作的作品会按各自显示的制作时间准备。",
     "continue": "继续购物",
     "not_found": "找不到此订单。",
-    "sign_in_details": "登录以查看完整订单"
+    "sign_in_details": "登录以查看完整订单",
+    "page_title": "您的订单",
+    "detail_title": "订单 {number}",
+    "placed_on": "下单日期：{date}",
+    "status_preparing": "准备中",
+    "status_shipped": "运送中",
+    "status_ready": "可以取货",
+    "status_delivered": "已送达",
+    "status_cancelled": "已取消",
+    "back": "返回我的账户",
+    "delivery_free": "免费"
   },
   "account": {
     "title": "我的账户",

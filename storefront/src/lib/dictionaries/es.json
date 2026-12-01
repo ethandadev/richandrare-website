@@ -187,7 +187,17 @@
     "next_pickup": "Te escribiremos cuando tu pedido esté listo para recoger. Las piezas hechas para ti siguen el plazo indicado en cada una.",
     "continue": "Seguir comprando",
     "not_found": "No hemos encontrado este pedido.",
-    "sign_in_details": "Inicia sesión para ver el pedido completo"
+    "sign_in_details": "Inicia sesión para ver el pedido completo",
+    "page_title": "Tu pedido",
+    "detail_title": "Pedido {number}",
+    "placed_on": "Realizado el {date}",
+    "status_preparing": "En preparación",
+    "status_shipped": "En camino",
+    "status_ready": "Listo para recoger",
+    "status_delivered": "Entregado",
+    "status_cancelled": "Cancelado",
+    "back": "Volver a tu cuenta",
+    "delivery_free": "Gratis"
   },
   "account": {
     "title": "Tu cuenta",

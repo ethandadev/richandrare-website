@@ -673,6 +673,11 @@ main { min-height: 60vh; }
 .order-page > p { margin: 0; }
 .order-page > .more-link { justify-self: center; margin-top: 8px; }
 .order-page h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+/* An order opened later from the account: a record with a way back, not a second thank-you. */
+.order-page .order-back { justify-self: start; font-size: 0.875rem; color: var(--ink-2); }
+.order-status { display: flex; justify-content: center; gap: 8px; margin: 0; }
+.order-status dt { color: var(--ink-2); }
+.order-status dd { margin: 0; color: var(--ink); }
 .order-mark { width: 28px; aspect-ratio: 43 / 57; background: var(--ink); -webkit-mask: url(/amp.png) center / contain no-repeat; mask: url(/amp.png) center / contain no-repeat; margin-bottom: 8px; }
 .order-page .mini-lines { padding: 24px 0; border-block: 1px solid var(--line); margin-top: 16px; }
 

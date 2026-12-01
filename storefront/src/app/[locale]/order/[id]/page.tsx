@@ -6,19 +6,26 @@ import { getDictionary } from "@/lib/dictionary"
 import { medusa } from "@/lib/medusa"
 import { getCustomer } from "@/lib/data/customer"
 import { getLastOrderId } from "@/lib/data/session"
-import { fill, money } from "@/lib/format"
+import { fill, money, shortDate } from "@/lib/format"
 
 export const dynamic = "force-dynamic"
-export const metadata: Metadata = { robots: { index: false } }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return { title: (await getDictionary(locale as Locale)).order.page_title, robots: { index: false } }
+}
 
 type Order = {
   id: string
   display_id: number
+  created_at: string
+  status: string
+  fulfillment_status: string | null
   email: string
   customer_id: string | null
   currency_code: string
   total: number
   item_total: number
+  shipping_total: number
   items: { id: string; product_title: string; quantity: number; total: number; thumbnail: string | null }[]
   shipping_address: { address_1: string | null; address_2: string | null; city: string | null; postal_code: string | null; country_code: string | null } | null
   shipping_methods: { name: string; data?: Record<string, unknown> | null }[]
@@ -39,7 +46,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   if (/^order_[A-Za-z0-9]+$/.test(id)) {
     try {
       order = (await medusa<{ order: Order }>(`/store/orders/${id}`, {
-        query: { fields: "id,display_id,email,customer_id,currency_code,total,item_total,*items,*shipping_address,*shipping_methods" },
+        query: { fields: "id,display_id,created_at,status,fulfillment_status,email,customer_id,currency_code,total,item_total,shipping_total,*items,*shipping_address,*shipping_methods" },
         auth: true,
       })).order
     } catch {}
@@ -77,12 +84,32 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   const country = a?.country_code ? new Intl.DisplayNames([HTML_LANG[locale]], { type: "region" }).of(a.country_code.toUpperCase()) : ""
   const address = [a?.address_1, a?.address_2, a?.city, a?.postal_code, country].filter(Boolean).join(", ")
 
+  // The thank-you page is for the browser that has just paid; a later visit from the account reads as a record.
+  const record = !placedHere
+  const f = order.fulfillment_status ?? ""
+  const status = order.status === "canceled" ? t.order.status_cancelled
+    : f === "delivered" ? t.order.status_delivered
+    : f.includes("shipped") ? t.order.status_shipped
+    : (f === "fulfilled" || f === "partially_fulfilled") && pickup ? t.order.status_ready
+    : t.order.status_preparing
+
   return (
     <div className="wrap order-page">
-      <span className="order-mark" aria-hidden />
-      <h1>{t.order.title}</h1>
-      <p className="tabular">{fill(t.order.number, { number: order.display_id })}</p>
-      <p className="muted">{fill(t.order.email_sent, { email: order.email })}</p>
+      {record ? (
+        <>
+          <Link className="order-back" href={`/${locale}/account`}>{t.order.back}</Link>
+          <h1 className="tabular">{fill(t.order.detail_title, { number: order.display_id })}</h1>
+          <p className="muted">{fill(t.order.placed_on, { date: shortDate(order.created_at, locale) })}</p>
+          <dl className="order-status"><dt>{t.account.status}</dt><dd>{status}</dd></dl>
+        </>
+      ) : (
+        <>
+          <span className="order-mark" aria-hidden />
+          <h1>{t.order.title}</h1>
+          <p className="tabular">{fill(t.order.number, { number: order.display_id })}</p>
+          <p className="muted">{fill(t.order.email_sent, { email: order.email })}</p>
+        </>
+      )}
       <ul className="mini-lines">
         {order.items.map((i) => (
           <li key={i.id}>
@@ -93,7 +120,14 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         ))}
       </ul>
       <dl className="totals">
-        <dt>{t.bag.total}</dt><dd className="tabular">{money(order.total, locale, order.currency_code)}</dd>
+        {record && (
+          <>
+            <dt>{t.bag.subtotal}</dt><dd className="tabular">{money(order.item_total, locale, order.currency_code)}</dd>
+            <dt>{t.bag.delivery}</dt><dd className="tabular">{order.shipping_total ? money(order.shipping_total, locale, order.currency_code) : t.order.delivery_free}</dd>
+          </>
+        )}
+        <dt className={record ? "grand" : undefined}>{t.bag.total}</dt>
+        <dd className={record ? "grand tabular" : "tabular"}>{money(order.total, locale, order.currency_code)}</dd>
       </dl>
       {methodName && (
         <p>
@@ -102,7 +136,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
           <span className="muted">{pickup ? t.checkout.pickup_at : address && `${t.checkout.delivery_to} ${address}`}</span>
         </p>
       )}
-      <p className="muted">{pickup ? t.order.next_pickup : t.order.next}</p>
+      {!record && <p className="muted">{pickup ? t.order.next_pickup : t.order.next}</p>}
       <Link className="more-link" href={`/${locale}/jewellery`}>{t.order.continue}</Link>
     </div>
   )

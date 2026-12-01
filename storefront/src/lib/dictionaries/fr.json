@@ -187,7 +187,17 @@
     "next_pickup": "Nous vous écrirons lorsque votre commande sera prête à être retirée. Les pièces réalisées pour vous suivent le délai indiqué sur chaque pièce.",
     "continue": "Continuer mes achats",
     "not_found": "Cette commande est introuvable.",
-    "sign_in_details": "Connectez-vous pour voir la commande complète"
+    "sign_in_details": "Connectez-vous pour voir la commande complète",
+    "page_title": "Votre commande",
+    "detail_title": "Commande {number}",
+    "placed_on": "Passée le {date}",
+    "status_preparing": "En préparation",
+    "status_shipped": "Expédiée",
+    "status_ready": "Prête à être retirée",
+    "status_delivered": "Livrée",
+    "status_cancelled": "Annulée",
+    "back": "Retour à votre compte",
+    "delivery_free": "Offerte"
   },
   "account": {
     "title": "Votre compte",

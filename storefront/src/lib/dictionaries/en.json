@@ -187,7 +187,17 @@
     "next_pickup": "We will email you when your order is ready to collect. Pieces made for you follow the lead time shown on each piece.",
     "continue": "Continue shopping",
     "not_found": "We could not find this order.",
-    "sign_in_details": "Sign in to see the full order"
+    "sign_in_details": "Sign in to see the full order",
+    "page_title": "Your order",
+    "detail_title": "Order {number}",
+    "placed_on": "Placed on {date}",
+    "status_preparing": "Being prepared",
+    "status_shipped": "On its way",
+    "status_ready": "Ready to collect",
+    "status_delivered": "Delivered",
+    "status_cancelled": "Cancelled",
+    "back": "Back to your account",
+    "delivery_free": "Free"
   },
   "account": {
     "title": "Your account",

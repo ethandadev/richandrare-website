@@ -187,7 +187,17 @@
     "next_pickup": "ご注文のお受け取り準備ができましたらメールでお知らせします。お客様のために制作する作品は、各作品に表示された期間でご用意します。",
     "continue": "買い物を続ける",
     "not_found": "この注文は見つかりませんでした。",
-    "sign_in_details": "ログインしてご注文の詳細を見る"
+    "sign_in_details": "ログインしてご注文の詳細を見る",
+    "page_title": "ご注文",
+    "detail_title": "ご注文 {number}",
+    "placed_on": "ご注文日：{date}",
+    "status_preparing": "準備中",
+    "status_shipped": "配送中",
+    "status_ready": "受け取り可能",
+    "status_delivered": "お届け済み",
+    "status_cancelled": "キャンセル済み",
+    "back": "アカウントに戻る",
+    "delivery_free": "無料"
   },
   "account": {
     "title": "アカウント",
