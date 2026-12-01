@@ -208,7 +208,6 @@ p { margin: 0 0 1em; }
 .site-header[data-home="true"] { position: fixed; left: 0; right: 0; }
 /* Solid as soon as the pointer or keyboard focus is anywhere in the header, however it got there. */
 .site-header[data-over-hero="true"]:is(:hover, :focus-within) { background: var(--paper); color: var(--ink); border-bottom-color: var(--line); }
-.site-header[data-over-hero="true"]:is(:hover, :focus-within) .badge-count { background: var(--ink); color: var(--paper); }
 
 .header-top {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
@@ -529,9 +528,9 @@ body:has(.drawer) .lang-bar { display: none; }
 .header-right .text-link { margin-right: 8px; }
 .header-left .text-link:hover, .header-right .text-link:hover { text-decoration: underline; color: inherit; }
 .site-header .icon-btn:hover { color: inherit; opacity: 0.7; }
-.site-header[data-over-hero="true"] .badge-count { background: currentColor; }
-.site-header[data-over-hero="true"][data-tone="dark"] .badge-count { color: #ffffff; }
-.site-header[data-over-hero="true"][data-tone="light"] .badge-count { color: #1b2638; }
+/* Over the hero the count takes the header's own colour as its dot and the opposite for its number. */
+.site-header[data-over-hero="true"][data-tone="dark"]:not(:hover, :focus-within) .badge-count { background: #1b2638; color: #ffffff; }
+.site-header[data-over-hero="true"][data-tone="light"]:not(:hover, :focus-within) .badge-count { background: #ffffff; color: #1b2638; }
 .logo-link { display: block; padding: 8px 0; color: inherit; }
 .mega-foot { padding-top: 8px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 0.875rem; text-align: center; }
 .mega .mega-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; letter-spacing: 0.02em; }
