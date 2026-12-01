@@ -14,8 +14,9 @@
  */
 
 /** Drawer panel and full-screen modal (Radix dialog contents, portalled straight into <body>). */
-const DRAWER = `[role="dialog"][data-state][class*="slide-in-from-right"]`
-const FOCUS_MODAL = `[role="dialog"][data-state][class*="slide-in-from-bottom"]`
+// Popovers also carry side-dependent slide-in classes, so only the open-state class marks a drawer or modal.
+const DRAWER = `[role="dialog"][data-state][class*="data-[state=open]:slide-in-from-right"]:not([data-radix-popper-content-wrapper] > *)`
+const FOCUS_MODAL = `[role="dialog"][data-state][class*="data-[state=open]:slide-in-from-bottom"]:not([data-radix-popper-content-wrapper] > *)`
 /** Confirmation prompts ("Delete this product?") */
 const PROMPT = `[role="alertdialog"][data-state]`
 /** The dimmed backdrop behind drawers, modals and prompts. */
@@ -108,14 +109,14 @@ ${SIDE_LINK}[aria-current="page"]::before { transform: scaleY(1); }
  * never plays. When an open dialog or its backdrop leaves <body>, a frozen,
  * inert copy is put back for the length of the closing animation.
  */
-export const motionScript = `
+export const motionScript = `;
 (function(){
   var mq=window.matchMedia("(prefers-reduced-motion: no-preference)");
   var sel=${JSON.stringify([DRAWER, FOCUS_MODAL, PROMPT, OVERLAY].join(","))};
   function ghost(n){
     var g=n.cloneNode(true);
     var from=n.querySelectorAll("input,textarea,select"),to=g.querySelectorAll("input,textarea,select");
-    for(var i=0;i<from.length&&i<to.length;i++){if(from[i].type==="checkbox"||from[i].type==="radio")to[i].checked=from[i].checked;else to[i].value=from[i].value}
+    for(var i=0;i<from.length&&i<to.length;i++){if(from[i].type==="checkbox"||from[i].type==="radio")to[i].checked=from[i].checked;else if(from[i].type!=="file")to[i].value=from[i].value}
     g.removeAttribute("id");g.querySelectorAll("[id]").forEach(function(e){e.removeAttribute("id")});
     g.setAttribute("data-rr-ghost","");g.setAttribute("data-state","closed");g.setAttribute("aria-hidden","true");
     g.inert=true;g.style.pointerEvents="none";
