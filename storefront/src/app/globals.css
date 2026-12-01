@@ -13,13 +13,15 @@
   --ink-2: #4e5868;
   --line: #d8dce2;
   --line-strong: #aeb5bf;
-  --accent: #0e5361;
+  /* Navy carries the filled buttons; antique gold is the hover, focus and highlight colour (5.4:1 on white). */
+  --accent: #1b2638;
   --accent-ink: #ffffff;
-  --accent-hover: #0a414c;
+  --accent-hover: #86652b;
+  --gold: #86652b;
   --alert: #a1312b;
   --ok: #2f6b3f;
-  --note-bg: #eef4f5;
-  --focus: #0e5361;
+  --note-bg: #f7f3ea;
+  --focus: #86652b;
 
   --serif: var(--font-display), "Bodoni Moda", "Noto Serif TC", "Noto Serif SC", "Noto Serif JP", "Songti TC", "Songti SC", "Hiragino Mincho ProN", "PMingLiU", Georgia, serif;
   --sans: var(--font-instrument), "Instrument Sans", "PingFang TC", "PingFang SC", "Hiragino Sans", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Microsoft JhengHei", "Microsoft YaHei", system-ui, sans-serif;
@@ -49,13 +51,14 @@
     --ink-2: #a9b1bd;
     --line: #2a3441;
     --line-strong: #4a5666;
-    --accent: #7cc0cc;
-    --accent-ink: #0b1a1e;
-    --accent-hover: #9fd2db;
+    --accent: #d4b26f;
+    --accent-ink: #10161f;
+    --accent-hover: #e3c98f;
+    --gold: #d4b26f;
     --alert: #f08a80;
     --ok: #8fcf9c;
-    --note-bg: #17262b;
-    --focus: #7cc0cc;
+    --note-bg: #221e16;
+    --focus: #d4b26f;
     --shadow-control: 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
@@ -68,13 +71,14 @@
   --ink-2: #a9b1bd;
   --line: #2a3441;
   --line-strong: #4a5666;
-  --accent: #7cc0cc;
-  --accent-ink: #0b1a1e;
-  --accent-hover: #9fd2db;
+  --accent: #d4b26f;
+  --accent-ink: #10161f;
+  --accent-hover: #e3c98f;
+  --gold: #d4b26f;
   --alert: #f08a80;
   --ok: #8fcf9c;
-  --note-bg: #17262b;
-  --focus: #7cc0cc;
+  --note-bg: #221e16;
+  --focus: #d4b26f;
   --shadow-control: 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
@@ -100,7 +104,7 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent); }
+a:hover { color: var(--gold); }
 [id], .step h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .tabular, .price, time { font-variant-numeric: tabular-nums; }
@@ -138,7 +142,7 @@ p { margin: 0 0 1em; }
   cursor: pointer; text-decoration: none;
   transition: background-color 120ms ease, transform 100ms ease, box-shadow 100ms ease, width 200ms ease;
 }
-.btn:hover { background: var(--accent-hover); color: var(--accent-ink); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
 .btn:active { transform: translateY(1px); box-shadow: none; }
 .btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
 .btn--quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
@@ -152,7 +156,7 @@ p { margin: 0 0 1em; }
   width: 44px; height: 44px; padding: 0;
   background: none; border: 0; color: inherit; cursor: pointer; border-radius: 50%;
 }
-.icon-btn:hover { color: var(--accent); }
+.icon-btn:hover { color: var(--gold); }
 .icon-btn svg { width: 20px; height: 20px; }
 .badge-count {
   position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px;
@@ -183,7 +187,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 720px) { .form-grid--2 { grid-template-columns: 1fr 1fr; } }
 
 .notice {
-  padding: 14px 16px; background: var(--note-bg); border-left: 2px solid var(--accent);
+  padding: 14px 16px; background: var(--note-bg); border-left: 2px solid var(--gold);
   font-size: 0.9375rem;
 }
 .notice--alert { border-left-color: var(--alert); }
@@ -557,7 +561,7 @@ body:has(.drawer) .lang-bar { display: none; }
 .logo-link { display: block; padding: 8px 0; color: inherit; }
 .mega-foot { padding-top: 8px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 0.875rem; text-align: center; }
 .mega .mega-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; letter-spacing: 0.02em; }
-.mega .mega-foot a:hover { color: var(--accent); }
+.mega .mega-foot a:hover { color: var(--gold); }
 .drawer-secondary { margin-top: 24px !important; display: grid; gap: 4px; }
 .drawer-secondary a { display: block; padding: 10px 0; text-decoration: none; color: var(--ink-2); }
 .drawer-secondary .lang-select select { padding-left: 0; color: var(--ink-2); }
@@ -616,13 +620,13 @@ main { min-height: 60vh; }
   display: inline-flex; align-items: center; min-height: 44px; color: inherit;
   text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; font-size: 0.9375rem; letter-spacing: 0.02em;
 }
-.more-link:hover { color: var(--accent); }
+.more-link:hover { color: var(--gold); }
 /* Sign out sits in a shared form component; it reads as a text link here. */
 .account-head .btn {
   min-height: 44px; padding: 0; background: none; border: 0; box-shadow: none; color: inherit;
   font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px;
 }
-.account-head .btn:hover { background: none; color: var(--accent); }
+.account-head .btn:hover { background: none; color: var(--gold); }
 
 /* ---------- Product page details ---------- */
 .card .plate img, .gallery-main img, .thumbs img, .line .plate img { mix-blend-mode: multiply; }
@@ -704,11 +708,11 @@ main { min-height: 60vh; }
   min-height: 44px; padding: 0 4px; background: none; border: 0; box-shadow: none; color: var(--ink);
   text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px;
 }
-.search-form .btn:hover { background: none; color: var(--accent); }
+.search-form .btn:hover { background: none; color: var(--gold); }
 .results-count { margin-bottom: 24px; }
 .empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
 .empty .chip { color: var(--ink); text-decoration: underline; }
-.empty .chip:hover { color: var(--accent); }
+.empty .chip:hover { color: var(--gold); }
 .prose { padding-top: clamp(32px, 5vw, 64px); }
 .prose h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
 .prose p, .prose li { line-height: 1.75; }
@@ -881,3 +885,4 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 .mega .thumb { aspect-ratio: auto; height: clamp(140px, 12vw, 180px); background: var(--paper-2); }
 .mega-rich .thumb { background: var(--plate); }
 .mega-rich .thumb img { object-fit: contain; }
+
