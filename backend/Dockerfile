@@ -1,7 +1,7 @@
 # Medusa backend: API server, background worker and the staff admin.
 # Built by deploy/scripts/deploy.sh. See docs/deployment.md.
 
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -14,7 +14,7 @@ ENV MEDUSA_BACKEND_URL=$MEDUSA_BACKEND_URL \
     MEDUSA_DISABLE_TELEMETRY=true
 RUN npx medusa build
 
-FROM node:22-bookworm-slim AS runtime
+FROM node:25-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     MEDUSA_DISABLE_TELEMETRY=true \
     PORT=9000
