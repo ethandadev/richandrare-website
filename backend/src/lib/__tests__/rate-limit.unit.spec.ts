@@ -1,4 +1,4 @@
-import { rateKey, rateLimit } from "../rate-limit"
+import { rateKey, rateLimit, rateLimitKeyCount } from "../rate-limit"
 
 const call = (mw: any, body: any, ip = "1.1.1.1") => {
   let status = 200
@@ -33,5 +33,13 @@ describe("rate limit", () => {
     const codes = ["2001:db8:1:2::a", "2001:db8:1:2::b", "2001:db8:1:2:dead:beef:0:1"].map((ip) => call(mw, {}, ip))
     expect(codes).toEqual([200, 200, 429])
     expect(call(mw, {}, "2001:db8:1:3::a")).toBe(200)
+  })
+})
+
+describe("rate limit memory", () => {
+  it("keeps a fixed number of counters, however many made-up emails arrive", () => {
+    const mw = rateLimit(`t-flood-${Math.round(performance.now())}`, 10, 60 * 60_000, { perEmail: true })
+    for (let i = 0; i < 60_000; i++) call(mw, { email: `x${i}@flood.test` })
+    expect(rateLimitKeyCount()).toBeLessThanOrEqual(50_000)
   })
 })
