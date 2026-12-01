@@ -41,7 +41,8 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "rare_intro": "Alta joyería: piedras centrales, abundantes diamantes y oro esculpido.",
-    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle."
+    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle.",
+    "map_label": "Ver en el mapa: {name} (se abre en una pestaña nueva)"
   },
   "listing": {
     "pieces": "{count} piezas",
@@ -98,7 +99,9 @@
     "size": "Talla",
     "choose_size": "Elige una talla",
     "size_guide": "Guía de tallas",
-    "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo."
+    "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo.",
+    "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo.",
+    "photo_to_follow": "Fotografía próximamente"
   },
   "bag": {
     "title": "Tu cesta",
@@ -119,7 +122,8 @@
     "gift_wrap": "Envoltorio de regalo",
     "continue": "Seguir comprando",
     "error": "No se ha podido cargar tu cesta.",
-    "updated": "Tu cesta se ha actualizado"
+    "updated": "Tu cesta se ha actualizado",
+    "error_update": "No se ha podido guardar este cambio. Comprueba tu conexión e inténtalo de nuevo."
   },
   "checkout": {
     "title": "Finalizar compra",
@@ -158,7 +162,8 @@
       "country": "Aún no enviamos a este país. Escríbenos a cs@richandrare.com.",
       "generic": "Algo ha fallado. No se ha cobrado nada en tu tarjeta. Inténtalo de nuevo.",
       "payment_failed": "El pago no se ha completado: {reason}",
-      "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar."
+      "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar.",
+      "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com."
     },
     "method_insured": "Envío asegurado",
     "method_insured_note": "Gratis. Firma en la entrega.",
@@ -171,7 +176,8 @@
     "secure": "Los pagos los procesa Stripe. Nunca vemos el número de tu tarjeta.",
     "processing_return": "Confirmando el pago…",
     "gift_message_label": "Mensaje de regalo (opcional)",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "confirm_retry": "Confirmar mi pedido"
   },
   "order": {
     "title": "Gracias por tu pedido",
@@ -223,7 +229,10 @@
       "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
       "generic": "Algo ha fallado. Inténtalo de nuevo."
     },
-    "request_new_link": "Pedir un enlace nuevo"
+    "request_new_link": "Pedir un enlace nuevo",
+    "sending": "Enviando…",
+    "saving": "Guardando…",
+    "back_to_sign_in": "Volver a iniciar sesión"
   },
   "wishlist": {
     "title": "Lista de deseos",
@@ -252,7 +261,7 @@
     "address": "Dirección",
     "contact": "Contacto",
     "list_sep": ", ",
-    "map": "Abrir en Mapas",
+    "map": "Ver en el mapa",
     "directions_google": "Cómo llegar con Google Maps",
     "directions_apple": "Cómo llegar con Mapas de Apple",
     "directions_amap": "Cómo llegar con Amap",
@@ -274,7 +283,9 @@
     "sent": "Gracias. Hemos recibido tu solicitud y te responderemos en un día laborable.",
     "about_piece": "Sobre: {name}",
     "piece_name": "{name} ({number})",
-    "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com."
+    "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com.",
+    "phone_needed": "Añade un número para que podamos contactarte por esta vía.",
+    "wechat_id": "Teléfono o ID de WeChat"
   },
   "footer": {
     "service": "Atención al cliente",
@@ -287,7 +298,7 @@
     "theme_system": "Como el dispositivo",
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
-    "seller": "Vendido por {seller}, Hong Kong.",
+    "seller": "© {year} Rich & Rare. Vendido por {seller}, Hong Kong.",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

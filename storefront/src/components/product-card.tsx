@@ -18,7 +18,7 @@ export function ProductCard({ product, locale, t, wished, eager, sizes = "(min-w
   return (
     <li className="card">
       <Link className="card-link" href={`/${locale}/p/${product.handle}`}>
-        <CardPlate src={img ?? undefined} second={second} title={product.title} sizes={sizes} eager={eager} />
+        <CardPlate src={img ?? undefined} second={second} title={product.title} sizes={sizes} eager={eager} noPhoto={t.product.photo_to_follow} />
         <div className="meta">
           <span className="title">{product.title}</span>
           {product.collection && <span className="sub">{product.collection.title}</span>}
@@ -32,7 +32,7 @@ export function ProductCard({ product, locale, t, wished, eager, sizes = "(min-w
         productId={product.id}
         initial={wished}
         locale={locale}
-        labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in }}
+        labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in, error: t.product.wishlist_error }}
       />
     </li>
   )

@@ -4,6 +4,31 @@ type Bucket = { count: number; resetAt: number }
 const buckets = new Map<string, Bucket>()
 
 /**
+ * Upper limit on counters kept in memory. Each made-up email address in a
+ * sign-in or reset request makes a counter, so without a cap a flood of them
+ * would grow memory without end, and sweeping a huge map on every request
+ * would eat the CPU. Past the cap, expired counters are swept at most once a
+ * second, then the oldest counters are dropped (a Map keeps insertion order).
+ */
+const MAX_KEYS = 50_000
+let lastSweep = 0
+
+function trim(now: number) {
+  if (buckets.size <= MAX_KEYS) return
+  if (now - lastSweep > 1000) {
+    lastSweep = now
+    for (const [k, v] of buckets) if (v.resetAt <= now) buckets.delete(k)
+  }
+  const it = buckets.keys()
+  while (buckets.size > MAX_KEYS) buckets.delete(it.next().value as string)
+}
+
+/** For tests: how many counters are held. */
+export function rateLimitKeyCount() {
+  return buckets.size
+}
+
+/**
  * Behind Cloudflare the visitor's address is in CF-Connecting-IP. Anyone who
  * reaches the server directly can set that header to anything, so it is only
  * trusted when TRUST_CLOUDFLARE=true, which must go with a firewall that lets
@@ -59,9 +84,7 @@ export function rateLimit(name: string, max: number, windowMs: number, opts: { p
       res.setHeader("Retry-After", Math.ceil((b.resetAt - now) / 1000).toString())
       return res.status(429).json({ type: "too_many_requests", message: "Too many attempts. Please wait a few minutes and try again." })
     }
-    if (buckets.size > 50_000) {
-      for (const [k, v] of buckets) if (v.resetAt <= now) buckets.delete(k)
-    }
+    trim(now)
     next()
   }
 }

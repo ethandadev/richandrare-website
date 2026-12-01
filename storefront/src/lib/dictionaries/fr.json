@@ -41,7 +41,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "rare_intro": "Haute joaillerie : pierres de centre, diamants en abondance et or sculpté.",
-    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle."
+    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle.",
+    "map_label": "Voir sur la carte : {name} (nouvel onglet)"
   },
   "listing": {
     "pieces": "{count} pièces",
@@ -98,7 +99,9 @@
     "size": "Taille",
     "choose_size": "Choisir une taille",
     "size_guide": "Guide des tailles",
-    "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer."
+    "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer.",
+    "wishlist_error": "Votre liste d'envies n'a pas pu être mise à jour. Veuillez réessayer.",
+    "photo_to_follow": "Photographie à venir"
   },
   "bag": {
     "title": "Votre panier",
@@ -119,7 +122,8 @@
     "gift_wrap": "Emballage cadeau",
     "continue": "Continuer mes achats",
     "error": "Votre panier n'a pas pu être chargé.",
-    "updated": "Votre panier a été mis à jour"
+    "updated": "Votre panier a été mis à jour",
+    "error_update": "Cette modification n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez."
   },
   "checkout": {
     "title": "Commande",
@@ -158,7 +162,8 @@
       "country": "Nous ne livrons pas encore dans ce pays. Écrivez à cs@richandrare.com.",
       "generic": "Une erreur est survenue. Votre carte n'a pas été débitée. Veuillez réessayer.",
       "payment_failed": "Le paiement n'a pas abouti : {reason}",
-      "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau."
+      "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau.",
+      "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com."
     },
     "method_insured": "Livraison assurée",
     "method_insured_note": "Gratuite. Signature à la livraison.",
@@ -171,7 +176,8 @@
     "secure": "Les paiements sont traités par Stripe. Nous ne voyons jamais votre numéro de carte.",
     "processing_return": "Confirmation du paiement…",
     "gift_message_label": "Message cadeau (facultatif)",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "confirm_retry": "Confirmer ma commande"
   },
   "order": {
     "title": "Merci pour votre commande",
@@ -223,7 +229,10 @@
       "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     },
-    "request_new_link": "Demander un nouveau lien"
+    "request_new_link": "Demander un nouveau lien",
+    "sending": "Envoi…",
+    "saving": "Enregistrement…",
+    "back_to_sign_in": "Retour à la connexion"
   },
   "wishlist": {
     "title": "Liste d'envies",
@@ -252,7 +261,7 @@
     "address": "Adresse",
     "contact": "Contact",
     "list_sep": ", ",
-    "map": "Ouvrir dans Plans",
+    "map": "Voir sur la carte",
     "directions_google": "Itinéraire dans Google Maps",
     "directions_apple": "Itinéraire dans Plans d'Apple",
     "directions_amap": "Itinéraire dans Amap",
@@ -274,7 +283,9 @@
     "sent": "Merci. Nous avons bien reçu votre demande et vous répondrons sous un jour ouvré.",
     "about_piece": "Au sujet de : {name}",
     "piece_name": "{name} ({number})",
-    "error": "Votre demande n'a pas pu être envoyée. Réessayez ou écrivez à cs@richandrare.com."
+    "error": "Votre demande n'a pas pu être envoyée. Réessayez ou écrivez à cs@richandrare.com.",
+    "phone_needed": "Indiquez un numéro pour que nous puissions vous contacter de cette façon.",
+    "wechat_id": "Téléphone ou identifiant WeChat"
   },
   "footer": {
     "service": "Service client",
@@ -287,7 +298,7 @@
     "theme_system": "Comme l'appareil",
     "theme_light": "Clair",
     "theme_dark": "Sombre",
-    "seller": "Vendu par {seller}, Hong Kong.",
+    "seller": "© {year} Rich & Rare. Vendu par {seller}, Hong Kong.",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

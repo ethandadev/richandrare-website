@@ -8,7 +8,7 @@ import { clearAuthToken, clearCartId, getAuthToken, getCartId, setAuthToken } fr
 
 type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "error" }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
 
 function mapError(e: unknown): Result {
   if (e instanceof MedusaError) {
@@ -176,6 +176,7 @@ export async function requestAppointment(input: AppointmentInput): Promise<{ ok:
   const email = String(input.email || "").trim().toLowerCase()
   if (!name) errors.name = "required"
   if (!EMAIL.test(email)) errors.email = "email"
+  if (input.preferred_contact !== "email" && !String(input.phone || "").trim()) errors.phone = "required"
   if (Object.keys(errors).length) return { ok: false, errors }
   try {
     await authFetch("/store/appointments", {

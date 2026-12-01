@@ -40,7 +40,8 @@
     "products/12657/2.webp",
     "products/12657/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold curb-chain Y necklace with a pavé letter drop spelling R-A-R-E. Also made in white gold."
   },
   {
    "slug": "12672",
@@ -61,7 +62,9 @@
     "products/12672/2.webp",
     "products/12672/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "White gold curb-chain Y necklace with a pavé letter drop spelling R-A-R-E. Also made in yellow gold.",
+   "metal_web": "white gold"
   },
   {
    "slug": "13532",
@@ -148,7 +151,9 @@
     "products/16277/3.webp",
     "products/16277/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold tennis-style bracelet with pavé letters RARE at the centre and a box clasp. Pairs with the RICH bracelet.",
+   "stones_web": "diamonds"
   },
   {
    "slug": "16278",
@@ -170,7 +175,9 @@
     "products/16278/3.webp",
     "products/16278/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold tennis-style bracelet with pavé letters RICH at the centre and a box clasp. Pairs with the RARE bracelet.",
+   "stones_web": "diamonds"
   },
   {
    "slug": "16296",
@@ -235,7 +242,8 @@
     "products/18507/2.webp",
     "products/18507/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "white gold"
   },
   {
    "slug": "18838",
@@ -256,7 +264,8 @@
     "products/18838/2.webp",
     "products/18838/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé"
   },
   {
    "slug": "22533",
@@ -277,7 +286,8 @@
     "products/22533/2.webp",
     "products/22533/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé"
   },
   {
    "slug": "24900",
@@ -298,7 +308,8 @@
     "products/24900/2.webp",
     "products/24900/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": null
   },
   {
    "slug": "24905",
@@ -340,7 +351,9 @@
     "products/24906rrlogo18k/2.webp",
     "products/24906rrlogo18k/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold curb-link drop earrings ending in a polished gothic RR monogram.",
+   "metal_web": "18K yellow gold"
   },
   {
    "slug": "25470",
@@ -446,7 +459,9 @@
     "products/27745/3.webp",
     "products/27745/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold diamond line necklace with hanging pavé letters spelling RICH, RR and RARE.",
+   "stones_web": "diamonds"
   },
   {
    "slug": "8910",
@@ -488,7 +503,9 @@
     "products/8911/2.webp",
     "products/8911/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold hinged bangle with a polished 3D letter R and a pavé-set half band.",
+   "stones_web": "diamond pavé"
   },
   {
    "slug": "9853",
@@ -509,7 +526,8 @@
     "products/9853/2.webp",
     "products/9853/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "white gold"
   },
   {
    "slug": "10203",
@@ -530,7 +548,8 @@
     "products/10203/2.webp",
     "products/10203/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink-red pear cabochon; antique bronze coin"
   },
   {
    "slug": "10576",
@@ -593,7 +612,8 @@
     "products/10586/2.webp",
     "products/10586/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "stones_web": "blue sapphires; small diamonds; antique silver coin"
   },
   {
    "slug": "10610",
@@ -615,7 +635,9 @@
     "products/10610/2.webp",
     "products/10610/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "stones_web": "step-cut green stones; diamond pavé; antique silver coin",
+   "metal_web": "white gold"
   },
   {
    "slug": "11376",
@@ -638,7 +660,8 @@
     "products/11376/4.webp",
     "products/11376/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "white frame; small diamonds; antique bronze coin"
   },
   {
    "slug": "11439",
@@ -659,7 +682,8 @@
     "products/11439/2.webp",
     "products/11439/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue cabochons; green inlay; diamond pavé; antique bronze coin"
   },
   {
    "slug": "11976",
@@ -681,7 +705,8 @@
     "products/11976/3.webp",
     "products/11976/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red pear stone; antique bronze coin"
   },
   {
    "slug": "11980",
@@ -703,7 +728,9 @@
     "products/11980/3.webp",
     "products/11980/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold bracelet of open oval links holding pearls, with cross-shaped spacers set with blue and red cabochons and small diamonds. The clasp holds a silver coin showing a seated figure on one side and the head of Herakles on the other.",
+   "stones_web": "pearls; blue cabochons; red stones; small diamonds; antique silver coin"
   },
   {
    "slug": "11987",
@@ -747,7 +774,8 @@
     "products/12962/2.webp",
     "products/12962/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé; black border; antique bronze coins"
   },
   {
    "slug": "13043",
@@ -900,7 +928,8 @@
     "products/20603/4.webp",
     "products/20603/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pearls; diamond pavé; green cabochon; antique coin"
   },
   {
    "slug": "20688",
@@ -984,7 +1013,8 @@
     "products/21639/2.webp",
     "products/21639/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold ring: a silver coin with the head of Herakles in a polished bezel, flanked by step-cut diamonds, on a curb-link shank."
   },
   {
    "slug": "21646",
@@ -1106,7 +1136,8 @@
     "products/22762/2.webp",
     "products/22762/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green cabochon; pearls; small diamonds; antique silver coins"
   },
   {
    "slug": "23138",
@@ -1126,7 +1157,8 @@
     "products/23138/1.webp",
     "products/23138/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold coin piece: a bronze coin in a reeded frame with four pearls at the compass points."
   },
   {
    "slug": "23812",
@@ -1231,7 +1263,8 @@
     "products/24225/2.webp",
     "products/24225/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green cabochons; antique silver coins"
   },
   {
    "slug": "24264",
@@ -1315,7 +1348,9 @@
     "products/24512/2.webp",
     "products/24512/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold bar brooch: a bronze coin between two large mabé-style pearls, with small pearl ends.",
+   "stones_web": "pearls; antique bronze coin"
   },
   {
    "slug": "24524",
@@ -1336,7 +1371,8 @@
     "products/24524/2.webp",
     "products/24524/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold earrings with rope-twist lozenge frames and silver coins, on post backs."
   },
   {
    "slug": "24525",
@@ -1400,7 +1436,8 @@
     "products/24782/2.webp",
     "products/24782/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé; green cabochon; antique silver coin"
   },
   {
    "slug": "24909",
@@ -1485,7 +1522,9 @@
     "products/25260/2.webp",
     "products/25260/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamonds; small antique coins",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "26085",
@@ -1509,7 +1548,8 @@
     "products/26085/5.webp",
     "products/26085/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "antique silver coin with an applied gold RR monogram"
   },
   {
    "slug": "26202",
@@ -1530,7 +1570,8 @@
     "products/26202/2.webp",
     "products/26202/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Yellow gold brooch: a cushion-shaped bronze coin in a diamond-set frame with diamond cluster points, a diamond drop and a pearl drop."
   },
   {
    "slug": "26817",
@@ -1550,7 +1591,9 @@
     "products/26817/1.webp",
     "products/26817/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold coin pendant: a silver coin with a female head in a diamond frame, with a pink pearl top, a green baguette, and drops of pink pearl, green cabochon and black onyx. The fold-down bail is engraved RICH&RARE Au750 with the stone weights. Matching earrings are available.",
+   "stones_web": "diamonds; pink pearls; green baguette and green cabochon; black onyx; antique silver coin"
   },
   {
    "slug": "26818",
@@ -1571,7 +1614,9 @@
     "products/26818/2.webp",
     "products/26818/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold drop earrings: silver coins in diamond frames with pink pearls, green baguettes, green cabochons and black onyx drops. A matching pendant is available.",
+   "stones_web": "diamonds; pink pearls; green baguette and cabochon; black onyx; antique silver coins"
   },
   {
    "slug": "26866",
@@ -1612,7 +1657,9 @@
     "products/26944/2.webp",
     "products/26944/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold signet ring with black sides, a silver coin and an RR logo on the shoulders. The shank is engraved RICH&RARE Au750.",
+   "stones_web": "black inlay; antique silver coin"
   },
   {
    "slug": "8651",
@@ -1654,7 +1701,8 @@
     "products/8652/2.webp",
     "products/8652/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "seed pearls; diamond pavé; small green stones; antique silver coin"
   },
   {
    "slug": "16944",
@@ -1676,7 +1724,8 @@
     "products/16944/2.webp",
     "products/16944/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Long ginkgo-leaf drop earrings: brushed yellow gold leaves with diamond-set veins and stems, on hook wires."
   },
   {
    "slug": "16945",
@@ -1745,7 +1794,9 @@
     "products/19812/4.webp",
     "products/19812/5.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Schnauzer brooch in fully textured yellow gold, with black stone eyes.",
+   "stones_web": "black stone eyes"
   },
   {
    "slug": "24070",
@@ -1769,7 +1820,8 @@
     "products/24070/4.webp",
     "products/24070/5.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Lion head with a full mane in textured yellow gold."
   },
   {
    "slug": "24071",
@@ -1792,7 +1844,8 @@
     "products/24071/3.webp",
     "products/24071/4.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Brushed yellow gold domed button earrings with clip backs."
   },
   {
    "slug": "24072",
@@ -1839,7 +1892,8 @@
     "products/288682/5.webp",
     "products/288682/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Freeform blue-green opal in an organic, textured yellow gold bezel with diamond accents, on a yellow gold rope chain."
   },
   {
    "slug": "28980",
@@ -1861,7 +1915,8 @@
     "products/28980/2.webp",
     "products/28980/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Large freeform vivid blue opal in a textured yellow gold claw setting with diamond accents."
   },
   {
    "slug": "29169",
@@ -1883,7 +1938,8 @@
     "products/29169/2.webp",
     "products/29169/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Ginkgo-leaf drop earrings: two brushed yellow gold leaves per earring with diamond-set stems, on posts. The shorter of our two ginkgo designs."
   },
   {
    "slug": "29288",
@@ -1905,7 +1961,9 @@
     "products/29288/2.webp",
     "products/29288/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink stone, diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "29447",
@@ -1974,7 +2032,10 @@
     "products/33302/4.webp",
     "products/33302/5.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Rabbit-head brooch: a brushed yellow gold rabbit bust with black eyes and a crown of diamond-set white gold roses.",
+   "stones_web": "diamond pavé, black stone eyes",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "33310",
@@ -1996,7 +2057,10 @@
     "products/33310/2.webp",
     "products/33310/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Ring: two yellow gold birds on a nest of diamond-set flowers around a pinkish-red stone, on a split textured yellow gold shank with diamonds.",
+   "stones_web": "diamonds, pinkish-red stone",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "34496",
@@ -2019,7 +2083,9 @@
     "products/34496/3.webp",
     "products/34496/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red stone, diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "34498",
@@ -2041,7 +2107,9 @@
     "products/34498/2.webp",
     "products/34498/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "mint-green stone, diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "37603",
@@ -2063,7 +2131,8 @@
     "products/37603/2.webp",
     "products/37603/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "37604",
@@ -2085,7 +2154,8 @@
     "products/37604/2.webp",
     "products/37604/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "black inlay, blue stone, diamond pavé"
   },
   {
    "slug": "25003",
@@ -2109,7 +2179,8 @@
     "products/25003/5.webp",
     "products/25003/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25005",
@@ -2132,7 +2203,8 @@
     "products/25005/4.webp",
     "products/25005/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25008",
@@ -2155,7 +2227,8 @@
     "products/25008/4.webp",
     "products/25008/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25010",
@@ -2178,7 +2251,8 @@
     "products/25010/4.webp",
     "products/25010/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25013",
@@ -2201,7 +2275,8 @@
     "products/25013/4.webp",
     "products/25013/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25014",
@@ -2224,7 +2299,8 @@
     "products/25014/4.webp",
     "products/25014/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25015",
@@ -2247,7 +2323,8 @@
     "products/25015/4.webp",
     "products/25015/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25018",
@@ -2269,7 +2346,9 @@
     "products/25018/3.webp",
     "products/25018/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Ring: a white face disc showing two faces in profile, in a yellow gold bezel on a plain band.",
+   "metal_web": "yellow gold"
   },
   {
    "slug": "25023",
@@ -2290,7 +2369,8 @@
     "products/25023/2.webp",
     "products/25023/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow gold"
   },
   {
    "slug": "27213",
@@ -2332,7 +2412,8 @@
     "products/27214/2.webp",
     "products/27214/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Drop earrings in white gold: a small face stud, a chain link and a larger face disc. Also made in yellow gold."
   },
   {
    "slug": "27227",
@@ -2353,7 +2434,8 @@
     "products/27227/2.webp",
     "products/27227/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "black inlay, diamond pavé"
   },
   {
    "slug": "27228",
@@ -2374,7 +2456,9 @@
     "products/27228/2.webp",
     "products/27228/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Ring: a matte yellow gold grinning face inside a black ring, framed by stepped crescent layers of diamond pavé and textured yellow gold.",
+   "stones_web": "black inlay, diamond pavé"
   },
   {
    "slug": "27241",
@@ -2420,7 +2504,8 @@
     "products/27242/4.webp",
     "products/27242/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Pendant necklace: a smiling yellow gold face in an openwork leaf and flower frame with bezel-set diamonds, and a monogram station on the chain."
   },
   {
    "slug": "27243",
@@ -2466,7 +2551,8 @@
     "products/27244/4.webp",
     "products/27244/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold smiling face in a flower-shaped frame set with bezel diamonds, on a necklace."
   },
   {
    "slug": "27245",
@@ -2508,7 +2594,8 @@
     "products/27246/2.webp",
     "products/27246/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Drop earrings: a grinning yellow gold face in a rope frame with a halo of round diamonds and a three-diamond drop."
   },
   {
    "slug": "27247",
@@ -2551,7 +2638,8 @@
     "products/26718/2.webp",
     "products/26718/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé, blue stones"
   },
   {
    "slug": "26719",
@@ -2595,7 +2683,9 @@
     "products/26872/2.webp",
     "products/26872/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "stones_web": "green stone, baguette and round diamonds, black enamel",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "27052",
@@ -2617,7 +2707,8 @@
     "products/27052/2.webp",
     "products/27052/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green stone, diamonds, black inlay"
   },
   {
    "slug": "27111",
@@ -2642,7 +2733,8 @@
     "products/27111/5.webp",
     "products/27111/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue-green stone, diamonds, black enamel"
   },
   {
    "slug": "29500",
@@ -2664,7 +2756,8 @@
     "products/29500/2.webp",
     "products/29500/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue cabochons, diamond pavé, black enamel"
   },
   {
    "slug": "29501",
@@ -2686,7 +2779,8 @@
     "products/29501/2.webp",
     "products/29501/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green cabochons, diamond pavé, black enamel"
   },
   {
    "slug": "29562",
@@ -2708,7 +2802,8 @@
     "products/29562/2.webp",
     "products/29562/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green stone, diamond pavé, black enamel"
   },
   {
    "slug": "29727",
@@ -2732,7 +2827,8 @@
     "products/29727/4.webp",
     "products/29727/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue stone, diamond pavé, black enamel"
   },
   {
    "slug": "29739",
@@ -2755,7 +2851,8 @@
     "products/29739/3.webp",
     "products/29739/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamonds, black inlay"
   },
   {
    "slug": "29809",
@@ -2801,7 +2898,8 @@
     "products/30173/3.webp",
     "products/30173/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red stone, diamonds, black enamel"
   },
   {
    "slug": "30240",
@@ -2823,7 +2921,9 @@
     "products/30240/2.webp",
     "products/30240/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Brooch: a large oval deep-blue stone in a diamond pavé frame with a black enamel elliptical border.",
+   "stones_web": "blue stone, diamond pavé, black enamel"
   },
   {
    "slug": "31023",
@@ -2845,7 +2945,8 @@
     "products/31023/2.webp",
     "products/31023/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue-green stone, diamonds, black enamel"
   },
   {
    "slug": "32530",
@@ -2890,7 +2991,8 @@
     "products/32554/3.webp",
     "products/32554/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "teal-green stone, diamond pavé, black enamel"
   },
   {
    "slug": "32629",
@@ -2912,7 +3014,8 @@
     "products/32629/2.webp",
     "products/32629/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green stone, diamonds, black inlay"
   },
   {
    "slug": "32635",
@@ -2936,7 +3039,9 @@
     "products/32635/4.webp",
     "products/32635/5.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Bar brooch with a black onyx bar and diamond tassels holding a cushion mint-green stone in a halo of bezel-set diamonds.",
+   "stones_web": "mint-green stone, diamonds, black onyx"
   },
   {
    "slug": "34790",
@@ -2958,7 +3063,9 @@
     "products/34790/2.webp",
     "products/34790/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Diamond line necklace with a heart-shaped red stone and black enamel and onyx links.",
+   "stones_web": "red stone, diamonds, black inlay"
   },
   {
    "slug": "36688",
@@ -2982,7 +3089,8 @@
     "products/36688/4.webp",
     "products/36688/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green stone, diamonds, black enamel"
   },
   {
    "slug": "36840",
@@ -3004,7 +3112,9 @@
     "products/36840/2.webp",
     "products/36840/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink stone, yellow-green stone, diamonds, black enamel",
+   "metal_web": "white gold"
   },
   {
    "slug": "36948",
@@ -3048,7 +3158,8 @@
     "products/37049/2.webp",
     "products/37049/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green stones, diamond pavé, black enamel"
   },
   {
    "slug": "37704",
@@ -3093,7 +3204,8 @@
     "products/37705/2.webp",
     "products/37705/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "diamond pavé, black enamel, blue stones"
   },
   {
    "slug": "14084-20",
@@ -3115,7 +3227,8 @@
     "products/14084-20/3.webp",
     "products/14084-20/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "20-slot ring box: black quilted leather outside, navy velvet inside, a gold-tone push button and the brand debossed inside the lid."
   },
   {
    "slug": "3808",
@@ -3140,7 +3253,8 @@
     "products/3808/6.webp",
     "products/3808/7.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Small jewellery box in black leather with a navy lining, ring slots in the lid and a removable tray."
   },
   {
    "slug": "3809",
@@ -3162,7 +3276,8 @@
     "products/3809/3.webp",
     "products/3809/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Large jewellery box in black quilted leather, with a mirrored lid, lift-out trays, a navy lining and a drawer with a gold-tone ring pull."
   },
   {
    "slug": "5071",
@@ -3189,7 +3304,8 @@
     "products/5071/8.webp",
     "products/5071/9.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Zip pouch in navy suede with the debossed brand logo."
   },
   {
    "slug": "6245-5247",
@@ -3214,7 +3330,8 @@
     "products/6245-5247/6.webp",
     "products/6245-5247/7.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Medium jewellery box in black quilted leather, with a mirrored lid, a navy compartment tray and gold-tone hinges."
   },
   {
    "slug": "6245",
@@ -3238,7 +3355,8 @@
     "products/6245/5.webp",
     "products/6245/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Medium jewellery box in white quilted leather, with a cream interior, a mirrored lid, gold-tone hinges and the brand stamped on the tray."
   },
   {
    "slug": "8",
@@ -3261,7 +3379,8 @@
     "products/8/4.webp",
     "products/8/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "8-slot ring box: black leather outside, navy velvet inside with the logo in the lid, and a gold-tone push button."
   },
   {
    "slug": "19271-14419-ywg",
@@ -3285,7 +3404,8 @@
     "products/19271-14419-ywg/5.webp",
     "products/19271-14419-ywg/6.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "White gold Y-shaped necklace: a paperclip chain with diamond-set puzzle-piece links and a drop."
   },
   {
    "slug": "20794",
@@ -3321,7 +3441,9 @@
     "products/20794/17.webp",
     "products/20794/18.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Schnauzer in textured yellow gold with black stone eyes. Wear it as a pendant or a brooch.",
+   "stones_web": "black stone eyes"
   },
   {
    "slug": "26415",
@@ -3338,7 +3460,8 @@
    "stones_draft": "small diamond",
    "chinese_folder_name": "南瓜马车",
    "images": [],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Pumpkin carriage pendant: an openwork yellow gold carriage with a crown and a small diamond in the bail. Chain not included."
   },
   {
    "slug": "38783",
@@ -3359,7 +3482,10 @@
     "products/38783/2.webp",
     "products/38783/3.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Dragon and rose brooch: a matte pale yellow gold baby dragon with large dark eyes, mother-of-pearl wings and diamond-set ear edges, holding a diamond-set white gold rose. Set with topaz, mother-of-pearl, black agate and diamonds.",
+   "stones_web": "topaz, mother-of-pearl, black agate, diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "39454",
@@ -3379,7 +3505,8 @@
     "products/39454/1.webp",
     "products/39454/2.webp"
    ],
-   "watermarked": false
+   "watermarked": false,
+   "description_web": "Red braided cord bracelet with a yellow gold dragon head over a carnelian bead, gold end caps, and a lobster clasp with an extension chain."
   },
   {
    "slug": "9571-0-433ct",
@@ -3403,7 +3530,9 @@
     "products/9571-0-433ct/5.webp",
     "products/9571-0-433ct/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Antique silver coin showing a head in a lion-skin headdress, in a fluted yellow gold frame with round and baguette diamonds (0.433 ct). Wear it as a brooch or a pendant.",
+   "metal_web": "yellow gold"
   },
   {
    "slug": "10150",
@@ -3425,7 +3554,9 @@
     "products/10150/2.webp",
     "products/10150/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "light green centre stone, rose-cut diamonds, small pink and white stones in the halo",
+   "metal_web": "white and rose gold"
   },
   {
    "slug": "11051",
@@ -3447,7 +3578,8 @@
     "products/11051/2.webp",
     "products/11051/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green cushion centre stones, diamond pavé, small green stones"
   },
   {
    "slug": "12030",
@@ -3469,7 +3601,8 @@
     "products/12030/2.webp",
     "products/12030/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "large oval blue-green stone, diamonds"
   },
   {
    "slug": "13360",
@@ -3491,7 +3624,8 @@
     "products/13360/2.webp",
     "products/13360/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "13825",
@@ -3513,7 +3647,8 @@
     "products/13825/2.webp",
     "products/13825/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "rubies, diamonds"
   },
   {
    "slug": "16700",
@@ -3535,7 +3670,9 @@
     "products/16700/2.webp",
     "products/16700/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink cushion stone, marquise diamonds, diamond pavé",
+   "metal_web": "white and rose gold"
   },
   {
    "slug": "18115",
@@ -3557,7 +3694,8 @@
     "products/18115/2.webp",
     "products/18115/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink cushion stone, pear and marquise diamonds"
   },
   {
    "slug": "18116",
@@ -3579,7 +3717,8 @@
     "products/18116/2.webp",
     "products/18116/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue-green stone, diamonds"
   },
   {
    "slug": "20126",
@@ -3602,7 +3741,8 @@
     "products/20126/3.webp",
     "products/20126/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "26401",
@@ -3624,7 +3764,8 @@
     "products/26401/2.webp",
     "products/26401/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "27111-b",
@@ -3647,7 +3788,8 @@
     "products/27111-b/3.webp",
     "products/27111-b/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pear blue-green stone, diamonds, black inlay"
   },
   {
    "slug": "27799",
@@ -3669,7 +3811,8 @@
     "products/27799/2.webp",
     "products/27799/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "28641",
@@ -3692,7 +3835,8 @@
     "products/28641/3.webp",
     "products/28641/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue-green stones, pear and round diamonds"
   },
   {
    "slug": "28768",
@@ -3714,7 +3858,8 @@
     "products/28768/2.webp",
     "products/28768/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "large oval pink stone, diamonds"
   },
   {
    "slug": "29508",
@@ -3735,7 +3880,8 @@
     "products/29508/1.webp",
     "products/29508/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pear blue-green stone, diamonds"
   },
   {
    "slug": "29759",
@@ -3757,7 +3903,8 @@
     "products/29759/2.webp",
     "products/29759/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": null
   },
   {
    "slug": "29797",
@@ -3848,7 +3995,9 @@
     "products/32555/2.webp",
     "products/32555/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue stone, diamond pavé",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "34069",
@@ -3872,7 +4021,8 @@
     "products/34069/3.webp",
     "products/34069/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pear ruby, diamonds"
   },
   {
    "slug": "34360",
@@ -3916,7 +4066,8 @@
     "products/34503/2.webp",
     "products/34503/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "green centre stone, small green stones, diamonds"
   },
   {
    "slug": "34879",
@@ -3938,7 +4089,8 @@
     "products/34879/2.webp",
     "products/34879/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "oval pink-orange stone, pear diamonds, diamond pavé"
   },
   {
    "slug": "34980",
@@ -3961,7 +4113,8 @@
     "products/34980/3.webp",
     "products/34980/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "oval pink-red stone, fancy-cut diamonds"
   },
   {
    "slug": "35463",
@@ -3983,7 +4136,8 @@
     "products/35463/2.webp",
     "products/35463/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pear blue-green stone, diamonds"
   },
   {
    "slug": "35805",
@@ -4007,7 +4161,8 @@
     "products/35805/3.webp",
     "products/35805/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red stone, diamonds"
   },
   {
    "slug": "36155",
@@ -4029,7 +4184,8 @@
     "products/36155/2.webp",
     "products/36155/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "two mint-green stones, marquise and pear diamonds"
   },
   {
    "slug": "36569",
@@ -4051,7 +4207,8 @@
     "products/36569/2.webp",
     "products/36569/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue stone, diamonds"
   },
   {
    "slug": "37078",
@@ -4073,7 +4230,8 @@
     "products/37078/2.webp",
     "products/37078/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "trillion blue stone, diamonds"
   },
   {
    "slug": "5002",
@@ -4093,7 +4251,8 @@
    "images": [
     "products/5002/1.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pear emeralds, diamonds"
   },
   {
    "slug": "7785",
@@ -4137,7 +4296,9 @@
     "products/7844/1.webp",
     "products/7844/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "rubies, diamond pavé, rose-cut diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "8268",
@@ -4159,7 +4320,9 @@
     "products/8268/2.webp",
     "products/8268/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "emerald, small green stones, diamonds",
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "9552",
@@ -4181,7 +4344,8 @@
     "products/9552/2.webp",
     "products/9552/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "9575",
@@ -4203,7 +4367,8 @@
     "products/9575/2.webp",
     "products/9575/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "9636",
@@ -4289,7 +4454,8 @@
     "products/17215/2.webp",
     "products/17215/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pink stones, diamond pavé"
   },
   {
    "slug": "20834",
@@ -4310,7 +4476,8 @@
     "products/20834/2.webp",
     "products/20834/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "pearl"
   },
   {
    "slug": "22497",
@@ -4331,7 +4498,8 @@
     "products/22497/2.webp",
     "products/22497/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "small diamond eye"
   },
   {
    "slug": "22510",
@@ -4351,7 +4519,9 @@
     "products/22510/1.webp",
     "products/22510/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "small diamonds",
+   "metal_web": null
   },
   {
    "slug": "23410",
@@ -4372,7 +4542,8 @@
     "products/23410/2.webp",
     "products/23410/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Matte yellow gold whale-tail motif on a post."
   },
   {
    "slug": "24373",
@@ -4434,7 +4605,8 @@
     "products/24383/2.webp",
     "products/24383/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "small diamond eye"
   },
   {
    "slug": "24488",
@@ -4474,7 +4646,8 @@
     "products/24489/1.webp",
     "products/24489/2.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red and green beads, diamonds in the bail"
   },
   {
    "slug": "24491",
@@ -4496,7 +4669,8 @@
     "products/24491/3.webp",
     "products/24491/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "red, blue and white stones"
   },
   {
    "slug": "24492",
@@ -4599,7 +4773,8 @@
     "products/24496/2.webp",
     "products/24496/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Gold globe pendant: a spinning globe in a gimbal ring."
   },
   {
    "slug": "24498",
@@ -4764,7 +4939,8 @@
     "products/24806/2.webp",
     "products/24806/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue stone eyes, diamonds"
   },
   {
    "slug": "24807",
@@ -4890,7 +5066,8 @@
     "products/25256/2.webp",
     "products/25256/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "blue and pink-red stones, diamond in the bail"
   },
   {
    "slug": "25258",
@@ -4953,7 +5130,8 @@
     "products/25640/3.webp",
     "products/25640/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "25641",
@@ -4976,7 +5154,8 @@
     "products/25641/4.webp",
     "products/25641/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "25642",
@@ -4998,7 +5177,8 @@
     "products/25642/3.webp",
     "products/25642/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "yellow and white gold"
   },
   {
    "slug": "25680",
@@ -5082,7 +5262,8 @@
     "products/25683/2.webp",
     "products/25683/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Gold-bar charm stamped 發, FINE GOLD and RICH & RARE."
   },
   {
    "slug": "25687",
@@ -5278,7 +5459,8 @@
     "products/13714/4.webp",
     "products/13714/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "stones_web": "black inlay"
   },
   {
    "slug": "14425-14426",
@@ -5302,7 +5484,8 @@
     "products/14425-14426/5.webp",
     "products/14425-14426/6.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Paperclip-chain bracelet with a row of plain and diamond-set puzzle links."
   },
   {
    "slug": "16051-13541-wg",
@@ -5368,7 +5551,8 @@
     "products/17717/4.webp",
     "products/17717/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Double-strand paperclip and belcher chain necklace with a bar of puzzle pieces."
   },
   {
    "slug": "18480",
@@ -5542,7 +5726,8 @@
     "products/18494-rg/3.webp",
     "products/18494-rg/4.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "metal_web": "rose gold"
   },
   {
    "slug": "18506",
@@ -5565,7 +5750,9 @@
     "products/18506/4.webp",
     "products/18506/5.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Asymmetric puzzle stud earrings, one set with diamonds and one plain.",
+   "metal_web": "white gold"
   },
   {
    "slug": "19270",
@@ -5650,7 +5837,8 @@
     "products/25830-18492/2.webp",
     "products/25830-18492/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "White gold chain bracelet with a single plain puzzle piece and a logo tag."
   },
   {
    "slug": "25830-18493",
@@ -5671,7 +5859,8 @@
     "products/25830-18493/2.webp",
     "products/25830-18493/3.webp"
    ],
-   "watermarked": true
+   "watermarked": true,
+   "description_web": "Yellow gold chain bracelet with a single plain puzzle piece and a logo tag."
   },
   {
    "slug": "3286",

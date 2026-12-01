@@ -7,12 +7,13 @@ import { requestAppointment, type AppointmentInput } from "@/lib/actions/account
 type Labels = {
   name: string; email: string; phone: string; optional: string; kind: string; kind_boutique: string; kind_video: string; kind_enquiry: string
   boutique: string; preferred_date: string; contact_by: string; message: string; send: string; sending: string; sent: string; error: string
+  phone_needed: string; wechat_id: string
   about_piece: string | null; required: string; email_invalid: string; whatsapp: string; wechat: string
 }
 type Kind = AppointmentInput["kind"]
 type Contact = AppointmentInput["preferred_contact"]
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
 
 declare global {
@@ -30,7 +31,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
   const [date, setDate] = useState("")
   const [contact, setContact] = useState<Contact>("email")
   const [message, setMessage] = useState("")
-  const [err, setErr] = useState<{ name?: string; email?: string; form?: string }>({})
+  const [err, setErr] = useState<{ name?: string; email?: string; phone?: string; form?: string }>({})
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const running = useRef(false)
@@ -48,12 +49,16 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
 
   const nameErr = (v: string) => (v.trim() ? undefined : l.required.replace("{field}", l.name))
   const emailErr = (v: string) => (EMAIL.test(v.trim()) ? undefined : l.email_invalid)
+  // Phone, WhatsApp and WeChat need a number or ID to reach the client.
+  const phoneErr = (v: string, by: Contact = contact) => (by === "email" || v.trim() ? undefined : l.phone_needed)
+  const formErr = useRef<HTMLParagraphElement>(null)
+  useEffect(() => { if (err.form) formErr.current?.focus() }, [err.form])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (running.current) return
-    const ne = nameErr(name), ee = emailErr(email)
-    if (ne || ee) { setErr({ name: ne, email: ee }); document.getElementById(ne ? "ap-name" : "ap-email")?.focus(); return }
+    const ne = nameErr(name), ee = emailErr(email), pe = phoneErr(phone)
+    if (ne || ee || pe) { setErr({ name: ne, email: ee, phone: pe }); document.getElementById(ne ? "ap-name" : ee ? "ap-email" : "ap-phone")?.focus(); return }
     running.current = true
     setBusy(true)
     try {
@@ -63,10 +68,15 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
       })
       if (res.ok) setDone(true)
       else {
-        setErr({ name: res.errors.name ? ne : undefined, email: res.errors.email ? l.email_invalid : undefined, form: res.errors.form ? l.error : undefined })
+        const next = { name: res.errors.name ? l.required.replace("{field}", l.name) : undefined, email: res.errors.email ? l.email_invalid : undefined, phone: res.errors.phone ? l.phone_needed : undefined, form: res.errors.form ? l.error : undefined }
+        setErr(next)
+        if (!next.form) document.getElementById(next.name ? "ap-name" : next.email ? "ap-email" : "ap-phone")?.focus()
         if (widgetId.current) window.turnstile?.reset(widgetId.current)
         token.current = ""
       }
+    } catch {
+      // A dropped connection: say so beside the button and keep everything typed.
+      setErr({ form: l.error })
     } finally {
       running.current = false
       setBusy(false)
@@ -79,7 +89,6 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
     <form className="appt-form" noValidate onSubmit={submit}>
       {SITE_KEY && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={renderWidget} />}
       {l.about_piece && <p className="appt-piece">{l.about_piece}</p>}
-      {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
 
       <fieldset className="choice choice--row">
         <legend className="label">{l.kind}</legend>
@@ -117,14 +126,18 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
           {err.email && <span id="ap-email-e" className="field-error">{err.email}</span>}
         </div>
         <div className="field">
-          <label htmlFor="ap-phone">{l.phone} <span className="muted">({l.optional})</span></label>
-          <input id="ap-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <label htmlFor="ap-phone">{contact === "wechat" ? l.wechat_id : l.phone}{contact === "email" && <> <span className="muted">({l.optional})</span></>}</label>
+          <input id="ap-phone" className="input" type={contact === "wechat" ? "text" : "tel"} inputMode={contact === "wechat" ? "text" : "tel"} autoComplete="tel" value={phone}
+            aria-invalid={!!err.phone} aria-describedby={err.phone ? "ap-phone-e" : undefined}
+            onChange={(e) => { setPhone(e.target.value); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(e.target.value) })) }}
+            onBlur={() => { const v = phone.trim(); setPhone(v); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(v) })) }} />
+          {err.phone && <span id="ap-phone-e" className="field-error">{err.phone}</span>}
         </div>
       </div>
 
       <div className="field">
         <label htmlFor="ap-contact">{l.contact_by}</label>
-        <select id="ap-contact" className="select" value={contact} onChange={(e) => setContact(e.target.value as Contact)}>
+        <select id="ap-contact" className="select" value={contact} onChange={(e) => { const by = e.target.value as Contact; setContact(by); if (err.phone || by === "email") setErr((x) => ({ ...x, phone: phoneErr(phone, by) })) }}>
           <option value="email">{l.email}</option>
           <option value="phone">{l.phone}</option>
           <option value="whatsapp">{l.whatsapp}</option>
@@ -146,6 +159,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
 
       {SITE_KEY && <div ref={widget} className="appt-captcha" />}
 
+      {err.form && <p ref={formErr} tabIndex={-1} className="notice notice--alert" role="alert">{err.form}</p>}
       <button type="submit" className="btn" aria-disabled={busy || undefined}>{busy ? l.sending : l.send}</button>
     </form>
   )

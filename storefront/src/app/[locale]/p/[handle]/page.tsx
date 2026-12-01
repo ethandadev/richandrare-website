@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import type { Locale } from "@/lib/i18n"
+import { HTML_LANG, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getProduct, listProducts, productState } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
@@ -19,10 +19,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await getProduct(handle, locale as Locale)
   if (!p) return {}
   const img = p.thumbnail || p.images?.[0]?.url
+  const description = p.description?.slice(0, 160) || undefined
+  // A piece without photographs shares the house picture, still under its own name.
+  const images = img ? [{ url: img, width: 1200, height: 1200, alt: p.title }] : [{ url: "/og.jpg", width: 1200, height: 630, alt: "Rich & Rare Jewellery" }]
   return {
     title: p.title,
-    description: p.description?.slice(0, 160) || undefined,
-    openGraph: img ? { images: [{ url: img, width: 1200, height: 1200, alt: p.title }] } : undefined,
+    description,
+    openGraph: { type: "website", siteName: "Rich & Rare", locale: HTML_LANG[locale as Locale].replace(/-/g, "_"), title: p.title, description, images },
+    twitter: { card: "summary_large_image", title: p.title, description, images: images.map((i) => i.url) },
   }
 }
 
@@ -69,7 +73,7 @@ export default async function ProductPage({ params }: Params) {
         <Gallery
           images={images}
           name={product.title}
-          labels={{ zoom: t.product.zoom, close: t.product.close, previous: t.product.previous, next: t.product.next, photo_of: t.product.photo_of }}
+          labels={{ zoom: t.product.zoom, close: t.product.close, previous: t.product.previous, next: t.product.next, photo_of: t.product.photo_of, no_photo: t.product.photo_to_follow }}
           placeholder={piece?.photos_are_placeholders ? t.product.photos_placeholder : undefined}
         />
         <div className="buy">
@@ -85,7 +89,7 @@ export default async function ProductPage({ params }: Params) {
               initial={wished.has(product.id)}
               locale={locale}
               className="icon-btn wish-inline"
-              labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in }}
+              labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in, error: t.product.wishlist_error }}
             />
           </div>
           {piece?.item_number && <p className="ref tabular">{fill(t.product.item_number, { number: piece.item_number })}</p>}

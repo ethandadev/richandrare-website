@@ -41,7 +41,8 @@
     "previous": "前へ",
     "next": "次へ",
     "rare_intro": "ハイジュエリー：センターストーン、豊かなダイヤモンド、彫刻的なゴールド。",
-    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。"
+    "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。",
+    "map_label": "地図で見る：{name}（新しいタブで開きます）"
   },
   "listing": {
     "pieces": "{count}点",
@@ -98,7 +99,9 @@
     "size": "サイズ",
     "choose_size": "サイズを選択",
     "size_guide": "サイズガイド",
-    "error_add": "バッグに追加できませんでした。もう一度お試しください。"
+    "error_add": "バッグに追加できませんでした。もう一度お試しください。",
+    "wishlist_error": "ウィッシュリストを更新できませんでした。もう一度お試しください。",
+    "photo_to_follow": "写真は準備中です"
   },
   "bag": {
     "title": "バッグ",
@@ -119,7 +122,8 @@
     "gift_wrap": "ギフト包装",
     "continue": "買い物を続ける",
     "error": "バッグを読み込めませんでした。",
-    "updated": "バッグを更新しました"
+    "updated": "バッグを更新しました",
+    "error_update": "変更を保存できませんでした。接続を確認して、もう一度お試しください。"
   },
   "checkout": {
     "title": "購入手続き",
@@ -158,7 +162,8 @@
       "country": "この国への配送はまだ行っていません。cs@richandrare.com までご連絡ください。",
       "generic": "問題が発生しました。カードへの請求は行われていません。もう一度お試しください。",
       "payment_failed": "お支払いが完了しませんでした：{reason}",
-      "bag_changed": "お支払い中にバッグの内容が変わりました。ご確認のうえ、もう一度お支払いください。"
+      "bag_changed": "お支払い中にバッグの内容が変わりました。ご確認のうえ、もう一度お支払いください。",
+      "confirm_failed": "お支払いは完了しましたが、ご注文を確定できませんでした。再度お支払いにならないでください。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。"
     },
     "method_insured": "保険付き配送",
     "method_insured_note": "無料。受け取り時に署名が必要です。",
@@ -171,7 +176,8 @@
     "secure": "お支払いは Stripe が処理します。カード番号が当店に届くことはありません。",
     "processing_return": "お支払いを確認しています…",
     "gift_message_label": "ギフトメッセージ（任意）",
-    "retry": "もう一度"
+    "retry": "もう一度",
+    "confirm_retry": "注文を確定する"
   },
   "order": {
     "title": "ご注文ありがとうございます",
@@ -223,7 +229,10 @@
       "rate": "試行回数が多すぎます。数分待ってからもう一度お試しください。",
       "generic": "エラーが発生しました。もう一度お試しください。"
     },
-    "request_new_link": "新しいリンクをリクエストする"
+    "request_new_link": "新しいリンクをリクエストする",
+    "sending": "送信中…",
+    "saving": "保存中…",
+    "back_to_sign_in": "ログインに戻る"
   },
   "wishlist": {
     "title": "ウィッシュリスト",
@@ -252,7 +261,7 @@
     "address": "住所",
     "contact": "担当者",
     "list_sep": "、",
-    "map": "地図で開く",
+    "map": "地図で見る",
     "directions_google": "Google マップで経路を見る",
     "directions_apple": "Apple マップで経路を見る",
     "directions_amap": "高徳地図（Amap）で経路を見る",
@@ -274,7 +283,9 @@
     "sent": "ありがとうございます。リクエストを受け付けました。1営業日以内にご連絡します。",
     "about_piece": "作品について：{name}",
     "piece_name": "{name}（{number}）",
-    "error": "送信できませんでした。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。"
+    "error": "送信できませんでした。もう一度お試しいただくか、cs@richandrare.com までご連絡ください。",
+    "phone_needed": "この方法でご連絡するため、番号をご入力ください。",
+    "wechat_id": "電話番号またはWeChat ID"
   },
   "footer": {
     "service": "カスタマーサービス",
@@ -287,7 +298,7 @@
     "theme_system": "デバイスに合わせる",
     "theme_light": "ライト",
     "theme_dark": "ダーク",
-    "seller": "販売元：{seller}（香港）",
+    "seller": "© {year} Rich & Rare　販売元：{seller}（香港）",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

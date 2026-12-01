@@ -9,6 +9,13 @@ import { completeOrder, saveDelivery, startPayment, type AddressInput, type Fiel
 import type { Dictionary } from "@/lib/dictionary"
 
 type T = Dictionary["checkout"]
+
+/** A server action that redirects (an order placed) must keep redirecting; anything else thrown is a dropped connection. */
+const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+const failed = (e: unknown) => {
+  if (isRedirect(e)) throw e
+  return { ok: false as const, error: "network" }
+}
 type Props = {
   locale: string
   t: T
@@ -106,7 +113,7 @@ export function CheckoutForm(props: Props) {
     }
     busy.current = true
     setSaving(true)
-    const res = await saveDelivery({ ...v, email: v.email.trim() }, locale)
+    const res = await saveDelivery({ ...v, email: v.email.trim() }, locale).catch(() => ({ ok: false as const, errors: { form: "network" } as FieldErrors }))
     busy.current = false
     setSaving(false)
     if (res.ok) setStep("payment")
@@ -246,7 +253,7 @@ function Payment(props: Props) {
 
   const load = async () => {
     setState("loading")
-    const res = await startPayment()
+    const res = await startPayment().catch(() => ({ ok: false as const, error: "network" }))
     if (!res.ok) {
       setState("error")
       return
@@ -289,6 +296,7 @@ function StripePay({ t, locale, totalLabel, termsHref }: Props) {
   const elements = useElements()
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [charged, setCharged] = useState(false)
   const busy = useRef(false)
   const pay = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -307,18 +315,30 @@ function StripePay({ t, locale, totalLabel, termsHref }: Props) {
       setPaying(false)
       return
     }
-    const res = await completeOrder(locale)
+    await confirm()
+  }
+  // The card has been charged by now, so a failure here must never ask for a second payment: it only retries the confirmation.
+  const confirm = async () => {
+    busy.current = true
+    setPaying(true)
+    setError(null)
+    const res = await completeOrder(locale).catch(failed)
     if (res && !res.ok) {
-      setError(t.errors.bag_changed)
+      setCharged(true)
+      setError(t.errors.confirm_failed)
       busy.current = false
       setPaying(false)
     }
   }
   return (
     <form onSubmit={pay} className="pay-form">
-      <div className="stripe-box"><PaymentElement /></div>
+      <div className="stripe-box" hidden={charged}><PaymentElement /></div>
       {error && <p className="field-error" role="alert">{error}</p>}
-      <button type="submit" className="btn btn--block" aria-disabled={paying || !stripe || undefined}>{paying ? t.paying : t.pay.replace("{amount}", totalLabel)}</button>
+      {charged ? (
+        <button type="button" className="btn btn--block" aria-disabled={paying || undefined} onClick={() => { if (!busy.current) void confirm() }}>{paying ? t.paying : t.confirm_retry}</button>
+      ) : (
+        <button type="submit" className="btn btn--block" aria-disabled={paying || !stripe || undefined}>{paying ? t.paying : t.pay.replace("{amount}", totalLabel)}</button>
+      )}
       <p className="small muted fine">{t.secure} <Link href={termsHref}>{t.terms}</Link></p>
     </form>
   )
@@ -337,7 +357,7 @@ function TestOrder({ t, locale, termsHref, totalLabel }: Props) {
         busy.current = true
         setPlacing(true)
         setError(false)
-        const res = await completeOrder(locale)
+        const res = await completeOrder(locale).catch(failed)
         if (res && !res.ok) {
           setError(true)
           busy.current = false

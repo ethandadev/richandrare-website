@@ -25,6 +25,7 @@ import { SITE_LOCALES } from "../lib/locale"
 import { nameInventoryItems } from "./catalogue/inventory-titles"
 import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, PAGES, PRESS, SETTINGS } from "./data/site-content"
 import { samplePricesAllowed } from "../lib/cart-rules"
+import { METALS, OTHER_LOCALES, pieceTitle } from "./data/piece-words"
 
 type CatalogItem = {
   slug: string
@@ -37,6 +38,10 @@ type CatalogItem = {
   description_draft: string
   metal_draft: string | null
   stones_draft: string | null
+  /** Public versions of the drafts above, without the cataloguing notes. A null metal or stones hides the line. */
+  description_web?: string
+  metal_web?: string | null
+  stones_web?: string | null
   images: string[]
   watermarked: boolean
 }
@@ -279,6 +284,7 @@ export default async function seed({ container }: ExecArgs) {
 
   // ---- Products ---------------------------------------------------------------------
   logger.info(`Products (${catalog.products.length})${samplePrices ? " with sample prices" : ""}`)
+  const metalOf = (p: CatalogItem) => ("metal_web" in p ? p.metal_web ?? null : p.metal_draft)
   const titleFor = (p: CatalogItem) => {
     const coll = COLLECTIONS.find((c) => c.handle === p.collection)
     const t = coll ? `${coll.title} ${p.noun}` : p.noun
@@ -293,7 +299,7 @@ export default async function seed({ container }: ExecArgs) {
         products: batch.map((p) => ({
           title: titleFor(p),
           handle: `${p.collection ?? "rr"}-${p.slug}`,
-          description: p.description_draft,
+          description: p.description_web ?? p.description_draft,
           status: ProductStatus.PUBLISHED,
           collection_id: p.collection ? collId.get(p.collection) : undefined,
           category_ids: p.categories.map((h) => catId.get(h)!).filter(Boolean),
@@ -328,8 +334,8 @@ export default async function seed({ container }: ExecArgs) {
         product_id: prod.id,
         item_number: p.item_number,
         family: p.family,
-        metal: p.metal_draft,
-        stones: p.stones_draft,
+        metal: metalOf(p),
+        stones: "stones_web" in p ? p.stones_web : p.stones_draft,
         contains_antique: p.collection === "ancient",
         appointment_only: false,
         photos_are_placeholders: p.watermarked,
@@ -338,6 +344,15 @@ export default async function seed({ container }: ExecArgs) {
         lead_time_max_weeks: 4,
       })
       await link.create({ [Modules.PRODUCT]: { product_id: prod.id }, [JEWELLERY_MODULE]: { piece_id: piece.id } })
+      const coll = COLLECTIONS.find((c) => c.handle === p.collection)
+      const metal = metalOf(p)
+      await addTranslations("product", prod.id, Object.fromEntries(OTHER_LOCALES.map((l) => {
+        const title = pieceTitle(l, p.noun, coll)
+        return [l, title ? { title } : undefined]
+      })))
+      if (metal && METALS[metal]) {
+        await addTranslations("piece", piece.id, Object.fromEntries(OTHER_LOCALES.map((l) => [l, { metal: METALS[metal][l] }])))
+      }
     }
     await nameInventoryItems(container, created.map((p) => p.id))
   }

@@ -41,7 +41,8 @@
     "previous": "上一個",
     "next": "下一個",
     "rare_intro": "高級珠寶：主石、繁複的鑽石鑲嵌與雕塑黃金。",
-    "rich_intro": "日常佩戴的黃金珠寶：古幣、字母、吊飾與拼圖鏈。"
+    "rich_intro": "日常佩戴的黃金珠寶：古幣、字母、吊飾與拼圖鏈。",
+    "map_label": "在地圖上查看：{name}（在新分頁開啟）"
   },
   "listing": {
     "pieces": "{count} 件",
@@ -98,7 +99,9 @@
     "size": "尺寸",
     "choose_size": "選擇尺寸",
     "size_guide": "尺寸指南",
-    "error_add": "未能加入購物袋，請再試一次。"
+    "error_add": "未能加入購物袋，請再試一次。",
+    "wishlist_error": "未能更新心願清單，請再試一次。",
+    "photo_to_follow": "相片稍後提供"
   },
   "bag": {
     "title": "購物袋",
@@ -119,7 +122,8 @@
     "gift_wrap": "禮品包裝",
     "continue": "繼續購物",
     "error": "未能載入購物袋。",
-    "updated": "購物袋已更新"
+    "updated": "購物袋已更新",
+    "error_update": "未能儲存這項更改，請檢查網絡連線後再試。"
   },
   "checkout": {
     "title": "結帳",
@@ -158,7 +162,8 @@
       "country": "我們暫未送貨至此國家，請電郵 cs@richandrare.com 查詢。",
       "generic": "出現問題，你的信用卡沒有被扣款，請再試一次。",
       "payment_failed": "付款未能完成：{reason}",
-      "bag_changed": "付款期間購物袋有變動，請檢查後再付款。"
+      "bag_changed": "付款期間購物袋有變動，請檢查後再付款。",
+      "confirm_failed": "付款已完成，但未能確認訂單。請勿再次付款。請再試一次，或電郵至 cs@richandrare.com。"
     },
     "method_insured": "投保送貨",
     "method_insured_note": "免費，收貨時需簽收。",
@@ -171,7 +176,8 @@
     "secure": "付款由 Stripe 處理，我們不會看到你的卡號。",
     "processing_return": "正在確認付款…",
     "gift_message_label": "禮品留言（可選）",
-    "retry": "再試一次"
+    "retry": "再試一次",
+    "confirm_retry": "確認訂單"
   },
   "order": {
     "title": "多謝你的訂購",
@@ -223,7 +229,10 @@
       "rate": "嘗試次數過多，請稍後再試。",
       "generic": "發生錯誤，請再試一次。"
     },
-    "request_new_link": "重新索取連結"
+    "request_new_link": "重新索取連結",
+    "sending": "發送中…",
+    "saving": "儲存中…",
+    "back_to_sign_in": "返回登入"
   },
   "wishlist": {
     "title": "心願清單",
@@ -252,7 +261,7 @@
     "address": "地址",
     "contact": "聯絡人",
     "list_sep": "，",
-    "map": "在地圖開啟",
+    "map": "在地圖上查看",
     "directions_google": "在 Google 地圖查看路線",
     "directions_apple": "在 Apple 地圖查看路線",
     "directions_amap": "在高德地圖查看路線",
@@ -274,7 +283,9 @@
     "sent": "多謝。我們已收到你的請求，會於一個工作天內回覆。",
     "about_piece": "查詢作品：{name}",
     "piece_name": "{name}（{number}）",
-    "error": "未能發送，請再試一次或電郵 cs@richandrare.com。"
+    "error": "未能發送，請再試一次或電郵 cs@richandrare.com。",
+    "phone_needed": "請填寫號碼，方便我們以此方式聯絡你。",
+    "wechat_id": "電話或微信號"
   },
   "footer": {
     "service": "客戶服務",
@@ -287,7 +298,7 @@
     "theme_system": "跟隨裝置",
     "theme_light": "淺色",
     "theme_dark": "深色",
-    "seller": "由香港 {seller} 銷售。",
+    "seller": "© {year} Rich & Rare，由香港 {seller} 銷售。",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

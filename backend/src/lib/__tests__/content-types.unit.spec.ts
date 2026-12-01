@@ -26,4 +26,17 @@ describe("boutique map fields", () => {
     expect(boutique.safeParse({ ...base, latitude: 122.28, longitude: 114.15 }).success).toBe(false)
     expect(boutique.safeParse({ ...base, latitude: 22.28, longitude: 214.15 }).success).toBe(false)
   })
+
+  it("refuses script and off-site tricks in the map link and map picture", () => {
+    for (const key of ["map_url", "map_image_url", "image_url"]) {
+      for (const v of ["javascript:alert(1)", "JaVaScRiPt:alert(1)", "data:image/svg+xml,<svg onload=alert(1)>", "vbscript:x", "//evil.example/x.png"]) {
+        expect({ key, v, ok: boutique.safeParse({ ...base, [key]: v }).success }).toEqual({ key, v, ok: false })
+      }
+    }
+  })
+
+  it("refuses text where the map needs numbers", () => {
+    expect(boutique.safeParse({ ...base, latitude: "22px); background:url(//evil" as any, longitude: 114 }).success).toBe(false)
+    expect(boutique.safeParse({ ...base, latitude: Number.NaN, longitude: 114 }).success).toBe(false)
+  })
 })

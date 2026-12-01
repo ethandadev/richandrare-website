@@ -344,7 +344,7 @@ export default async function importCatalogue({ container, args }: ExecArgs) {
       allowed: true,
       summary: totals,
     })
-    revalidateStorefront(["products"])
+    await revalidateStorefront(["products"])
   }
 
   // ---- Helpers ----------------------------------------------------------------------
