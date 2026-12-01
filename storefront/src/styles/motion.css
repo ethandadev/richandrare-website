@@ -3,12 +3,23 @@
  * closes, a photo arrives. Nothing animates on scroll. One easing for all of it,
  * a soft ease-out that settles rather than bounces. Everything here sits behind
  * prefers-reduced-motion: no-preference; with reduced motion every change is instant.
- * Panels get data-state="open" | "closing" from usePresence (components/use-presence.ts).
+ * Panels get data-state="open" | "closing" from usePresence (components/use-presence.ts);
+ * photo fades and accordion heights come from the small script in lib/motion-script.ts.
  */
 
 :root {
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+/* Accordion sign: a plus that turns a quarter while its level stroke folds away; the upright one, turned, is the minus. */
+.details summary::after {
+  content: ""; flex: none; width: 11px; height: 11px; margin-right: 4px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.details details[open]:not([data-closing]) summary::after { transform: rotate(90deg); background-size: 0 1px, 1px 100%; }
+.drawer summary svg { flex: none; }
+.drawer details[open]:not([data-closing]) summary svg { transform: rotate(180deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Header: from clear over the hero to solid paper. */
@@ -30,6 +41,10 @@
   /* Toast: rises a little into place, sinks away. It is centred with translateX(-50%). */
   .toast[data-state="open"] { animation: rr-toast-in 240ms var(--ease) both; }
   .toast[data-state="closing"] { animation: rr-toast-out 180ms var(--ease) both; }
+
+  /* Accordion sign turns with the panel. */
+  .details summary::after { transition: transform 260ms var(--ease), background-size 260ms var(--ease); }
+  .drawer summary svg { transition: transform 260ms var(--ease); }
 }
 
 @keyframes rr-fade-in { from { opacity: 0; } }

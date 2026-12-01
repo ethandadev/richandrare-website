@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { LangBar } from "@/components/lang-bar"
 import { ToastProvider } from "@/components/toast"
+import { motionScript } from "@/lib/motion-script"
 
 // High-contrast Didone with optical sizes: fine hairlines at display size, sturdier at text size. Echoes the engraved capitals of the logo.
 const display = Bodoni_Moda({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" })
@@ -77,6 +78,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={HTML_LANG[locale]} className={`${display.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
         <ToastProvider>
