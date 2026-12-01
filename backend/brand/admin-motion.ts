@@ -101,3 +101,47 @@ ${SIDE_LINK}[aria-current="page"]::before { transform: scaleY(1); }
   html [data-sonner-toast][data-removed="true"] { transition-duration: 200ms; }
 }
 `
+
+/**
+ * Medusa's drawers and full-screen modals are routes (/products/:id/edit):
+ * closing one navigates back, React removes it at once, and the slide-out
+ * never plays. When an open dialog or its backdrop leaves <body>, a frozen,
+ * inert copy is put back for the length of the closing animation.
+ */
+export const motionScript = `
+(function(){
+  var mq=window.matchMedia("(prefers-reduced-motion: no-preference)");
+  var sel=${JSON.stringify([DRAWER, FOCUS_MODAL, PROMPT, OVERLAY].join(","))};
+  function ghost(n){
+    var g=n.cloneNode(true);
+    var from=n.querySelectorAll("input,textarea,select"),to=g.querySelectorAll("input,textarea,select");
+    for(var i=0;i<from.length&&i<to.length;i++){if(from[i].type==="checkbox"||from[i].type==="radio")to[i].checked=from[i].checked;else to[i].value=from[i].value}
+    g.removeAttribute("id");g.querySelectorAll("[id]").forEach(function(e){e.removeAttribute("id")});
+    g.setAttribute("data-rr-ghost","");g.setAttribute("data-state","closed");g.setAttribute("aria-hidden","true");
+    g.inert=true;g.style.pointerEvents="none";
+    document.body.appendChild(g);
+    var done=function(){g.remove()};
+    g.addEventListener("animationend",function(e){if(e.target===g)done()});
+    setTimeout(done,400);
+  }
+  // React empties inner portals (a select's chosen value) just before it removes the dialog,
+  // in the same batch: undo those changes on the detached dialog so the copy shows what was on screen.
+  function restore(n,muts){
+    for(var j=muts.length-1;j>=0;j--){
+      var r=muts[j],t=r.target;
+      if(t===document.body||!n.contains(t))continue;
+      r.addedNodes.forEach(function(a){if(a.parentNode===t)t.removeChild(a)});
+      r.removedNodes.forEach(function(x){t.insertBefore(x,r.nextSibling&&r.nextSibling.parentNode===t?r.nextSibling:null)});
+    }
+  }
+  function watch(){
+    new MutationObserver(function(muts){
+      if(!mq.matches)return;
+      muts.forEach(function(m){if(m.target===document.body)m.removedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.getAttribute("data-state")==="open"&&!n.hasAttribute("data-rr-ghost")&&n.matches(sel)){restore(n,muts);ghost(n)}
+      })});
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  document.body?watch():document.addEventListener("DOMContentLoaded",watch);
+})();
+`
