@@ -140,7 +140,6 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
           marketing_opt_in: input.marketing,
           gift_message: input.gift_message || null,
           locale,
-          delivery_method: input.method,
         },
       },
     })
@@ -149,7 +148,7 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
     })
     const option = shipping_options.find((o) => o.type?.code === input.method)
     if (!option) return { ok: false, errors: { form: "method" } }
-    await medusa(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: option.id }, auth: true })
+    await medusa(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: option.id, data: { delivery: input.method } }, auth: true })
     revalidatePath("/", "layout")
     return { ok: true }
   } catch (e) {
