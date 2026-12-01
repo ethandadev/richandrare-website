@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: Params) {
               initial={wished.has(product.id)}
               locale={locale}
               className="icon-btn wish-inline"
-              labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in }}
+              labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in, error: t.product.wishlist_error }}
             />
           </div>
           {piece?.item_number && <p className="ref tabular">{fill(t.product.item_number, { number: piece.item_number })}</p>}

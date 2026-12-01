@@ -23,7 +23,8 @@ export function AddToBag({ variants, locale, labels }: { variants: { id: string;
     running.current = true
     setError(null)
     setState("adding")
-    const res = await addToBag(variant, locale)
+    // A dropped connection throws instead of returning; treat it as a failed add so the button recovers.
+    const res = await addToBag(variant, locale).catch(() => ({ ok: false as const }))
     running.current = false
     if (res.ok) {
       setState("added")
