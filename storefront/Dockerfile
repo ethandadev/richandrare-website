@@ -1,12 +1,12 @@
 # Next.js storefront (output: "standalone").
 # Built by deploy/scripts/deploy.sh. See docs/deployment.md.
 
-FROM node:22-bookworm-slim AS deps
+FROM node:25-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -31,7 +31,7 @@ ENV MEDUSA_BACKEND_URL=$MEDUSA_BACKEND_URL \
     NODE_ENV=production
 RUN npm run build && test -f .next/standalone/server.js
 
-FROM node:22-bookworm-slim AS runtime
+FROM node:25-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=8000 \
