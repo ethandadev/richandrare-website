@@ -41,7 +41,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "rare_intro": "Haute joaillerie : pierres de centre, diamants en abondance et or sculpté.",
-    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle."
+    "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle.",
+    "map_label": "Voir sur la carte : {name} (nouvel onglet)"
   },
   "listing": {
     "pieces": "{count} pièces",
@@ -252,7 +253,7 @@
     "address": "Adresse",
     "contact": "Contact",
     "list_sep": ", ",
-    "map": "Ouvrir dans Plans",
+    "map": "Voir sur la carte",
     "directions_google": "Itinéraire dans Google Maps",
     "directions_apple": "Itinéraire dans Plans d'Apple",
     "directions_amap": "Itinéraire dans Amap",
@@ -287,7 +288,7 @@
     "theme_system": "Comme l'appareil",
     "theme_light": "Clair",
     "theme_dark": "Sombre",
-    "seller": "Vendu par {seller}, Hong Kong.",
+    "seller": "© {year} Rich & Rare. Vendu par {seller}, Hong Kong.",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

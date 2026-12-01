@@ -1,2 +1,4 @@
 /* The Bodoni italic is a separate font that is not preloaded (see app/[locale]/layout.tsx). */
 .site-footer .footer-tagline { font-family: var(--font-display-italic), var(--serif); }
+/* Chinese and Japanese have no italic: a slanted Han or kana glyph is the browser leaning an upright one. Upright serif instead. */
+.site-footer .footer-tagline:is(:lang(zh), :lang(ja)) { font-family: var(--serif); font-style: normal; }

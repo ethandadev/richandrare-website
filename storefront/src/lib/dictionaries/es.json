@@ -41,7 +41,8 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "rare_intro": "Alta joyería: piedras centrales, abundantes diamantes y oro esculpido.",
-    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle."
+    "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle.",
+    "map_label": "Ver en el mapa: {name} (se abre en una pestaña nueva)"
   },
   "listing": {
     "pieces": "{count} piezas",
@@ -252,7 +253,7 @@
     "address": "Dirección",
     "contact": "Contacto",
     "list_sep": ", ",
-    "map": "Abrir en Mapas",
+    "map": "Ver en el mapa",
     "directions_google": "Cómo llegar con Google Maps",
     "directions_apple": "Cómo llegar con Mapas de Apple",
     "directions_amap": "Cómo llegar con Amap",
@@ -287,7 +288,7 @@
     "theme_system": "Como el dispositivo",
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
-    "seller": "Vendido por {seller}, Hong Kong.",
+    "seller": "© {year} Rich & Rare. Vendido por {seller}, Hong Kong.",
     "rights": "© {year} Rich & Rare"
   },
   "press": {

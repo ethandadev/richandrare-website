@@ -4,6 +4,7 @@ import Image, { getImageProps } from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
+import { fill } from "@/lib/format"
 import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
 import { getHomeContent, getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
@@ -82,7 +83,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {hero && heroImg && (
         <section className="hero" data-tone={hero.tone} aria-label={hero.title}>
           <picture>
-            {heroImg.mobile && <source media="(max-width: 719px)" srcSet={heroImg.mobile} sizes="100vw" />}
+            {/* The upright crop goes to every upright screen, tablets included; width alone would hand them the wide one. */}
+            {heroImg.mobile && <source media="(orientation: portrait)" srcSet={heroImg.mobile} sizes="100vw" />}
             <img {...heroImg.props} alt={hero.alt} />
           </picture>
           {snow && <Snowfall />}
@@ -97,17 +99,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {selected.length > 0 && (
         <section className="h-block wrap" aria-labelledby="creations-title">
           <h2 id="creations-title" className="h-title">{t.home.creations_title}</h2>
-          <Carousel className="h-creations" labels={carousel}>
+          <Carousel className="h-creations" labels={carousel} labelledBy="creations-title">
             {selected.map((p) => (
               <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 70vw" />
             ))}
           </Carousel>
-          <p className="h-more"><Link href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
+          <p className="h-more"><Link className="more-link" href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
         </section>
       )}
 
       {pair.length === 2 && (
-        <section className="h-pair" aria-label={t.home.collections_title}>
+        <section className="h-pair">
           {pair.map((s) => {
             const name = titleOf.get(s.collection_handle) ?? s.collection_handle
             return (
@@ -126,7 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {shopCategories.length > 0 && (
         <section className="h-block wrap" aria-labelledby="categories-title">
           <h2 id="categories-title" className="h-title">{t.home.categories_title}</h2>
-          <Carousel className="h-tiles" labels={carousel}>
+          <Carousel className="h-tiles" labels={carousel} labelledBy="categories-title">
             {shopCategories.map((c) => (
               <li key={c.id}>
                 <Link className="h-tile" href={href(`/c/${c.handle}`)}>
@@ -140,7 +142,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <section className="h-feature" aria-labelledby="craft-title">
-        <Image src="/images/craft.webp" alt="" fill sizes="100vw" />
+        {/* Below 1000px the picture sits in a landscape frame and is cropped at the sides, so it is drawn wider than the screen. */}
+        <div className="h-feature-pic">
+          <Image src="/images/craft.webp" alt="" fill sizes="(max-width: 719px) 160vw, (max-width: 999px) 120vw, 100vw" />
+        </div>
         <div className="h-feature-copy">
           <h2 id="craft-title">{t.home.craft_title}</h2>
           <Link className="hero-link" href={href("/info/about")}>{t.home.craft_link}</Link>
@@ -150,7 +155,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {stories.length > 0 && (
         <section className="h-block wrap" aria-labelledby="collections-title">
           <h2 id="collections-title" className="h-title">{t.home.collections_title}</h2>
-          <Carousel className="h-tiles h-tiles--photo" labels={carousel}>
+          <Carousel className="h-tiles h-tiles--photo" labels={carousel} labelledBy="collections-title">
             {stories.map((s) => (
               <li key={s.id}>
                 <Link className="h-tile" href={href(`/collections/${s.collection_handle}`)}>
@@ -167,24 +172,25 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <h2 id="boutiques-title" className="h-title">{t.home.boutiques_title}</h2>
         <div className="h-boutique-list">
           {home.boutiques.map((b) => (
-            <div key={b.id}>
+            <div key={b.id} className="h-boutique">
               <h3>{b.name}</h3>
               <p>{b.address}</p>
               <p className="muted">{b.hours}</p>
-              <a className="with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer"><PinIcon />{t.service.map}</a>
+              <a className="more-link with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer" aria-label={fill(t.home.map_label, { name: b.name })}>
+                <PinIcon />{t.service.map}
+              </a>
             </div>
           ))}
         </div>
-        <p className="h-more"><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></p>
       </section>
 
       <nav className="h-services" aria-labelledby="services-title">
         <h2 id="services-title" className="h-title">{t.home.services_title}</h2>
         <ul className="wrap">
-          <li><Link href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
-          <li><Link href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>
-          <li><Link href={href("/info/returns")}>{t.home.service_returns}</Link></li>
-          <li><Link href={href("/info/care")}>{t.home.service_care}</Link></li>
+          <li><Link className="more-link" href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
+          <li><Link className="more-link" href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>
+          <li><Link className="more-link" href={href("/info/returns")}>{t.home.service_returns}</Link></li>
+          <li><Link className="more-link" href={href("/info/care")}>{t.home.service_care}</Link></li>
         </ul>
       </nav>
     </>
