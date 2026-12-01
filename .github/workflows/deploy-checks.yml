@@ -16,7 +16,7 @@ jobs:
   config:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Shell scripts
         run: cd deploy/scripts && shellcheck -x -S warning ./*.sh
@@ -52,6 +52,6 @@ jobs:
       matrix:
         app: [backend, storefront]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build ${{ matrix.app }} image
         run: docker build -t richandrare-${{ matrix.app }}:ci ${{ matrix.app }}
