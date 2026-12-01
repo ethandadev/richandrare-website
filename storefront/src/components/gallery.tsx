@@ -10,12 +10,14 @@ type Labels = { zoom: string; close: string; previous: string; next: string; pho
 export function Gallery({ images, name, labels, placeholder }: { images: string[]; name: string; labels: Labels; placeholder?: string }) {
   const [i, setI] = useState(0)
   const [open, setOpen] = useState(false)
+  // The lightbox opens with the whole photo fitted to the screen; a click on it shows it full size, and back.
+  const [full, setFull] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const zoomBtn = useRef<HTMLButtonElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const swiped = useRef(false)
   const n = images.length
-  const go = useCallback((d: number) => setI((x) => (x + d + n) % n), [n])
+  const go = useCallback((d: number) => { setFull(false); setI((x) => (x + d + n) % n) }, [n])
   const close = useCallback(() => {
     setOpen(false)
     zoomBtn.current?.focus()
@@ -63,7 +65,7 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
         <Image src={images[i]} alt={alt(i)} fill preload sizes="(min-width: 1000px) 55vw, 100vw" />
         <button ref={zoomBtn} type="button" className="zoom" aria-label={labels.zoom} onClick={() => {
           if (swiped.current) swiped.current = false
-          else setOpen(true)
+          else { setFull(false); setOpen(true) }
         }} />
         {n > 1 && (
           <>
@@ -95,9 +97,23 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
               <button type="button" className="icon-btn" aria-label={labels.close} onClick={close}><CloseIcon /></button>
             </div>
           </div>
-          <div className="lightbox-img" onClick={(e) => e.target === e.currentTarget && close()}>
+          <div className="lightbox-img" data-fit={full ? undefined : ""} onClick={(e) => e.target === e.currentTarget && close()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={images[i]} alt={alt(i)} width={1500} height={1500} />
+            <img
+              src={images[i]} alt={alt(i)} width={1500} height={1500}
+              onClick={(e) => {
+                const area = e.currentTarget.parentElement!
+                const r = e.currentTarget.getBoundingClientRect()
+                // Where on the photo was clicked, so the full-size view opens on that spot.
+                const fx = (e.clientX - r.left) / r.width
+                const fy = (e.clientY - r.top) / r.height
+                setFull((f) => !f)
+                if (!full) requestAnimationFrame(() => {
+                  const img = area.querySelector("img")!
+                  area.scrollTo({ left: img.offsetWidth * fx - area.clientWidth / 2, top: img.offsetHeight * fy - area.clientHeight / 2 })
+                })
+              }}
+            />
           </div>
         </div>
       )}
