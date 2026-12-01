@@ -279,7 +279,9 @@
     "sent": "感谢。我们已收到你的请求，会在一个工作日内回复。",
     "about_piece": "咨询作品：{name}",
     "piece_name": "{name}（{number}）",
-    "error": "未能发送，请再试一次或邮箱 cs@richandrare.com。"
+    "error": "未能发送，请再试一次或邮箱 cs@richandrare.com。",
+    "phone_needed": "请填写号码，方便我们以此方式联系您。",
+    "wechat_id": "电话或微信号"
   },
   "footer": {
     "service": "客户服务",

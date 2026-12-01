@@ -279,7 +279,9 @@
     "sent": "Gracias. Hemos recibido tu solicitud y te responderemos en un día laborable.",
     "about_piece": "Sobre: {name}",
     "piece_name": "{name} ({number})",
-    "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com."
+    "error": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escribe a cs@richandrare.com.",
+    "phone_needed": "Añade un número para que podamos contactarte por esta vía.",
+    "wechat_id": "Teléfono o ID de WeChat"
   },
   "footer": {
     "service": "Atención al cliente",

@@ -279,7 +279,9 @@
     "sent": "Thank you. We have your request and will reply within one working day.",
     "about_piece": "About: {name}",
     "piece_name": "{name} ({number})",
-    "error": "Your request could not be sent. Please try again, or email cs@richandrare.com."
+    "error": "Your request could not be sent. Please try again, or email cs@richandrare.com.",
+    "phone_needed": "Add a number so we can contact you this way.",
+    "wechat_id": "Phone or WeChat ID"
   },
   "footer": {
     "service": "Client service",
