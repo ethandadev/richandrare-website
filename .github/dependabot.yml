@@ -1,0 +1,32 @@
+# Security and version updates. GitHub only reads this file at the repository
+# root; the copy in backend/.github came with the Medusa starter and is ignored.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /backend
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      medusa:
+        patterns: ["@medusajs*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "@medusajs*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /storefront
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      next-react:
+        patterns: ["next", "react", "react-dom"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directories: [/backend, /storefront]
+    schedule: { interval: weekly }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

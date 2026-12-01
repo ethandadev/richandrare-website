@@ -24,6 +24,7 @@ import { CONTENT_MODULE } from "../modules/content"
 import { SITE_LOCALES } from "../lib/locale"
 import { nameInventoryItems } from "./catalogue/inventory-titles"
 import { BOUTIQUES, CATEGORIES, COLLECTIONS, DELIVERY_COUNTRIES, PAGES, PRESS, SETTINGS } from "./data/site-content"
+import { samplePricesAllowed } from "../lib/cart-rules"
 
 type CatalogItem = {
   slug: string
@@ -83,6 +84,9 @@ export default async function seed({ container }: ExecArgs) {
     return file.url
   }
   const samplePrices = process.env.SAMPLE_PRICES === "true"
+  if (samplePrices && !samplePricesAllowed()) {
+    throw new Error("SAMPLE_PRICES=true would put every piece on sale for HK$100. It is refused when NODE_ENV=production.")
+  }
 
   const addTranslations = async (reference: string, reference_id: string, tr: Record<string, Record<string, string> | undefined>) => {
     const rows = Object.entries(tr)

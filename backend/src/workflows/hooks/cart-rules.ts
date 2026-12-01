@@ -5,6 +5,8 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import {
+  assertNotFree,
+  assertNotSamplePrice,
   assertPaymentMatchesTotal,
   assertQuantity,
   assertRealPayment,
@@ -16,7 +18,7 @@ async function piecesByVariant(container: any, variantIds: string[]) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "product_variant",
-    fields: ["id", "product.title", "product.piece.price_on_request"],
+    fields: ["id", "product.title", "product.metadata", "product.piece.price_on_request"],
     filters: { id: variantIds },
   })
   return new Map<string, any>(data.map((v: any) => [v.id, v]))
@@ -42,6 +44,7 @@ addToCartWorkflow.hooks.validate(async ({ input }, { container }) => {
   for (const id of variantIds) {
     const v = variants.get(id)
     assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
+    assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
   }
 
   // Adding the same piece again increases the existing line, so check the sum.
@@ -78,6 +81,7 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
 
   // The order is built from this snapshot, so the payment must cover exactly its total.
   const snap = snapshot as any
+  assertNotFree({ total: snap?.total, items: snap?.items })
   assertPaymentMatchesTotal({
     total: snap?.total,
     currency_code: snap?.currency_code,
@@ -94,6 +98,8 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
     for (const id of variantIds) {
       const v = variants.get(id)
       assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
+      assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
+    assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
     }
   }
 })

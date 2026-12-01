@@ -86,3 +86,43 @@ export function assertPaymentMatchesTotal(cart: PaymentSnapshot) {
     if (s.currency_code && s.currency_code.toLowerCase() !== currency) throw mismatch()
   }
 }
+
+/**
+ * Nothing leaves the shop for free: every line must carry a real price and the
+ * order must cost something. A piece saved with a price of 0 by mistake, or a
+ * 100% discount, is refused at payment rather than sent out unpaid.
+ */
+export function assertNotFree(cart: { total: Amount; items?: ({ title?: string | null; product_title?: string | null; unit_price: Amount } | null)[] | null }) {
+  for (const item of cart.items ?? []) {
+    if (!item) continue
+    const price = toNumber(item.unit_price)
+    if (!(Number.isFinite(price) && price > 0)) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `${item.product_title || item.title || "A piece in your bag"} has no price yet. Please contact us to buy it.`
+      )
+    }
+  }
+  const total = toNumber(cart.total)
+  if (!(Number.isFinite(total) && total > 0)) {
+    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "This order has no amount to pay. Please contact us.")
+  }
+}
+
+/**
+ * The preview and test shop can give every piece a HK$100 "sample price". On
+ * the live shop that would sell everything for HK$100, so those prices are
+ * refused there, in the seed script and again at payment.
+ */
+export function samplePricesAllowed(env: NodeJS.ProcessEnv = process.env) {
+  return env.NODE_ENV !== "production"
+}
+
+export function assertNotSamplePrice(title: string, productMetadata: Record<string, unknown> | null | undefined, env: NodeJS.ProcessEnv = process.env) {
+  if (productMetadata?.sample_price === true && !samplePricesAllowed(env)) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      `${title} only has a sample price. Please contact us to buy it.`
+    )
+  }
+}

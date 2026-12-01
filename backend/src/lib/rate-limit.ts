@@ -18,6 +18,24 @@ export function clientIp(req: MedusaRequest): string {
 }
 
 /**
+ * One IPv6 visitor usually holds a whole /64 (18 billion billion addresses), so
+ * counting single IPv6 addresses lets one person rotate past every limit.
+ * IPv6 is counted per /64; IPv4 (also when written as ::ffff:1.2.3.4) per address.
+ */
+export function rateKey(ip: string): string {
+  const v = ip.trim().toLowerCase().replace(/^\[|\]$/g, "").split("%")[0]
+  const mapped = v.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/)
+  if (mapped) return mapped[1]
+  if (!v.includes(":")) return v
+  const [head, tail = ""] = v.split("::")
+  const left = head ? head.split(":") : []
+  const right = v.includes("::") ? (tail ? tail.split(":") : []) : []
+  const groups = v.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left
+  if (groups.length !== 8 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return v
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64"
+}
+
+/**
  * Small fixed-window limiter, kept in memory. Cloudflare rate-limiting rules
  * sit in front of this in production; this is the second line.
  */
@@ -29,7 +47,7 @@ export function rateLimit(name: string, max: number, windowMs: number, opts: { p
     // Sign-in sends the address as `email`, password reset sends it as `identifier`.
     const body = (req.body ?? {}) as Record<string, unknown>
     const email = opts.perEmail ? String(body.email ?? body.identifier ?? "").trim().toLowerCase().slice(0, 200) : ""
-    const key = email ? `${name}:${email}` : `${name}:${clientIp(req)}`
+    const key = email ? `${name}:${email}` : `${name}:${rateKey(clientIp(req))}`
     const now = Date.now()
     let b = buckets.get(key)
     if (!b || b.resetAt <= now) {
