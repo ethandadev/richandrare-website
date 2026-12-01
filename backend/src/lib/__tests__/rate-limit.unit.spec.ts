@@ -1,4 +1,4 @@
-import { rateLimit } from "../rate-limit"
+import { rateKey, rateLimit } from "../rate-limit"
 
 const call = (mw: any, body: any, ip = "1.1.1.1") => {
   let status = 200
@@ -20,5 +20,18 @@ describe("rate limit", () => {
     const mw = rateLimit(`t-login-${Math.round(performance.now())}`, 1, 60_000, { perEmail: true })
     expect(call(mw, { email: "a@b.co" }, "1.1.1.1")).toBe(200)
     expect(call(mw, { email: "a@b.co" }, "2.2.2.2")).toBe(429)
+  })
+
+  it("counts IPv6 visitors per /64, so rotating addresses does not reset the count", () => {
+    expect(rateKey("2001:db8:abcd:12:1::7")).toBe("2001:db8:abcd:12::/64")
+    expect(rateKey("2001:0db8:abcd:0012:ffff:ffff:ffff:ffff")).toBe("2001:db8:abcd:12::/64")
+    expect(rateKey("2001:db8::1")).toBe("2001:db8:0:0::/64")
+    expect(rateKey("203.0.113.9")).toBe("203.0.113.9")
+    expect(rateKey("::ffff:203.0.113.9")).toBe("203.0.113.9")
+
+    const mw = rateLimit(`t-v6-${Math.round(performance.now())}`, 2, 60_000)
+    const codes = ["2001:db8:1:2::a", "2001:db8:1:2::b", "2001:db8:1:2:dead:beef:0:1"].map((ip) => call(mw, {}, ip))
+    expect(codes).toEqual([200, 200, 429])
+    expect(call(mw, {}, "2001:db8:1:3::a")).toBe(200)
   })
 })

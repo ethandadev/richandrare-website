@@ -1,4 +1,4 @@
-import { assertPaymentMatchesTotal, assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
+import { assertNotFree, assertNotSamplePrice, assertPaymentMatchesTotal, samplePricesAllowed, assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
 
 describe("cart rules", () => {
   it("accepts whole quantities from 1 to 5", () => {
@@ -86,6 +86,32 @@ describe("cart rules", () => {
       })
       expect(() => assertPaymentMatchesTotal(cart as any)).not.toThrow()
       expect(() => assertPaymentMatchesTotal({ total: 0, currency_code: "hkd", payment_collection: null })).not.toThrow()
+    })
+  })
+
+  describe("nothing goes out for free", () => {
+    it("accepts priced lines and a total above zero", () => {
+      expect(() => assertNotFree({ total: 50000, items: [{ title: "Ring", unit_price: 50000 }] })).not.toThrow()
+    })
+
+    it("refuses a line priced at zero, below zero or with no price", () => {
+      for (const unit_price of [0, -1, null, "abc"]) {
+        expect(() => assertNotFree({ total: 50000, items: [{ product_title: "Ring", unit_price: unit_price as any }] })).toThrow(/Ring has no price/)
+      }
+    })
+
+    it("refuses an order whose total is zero, such as a 100% discount", () => {
+      expect(() => assertNotFree({ total: 0, items: [{ title: "Ring", unit_price: 50000 }] })).toThrow(/no amount/)
+    })
+  })
+
+  describe("sample prices", () => {
+    it("are refused on the live shop and allowed in preview", () => {
+      expect(samplePricesAllowed({ NODE_ENV: "production" })).toBe(false)
+      expect(samplePricesAllowed({ NODE_ENV: "development" })).toBe(true)
+      expect(() => assertNotSamplePrice("Ring", { sample_price: true }, { NODE_ENV: "production" })).toThrow(/sample price/)
+      expect(() => assertNotSamplePrice("Ring", { sample_price: true }, { NODE_ENV: "development" })).not.toThrow()
+      expect(() => assertNotSamplePrice("Ring", { facts_draft: true }, { NODE_ENV: "production" })).not.toThrow()
     })
   })
 })

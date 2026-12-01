@@ -3,6 +3,7 @@ import { staffGuard } from "../lib/staff-guard"
 import { rateLimit } from "../lib/rate-limit"
 import { guardCartOwner } from "../lib/cart-owner"
 import { requireCloudflareAccess } from "../lib/cf-access"
+import { refuseSignedOutTokens } from "../lib/signed-out"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreWishlistAddSchema } from "./store/customers/me/wishlist/route"
 import { AdminPieceSchema } from "./admin/pieces/[product_id]/route"
@@ -55,6 +56,10 @@ export default defineMiddlewares({
       method: ["POST"],
       middlewares: [authenticate("customer", ["session", "bearer"]), guardCartOwner],
     },
+
+    // A sign-in token made before the customer signed out no longer works.
+    { matcher: "/store/customers/me*", middlewares: [authenticate("customer", ["session", "bearer"]), refuseSignedOutTokens] },
+    { matcher: "/store/orders", method: ["GET"], middlewares: [authenticate("customer", ["session", "bearer"]), refuseSignedOutTokens] },
 
     // Wish list belongs to the signed-in customer
     { matcher: "/store/customers/me/wishlist*", middlewares: [authenticate("customer", ["session", "bearer"])] },

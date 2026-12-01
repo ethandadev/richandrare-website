@@ -1,6 +1,8 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { Modules } from "@medusajs/framework/utils"
-import { ADDRESS, createCustomer, createShop } from "./fixtures"
+import { updateProductVariantsWorkflow } from "@medusajs/medusa/core-flows"
+import jwt from "jsonwebtoken"
+import { ADDRESS, createCustomer, createShop, TEST_JWT_SECRET } from "./fixtures"
 
 jest.setTimeout(180 * 1000)
 
@@ -180,6 +182,19 @@ medusaIntegrationTestRunner({
         expect(JSON.stringify(r.data)).toMatch(/changed after payment/)
       })
 
+      it("refuses to sell a piece whose price was saved as zero", async () => {
+        // As if staff had saved the piece at 0 by mistake.
+        await updateProductVariantsWorkflow(getContainer()).run({
+          input: { product_variants: [{ id: variantOf(shop.ring), prices: [{ currency_code: "hkd", amount: 0 }] }] },
+        })
+        const cart = await newCart()
+        const added = await addLine(cart.id, { variant_id: variantOf(shop.ring), quantity: 1 })
+        if (added.status !== 200) return // refused already when added: also fine
+        const r = await checkout(cart.id)
+        expect(r.data.type === "order").toBe(false)
+        expect(JSON.stringify(r.data)).toMatch(/no price yet|no amount/)
+      })
+
       it("needs the publishable key for the store API", async () => {
         const r = await api.get("/store/products", ok)
         expect(r.status).toBe(400)
@@ -191,6 +206,22 @@ medusaIntegrationTestRunner({
         const r = await api.post(`/store/carts/${cart.id}/customer`, {}, { headers: { ...headers, authorization: `Bearer ${a.token}` }, ...ok })
         expect(r.status).toBe(200)
         expect(r.data.cart.customer_id).toBe(a.customer.id)
+      })
+
+      it("stops an old sign-in token working once the customer signs out", async () => {
+        const a = await createCustomer(getContainer(), "leaving@test.local")
+        // Backdate the token so it is clearly older than the sign-out.
+        const old = jwt.sign({ actor_id: a.customer.id, actor_type: "customer", auth_identity_id: "", app_metadata: {}, iat: Math.floor(Date.now() / 1000) - 60 }, TEST_JWT_SECRET)
+        const auth = { ...headers, authorization: `Bearer ${old}` }
+        expect((await api.get("/store/customers/me", { headers: auth, ...ok })).status).toBe(200)
+        expect((await api.post("/store/customers/me/sign-out", {}, { headers: auth, ...ok })).status).toBe(200)
+        expect((await api.get("/store/customers/me", { headers: auth, ...ok })).status).toBe(401)
+        expect((await api.get("/store/orders", { headers: auth, ...ok })).status).toBe(401)
+        expect((await api.get("/store/customers/me/wishlist", { headers: auth, ...ok })).status).toBe(401)
+        // Signing in again afterwards works.
+        await new Promise((r) => setTimeout(r, 1100))
+        const fresh = jwt.sign({ actor_id: a.customer.id, actor_type: "customer", auth_identity_id: "", app_metadata: {} }, TEST_JWT_SECRET)
+        expect((await api.get("/store/customers/me", { headers: { ...headers, authorization: `Bearer ${fresh}` }, ...ok })).status).toBe(200)
       })
 
       it("does not let one customer take over another customer's cart", async () => {

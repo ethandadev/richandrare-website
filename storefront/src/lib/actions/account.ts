@@ -55,7 +55,26 @@ async function claimCart() {
   }
 }
 
+/**
+ * A wrong password costs the backend a slow password-hash check, an unknown
+ * email does not, so the time to answer told which emails have accounts.
+ * Every failed sign-in now takes at least this long.
+ */
+const FAILED_SIGN_IN_MS = 1000
+
+async function atLeast<T>(started: number, ms: number, value: T): Promise<T> {
+  const wait = started + ms - Date.now()
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait))
+  return value
+}
+
 export async function signIn(email: string, password: string): Promise<Result> {
+  const started = Date.now()
+  const result = await signInNow(email, password)
+  return result.ok ? result : atLeast(started, FAILED_SIGN_IN_MS, result)
+}
+
+async function signInNow(email: string, password: string): Promise<Result> {
   const e = String(email || "").trim().toLowerCase().slice(0, 200)
   if (!EMAIL.test(e) || !password) return { ok: false, error: "invalid" }
   try {
@@ -92,6 +111,9 @@ export async function register(input: { email: string; password: string; first_n
 }
 
 export async function signOut(localeRaw: string) {
+  // End the sign-in on the server too, so a copy of the token stops working.
+  const token = await getAuthToken()
+  if (token) await authFetch("/store/customers/me/sign-out", {}, token).catch(() => undefined)
   await clearAuthToken()
   // The bag holds the account's email and delivery address, so it goes too:
   // the next person on a shared computer starts with an empty bag.
