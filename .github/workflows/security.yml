@@ -1,6 +1,6 @@
 # Security checks on every pull request, every push to main and once a week,
 # so a new advisory on a package already in use is caught without a code change.
-# Scripts live in scripts/security/. See docs/security.md.
+# The checks themselves are in scripts/security/.
 name: Security checks
 
 on:
