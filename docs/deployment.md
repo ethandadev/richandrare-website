@@ -134,10 +134,29 @@ Do these in the Cloudflare dashboard for `richandrare.hk`.
    `/auth/`, 20 requests per minute per IP, block for 10 minutes.
 8. **Security > Settings**: Bot Fight Mode on. Add a WAF custom rule that **skips**
    bot checks for `api.richandrare.hk/hooks/` so Stripe webhooks always get through.
-9. **Caching > Cache Rules**: bypass cache for `admin.richandrare.hk` and
-   `api.richandrare.hk/hooks/`. Next.js sends its own cache headers for the shop.
+9. **Caching > Cache Rules**, in this order:
+   - **Bypass cache**: hostname is `admin.richandrare.hk`, or hostname is
+     `api.richandrare.hk` and URI path starts with `/hooks/`.
+   - **Eligible for cache**, edge TTL "Use cache-control header if present":
+     hostname is `richandrare.hk` and URI path starts with `/_next/static/`
+     (scripts, styles and fonts; Next.js marks them immutable for a year).
+   - **Eligible for cache**, edge TTL 7 days: hostname is `api.richandrare.hk`
+     and URI path starts with `/static/` (original photos; nginx sends 7 days).
+
+   Leave everything else on the shop to Next.js: pages are never cached (they
+   carry the bag count and sign-in), and `/_next/image` must not be cached at
+   Cloudflare because the same address returns AVIF or WebP depending on the
+   browser, which Cloudflare's free plan cannot tell apart. Resized photos are
+   kept on the server for a week instead.
+   After overwriting a catalogue photo at the same address, use **Caching >
+   Configuration > Purge Everything** and `docker compose up -d --force-recreate storefront`
+   (a plain restart keeps the resized copies).
 10. **Turnstile**: add a widget for `richandrare.hk`. The site key goes in
     `.env` (`TURNSTILE_SITE_KEY`), the secret in `env/backend.env`.
+11. **Speed > Optimization**: Brotli on, HTTP/3 on, Early Hints on. **Rocket
+    Loader off** (it delays the shop's own scripts and breaks its security
+    policy). **Caching > Tiered Cache**: Smart Tiered Caching on, so far-away
+    visitors fetch from a Cloudflare server near Hong Kong, not from the VPS.
 
 ## 5. Settings and secrets
 
