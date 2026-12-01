@@ -1,0 +1,26 @@
+# Test copy on a server that already runs other sites behind its own proxy.
+# Used only when linked as deploy/compose.override.yml (lib.sh adds it automatically):
+#   ln -s test/compose.test.yml deploy/compose.override.yml
+# See docs/test-server.md.
+
+name: richandrare-test
+
+services:
+  proxy:
+    # The server's existing proxy (Caddy) owns 80 and 443 and forwards the test
+    # hosts here. Only reachable from the server itself.
+    ports: !override
+      - "127.0.0.1:8443:443"
+    volumes:
+      # Trust the visitor address that the server's own proxy passes on.
+      - ./test/realip-local.conf:/etc/nginx/snippets/cloudflare-realip.conf:ro
+
+  backend:
+    environment:
+      # Not production: no emails required, sample prices and the test payment
+      # option allowed, staff routes rely on Cloudflare Access at the edge only.
+      NODE_ENV: staging
+
+  worker:
+    environment:
+      NODE_ENV: staging
