@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
 import { medusa, MedusaError } from "../medusa"
 import { isLocale } from "../i18n"
-import { clearAuthToken, clearCartId, getAuthToken, getCartId, setAuthToken } from "../data/session"
+import { clearAuthToken, clearCartId, clearLastOrderId, getAuthToken, getCartId, setAuthToken } from "../data/session"
 
 type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "error" }
 
@@ -89,23 +89,38 @@ async function signInNow(email: string, password: string): Promise<Result> {
   }
 }
 
-export async function register(input: { email: string; password: string; first_name: string; last_name: string }): Promise<Result> {
+/**
+ * Step one of a new account. The answer never says whether the email already has an account:
+ * the backend emails either a link to finish, or a note that one exists.
+ */
+export async function requestAccount(input: { email: string; first_name: string; last_name: string; locale: string }): Promise<Result> {
   const email = String(input.email || "").trim().toLowerCase().slice(0, 200)
   const first_name = String(input.first_name || "").trim().slice(0, 80)
   const last_name = String(input.last_name || "").trim().slice(0, 80)
-  const password = String(input.password || "")
   if (!EMAIL.test(email)) return { ok: false, error: "email" }
   if (!first_name || !last_name) return { ok: false, error: "required" }
-  if (password.length < 10 || password.length > 200) return { ok: false, error: "password_short" }
   try {
-    const { token: regToken } = await authFetch("/auth/customer/emailpass/register", { email, password })
-    await authFetch("/store/customers", { email, first_name, last_name }, regToken)
-    const { token } = await authFetch("/auth/customer/emailpass", { email, password })
-    await setAuthToken(token)
+    await authFetch("/store/account-requests", { email, first_name, last_name, locale: isLocale(input.locale) ? input.locale : "en" })
+    return { ok: true }
+  } catch (err) {
+    return mapError(err)
+  }
+}
+
+/** Step two, from the emailed link: choose a password, then sign in. */
+export async function completeAccount(token: string, password: string): Promise<Result | { ok: false; error: "expired" | "used" }> {
+  const pw = String(password || "")
+  if (pw.length < 10 || pw.length > 200) return { ok: false, error: "password_short" }
+  try {
+    const { email } = await authFetch("/store/account-requests/complete", { token: String(token || "").slice(0, 4000), password: pw })
+    const { token: auth } = await authFetch("/auth/customer/emailpass", { email, password: pw })
+    await setAuthToken(auth)
     await claimCart()
     revalidatePath("/", "layout")
     return { ok: true }
   } catch (err) {
+    if (err instanceof MedusaError && err.status === 409) return { ok: false, error: "used" }
+    if (err instanceof MedusaError && err.status === 400) return { ok: false, error: "expired" }
     return mapError(err)
   }
 }
@@ -118,6 +133,8 @@ export async function signOut(localeRaw: string) {
   // The bag holds the account's email and delivery address, so it goes too:
   // the next person on a shared computer starts with an empty bag.
   await clearCartId()
+  // The last order placed here shows its address and pieces to this browser; not after sign-out.
+  await clearLastOrderId()
   revalidatePath("/", "layout")
   return { ok: true, locale: isLocale(localeRaw) ? localeRaw : "en" }
 }

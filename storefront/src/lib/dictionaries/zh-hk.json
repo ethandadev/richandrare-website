@@ -244,12 +244,18 @@
       "password_required": "請輸入密碼",
       "link_expired": "此連結已過期或已使用。",
       "rate": "嘗試次數過多，請稍後再試。",
-      "generic": "發生錯誤，請再試一次。"
+      "generic": "發生錯誤，請再試一次。",
+      "link_used": "此帳戶已建立，請直接登入。"
     },
     "request_new_link": "重新索取連結",
     "sending": "發送中…",
     "saving": "儲存中…",
-    "back_to_sign_in": "返回登入"
+    "back_to_sign_in": "返回登入",
+    "signup_sent": "請查看您的收件匣。我們已發送電郵至 {email}，以完成建立帳戶。",
+    "continue": "繼續",
+    "create_title": "完成建立帳戶",
+    "create_lead": "設定密碼即可完成。",
+    "start_again": "重新開始"
   },
   "wishlist": {
     "title": "心願清單",

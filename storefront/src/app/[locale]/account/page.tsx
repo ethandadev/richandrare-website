@@ -41,7 +41,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
     <div className="wrap">
       <header className="page-head account-head">
         <div>
-          <h1>{[customer.first_name, customer.last_name].filter(Boolean).join(" ") || t.account.title}</h1>
+          <h1>{(/^(zh|ja)/.test(locale) ? [customer.last_name, customer.first_name] : [customer.first_name, customer.last_name]).filter(Boolean).join(" ") || t.account.title}</h1>
           <p className="muted">{fill(t.account.hello, { email: customer.email })}</p>
         </div>
         <SignOutButton t={t.account} locale={locale} />

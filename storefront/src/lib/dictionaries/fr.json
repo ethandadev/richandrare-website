@@ -244,12 +244,18 @@
       "password_required": "Saisissez votre mot de passe",
       "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
       "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
-      "generic": "Une erreur est survenue. Veuillez réessayer."
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "link_used": "Ce compte a déjà été créé. Connectez-vous."
     },
     "request_new_link": "Demander un nouveau lien",
     "sending": "Envoi…",
     "saving": "Enregistrement…",
-    "back_to_sign_in": "Retour à la connexion"
+    "back_to_sign_in": "Retour à la connexion",
+    "signup_sent": "Consultez votre boîte de réception. Nous avons envoyé un e-mail à {email} pour finaliser la création de votre compte.",
+    "continue": "Continuer",
+    "create_title": "Finaliser votre compte",
+    "create_lead": "Choisissez un mot de passe pour terminer.",
+    "start_again": "Recommencer"
   },
   "wishlist": {
     "title": "Liste d'envies",

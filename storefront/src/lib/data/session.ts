@@ -24,6 +24,9 @@ export async function getLastOrderId() {
 export async function setLastOrderId(id: string) {
   ;(await cookies()).set(ORDER_COOKIE, id, { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: 60 * 60 * 2 })
 }
+export async function clearLastOrderId() {
+  ;(await cookies()).delete(ORDER_COOKIE)
+}
 export async function getAuthToken() {
   return (await cookies()).get(AUTH_COOKIE)?.value
 }

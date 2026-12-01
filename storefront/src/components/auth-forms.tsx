@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { register, requestPasswordReset, resetPassword, signIn, signOut } from "@/lib/actions/account"
+import { completeAccount, requestAccount, requestPasswordReset, resetPassword, signIn, signOut } from "@/lib/actions/account"
 import type { Dictionary } from "@/lib/dictionary"
 
 type T = Dictionary["account"]
@@ -82,35 +82,76 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
 }
 
 export function RegisterForm({ t, locale }: { t: T; locale: string }) {
-  const [v, setV] = useState({ first_name: "", last_name: "", email: "", password: "" })
+  const [v, setV] = useState({ first_name: "", last_name: "", email: "" })
   const [err, setErr] = useState<Record<string, string | undefined>>({})
+  const [sentTo, setSentTo] = useState<string | null>(null)
   const [busy, run] = useBusy(() => setErr({ form: t.errors.generic }))
-  const router = useRouter()
   const check = (k: string, val: string) =>
     k === "email" ? (EMAIL.test(val.trim()) ? undefined : t.errors.email)
-    : k === "password" ? (val.length >= 10 ? undefined : t.errors.password_short)
     : val.trim() ? undefined : t.errors.required.replace("{field}", k === "first_name" ? t.first_name : t.last_name)
   const set = (k: keyof typeof v) => (val: string) => { setV((x) => ({ ...x, [k]: val })); if (err[k]) setErr((e) => ({ ...e, [k]: check(k, val) })) }
   const blur = (k: keyof typeof v) => () => v[k] && setErr((e) => ({ ...e, [k]: check(k, v[k]) }))
+  // Chinese and Japanese names are written family name first, so the form asks in that order.
+  const familyFirst = /^(zh|ja)/.test(locale)
+  const first = <Field key="f" id="r-first" label={t.first_name} auto="given-name" value={v.first_name} onChange={set("first_name")} onBlur={blur("first_name")} error={err.first_name} />
+  const last = <Field key="l" id="r-last" label={t.last_name} auto="family-name" value={v.last_name} onChange={set("last_name")} onBlur={blur("last_name")} error={err.last_name} />
+  if (sentTo) {
+    return (
+      <div className="auth-form">
+        <h2>{t.create}</h2>
+        <p className="notice" role="status">{t.signup_sent.replace("{email}", sentTo)}</p>
+      </div>
+    )
+  }
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
       const errs = Object.fromEntries((Object.keys(v) as (keyof typeof v)[]).map((k) => [k, check(k, v[k])]))
       setErr(errs)
-      if (Object.values(errs).some(Boolean)) { focusFirst([["r-first", errs.first_name], ["r-last", errs.last_name], ["r-email", errs.email], ["r-pw", errs.password]]); return }
-      const res = await register(v)
-      if (res.ok) { router.push(`/${locale}/account`); router.refresh() }
+      const order: [string, string | undefined][] = familyFirst
+        ? [["r-last", errs.last_name], ["r-first", errs.first_name], ["r-email", errs.email]]
+        : [["r-first", errs.first_name], ["r-last", errs.last_name], ["r-email", errs.email]]
+      if (Object.values(errs).some(Boolean)) { focusFirst(order); return }
+      const res = await requestAccount({ ...v, locale })
+      if (res.ok) setSentTo(v.email.trim().toLowerCase())
       else if (res.error === "email") setErr({ email: t.errors.email })
-      else setErr({ form: res.error === "exists" ? t.errors.exists : res.error === "password_short" ? t.errors.password_short : res.error === "rate" ? t.errors.rate : t.errors.invalid })
+      else setErr({ form: res.error === "rate" ? t.errors.rate : t.errors.generic })
     }) }}>
       <h2>{t.create}</h2>
       {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
-      <div className="form-grid form-grid--2">
-        <Field id="r-first" label={t.first_name} auto="given-name" value={v.first_name} onChange={set("first_name")} onBlur={blur("first_name")} error={err.first_name} />
-        <Field id="r-last" label={t.last_name} auto="family-name" value={v.last_name} onChange={set("last_name")} onBlur={blur("last_name")} error={err.last_name} />
-      </div>
+      <div className="form-grid form-grid--2">{familyFirst ? [last, first] : [first, last]}</div>
       <Field id="r-email" label={t.email} type="email" auto="email" inputMode="email" value={v.email} onChange={set("email")} onBlur={blur("email")} error={err.email} />
-      <Field id="r-pw" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={v.password} onChange={set("password")} onBlur={blur("password")} error={err.password} />
-      <button type="submit" className="btn btn--quiet btn--block" aria-disabled={busy || undefined}>{busy ? t.creating : t.create}</button>
+      <button type="submit" className="btn btn--quiet btn--block" aria-disabled={busy || undefined}>{busy ? t.sending : t.continue}</button>
+    </form>
+  )
+}
+
+/** From the emailed link: choose a password and the account is made and signed in. */
+export function CreateAccountForm({ t, token, locale }: { t: T; token: string; locale: string }) {
+  const [pw, setPw] = useState("")
+  const [err, setErr] = useState<string>()
+  const [state, setState] = useState<"form" | "expired" | "used">("form")
+  const [busy, run] = useBusy(() => setErr(t.errors.generic))
+  const router = useRouter()
+  if (state !== "form") {
+    return (
+      <div className="auth-form">
+        <p className="notice notice--alert" role="alert">{state === "used" ? t.errors.link_used : t.errors.link_expired}</p>
+        <Link className="link-btn" href={`/${locale}/account`}>{state === "used" ? t.sign_in : t.start_again}</Link>
+      </div>
+    )
+  }
+  return (
+    <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
+      if (pw.length < 10) { setErr(t.errors.password_short); document.getElementById("cp")?.focus(); return }
+      const res = await completeAccount(token, pw)
+      if (res.ok) { router.push(`/${locale}/account`); router.refresh(); return }
+      if (res.error === "expired" || res.error === "used") setState(res.error)
+      else setErr(res.error === "password_short" ? t.errors.password_short : res.error === "rate" ? t.errors.rate : t.errors.generic)
+    }) }}>
+      <p className="muted">{t.create_lead}</p>
+      <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw}
+        onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
+      <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.creating : t.create}</button>
     </form>
   )
 }

@@ -50,6 +50,16 @@ type Strings = {
   reset_button: string
   reset_ignore: string
   link_fallback: string
+  signup_subject: string
+  signup_heading: string
+  signup_text: string
+  signup_button: string
+  signup_ignore: string
+  exists_subject: string
+  exists_heading: string
+  exists_text: string
+  exists_button: string
+  exists_ignore: string
 }
 
 export const STRINGS: Record<EmailLocale, Strings> = {
@@ -82,6 +92,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "Choose a new password",
     reset_ignore: "If you did not ask for this, ignore this email. Your password stays the same.",
     link_fallback: "If the button does not work, copy this link into your browser:",
+    signup_subject: "Finish creating your Rich & Rare account",
+    signup_heading: "Choose your password",
+    signup_text: "Use the link below to choose a password and finish creating your Rich & Rare account. It works for 24 hours.",
+    signup_button: "Choose a password",
+    signup_ignore: "If you did not ask for an account, ignore this email. Nothing is created until a password is chosen.",
+    exists_subject: "Your Rich & Rare account",
+    exists_heading: "You already have an account",
+    exists_text: "Someone tried to create a Rich & Rare account with this email, which already has one. Sign in, or choose a new password from the sign-in page if you have forgotten it.",
+    exists_button: "Sign in",
+    exists_ignore: "If this was not you, ignore this email. Your account is unchanged.",
   },
   "zh-hk": {
     contact: "如對訂單有任何疑問，請直接回覆此電郵，或電郵至 {email}。",
@@ -112,6 +132,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "設定新密碼",
     reset_ignore: "如非您本人提出，請忽略此電郵，您的密碼不會改變。",
     link_fallback: "如按鈕無法使用，請將以下連結複製到瀏覽器：",
+    signup_subject: "完成建立您的 Rich & Rare 帳戶",
+    signup_heading: "設定密碼",
+    signup_text: "請使用以下連結設定密碼，完成建立您的 Rich & Rare 帳戶。連結於 24 小時內有效。",
+    signup_button: "設定密碼",
+    signup_ignore: "如您未曾申請帳戶，請忽略此電郵。設定密碼前不會建立任何帳戶。",
+    exists_subject: "您的 Rich & Rare 帳戶",
+    exists_heading: "您已有帳戶",
+    exists_text: "有人嘗試以此電郵建立 Rich & Rare 帳戶，但此電郵已有帳戶。請直接登入；如忘記密碼，可在登入頁面重設。",
+    exists_button: "登入",
+    exists_ignore: "如非您本人操作，請忽略此電郵，您的帳戶不會改變。",
   },
   "zh-cn": {
     contact: "如对订单有任何疑问，请直接回复此邮件，或发送邮件至 {email}。",
@@ -142,6 +172,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "设置新密码",
     reset_ignore: "如非您本人操作，请忽略此邮件，您的密码不会改变。",
     link_fallback: "如按钮无法使用，请将以下链接复制到浏览器：",
+    signup_subject: "完成创建您的 Rich & Rare 账户",
+    signup_heading: "设置密码",
+    signup_text: "请使用以下链接设置密码，完成创建您的 Rich & Rare 账户。链接在 24 小时内有效。",
+    signup_button: "设置密码",
+    signup_ignore: "如您未申请账户，请忽略此邮件。设置密码前不会创建任何账户。",
+    exists_subject: "您的 Rich & Rare 账户",
+    exists_heading: "您已有账户",
+    exists_text: "有人尝试用此邮箱创建 Rich & Rare 账户，但此邮箱已有账户。请直接登录；如忘记密码，可在登录页面重置。",
+    exists_button: "登录",
+    exists_ignore: "如非您本人操作，请忽略此邮件，您的账户不会改变。",
   },
   fr: {
     contact: "Une question sur votre commande ? Répondez à cet e-mail ou écrivez à {email}.",
@@ -172,6 +212,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "Choisir un nouveau mot de passe",
     reset_ignore: "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail. Votre mot de passe reste inchangé.",
     link_fallback: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+    signup_subject: "Finalisez la création de votre compte Rich & Rare",
+    signup_heading: "Choisissez votre mot de passe",
+    signup_text: "Utilisez le lien ci-dessous pour choisir un mot de passe et finaliser la création de votre compte Rich & Rare. Il est valable 24 heures.",
+    signup_button: "Choisir un mot de passe",
+    signup_ignore: "Si vous n'avez pas demandé de compte, ignorez cet e-mail. Aucun compte n'est créé tant qu'aucun mot de passe n'a été choisi.",
+    exists_subject: "Votre compte Rich & Rare",
+    exists_heading: "Vous avez déjà un compte",
+    exists_text: "Quelqu'un a essayé de créer un compte Rich & Rare avec cette adresse, qui en a déjà un. Connectez-vous, ou choisissez un nouveau mot de passe depuis la page de connexion si vous l'avez oublié.",
+    exists_button: "Se connecter",
+    exists_ignore: "Si ce n'était pas vous, ignorez cet e-mail. Votre compte reste inchangé.",
   },
   es: {
     contact: "¿Alguna pregunta sobre tu pedido? Responde a este correo o escribe a {email}.",
@@ -202,6 +252,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "Elegir una contraseña nueva",
     reset_ignore: "Si no lo has pedido tú, ignora este correo. Tu contraseña no cambia.",
     link_fallback: "Si el botón no funciona, copia este enlace en tu navegador:",
+    signup_subject: "Termina de crear tu cuenta de Rich & Rare",
+    signup_heading: "Elige tu contraseña",
+    signup_text: "Usa el enlace de abajo para elegir una contraseña y terminar de crear tu cuenta de Rich & Rare. Funciona durante 24 horas.",
+    signup_button: "Elegir contraseña",
+    signup_ignore: "Si no has pedido una cuenta, ignora este correo. No se crea ninguna cuenta hasta que se elija una contraseña.",
+    exists_subject: "Tu cuenta de Rich & Rare",
+    exists_heading: "Ya tienes una cuenta",
+    exists_text: "Alguien ha intentado crear una cuenta de Rich & Rare con este correo, que ya tiene una. Inicia sesión o, si has olvidado la contraseña, elige una nueva desde la página de inicio de sesión.",
+    exists_button: "Iniciar sesión",
+    exists_ignore: "Si no has sido tú, ignora este correo. Tu cuenta no cambia.",
   },
   ja: {
     contact: "ご注文についてのご質問は、このメールにご返信いただくか、{email} までお送りください。",
@@ -232,6 +292,16 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     reset_button: "新しいパスワードを設定する",
     reset_ignore: "お心当たりがない場合は、このメールを無視してください。パスワードは変更されません。",
     link_fallback: "ボタンが使えない場合は、次のリンクをブラウザに貼り付けてください：",
+    signup_subject: "Rich & Rare アカウントの作成を完了してください",
+    signup_heading: "パスワードの設定",
+    signup_text: "以下のリンクからパスワードを設定して、Rich & Rare アカウントの作成を完了してください。リンクの有効期限は24時間です。",
+    signup_button: "パスワードを設定する",
+    signup_ignore: "アカウントの作成を申し込んでいない場合は、このメールを無視してください。パスワードが設定されるまでアカウントは作成されません。",
+    exists_subject: "Rich & Rare アカウントについて",
+    exists_heading: "すでにアカウントをお持ちです",
+    exists_text: "このメールアドレスで Rich & Rare アカウントの作成が試みられましたが、すでにアカウントが登録されています。ログインしてください。パスワードをお忘れの場合は、ログインページから再設定できます。",
+    exists_button: "ログイン",
+    exists_ignore: "お心当たりがない場合は、このメールを無視してください。アカウントは変更されません。",
   },
 }
 

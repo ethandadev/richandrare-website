@@ -178,6 +178,29 @@ ${button(t.reset_button, resetUrl)}
   return { subject: t.reset_subject, html: shell(INTL_TAG[l], esc(t.reset_text), brand, body, footer(l, brand)), text }
 }
 
+/** Sent for every sign-up request; the link finishes the account. */
+export function signupLink(l: EmailLocale, url: string, brand: Brand): Rendered {
+  const t = STRINGS[l]
+  const body = `${heading(t.signup_heading)}
+<p style="margin:0;text-align:center">${esc(t.signup_text)}</p>
+${button(t.signup_button, url)}
+<p style="margin:0 0 20px;text-align:center;color:${INK_2}">${esc(t.signup_ignore)}</p>
+<p style="margin:0;font-size:12px;color:${INK_2};word-break:break-all">${esc(t.link_fallback)}<br><a href="${esc(url)}" style="color:${INK_2}">${esc(url)}</a></p>`
+  const text = [t.signup_heading, "", t.signup_text, "", url, "", t.signup_ignore].join("\n")
+  return { subject: t.signup_subject, html: shell(INTL_TAG[l], esc(t.signup_text), brand, body, footer(l, brand)), text }
+}
+
+/** Sent instead of a sign-up link when the email already has an account, so the form itself never says so. */
+export function accountExists(l: EmailLocale, signInUrl: string, brand: Brand): Rendered {
+  const t = STRINGS[l]
+  const body = `${heading(t.exists_heading)}
+<p style="margin:0;text-align:center">${esc(t.exists_text)}</p>
+${button(t.exists_button, signInUrl)}
+<p style="margin:0;text-align:center;color:${INK_2}">${esc(t.exists_ignore)}</p>`
+  const text = [t.exists_heading, "", t.exists_text, "", signInUrl, "", t.exists_ignore].join("\n")
+  return { subject: t.exists_subject, html: shell(INTL_TAG[l], esc(t.exists_text), brand, body, footer(l, brand)), text }
+}
+
 /** Staff emails are bilingual, English and Traditional Chinese, like the admin. */
 export function staffOrder(d: OrderEmailData, customerName: string, adminUrl: string | null, brand: Brand): Rendered {
   const m = (v: number) => money(v, d.currency, "en")

@@ -244,12 +244,18 @@
       "password_required": "请输入密码",
       "link_expired": "此链接已过期或已使用。",
       "rate": "尝试次数过多，请稍后再试。",
-      "generic": "出现错误，请再试一次。"
+      "generic": "出现错误，请再试一次。",
+      "link_used": "此账户已创建，请直接登录。"
     },
     "request_new_link": "重新获取链接",
     "sending": "发送中…",
     "saving": "保存中…",
-    "back_to_sign_in": "返回登录"
+    "back_to_sign_in": "返回登录",
+    "signup_sent": "请查看您的收件箱。我们已发送邮件至 {email}，以完成创建账户。",
+    "continue": "继续",
+    "create_title": "完成创建账户",
+    "create_lead": "设置密码即可完成。",
+    "start_again": "重新开始"
   },
   "wishlist": {
     "title": "心愿清单",

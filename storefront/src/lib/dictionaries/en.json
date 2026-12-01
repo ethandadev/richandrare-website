@@ -244,12 +244,18 @@
       "password_required": "Enter your password",
       "link_expired": "This link has expired or has already been used.",
       "rate": "Too many attempts. Please wait a few minutes and try again.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "link_used": "This account has already been created. Sign in instead."
     },
     "request_new_link": "Request a new link",
     "sending": "Sending…",
     "saving": "Saving…",
-    "back_to_sign_in": "Back to sign in"
+    "back_to_sign_in": "Back to sign in",
+    "signup_sent": "Check your inbox. We have sent an email to {email} to finish creating your account.",
+    "continue": "Continue",
+    "create_title": "Finish creating your account",
+    "create_lead": "Choose a password to finish.",
+    "start_again": "Start again"
   },
   "wishlist": {
     "title": "Wish list",
