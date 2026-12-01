@@ -1,0 +1,16 @@
+# Add to the server's existing Caddyfile, then `caddy validate` and reload.
+# Caddy answers Cloudflare with its own self-signed certificate ("tls internal"),
+# which Cloudflare accepts in SSL mode Full. nginx behind it picks the site by SNI.
+test.richandrare.hk, test-api.richandrare.hk, test-admin.richandrare.hk {
+	tls internal
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy https://127.0.0.1:18443 {
+		header_up Host {host}
+		transport http {
+			tls_server_name {http.request.host}
+			tls_insecure_skip_verify
+		}
+	}
+}

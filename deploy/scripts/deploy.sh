@@ -184,8 +184,12 @@ do_deploy() {
   fi
 
   dc up -d --wait --no-deps postgres redis
-  log "Backing up the database before migrations"
-  "$DEPLOY_DIR/scripts/backup-db.sh" --label "pre-$release" --local-only --allow-empty
+  if [[ "${PRE_DEPLOY_BACKUP:-on}" == off ]]; then
+    log "Skipping the pre-migration backup (PRE_DEPLOY_BACKUP=off, test server only)"
+  else
+    log "Backing up the database before migrations"
+    "$DEPLOY_DIR/scripts/backup-db.sh" --label "pre-$release" --local-only --allow-empty
+  fi
 
   log "Running database migrations"
   dc run --rm --no-deps -T backend npx --no-install medusa db:migrate

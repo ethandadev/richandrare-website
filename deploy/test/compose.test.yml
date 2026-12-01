@@ -1,0 +1,44 @@
+# Test copy on a server that already runs other sites behind its own proxy.
+# Used only when linked as deploy/compose.override.yml (lib.sh adds it automatically):
+#   ln -s test/compose.test.yml deploy/compose.override.yml
+# See docs/test-server.md.
+
+name: richandrare-test
+
+services:
+  proxy:
+    # The server's existing proxy (Caddy) owns 80 and 443 and forwards the test
+    # hosts here. Only reachable from the server itself.
+    ports: !override
+      - "127.0.0.1:18443:443"
+    volumes:
+      # Trust the visitor address that the server's own proxy passes on.
+      - ./test/realip-local.conf:/etc/nginx/snippets/cloudflare-realip.conf:ro
+    networks: !override
+      edge:
+        # The shop's image resizer fetches photos from https://API_DOMAIN. On the
+        # test server that host is behind Cloudflare Access, which turns the fetch
+        # into a sign-in redirect (400 on every /_next/image). This alias keeps the
+        # fetch inside Docker, straight to nginx.
+        aliases: [test-api.richandrare.hk]
+
+  backend:
+    environment:
+      # Not production: no emails required, sample prices and the test payment
+      # option allowed, staff routes rely on Cloudflare Access at the edge only.
+      NODE_ENV: staging
+
+  worker:
+    environment:
+      NODE_ENV: staging
+
+  storefront:
+    build:
+      args:
+        # Next.js refuses to resize photos from private addresses unless told to.
+        IMAGES_ALLOW_LOCAL_IP: "true"
+    environment:
+      # nginx uses the self-signed test certificate, so the resizer must trust it.
+      NODE_EXTRA_CA_CERTS: /run/test-origin.pem
+    volumes:
+      - ./certs/origin.pem:/run/test-origin.pem:ro
