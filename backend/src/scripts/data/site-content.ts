@@ -139,6 +139,7 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
       "ja-JP": "毎日のファインジュエリー",
     },
   },
+  { key: "hero_snow", label: "Snow on home picture (on or off)", value: "on", tr: {} },
   { key: "cs_email", label: "Client service email", value: "cs@richandrare.com", tr: {} },
   { key: "cs_phone", label: "Client service phone", value: "+852 2827 7117", tr: {} },
   { key: "whatsapp", label: "WhatsApp number (leave empty to hide)", value: "", tr: {} },
