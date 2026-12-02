@@ -105,20 +105,6 @@
 .wish-square:hover { border-color: var(--gold); color: var(--gold); }
 .wish-square:active { transform: translateY(1px); }
 
-/* Ways to reach the boutique, each one line with its icon. The words gain a line on hover, drawn from the left. */
-.buy-services { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; }
-.buy-services a {
-  display: flex; align-items: center; gap: 14px; min-height: 44px;
-  color: inherit; text-decoration: none; font-size: 0.875rem; letter-spacing: 0.02em;
-}
-.buy-services svg { width: 20px; height: 20px; flex: none; }
-.buy-services span {
-  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
-  transition: background-size var(--draw, 320ms ease);
-}
-.buy-services a:is(:hover, :focus-visible) { color: var(--gold); }
-.buy-services a:is(:hover, :focus-visible) span { background-size: 100% 1px; background-position: 0 100%; }
-
 /* ---------- Details panel ---------- */
 .drawer-scrim {
   position: fixed; inset: 0; z-index: 90; display: flex; justify-content: flex-end;
@@ -190,6 +176,6 @@
 .pdp-service .pdp-service-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 8px; color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-progress span, .sticky-buy, .buy-services span { transition: none; }
+  .gallery-progress span, .sticky-buy { transition: none; }
   .drawer-scrim, .details-drawer, .read-more:hover { animation: none; }
 }

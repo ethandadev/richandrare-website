@@ -13,6 +13,7 @@ import { WishButton } from "@/components/wish-button"
 import { ProductCard } from "@/components/product-card"
 import { pageMeta } from "@/lib/seo"
 import { DetailsDrawer } from "@/components/details-drawer"
+import { ServiceLinks } from "@/components/service-links"
 import { CalendarIcon, MessageIcon, PhoneIcon, RulerIcon } from "@/components/icons"
 import "@/components/pdp.css"
 
@@ -148,12 +149,12 @@ export default async function ProductPage({ params }: Params) {
             )}
           </div>
 
-          <ul className="buy-services">
-            {!s.onRequest && <li><Link href={enquire}><MessageIcon /><span>{t.product.enquire}</span></Link></li>}
-            <li><Link href={href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)}><CalendarIcon /><span>{t.product.book_appointment}</span></Link></li>
-            {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`}><PhoneIcon /><span className="tabular">{phone}</span></a></li>}
-            {isRing && <li><Link href={href("/info/size-guide")}><RulerIcon /><span>{t.product.size_guide}</span></Link></li>}
-          </ul>
+          <ServiceLinks className="buy-services" items={[
+            ...(!s.onRequest ? [{ href: enquire, label: t.product.enquire, icon: <MessageIcon /> }] : []),
+            { href: href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`), label: t.product.book_appointment, icon: <CalendarIcon /> },
+            ...(phone ? [{ href: `tel:${phone.replace(/\s/g, "")}`, label: phone, icon: <PhoneIcon />, tabular: true }] : []),
+            ...(isRing ? [{ href: href("/info/size-guide"), label: t.product.size_guide, icon: <RulerIcon /> }] : []),
+          ]} />
         </div>
       </div>
 
