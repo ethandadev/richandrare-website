@@ -335,7 +335,9 @@
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
     "seller": "© {year} Rich & Rare. Vendido por {seller}, Hong Kong.",
-    "rights": "© {year} Rich & Rare"
+    "rights": "© {year} Rich & Rare",
+    "follow": "Síguenos",
+    "new_tab": "se abre en una pestaña nueva"
   },
   "press": {
     "title": "Prensa",

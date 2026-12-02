@@ -6,6 +6,7 @@ import type { Page } from "@/lib/types"
 import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
 import { LangSelect } from "./lang-select"
+import { InstagramIcon, XiaohongshuIcon } from "./icons"
 import "./site-footer.css"
 
 type Props = { locale: Locale; t: Dictionary; pages: Pick<Page, "handle" | "title" | "footer_group">[]; settings: Record<string, string> }
@@ -16,6 +17,12 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
   const phone = settings.cs_phone
   const email = settings.cs_email
   const year = new Date().getFullYear()
+  // Staff set the addresses under Website > Texts and contacts; an empty one hides its icon. Only web addresses are linked.
+  const web = (v?: string) => (v && /^https?:\/\/[^\s]+$/i.test(v.trim()) ? v.trim() : null)
+  const socials = [
+    { name: "Xiaohongshu", href: web(settings.xiaohongshu), icon: <XiaohongshuIcon /> },
+    { name: "Instagram", href: web(settings.instagram), icon: <InstagramIcon /> },
+  ].filter((x): x is { name: string; href: string; icon: React.JSX.Element } => !!x.href)
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -27,6 +34,16 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
               {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`} className="tabular">{phone}</a></li>}
               {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
             </ul>
+            {socials.length > 0 && (
+              <div className="footer-social">
+                <h2 id="follow-title">{t.footer.follow}</h2>
+                <ul aria-labelledby="follow-title">
+                  {socials.map((x) => (
+                    <li key={x.name}><a className="social-link" href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${t.footer.new_tab}`}>{x.icon}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div>
             <h2>{t.footer.service}</h2>

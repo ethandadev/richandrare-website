@@ -117,14 +117,14 @@ export const COLLECTIONS: { handle: string; title: string; family: "rich" | "rar
  * leave out sanctioned countries and war zones such as North Korea and Ukraine.
  * Staff can change the list in the admin (Settings > Regions).
  */
-/** Alt text for the home picture: two tiger cubs on a snowy Shanghai rooftop beside an open ring box. */
+/** Alt text for the home picture: two tiger cubs resting by a Christmas tree and a fire, painted in watercolour, with open blue gift boxes. */
 export const HERO_ALT: Record<"en" | keyof T, string> = {
-  en: "Two tiger cubs in the snow on a Shanghai rooftop, beside an open box of gemstone rings, with the Pudong skyline across the river",
-  "zh-HK": "上海天台的雪地上，兩隻小老虎伏在一盒打開的寶石戒指旁，對岸是浦東天際線",
-  "zh-CN": "上海天台的雪地上，两只小老虎伏在一盒打开的宝石戒指旁，对岸是浦东天际线",
-  "fr-FR": "Deux bébés tigres dans la neige sur un toit de Shanghai, près d'un écrin ouvert de bagues en pierres de couleur, face aux tours de Pudong",
-  "es-ES": "Dos cachorros de tigre en la nieve sobre una azotea de Shanghái, junto a un estuche abierto de anillos con piedras, frente a los rascacielos de Pudong",
-  "ja-JP": "上海の屋上の雪の中、宝石のリングが並ぶ開いたケースのそばにいる2頭の子トラ。川の向こうに浦東の高層ビル群",
+  en: "Watercolour winter night: two tiger cubs rest in the snow beside a lit Christmas tree, a fire and open blue gift boxes",
+  "zh-HK": "水彩冬夜：兩隻小老虎伏在雪地上，旁邊是亮着燈的聖誕樹、篝火和打開的藍色禮盒",
+  "zh-CN": "水彩冬夜：两只小老虎伏在雪地上，旁边是亮着灯的圣诞树、篝火和打开的蓝色礼盒",
+  "fr-FR": "Nuit d'hiver à l'aquarelle : deux bébés tigres se reposent dans la neige près d'un sapin illuminé, d'un feu et de coffrets bleus ouverts",
+  "es-ES": "Noche de invierno en acuarela: dos cachorros de tigre descansan en la nieve junto a un árbol de Navidad iluminado, una hoguera y cajas azules abiertas",
+  "ja-JP": "水彩で描いた冬の夜。灯りのともるクリスマスツリー、焚き火、開いた青いギフトボックスのそばで雪の上に休む2頭の子トラ",
 }
 
 export const DELIVERY_COUNTRIES = [
@@ -154,7 +154,8 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
   { key: "cs_phone", label: "Client service phone", value: "+852 2827 7117", tr: {} },
   { key: "whatsapp", label: "WhatsApp number (leave empty to hide)", value: "", tr: {} },
   { key: "wechat", label: "WeChat ID (leave empty to hide)", value: "", tr: {} },
-  { key: "instagram", label: "Instagram link (leave empty to hide)", value: "", tr: {} },
+  { key: "instagram", label: "Instagram link (leave empty to hide)", value: "https://www.instagram.com/richandrare_jewellery", tr: {} },
+  { key: "xiaohongshu", label: "Xiaohongshu link (leave empty to hide)", value: "https://xhslink.cn/o/7YQUDBO383c", tr: {} },
   {
     key: "duties_notice",
     label: "Import duties notice (product page, bag, checkout)",

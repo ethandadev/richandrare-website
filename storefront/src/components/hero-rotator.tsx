@@ -26,6 +26,11 @@ type Props = {
 }
 
 const wantsLessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+/** Phones, and slow or metered connections, get the small clip (720p) when the slide has one. */
+const wantsLiteClip = () => {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
+  return window.matchMedia("(max-width: 820px), (orientation: portrait)").matches || !!c?.saveData || (!!c?.effectiveType && /^(slow-2g|2g|3g)$/.test(c.effectiveType)) || (c?.downlink !== undefined && c.downlink < 2)
+}
 const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 
 /**
@@ -40,6 +45,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
   const [hold, setHold] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
   const [motion, setMotion] = useState(false)
+  const [lite, setLite] = useState(false)
   const [playing, setPlaying] = useState<Record<string, boolean>>({})
   const root = useRef<HTMLElement>(null)
   const videos = useRef<Record<string, HTMLVideoElement | null>>({})
@@ -48,7 +54,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
   useEffect(() => {
     if (wantsLessMotion()) { setUserPaused(true); return }
     if (saveData()) return
-    const arm = () => setMotion(true)
+    const arm = () => { setLite(wantsLiteClip()); setMotion(true) }
     if (document.readyState === "complete") arm()
     else window.addEventListener("load", arm, { once: true })
     return () => window.removeEventListener("load", arm)
@@ -106,6 +112,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
           {x.video && motion && (
             <video
               ref={(el) => { videos.current[x.id] = el }}
+              key={lite ? "lite" : "full"}
               className="rot-video"
               data-on={!!playing[x.id]}
               muted
@@ -117,8 +124,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
               onPlaying={() => setPlaying((p) => (p[x.id] ? p : { ...p, [x.id]: true }))}
               onLoadedMetadata={() => setPlaying((p) => ({ ...p }))}
             >
-              {x.video.mobileSrc && <source src={x.video.mobileSrc} media="(orientation: portrait)" />}
-              <source src={x.video.src} />
+              <source src={lite && x.video.mobileSrc ? x.video.mobileSrc : x.video.src} />
             </video>
           )}
           <div className="hero-copy" data-tone={x.tone}>

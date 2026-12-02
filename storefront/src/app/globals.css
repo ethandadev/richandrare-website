@@ -1049,3 +1049,32 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .rot-video[data-on="true"] { opacity: 1; }
 .rot-pause svg { display: block; }
 .hero-rotator:not(.is-many) .rot-dots { bottom: 8px; justify-content: flex-end; padding-right: var(--gutter); }
+
+/* ---------- Brand colours: navy and gold as before, plus the secondary blue #61a4b9 ---------- */
+/* --teal is a fill (navy text on it is 5.4:1; white on it fails, so it never carries white text).
+   --teal-deep is the same blue darkened for small text on white or on --teal-tint (5.6:1 and 4.9:1). */
+:root { --teal: #61a4b9; --teal-deep: #2f6f84; --teal-tint: #e6f1f5; --band: #1b2638; --band-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal-deep: #8cc3d4; --teal-tint: #16242b; --band: #18202b; } }
+:root[data-theme="dark"] { --teal-deep: #8cc3d4; --teal-tint: #16242b; --band: #18202b; }
+
+/* Home: the bands change colour down the page, so each part reads as its own room. */
+.h-block:has(.h-creations) { max-width: none; background: var(--teal-tint); padding-block: clamp(56px, 7vw, 96px); }
+.h-block:has(.h-tiles:not(.h-tiles--photo)) { max-width: none; background: var(--band); color: var(--band-ink); padding-block: clamp(56px, 7vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
+.h-block:has(.h-tiles:not(.h-tiles--photo)) :is(.h-title, .h-tile span) { color: var(--band-ink); }
+.h-block:has(.h-tiles:not(.h-tiles--photo)) .h-tile:hover span { color: #e0bf7d; }
+.h-block + .h-block { padding-top: clamp(56px, 7vw, 96px); }
+.h-boutiques { max-width: none; background: var(--teal); color: #1b2638; margin-top: clamp(40px, 5vw, 64px); }
+.h-boutiques :is(.h-title, h3, p, .muted, a) { color: #1b2638; }
+.h-boutiques a.more-link { text-decoration-thickness: 1px; }
+.h-boutiques a.more-link:hover { color: #1b2638; text-decoration-thickness: 2px; }
+
+/* Footer: tinted ground with a blue rule above, social marks as round buttons. */
+.site-footer { background: var(--teal-tint); border-top: 4px solid var(--teal); }
+.site-footer h2 { color: var(--teal-deep); }
+.footer-social { margin-top: 20px; }
+.footer-social ul { display: flex; gap: 10px; }
+.site-footer a.social-link { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--teal-deep); border-radius: 50%; color: var(--ink); background: transparent; transition: background 120ms ease, color 120ms ease, transform 100ms ease; }
+.site-footer a.social-link svg { width: 20px; height: 20px; }
+.site-footer a.social-link:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.site-footer a.social-link:active { transform: translateY(1px); }
+::selection { background: var(--teal); color: #1b2638; }
