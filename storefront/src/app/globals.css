@@ -1078,3 +1078,14 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .site-footer a.social-link:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .site-footer a.social-link:active { transform: translateY(1px); }
 ::selection { background: var(--teal); color: #1b2638; }
+
+/* ---------- Brand blue on the shopping pages ---------- */
+/* Only the order summary is tinted (bag and checkout). Photos, titles and listing cards stay on their neutral grounds. */
+.summary { background: var(--teal-tint); padding: 24px; }
+.summary .notice { background: var(--paper); }
+/* Other contained panels take the same tint: checkout summary, order totals, boutique cards, notices, saved addresses. */
+@media (min-width: 1000px) { .checkout .summary { background: var(--teal-tint); } }
+.order-page .totals { background: var(--teal-tint); padding: 20px 24px; }
+.boutique { background: var(--teal-tint); padding: 28px; }
+.notice { background: var(--teal-tint); }
+.addr-list > li { background: var(--teal-tint); padding: 20px 24px; }
