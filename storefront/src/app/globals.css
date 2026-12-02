@@ -241,7 +241,7 @@ p { margin: 0 0 1em; }
   -webkit-mask: url(/logo.png) center / contain no-repeat;
   mask: url(/logo.png) center / contain no-repeat;
 }
-@media (min-width: 900px) { .logo { width: 200px; } }
+@media (min-width: 900px) { .logo { width: 240px; } }
 
 .main-nav { display: none; }
 @media (min-width: 1000px) {
