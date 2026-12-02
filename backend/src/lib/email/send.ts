@@ -21,7 +21,8 @@ export function brand(env: NodeJS.ProcessEnv = process.env): Brand {
   return {
     homeUrl: home,
     // Email clients block images from localhost, so the logo only goes in when the shop has a public address.
-    logoUrl: /^https:\/\//.test(home) ? `${home}/logo-email.png` : null,
+    // EMAIL_LOGO_URL lets a shop whose own address is not public (a staff-only test site) point at a logo anyone can load.
+    logoUrl: /^https:\/\//.test(env.EMAIL_LOGO_URL || "") ? String(env.EMAIL_LOGO_URL) : /^https:\/\//.test(home) ? `${home}/logo-email.png` : null,
     csEmail: env.EMAIL_REPLY_TO || "cs@richandrare.com",
   }
 }

@@ -67,8 +67,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     address: a && !pickup
       ? {
           name,
-          lines: [a.address_1, a.address_2, [a.postal_code, a.city].filter(Boolean).join(" "), a.province, countryName(a.country_code, locale), a.phone]
-            .filter((x: unknown) => typeof x === "string" && x.trim()) as string[],
+          lines: addressLines(a, countryName(a.country_code, locale)),
         }
       : null,
     giftMessage: typeof meta.gift_message === "string" && meta.gift_message.trim() ? meta.gift_message.slice(0, 300) : null,
@@ -112,3 +111,14 @@ function countryName(code: string | null | undefined, locale: string) {
 }
 
 export const config: SubscriberConfig = { event: "order.placed" }
+
+/** Address lines with city or province dropped when the country line already says it, so Hong Kong does not appear three times. */
+export function addressLines(a: any, country: string | null | undefined): string[] {
+  const norm = (v: unknown) => String(v ?? "").trim().toLowerCase().replace(/\s+/g, " ")
+  const c = norm(country)
+  const covered = (v: unknown) => !!norm(v) && !!c && (c === norm(v) || c.startsWith(norm(v) + " "))
+  const city = covered(a.city) ? "" : a.city
+  const province = covered(a.province) || norm(a.province) === norm(a.city) ? "" : a.province
+  return [a.address_1, a.address_2, [a.postal_code, city].filter(Boolean).join(" "), province, country, a.phone]
+    .filter((x: unknown) => typeof x === "string" && x.trim()) as string[]
+}
