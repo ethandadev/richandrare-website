@@ -89,17 +89,22 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
       })
     }
     play()
+    // The clip's own events try again too: the first play() can come before the file is ready or be refused,
+    // and nothing else would start it until the pointer happened to leave and re-enter the picture.
+    const els = slides.map((x) => videos.current[x.id]).filter((el): el is HTMLVideoElement => !!el)
+    els.forEach((el) => { el.addEventListener("loadeddata", play); el.addEventListener("canplay", play); el.addEventListener("pause", play) })
     // A browser that refused to start the clip (low power mode, tab opened in the background) gets another try.
     const retry = () => { if (!document.hidden) play() }
     document.addEventListener("visibilitychange", retry)
     window.addEventListener("pointerdown", retry, { once: true })
     window.addEventListener("scroll", retry, { once: true, passive: true })
     return () => {
+      els.forEach((el) => { el.removeEventListener("loadeddata", play); el.removeEventListener("canplay", play); el.removeEventListener("pause", play) })
       document.removeEventListener("visibilitychange", retry)
       window.removeEventListener("pointerdown", retry)
       window.removeEventListener("scroll", retry)
     }
-  }, [i, userPaused, motion, slides, playing])
+  }, [i, userPaused, motion, lite, slides, playing])
 
   const go = useCallback((n: number) => setI(n), [])
   const anyVideo = slides.some((s) => s.video)
@@ -130,6 +135,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
               key={lite ? "lite" : "full"}
               className="rot-video"
               data-on={!!playing[x.id]}
+              autoPlay={n === i && !userPaused}
               muted
               loop
               playsInline

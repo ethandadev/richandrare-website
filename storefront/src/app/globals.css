@@ -1061,17 +1061,6 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
    boutique panels (and the footer), never behind a product photo or a title. */
 .h-block + .h-block { padding-top: clamp(48px, 6vw, 88px); }
 .h-block:has(.h-tiles:not(.h-tiles--photo)) { margin-top: 0; }
-/* A short gold rule under each section title; it draws in from the left as the title scrolls into view. */
-.h-block .h-title, .h-services .h-title { position: relative; padding-bottom: 18px; }
-.h-block .h-title::after, .h-services .h-title::after {
-  content: ""; position: absolute; left: 50%; bottom: 0; width: 40px; height: 1px; margin-left: -20px; background: var(--gold);
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .h-block .h-title::after, .h-services .h-title::after { transform-origin: left; animation: h-rule linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
-    @keyframes h-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  }
-}
 /* Category tiles: the cut-out on a warm grey plate, so the row reads as a set and not as a repeat of the pieces above. */
 .h-tiles:not(.h-tiles--photo) .h-tile-pic { background: var(--tile-warm); }
 :root { --tile-warm: #f4f1ec; }
@@ -1124,4 +1113,55 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
   .auth-grid > :first-child { padding-top: calc(var(--step--1) * 1.6 + 8px); }
 }
 .auth-lead { margin: 0 0 8px; font-size: var(--step--1); letter-spacing: 0.02em; }
-.h-pair + .h-block { padding-top: clamp(16px, 2vw, 32px); }
+.h-pair + .h-block { padding-top: clamp(72px, 9vw, 144px); }
+
+/* ---------- Home pacing: larger rooms, pictures at their own proportions, sections that settle into place ---------- */
+.h-block { padding-block: clamp(72px, 9vw, 144px); }
+.h-block + .h-block { padding-top: clamp(56px, 7vw, 112px); }
+.h-title { font-size: clamp(1.625rem, 2.6vw, 2.375rem); margin-bottom: clamp(32px, 4.5vw, 64px); }
+
+/* The two collection pictures run edge to edge at the proportion they were shot in (about 2:1), one under the other,
+   and are not cut to a square any more. The name sits on a pale ground under each, so a pale picture has no visible edge. */
+.h-pair { display: block; padding-top: clamp(24px, 4vw, 64px); }
+.h-pair-item { display: grid; justify-items: center; gap: 6px; padding-bottom: 0; }
+.h-pair-pic { aspect-ratio: 4 / 3; margin-bottom: 0; background: var(--paper-2); }
+@media (min-width: 720px) { .h-pair-pic { aspect-ratio: 1903 / 920; } }
+.h-pair-pic img { object-fit: cover; object-position: 50% 50%; }
+.h-pair-name, .h-pair-item .h-link { position: relative; }
+.h-pair-item { background: var(--paper-2); }
+.h-pair-name { font-size: clamp(1.625rem, 2.6vw, 2.375rem); padding-top: clamp(24px, 3vw, 40px); }
+.h-pair-item { padding-bottom: clamp(32px, 4vw, 56px); }
+.h-pair-item .h-link { margin-top: 6px; }
+.h-pair-item + .h-pair-item { margin-top: 0; }
+
+/* Sections settle into place as they come up the screen; browsers without scroll-driven animation just show them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h-block > *, .h-services > *, .h-pair-name, .h-pair-item .h-link {
+      animation: h-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    @keyframes h-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    .h-pair-pic img, .h-feature-pic img {
+      animation: h-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%;
+    }
+    @keyframes h-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+  }
+}
+
+/* Boutiques: no colour behind them. Two columns on the page's own ground, split by a hairline,  */
+.h-boutiques { background: none; color: inherit; }
+.h-boutique-list { gap: 0; text-align: left; border-top: 1px solid var(--line); }
+.h-boutique { background: none; border-top: 0; padding: clamp(28px, 4vw, 48px) 0; justify-items: start; }
+.h-boutique + .h-boutique { border-top: 1px solid var(--line); }
+.h-boutique h3 { padding-top: 0; font-size: clamp(1.375rem, 2vw, 1.75rem); margin-bottom: 14px; }
+.h-boutique .muted { color: var(--ink-2); }
+@media (min-width: 720px) {
+  .h-boutique-list { gap: 0; }
+  .h-boutique { border-top: 0; padding-right: clamp(32px, 5vw, 80px); }
+  .h-boutique + .h-boutique { border-top: 0; border-left: 1px solid var(--line); padding-right: 0; padding-left: clamp(32px, 5vw, 80px); }
+}
+/* The name under each picture sits on the same pale tone as the picture's own ground. */
+:root { --caption-ground: #f7f6f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --caption-ground: var(--paper-2); } }
+:root[data-theme="dark"] { --caption-ground: var(--paper-2); }
+.h-pair-item { background: var(--caption-ground); }
