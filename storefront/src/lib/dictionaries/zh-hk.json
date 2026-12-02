@@ -332,7 +332,9 @@
     "theme_light": "淺色",
     "theme_dark": "深色",
     "seller": "© {year} Rich & Rare，由香港 {seller} 銷售。",
-    "rights": "© {year} Rich & Rare"
+    "rights": "© {year} Rich & Rare",
+    "follow": "關注我們",
+    "new_tab": "在新分頁開啟"
   },
   "press": {
     "title": "媒體報道",
