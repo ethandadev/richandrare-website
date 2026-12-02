@@ -104,7 +104,10 @@
     "error_add": "No se ha podido añadir la pieza a la cesta. Inténtalo de nuevo.",
     "wishlist_error": "No se ha podido actualizar tu lista de deseos. Inténtalo de nuevo.",
     "photo_to_follow": "Fotografía próximamente",
-    "bag_limit": "Puedes pedir hasta 5 unidades de cada pieza en línea. Para más, contacta con atención al cliente."
+    "bag_limit": "Puedes pedir hasta 5 unidades de cada pieza en línea. Para más, contacta con atención al cliente.",
+    "read_more": "Leer más",
+    "boutique_title": "Verlo en persona",
+    "appointment_note": "Reserve una visita a nuestra boutique de Hong Kong o Shanghái para ver nuestras joyas en persona."
   },
   "bag": {
     "title": "Tu cesta",

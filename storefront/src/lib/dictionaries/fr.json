@@ -104,7 +104,10 @@
     "error_add": "La pièce n'a pas pu être ajoutée au panier. Veuillez réessayer.",
     "wishlist_error": "Votre liste d'envies n'a pas pu être mise à jour. Veuillez réessayer.",
     "photo_to_follow": "Photographie à venir",
-    "bag_limit": "Vous pouvez commander jusqu'à 5 exemplaires de chaque pièce en ligne. Au-delà, contactez le service client."
+    "bag_limit": "Vous pouvez commander jusqu'à 5 exemplaires de chaque pièce en ligne. Au-delà, contactez le service client.",
+    "read_more": "Lire la suite",
+    "boutique_title": "Voir en boutique",
+    "appointment_note": "Prenez rendez-vous dans notre boutique de Hong Kong ou de Shanghai pour découvrir nos bijoux."
   },
   "bag": {
     "title": "Votre panier",
