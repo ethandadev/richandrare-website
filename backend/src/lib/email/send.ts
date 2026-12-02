@@ -2,6 +2,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import type { Brand, Rendered } from "./templates"
 import { isSingleEmail } from "./escape"
+import { CONTENT_MODULE } from "../../modules/content"
 
 const trimSlash = (v: string) => v.replace(/\/+$/, "")
 
@@ -27,8 +28,27 @@ export function brand(env: NodeJS.ProcessEnv = process.env): Brand {
 
 /** Staff inboxes for new orders and appointment requests: one address, or several separated by commas. */
 export function staffInboxes(env: NodeJS.ProcessEnv = process.env): string[] {
-  const raw = env.STAFF_NOTIFY_EMAIL || env.EMAIL_REPLY_TO || ""
-  return [...new Set(raw.split(/[,;]/).map((s) => s.trim().toLowerCase()).filter(isSingleEmail))]
+  return parseInboxes(env.STAFF_NOTIFY_EMAIL || env.EMAIL_REPLY_TO || "")
+}
+
+export function parseInboxes(raw: string): string[] {
+  return [...new Set(raw.split(/[,;\n]+/).map((s) => s.trim().toLowerCase()).filter(isSingleEmail))]
+}
+
+/** Setting key staff edit under Website > Texts and contacts. */
+export const STAFF_NOTIFY_SETTING = "staff_notify_emails"
+
+/** The list staff keep in the admin panel wins; the environment variable is the fallback when it is missing or empty. */
+export async function staffRecipients(container: MedusaContainer, env: NodeJS.ProcessEnv = process.env): Promise<string[]> {
+  try {
+    const content: any = container.resolve(CONTENT_MODULE)
+    const [row] = await content.listSiteSettings({ key: STAFF_NOTIFY_SETTING })
+    const fromAdmin = parseInboxes(row?.value ?? "")
+    if (fromAdmin.length) return fromAdmin
+  } catch {
+    // Fall back to the environment so a settings hiccup never stops order mail.
+  }
+  return staffInboxes(env)
 }
 
 /** Runs every send, then fails the subscriber if any failed, so the event can be retried. Sent ones are skipped on retry by their idempotency key. */

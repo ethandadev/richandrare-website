@@ -1,7 +1,7 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { staffAppointment } from "../lib/email/templates"
-import { adminUrl, brand, sendAll, sendEmail, staffInboxes } from "../lib/email/send"
+import { adminUrl, brand, sendAll, sendEmail, staffRecipients } from "../lib/email/send"
 import { CONTENT_MODULE } from "../modules/content"
 import type ContentModuleService from "../modules/content/service"
 
@@ -12,7 +12,7 @@ export const APPOINTMENT_REQUESTED = "rr.appointment.requested"
  * address typed into the form, so the form can't be used to send mail to strangers.
  */
 export default async function appointmentEmail({ event, container }: SubscriberArgs<{ id: string }>) {
-  const inboxes = staffInboxes()
+  const inboxes = await staffRecipients(container)
   if (!inboxes.length) return
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const content: ContentModuleService = container.resolve(CONTENT_MODULE)
