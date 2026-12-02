@@ -39,7 +39,7 @@
 .lang-picker-list [role="option"]:is(:hover, :focus-visible) { color: var(--gold); }
 .lang-picker-list [role="option"]:is(:hover, :focus-visible) > span { background-size: 100% 1px; background-position: 0 calc(100% - 0.1em); }
 .lang-picker-list [role="option"]:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
-/* The current language: a thin gold line at the start of the row. */
+/* The current language: a thin blue line at the start of the row. */
 .lang-picker-list [aria-current="true"]::before {
   content: ""; position: absolute; left: 8px; top: 50%; width: 1px; height: 16px; margin-top: -8px; background: var(--gold);
 }
