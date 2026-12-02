@@ -1,0 +1,15 @@
+/* ---------- Bag and checkout ----------
+   The summary ends with the delivery, returns and phone lines, then the duties note as plain text under a rule. */
+.summary .service-links { margin-top: 4px; }
+.summary-note { padding-top: 16px; border-top: 1px solid var(--line); }
+.summary-note strong { display: block; font-weight: 500; margin-bottom: 4px; color: var(--ink); }
+.summary-note p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+
+/* Pieces in the bag sit on the same pale plate as the product cards. */
+.lines .line .plate { background: var(--card-plate, #f4f4f2); }
+.lines .line .plate img { padding: 8%; }
+.lines .line .info .title { font-size: 1.1875rem; line-height: 1.25; }
+.mini-lines .plate { background: var(--card-plate, #f4f4f2); }
+
+/* Step headings take focus when the step changes, for screen readers; they are not controls, so no ring. */
+.step h2[tabindex="-1"]:focus { outline: none; }

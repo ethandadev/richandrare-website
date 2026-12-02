@@ -8,6 +8,9 @@ import { getPieces, getStock, hasStock } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
 import { BagHeading, BagLineControls } from "@/components/bag-line"
+import { ServiceLinks } from "@/components/service-links"
+import { summaryServices } from "@/components/summary-services"
+import "@/components/commerce.css"
 
 export const dynamic = "force-dynamic"
 
@@ -52,10 +55,11 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
   const [pieces, stock] = await Promise.all([getPieces(productIds, locale), getStock(productIds, locale).catch(() => new Map())])
   const count = cart.items.reduce((n, i) => n + i.quantity, 0)
   const sample = cart.items.some((i) => i.product?.metadata?.sample_price === true)
+  const services = summaryServices(t, settings, href)
 
   return (
     <div className="wrap">
-      <header className="page-head"><h1>{t.bag.title}</h1></header>
+      <header className="page-head page-head--compact"><h1>{t.bag.title}</h1></header>
       <div className="two-col two-col--tight">
         <ul className="lines">
           {cart.items.map((item) => {
@@ -95,10 +99,11 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
           </dl>
           {sample && <p className="small muted">{t.product.sample_price}</p>}
           <Link className="btn btn--block" href={href("/checkout")}>{t.bag.checkout}</Link>
+          <ServiceLinks items={services} />
           {settings.duties_notice && (
-            <div className="notice small">
-              <strong className="notice-title">{t.bag.duties_title}</strong>
-              {settings.duties_notice}
+            <div className="summary-note small">
+              <strong>{t.bag.duties_title}</strong>
+              <p>{settings.duties_notice}</p>
             </div>
           )}
           <Link className="more-link small" href={href("/jewellery")}>{t.bag.continue}</Link>
