@@ -22,7 +22,7 @@ One row per piece. Row 1 has the English column names (the import reads these), 
 | Stock | A number for one-size pieces, or `48:1, 50:0, 52:2` per size |
 | Lead time | Whole weeks, shown when stock is 0 |
 | Photo folder | Path inside `官网图1`, e.g. `ALPHABET系列/12239` |
-| Clean photos | `yes` once the folder holds the unwatermarked originals |
+| Final photos | `no` shows "Temporary photos" on the piece page |
 
 ## Import
 
@@ -45,7 +45,7 @@ What it does:
 
 - Any problem in the sheet (unknown collection, bad price, duplicate handle, missing photo folder) stops the run before anything is written, with the row and column of each problem.
 - Pieces are matched by web handle. A new handle creates a piece, which needs at least a Name (EN).
-- Photos are hashed. A file is uploaded only when it is new or changed, so swapping in the clean originals later re-uploads just those. Uploads go through Medusa's file module: local `static/` in development, R2 when `S3_BUCKET` is set.
+- Photos are hashed. A file is uploaded only when it is new or changed, so swapping in new photos later re-uploads just those. Uploads go through Medusa's file module: local `static/` in development, R2 when `S3_BUCKET` is set.
 - Changing Sizes adds and removes variants. The price carries over to new sizes.
 - Each run that changes something writes one entry to the staff change log and asks the storefront to refresh.
 

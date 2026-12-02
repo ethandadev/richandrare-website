@@ -92,7 +92,7 @@ for p in catalog:
         "collection": p["collection"] or "",
         "categories": ", ".join(p["categories"]),
         "photo_folder": photo_folder,
-        "photos_clean": "no" if p.get("watermarked") else "yes",
+        "photos_clean": "yes",
         "photo_notes": ". ".join(n.rstrip(".") for n in notes if n) + ".",
         "staff_notes": ". ".join(staff),
     })

@@ -31,7 +31,7 @@
     { "key": "antique", "label": "Antique coin", "zh": "含古币", "width": 10, "list": ["yes", "no"] },
     { "key": "appointment_only", "label": "By appointment", "zh": "需预约", "width": 10, "list": ["yes", "no"] },
     { "key": "photo_folder", "label": "Photo folder", "zh": "相片文件夹", "width": 34, "note": "Inside 官网图1." },
-    { "key": "photos_clean", "label": "Clean photos", "zh": "无水印", "width": 10, "list": ["yes", "no"] },
+    { "key": "photos_clean", "label": "Final photos", "zh": "最终相片", "width": 10, "list": ["yes", "no"] },
     { "key": "photo_notes", "label": "What the photos show (draft, not published)", "zh": "相片内容 (草稿, 不上网)", "width": 50, "ignored": true },
     { "key": "staff_notes", "label": "Notes", "zh": "备注", "width": 40, "ignored": true }
   ]
