@@ -23,8 +23,8 @@ const Piece = model
     // Genuine antique coins: Alipay does not allow antiques.
     contains_antique: model.boolean().default(false),
     appointment_only: model.boolean().default(false),
-    // True while the photos are the watermarked interim set.
-    photos_are_placeholders: model.boolean().default(true),
+    // Set by staff when a piece is shown with stand-in photos.
+    photos_are_placeholders: model.boolean().default(false),
     model_3d_url: model.text().nullable(),
     model_3d_signed_off_by: model.text().nullable(),
     model_3d_signed_off_at: model.dateTime().nullable(),

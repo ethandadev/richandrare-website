@@ -338,7 +338,7 @@ export default async function seed({ container }: ExecArgs) {
         stones: "stones_web" in p ? p.stones_web : p.stones_draft,
         contains_antique: p.collection === "ancient",
         appointment_only: false,
-        photos_are_placeholders: p.watermarked,
+        photos_are_placeholders: false,
         price_on_request: !samplePrices,
         lead_time_min_weeks: 3,
         lead_time_max_weeks: 4,

@@ -13,7 +13,7 @@ type Piece = Record<string, any>
 const EMPTY: Piece = {
   item_number: "", family: "rich", metal: "", stones: "", dimensions: "", care: "", gold_weight_g: null,
   lead_time_min_weeks: 3, lead_time_max_weeks: 4, price_on_request: false, contains_antique: false,
-  appointment_only: false, photos_are_placeholders: true, model_3d_url: "",
+  appointment_only: false, photos_are_placeholders: false, model_3d_url: "",
 }
 
 /** Jewellery facts on every product page in the admin: metal, stones, lead time, 3D sign-off. */
