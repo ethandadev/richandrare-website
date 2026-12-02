@@ -1132,23 +1132,12 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 ::selection { background: var(--teal); color: #1b2638; }
 
 /* ---------- Brand blue on the shopping pages ---------- */
-/* Page headings sit on a full-width pale blue band (checkout stays plain, so the payment step is calm). */
-.page-head:not(.checkout-head) { background: var(--teal-tint); box-shadow: 0 0 0 100vmax var(--teal-tint); clip-path: inset(0 -100vmax); margin-bottom: 8px; }
-.page-head p, .page-head .muted { color: var(--ink-2); }
-/* Product photos are shot on white; multiplied onto the blue they sit on it with no box. In dark mode the ground stays white. */
-:root { --photo-ground: var(--teal-tint); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --photo-ground: #ffffff; } }
-:root[data-theme="dark"] { --photo-ground: #ffffff; }
-.gallery-main { background: var(--photo-ground); }
-.gallery-main img { mix-blend-mode: multiply; }
-:root[data-theme="dark"] .gallery-main img { mix-blend-mode: normal; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gallery-main img { mix-blend-mode: normal; } }
+/* Only the order summary is tinted (bag and checkout). Photos, titles and listing cards stay on their neutral grounds. */
 .summary { background: var(--teal-tint); padding: 24px; }
+.summary .notice { background: var(--paper); }
+/* Other contained panels take the same tint: checkout summary, order totals, boutique cards, notices, saved addresses. */
+@media (min-width: 1000px) { .checkout .summary { background: var(--teal-tint); } }
+.order-page .totals { background: var(--teal-tint); padding: 20px 24px; }
+.boutique { background: var(--teal-tint); padding: 28px; }
 .notice { background: var(--teal-tint); }
-.crumbs a, .buy-links a { text-decoration-color: var(--teal); }
-main .grid .card .plate { background: var(--photo-ground); }
-main .grid .card .plate img { mix-blend-mode: multiply; }
-:root[data-theme="dark"] .grid .card .plate img { mix-blend-mode: normal; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grid .card .plate img { mix-blend-mode: normal; } }
-.h-creations .card .plate { background: #ffffff; }
-.h-creations .card .plate img { mix-blend-mode: normal; }
+.addr-list > li { background: var(--teal-tint); padding: 20px 24px; }
