@@ -230,18 +230,18 @@ p { margin: 0 0 1em; }
 /* Same for the language picker: its words start on the content edge, its 8px of padding reaches into the gutter. */
 .header-left .lang-picker[data-variant="popover"], .footer-controls .lang-picker { margin-left: -8px; }
 @media (max-width: 999px) { .header-left, .header-right { gap: 0; } }
-@media (max-width: 399px) { .header-top .logo { width: 150px; } }
-/* At 320px two icons each side and a 150px logo need 302px of the 288 there are; the bag was pushed off the edge. */
-@media (max-width: 359px) { .header-top .logo { width: 124px; } }
+/* The wordmark is wide; on phones it stays small so the icons and the picture get the room. */
+@media (max-width: 899px) { .header-top .logo { width: 124px; } }
+@media (max-width: 359px) { .header-top .logo { width: 108px; } }
 .header-left .text-link { font-size: var(--step--1); padding: 12px 8px; text-decoration: none; }
 .header-left .text-link:hover { text-decoration: underline; color: inherit; }
 .logo {
-  display: block; width: 180px; aspect-ratio: 500 / 57;
+  display: block; width: 124px; aspect-ratio: 500 / 57;
   background: currentColor;
   -webkit-mask: url(/logo.png) center / contain no-repeat;
   mask: url(/logo.png) center / contain no-repeat;
 }
-@media (min-width: 900px) { .logo { width: 240px; } }
+@media (min-width: 900px) { .logo { width: 200px; } }
 
 .main-nav { display: none; }
 @media (min-width: 1000px) {
