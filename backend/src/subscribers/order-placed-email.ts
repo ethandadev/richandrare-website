@@ -4,7 +4,7 @@ import { orderPlaced, staffOrder, type OrderEmailData } from "../lib/email/templ
 import { toEmailLocale } from "../lib/email/strings"
 import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { isSingleEmail } from "../lib/email/escape"
-import { adminUrl, brand, sendAll, sendEmail, staffInboxes, storefrontUrl } from "../lib/email/send"
+import { adminUrl, brand, sendAll, sendEmail, staffRecipients, storefrontUrl } from "../lib/email/send"
 
 const num = (v: unknown) => Number((v as any)?.numeric_ ?? v ?? 0) || 0
 
@@ -67,8 +67,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     address: a && !pickup
       ? {
           name,
-          lines: [a.address_1, a.address_2, [a.postal_code, a.city].filter(Boolean).join(" "), a.province, countryName(a.country_code, locale), a.phone]
-            .filter((x: unknown) => typeof x === "string" && x.trim()) as string[],
+          lines: addressLines(a, countryName(a.country_code, locale)),
         }
       : null,
     giftMessage: typeof meta.gift_message === "string" && meta.gift_message.trim() ? meta.gift_message.slice(0, 300) : null,
@@ -82,7 +81,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     jobs.push(() => sendEmail(container, { to: d.email, template: "order-placed", rendered: orderPlaced(locale, d, b), idempotencyKey: `order-placed-${order.id}`, resource: { id: order.id, type: "order" } }))
   }
   const staffMail = staffOrder(d, name, adminUrl(`/orders/${order.id}`), b)
-  for (const to of staffInboxes()) {
+  for (const to of await staffRecipients(container)) {
     jobs.push(() => sendEmail(container, { to, template: "order-placed-staff", rendered: staffMail, idempotencyKey: `order-placed-staff-${order.id}-${to}`, resource: { id: order.id, type: "order" } }))
   }
   try {
@@ -112,3 +111,14 @@ function countryName(code: string | null | undefined, locale: string) {
 }
 
 export const config: SubscriberConfig = { event: "order.placed" }
+
+/** Address lines with city or province dropped when the country line already says it, so Hong Kong does not appear three times. */
+export function addressLines(a: any, country: string | null | undefined): string[] {
+  const norm = (v: unknown) => String(v ?? "").trim().toLowerCase().replace(/\s+/g, " ")
+  const c = norm(country)
+  const covered = (v: unknown) => !!norm(v) && !!c && (c === norm(v) || c.startsWith(norm(v) + " "))
+  const city = covered(a.city) ? "" : a.city
+  const province = covered(a.province) || norm(a.province) === norm(a.city) ? "" : a.province
+  return [a.address_1, a.address_2, [a.postal_code, city].filter(Boolean).join(" "), province, country, a.phone]
+    .filter((x: unknown) => typeof x === "string" && x.trim()) as string[]
+}

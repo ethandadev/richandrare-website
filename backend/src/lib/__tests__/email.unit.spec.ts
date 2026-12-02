@@ -2,7 +2,8 @@ import { esc, isSingleEmail, safeUrl } from "../email/escape"
 import { toEmailLocale, STRINGS, EMAIL_LOCALES } from "../email/strings"
 import { orderPlaced, passwordReset, staffAppointment, type OrderEmailData } from "../email/templates"
 import { checkEmail } from "../config-checks"
-import { sendAll, staffInboxes } from "../email/send"
+import { addressLines } from "../../subscribers/order-placed-email"
+import { brand as brandFn, parseInboxes, sendAll, staffInboxes, staffRecipients } from "../email/send"
 
 const brand = { logoUrl: null, homeUrl: "https://richandrare.hk", csEmail: "cs@richandrare.com" }
 const order = (over: Partial<OrderEmailData> = {}): OrderEmailData => ({
@@ -122,6 +123,28 @@ describe("order email discounts and staff inboxes", () => {
     expect(staffInboxes({ STAFF_NOTIFY_EMAIL: "a@rr.hk, B@rr.hk; a@rr.hk, Eve <e@x.com>, bad" } as any)).toEqual(["a@rr.hk", "b@rr.hk"])
     expect(staffInboxes({ EMAIL_REPLY_TO: "cs@rr.hk" } as any)).toEqual(["cs@rr.hk"])
     expect(staffInboxes({} as any)).toEqual([])
+  })
+
+  it("reads the admin list with commas or new lines", () => {
+    expect(parseInboxes("biubiu912@gmail.com, ethan@ethandadev.com\nNew@rr.hk")).toEqual(["biubiu912@gmail.com", "ethan@ethandadev.com", "new@rr.hk"])
+    expect(parseInboxes("")).toEqual([])
+  })
+
+  it("prefers the admin list and falls back to the environment", async () => {
+    const withRow = (value: string | null) => ({ resolve: () => ({ listSiteSettings: async () => (value === null ? [] : [{ value }]) }) }) as any
+    expect(await staffRecipients(withRow("a@rr.hk, b@rr.hk"), { STAFF_NOTIFY_EMAIL: "env@rr.hk" } as any)).toEqual(["a@rr.hk", "b@rr.hk"])
+    expect(await staffRecipients(withRow(""), { STAFF_NOTIFY_EMAIL: "env@rr.hk" } as any)).toEqual(["env@rr.hk"])
+    expect(await staffRecipients(withRow(null), { EMAIL_REPLY_TO: "cs@rr.hk" } as any)).toEqual(["cs@rr.hk"])
+  })
+
+  it("uses EMAIL_LOGO_URL when set", () => {
+    expect(brandFn({ STOREFRONT_URL: "https://test.rr.hk", EMAIL_LOGO_URL: "https://cdn.example.org/l.png" } as any).logoUrl).toBe("https://cdn.example.org/l.png")
+    expect(brandFn({ STOREFRONT_URL: "https://rr.hk" } as any).logoUrl).toBe("https://rr.hk/logo-email.png")
+  })
+
+  it("does not repeat Hong Kong in the address", () => {
+    expect(addressLines({ address_1: "10 Wyndham Street", city: "Hong kong", province: "Hong Kong", postal_code: "", phone: "+852 1" }, "Hong Kong SAR China")).toEqual(["10 Wyndham Street", "Hong Kong SAR China", "+852 1"])
+    expect(addressLines({ address_1: "1 Rue X", postal_code: "75001", city: "Paris", province: "Paris" }, "France")).toEqual(["1 Rue X", "75001 Paris", "France"])
   })
 
   it("runs every send and fails if any failed", async () => {
