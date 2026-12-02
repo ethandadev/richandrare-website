@@ -429,7 +429,13 @@ body:has(.drawer) .lang-bar { display: none; }
 .line .info { display: grid; gap: 4px; align-content: start; font-size: 0.9375rem; }
 .line .info .title { font-family: var(--serif); font-size: 1.0625rem; text-decoration: none; }
 .line .qty { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-.line .qty select { min-height: 44px; width: auto; padding: 6px 28px 6px 10px; }
+.line .qty select { appearance: none; min-height: 44px; width: 72px; padding: 6px 34px 6px 14px; cursor: pointer; }
+/* Own chevron, so it sits a fixed distance inside the box instead of hugging the right edge. */
+.qty-select { position: relative; display: inline-block; }
+.qty-select::after {
+  content: ""; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; pointer-events: none;
+  border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg);
+}
 .summary { display: grid; gap: 16px; align-content: start; align-self: start; }
 @media (min-width: 1000px) { .summary { position: sticky; top: calc(var(--header-h) + 24px); } }
 .totals { display: grid; grid-template-columns: 1fr auto; gap: 10px 0; margin: 0; font-size: 0.9375rem; }
