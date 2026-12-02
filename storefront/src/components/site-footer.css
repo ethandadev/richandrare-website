@@ -2,3 +2,23 @@
 .site-footer .footer-tagline { font-family: var(--font-display-italic), var(--serif); }
 /* Chinese and Japanese have no italic: a slanted Han or kana glyph is the browser leaning an upright one. Upright serif instead. */
 .site-footer .footer-tagline:is(:lang(zh), :lang(ja)) { font-family: var(--serif); font-style: normal; }
+
+/* ---------- Folding columns on phones ---------- */
+.site-footer .footer-toggle {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; letter-spacing: inherit; text-align: start; cursor: default;
+}
+.site-footer .footer-toggle svg { display: none; }
+@media (max-width: 599px) {
+  .footer-grid { gap: 0; }
+  .footer-brand { padding-bottom: 24px; }
+  .footer-group { border-top: 1px solid var(--line); }
+  .footer-group:last-child { border-bottom: 1px solid var(--line); }
+  .site-footer .footer-group h2 { margin: 0; font-size: 0.9375rem; color: var(--ink); }
+  .site-footer .footer-toggle { min-height: 56px; cursor: pointer; }
+  .site-footer .footer-toggle svg { display: block; width: 18px; height: 18px; transition: transform 200ms ease; }
+  .footer-group[data-open] .footer-toggle svg { transform: rotate(180deg); }
+  .footer-group-body { display: none; padding-bottom: 12px; }
+  .footer-group[data-open] .footer-group-body { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .site-footer .footer-toggle svg { transition: none; } }
