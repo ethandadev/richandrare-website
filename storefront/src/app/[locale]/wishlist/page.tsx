@@ -30,7 +30,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
   const products = ids.length ? await listProducts(locale, { id: ids }) : []
   return (
     <div className="wrap">
-      <header className="page-head"><h1>{t.wishlist.title}</h1></header>
+      <header className="page-head page-head--compact"><h1>{t.wishlist.title}</h1></header>
       {products.length === 0 ? (
         <div className="empty"><p className="muted">{t.wishlist.empty}</p><Link className="more-link" href={`/${locale}/jewellery`}>{t.bag.empty_action}</Link></div>
       ) : (

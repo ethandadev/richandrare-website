@@ -47,3 +47,20 @@
 @media (hover: none) {
   .card .plate img.alt-view { display: none; }
 }
+
+/* ---------- Hover ----------
+   With a mouse, the heart waits until the piece is pointed at (or it is saved, or has focus), and the
+   name gains a line drawn in from the left. Touch screens always show the heart. */
+.card .title {
+  justify-self: center;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size var(--draw, 320ms ease);
+}
+.card:has(.card-link:is(:hover, :focus-visible)) .title { background-size: 100% 1px; background-position: 0 100%; }
+@media (hover: hover) {
+  .grid .card .wish { opacity: 0; transition: opacity 200ms ease; }
+  .grid .card:is(:hover, :focus-within) .wish, .grid .card .wish[aria-pressed="true"] { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card .title, .grid .card .wish { transition: none; }
+}

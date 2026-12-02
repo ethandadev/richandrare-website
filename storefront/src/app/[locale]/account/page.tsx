@@ -24,7 +24,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
   if (!customer) {
     return (
       <div className="wrap">
-        <header className="page-head"><h1>{t.account.title}</h1></header>
+        <header className="page-head page-head--compact"><h1>{t.account.title}</h1></header>
         <div className="auth-grid">
           <SignInForm t={t.account} locale={locale} next={next} />
           <div className="auth-rule" aria-hidden />

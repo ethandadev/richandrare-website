@@ -1,0 +1,14 @@
+/* Ways to reach the boutique, each one line with its icon. The words gain a line on hover, drawn from the left. */
+.service-links { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; }
+.service-links a {
+  display: flex; align-items: center; gap: 14px; min-height: 44px;
+  color: inherit; text-decoration: none; font-size: 0.875rem; letter-spacing: 0.02em;
+}
+.service-links svg { width: 20px; height: 20px; flex: none; }
+.service-links span {
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size var(--draw, 320ms ease);
+}
+.service-links a:is(:hover, :focus-visible) { color: var(--gold); }
+.service-links a:is(:hover, :focus-visible) span { background-size: 100% 1px; background-position: 0 100%; }
+@media (prefers-reduced-motion: reduce) { .service-links span { transition: none; } }

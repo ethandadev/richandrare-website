@@ -7,20 +7,26 @@ import { useFocusTrap } from "./use-focus-trap"
 
 type Labels = { zoom: string; close: string; previous: string; next: string; photo_of: string; no_photo: string }
 
+/**
+ * Every photo of the piece in one list. On wide screens the first photo is large and the rest
+ * follow two across, so the buying column beside them stays in view while the photos scroll.
+ * On phones the same list is a sideways strip that snaps one photo at a time, with a thin bar
+ * that shows how far along you are. Any photo opens the full-screen view.
+ */
 export function Gallery({ images, name, labels, placeholder }: { images: string[]; name: string; labels: Labels; placeholder?: string }) {
   const [i, setI] = useState(0)
+  const [seen, setSeen] = useState(0)
   const [open, setOpen] = useState(false)
   // The lightbox opens with the whole photo fitted to the screen; a click on it shows it full size, and back.
   const [full, setFull] = useState(false)
   const box = useRef<HTMLDivElement>(null)
-  const zoomBtn = useRef<HTMLButtonElement>(null)
-  const touch = useRef<{ x: number; y: number } | null>(null)
-  const swiped = useRef(false)
+  const track = useRef<HTMLUListElement>(null)
+  const opener = useRef<HTMLButtonElement | null>(null)
   const n = images.length
   const go = useCallback((d: number) => { setFull(false); setI((x) => (x + d + n) % n) }, [n])
   const close = useCallback(() => {
     setOpen(false)
-    zoomBtn.current?.focus()
+    opener.current?.focus()
   }, [])
   useFocusTrap(box, open, close)
   useEffect(() => {
@@ -37,56 +43,51 @@ export function Gallery({ images, name, labels, placeholder }: { images: string[
     }
   }, [open, go])
 
-  // A sideways swipe of more than 40px on the photo moves to the next or previous one.
-  const onTouchStart = (e: React.TouchEvent) => {
-    const p = e.touches[0]
-    touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null
-    swiped.current = false
-  }
-  const onTouchEnd = (e: React.TouchEvent) => {
-    const start = touch.current
-    touch.current = null
-    if (!start || n < 2) return
-    const p = e.changedTouches[0]
-    const dx = p.clientX - start.x
-    const dy = p.clientY - start.y
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      swiped.current = true
-      go(dx < 0 ? 1 : -1)
+  // On the phone strip, the photo in view moves the bar. Wide screens never scroll the list sideways.
+  useEffect(() => {
+    const el = track.current
+    if (!el || n < 2) return
+    let frame = 0
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => setSeen(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))))
     }
-  }
+    el.addEventListener("scroll", onScroll, { passive: true })
+    return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame) }
+  }, [n])
 
   const alt = (k: number) => labels.photo_of.replace("{n}", String(k + 1)).replace("{total}", String(n)).replace("{name}", name)
-  if (!n) return <div className="gallery"><div className="gallery-main"><p className="plate-empty">{labels.no_photo}</p></div></div>
+  if (!n) return <div className="gallery"><div className="gallery-empty"><p className="plate-empty">{labels.no_photo}</p></div></div>
 
   return (
-    <div className="gallery">
-      <div className="gallery-main" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <Image src={images[i]} alt={alt(i)} fill preload sizes="(min-width: 1000px) 55vw, 100vw" />
-        <button ref={zoomBtn} type="button" className="zoom" aria-label={labels.zoom} onClick={() => {
-          if (swiped.current) swiped.current = false
-          else { setFull(false); setOpen(true) }
-        }} />
-        {n > 1 && (
-          <>
-            <button type="button" className="icon-btn gallery-prev" aria-label={labels.previous} onClick={() => go(-1)}><ChevronIcon dir="left" /></button>
-            <button type="button" className="icon-btn gallery-next" aria-label={labels.next} onClick={() => go(1)}><ChevronIcon dir="right" /></button>
-            <span className="gallery-count tabular" aria-hidden>{i + 1} / {n}</span>
-          </>
-        )}
-        {placeholder && <span className="placeholder-flag">{placeholder}</span>}
-      </div>
+    <div className="gallery" data-count={n}>
+      <ul ref={track} className="gallery-track">
+        {images.map((src, k) => (
+          <li key={src} className="gallery-item">
+            <button
+              type="button"
+              className="gallery-photo"
+              aria-label={`${labels.zoom}: ${alt(k)}`}
+              onClick={(e) => { opener.current = e.currentTarget; setI(k); setFull(false); setOpen(true) }}
+            >
+              <Image
+                src={src}
+                alt={alt(k)}
+                fill
+                preload={k === 0}
+                loading={k === 0 ? undefined : "lazy"}
+                sizes={k === 0 ? "(min-width: 1000px) 58vw, 100vw" : "(min-width: 1000px) 29vw, 100vw"}
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
       {n > 1 && (
-        <ul className="thumbs">
-          {images.map((src, k) => (
-            <li key={src}>
-              <button type="button" aria-current={k === i ? "true" : undefined} aria-label={alt(k)} onClick={() => setI(k)}>
-                <Image src={src} alt="" fill sizes="120px" />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="gallery-progress" aria-hidden>
+          <span style={{ width: `${100 / n}%`, transform: `translateX(${seen * 100}%)` }} />
+        </div>
       )}
+      {placeholder && <span className="placeholder-flag">{placeholder}</span>}
       {open && (
         <div ref={box} className="lightbox" role="dialog" aria-modal="true" aria-label={name}>
           <div className="lightbox-bar">

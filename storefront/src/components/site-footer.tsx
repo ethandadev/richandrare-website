@@ -5,6 +5,7 @@ import type { Dictionary } from "@/lib/dictionary"
 import type { Page } from "@/lib/types"
 import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
+import { FooterGroup } from "./footer-group"
 import { LangSelect } from "./lang-select"
 import { FacebookIcon, InstagramIcon, XiaohongshuIcon } from "./icons"
 import "./site-footer.css"
@@ -46,28 +47,25 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
               </div>
             )}
           </div>
-          <div>
-            <h2>{t.footer.service}</h2>
+          <FooterGroup id="footer-service" title={t.footer.service}>
             <ul>
               <li><Link href={href("/client-service")}>{t.footer.contact}</Link></li>
               <li><Link href={href("/client-service#appointment")}>{t.footer.appointment}</Link></li>
               {group("service").map((p) => <li key={p.handle}><Link href={href(`/info/${p.handle}`)}>{p.title}</Link></li>)}
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.house}</h2>
+          </FooterGroup>
+          <FooterGroup id="footer-house" title={t.footer.house}>
             <ul>
               {group("house").map((p) => <li key={p.handle}><Link href={href(`/info/${p.handle}`)}>{p.title}</Link></li>)}
               <li><Link href={href("/press")}>{t.footer.press}</Link></li>
               <li><Link href={href("/jewellery")}>{t.nav.all_collections}</Link></li>
             </ul>
-          </div>
-          <div>
-            <h2>{t.footer.legal}</h2>
+          </FooterGroup>
+          <FooterGroup id="footer-legal" title={t.footer.legal}>
             <ul>
               {group("legal").map((p) => <li key={p.handle}><Link href={href(`/info/${p.handle}`)}>{p.title}</Link></li>)}
             </ul>
-          </div>
+          </FooterGroup>
         </div>
         <div className="footer-bottom">
           {/* One sentence per language, with its own punctuation: "seller" is the whole line, "rights" the line when no seller is set. */}

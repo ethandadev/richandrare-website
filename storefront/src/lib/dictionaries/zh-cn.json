@@ -104,7 +104,10 @@
     "error_add": "未能加入购物袋，请再试一次。",
     "wishlist_error": "未能更新心愿清单，请再试一次。",
     "photo_to_follow": "照片稍后提供",
-    "bag_limit": "每件作品网上最多可订购 5 件。如需更多，请联系客户服务。"
+    "bag_limit": "每件作品网上最多可订购 5 件。如需更多，请联系客户服务。",
+    "read_more": "阅读更多",
+    "boutique_title": "亲临鉴赏",
+    "appointment_note": "预约莅临香港或上海店，亲身鉴赏我们的珠宝。"
   },
   "bag": {
     "title": "购物袋",

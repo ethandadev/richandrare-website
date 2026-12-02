@@ -11,6 +11,9 @@ import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
 import { getPieces } from "@/lib/data/catalog"
 import { CheckoutForm } from "@/components/checkout-form"
+import "@/components/commerce.css"
+import { ServiceLinks } from "@/components/service-links"
+import { summaryServices } from "@/components/summary-services"
 
 export const dynamic = "force-dynamic"
 
@@ -52,7 +55,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
 
   return (
     <div className="wrap">
-      <header className="page-head checkout-head">
+      <header className="page-head page-head--compact checkout-head">
         <Link className="small" href={href("/bag")}>{t.checkout.back_to_bag}</Link>
         <h1>{t.checkout.title}</h1>
       </header>
@@ -90,6 +93,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
             <dt>{t.bag.delivery}</dt><dd>{t.bag.free}</dd>
             <dt className="grand">{t.bag.total}</dt><dd className="grand">{total}</dd>
           </dl>
+          <ServiceLinks items={summaryServices(t, settings, href)} />
         </aside>
       </div>
     </div>

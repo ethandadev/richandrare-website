@@ -104,7 +104,10 @@
     "error_add": "The piece could not be added to your bag. Please try again.",
     "wishlist_error": "Your wish list could not be updated. Please try again.",
     "photo_to_follow": "Photograph to follow",
-    "bag_limit": "You can order up to 5 of each piece online. For more, contact client service."
+    "bag_limit": "You can order up to 5 of each piece online. For more, contact client service.",
+    "read_more": "Read more",
+    "boutique_title": "See it in person",
+    "appointment_note": "Book a visit to our Hong Kong or Shanghai boutique to see our jewellery in person."
   },
   "bag": {
     "title": "Your bag",

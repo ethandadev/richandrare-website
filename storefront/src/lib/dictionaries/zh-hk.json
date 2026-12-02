@@ -104,7 +104,10 @@
     "error_add": "未能加入購物袋，請再試一次。",
     "wishlist_error": "未能更新心願清單，請再試一次。",
     "photo_to_follow": "相片稍後提供",
-    "bag_limit": "每件作品網上最多可訂購 5 件。如需更多，請聯絡客戶服務。"
+    "bag_limit": "每件作品網上最多可訂購 5 件。如需更多，請聯絡客戶服務。",
+    "read_more": "閱讀更多",
+    "boutique_title": "親臨鑑賞",
+    "appointment_note": "預約蒞臨香港或上海店，親身鑑賞我們的珠寶。"
   },
   "bag": {
     "title": "購物袋",
