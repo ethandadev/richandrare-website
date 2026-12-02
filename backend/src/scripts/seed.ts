@@ -77,13 +77,13 @@ export default async function seed({ container }: ExecArgs) {
   // through the file module, so they end up on local disk or Cloudflare R2, whichever is set up.
   const fileModule = container.resolve(Modules.FILE)
   const uploaded = new Map<string, string>()
-  const siteAsset = async (rel: string | undefined): Promise<string | null> => {
+  const siteAsset = async (rel: string | undefined, mime = "image/webp"): Promise<string | null> => {
     if (!rel) return null
     if (uploaded.has(rel)) return uploaded.get(rel)!
     const local = path.join(__dirname, "data", rel)
     if (!fs.existsSync(local)) return asset(rel)
     const [file] = await fileModule.createFiles([
-      { filename: rel, mimeType: "image/webp", content: fs.readFileSync(local).toString("base64"), access: "public" } as any,
+      { filename: rel, mimeType: mime, content: fs.readFileSync(local).toString("base64"), access: "public" } as any,
     ])
     uploaded.set(rel, file.url)
     return file.url
@@ -380,11 +380,12 @@ export default async function seed({ container }: ExecArgs) {
   const site = catalog.site
   const [slide] = await content.createHeroSlides([
     {
-      image_url: await siteAsset(site.hero_desktop),
-      mobile_image_url: await siteAsset(site.hero_mobile),
+      image_url: await siteAsset("site/hero_loop_poster.webp"),
+      mobile_image_url: await siteAsset("site/hero_loop_poster_portrait.webp"),
+      video_url: await siteAsset("site/hero_loop_1080.mp4", "video/mp4"),
+      mobile_video_url: await siteAsset("site/hero_loop_720.mp4", "video/mp4"),
       alt: HERO_ALT.en,
       title: "Collector",
-      text: "Emeralds set in white gold and diamonds, from our high jewellery.",
       button_label: "Discover the collection",
       link: "/collections/collector",
       tone: "light",
@@ -394,11 +395,11 @@ export default async function seed({ container }: ExecArgs) {
     },
   ])
   await addTranslations("hero_slide", slide.id, {
-    "zh-HK": { alt: HERO_ALT["zh-HK"], title: "收藏家系列", text: "白金與鑽石鑲嵌的祖母綠，來自我們的高級珠寶。", button_label: "探索系列" },
-    "zh-CN": { alt: HERO_ALT["zh-CN"], title: "收藏家系列", text: "白金与钻石镶嵌的祖母绿，来自我们的高级珠宝。", button_label: "探索系列" },
-    "fr-FR": { alt: HERO_ALT["fr-FR"], text: "Des émeraudes serties d'or blanc et de diamants, issues de notre haute joaillerie.", button_label: "Découvrir la collection" },
-    "es-ES": { alt: HERO_ALT["es-ES"], text: "Esmeraldas engastadas en oro blanco y diamantes, de nuestra alta joyería.", button_label: "Descubrir la colección" },
-    "ja-JP": { alt: HERO_ALT["ja-JP"], text: "ホワイトゴールドとダイヤモンドにセットしたエメラルド。ハイジュエリーより。", button_label: "コレクションを見る" },
+    "zh-HK": { alt: HERO_ALT["zh-HK"], title: "收藏家系列", button_label: "探索系列" },
+    "zh-CN": { alt: HERO_ALT["zh-CN"], title: "收藏家系列", button_label: "探索系列" },
+    "fr-FR": { alt: HERO_ALT["fr-FR"], button_label: "Découvrir la collection" },
+    "es-ES": { alt: HERO_ALT["es-ES"], button_label: "Descubrir la colección" },
+    "ja-JP": { alt: HERO_ALT["ja-JP"], button_label: "コレクションを見る" },
   })
 
   for (const c of COLLECTIONS) {
