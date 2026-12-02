@@ -77,7 +77,7 @@ export function BagLineControls({ lineId, variantId, quantity, name, locale, lab
   }
   return (
     <div className="qty">
-      <label>
+      <label className="qty-select">
         <span className="sr-only">{labels.quantity}, {name}</span>
         <select className="select" value={shown} aria-disabled={pending || undefined} onChange={(e) => run(Number(e.target.value))}>
           {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}

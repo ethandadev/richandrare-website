@@ -85,7 +85,7 @@ export default async function ClientServicePage({ params, searchParams }: {
             kind_boutique: s.kind_boutique, kind_video: s.kind_video, kind_enquiry: s.kind_enquiry, boutique: s.boutique,
             preferred_date: s.preferred_date, contact_by: s.contact_by, message: s.message, send: s.send, sending: s.sending,
             sent: s.sent, error: s.error, about_piece: pieceName ? s.about_piece.replace("{name}", pieceName) : null,
-            required: t.checkout.errors.required, email_invalid: t.checkout.errors.email, whatsapp: s.whatsapp, wechat: s.wechat, phone_needed: s.phone_needed, wechat_id: s.wechat_id,
+            required: t.checkout.errors.required, email_invalid: t.checkout.errors.email, whatsapp: s.whatsapp, wechat: s.wechat, phone_needed: s.phone_needed, phone_country: s.phone_country, phone_search: s.phone_search, phone_no_match: s.phone_no_match, wechat_id: s.wechat_id,
             optional_paren: t.common.optional_paren, question: s.question, send_question: s.send_question, busy: s.busy, check: s.check,
           }}
         />
