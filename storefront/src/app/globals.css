@@ -407,18 +407,6 @@ body:has(.drawer) .lang-bar { display: none; }
 .account-section .empty { justify-items: start; text-align: start; }
 
 /* ---------- Product page ---------- */
-.pdp { display: grid; gap: 32px; padding-top: 24px; padding-bottom: 64px; }
-@media (min-width: 1000px) { .pdp { grid-template-columns: 1.35fr 1fr; gap: 64px; padding-top: 40px; } }
-.gallery { display: grid; gap: 8px; }
-.gallery-main { position: relative; aspect-ratio: 1; background: var(--plate); overflow: hidden; }
-.gallery-main img { width: 100%; height: 100%; object-fit: contain; }
-.gallery-main button.zoom { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: zoom-in; }
-/* The photo frame clips, so the ring is drawn inside it. */
-.gallery-main button.zoom:focus-visible { outline-offset: -4px; }
-.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
-.thumbs button { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; background: var(--plate); border: 1px solid transparent; cursor: pointer; }
-.thumbs button[aria-current="true"] { border-color: var(--ink); }
-.thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .lightbox { position: fixed; inset: 0; z-index: 80; background: #ffffff; display: grid; grid-template-rows: auto 1fr; }
 .lightbox-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px var(--gutter); color: #1b2638; }
 .lightbox-img { position: relative; overflow: auto; display: grid; place-items: center; min-height: 0; }
@@ -426,27 +414,9 @@ body:has(.drawer) .lang-bar { display: none; }
 .lightbox-img[data-fit] { overflow: hidden; }
 .lightbox-img[data-fit] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 0 var(--gutter) var(--gutter); cursor: zoom-in; }
 
-.buy { display: grid; gap: 20px; align-content: start; }
-@media (min-width: 1000px) { .buy { position: sticky; top: calc(var(--header-h) + 24px); } }
-.buy .crumbs { font-size: var(--step--1); color: var(--ink-2); }
-.buy .crumbs a { color: inherit; }
-.buy h1 { font-size: var(--step-3); }
-.buy .price { font-size: var(--step-1); }
-.buy .ref { font-size: var(--step--1); color: var(--ink-2); }
 .availability { display: flex; gap: 10px; align-items: baseline; font-size: 0.9375rem; }
 .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; transform: translateY(-1px); }
 .availability[data-kind="lead"]::before { background: transparent; border: 1px solid var(--ink-2); }
-.buy-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-.buy-actions .btn--quiet { padding: 0 14px; }
-.details { border-top: 1px solid var(--line); }
-.details details { border-bottom: 1px solid var(--line); }
-.details summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: pointer; list-style: none; font-size: 0.9375rem; }
-.details summary::-webkit-details-marker { display: none; }
-.details summary::after { color: var(--ink-2); }
-.details .body { padding: 0 0 20px; font-size: 0.9375rem; }
-.spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
-.spec dt { color: var(--ink-2); }
-.spec dd { margin: 0; }
 
 /* ---------- Bag and checkout ---------- */
 .two-col { display: grid; gap: 40px; padding: 32px 0 80px; }
@@ -646,34 +616,12 @@ main { min-height: 60vh; }
 .account-head .btn:hover { background: none; color: var(--gold); }
 
 /* ---------- Product page details ---------- */
-.card .plate img, .gallery-main img, .thumbs img, .line .plate img { mix-blend-mode: multiply; }
-.gallery-main img { object-fit: contain; }
-.gallery-main .zoom { z-index: 1; }
-.gallery-prev, .gallery-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; color: #1b2638; }
-.gallery-prev { left: 8px; } .gallery-next { right: 8px; }
-.gallery-count { position: absolute; left: 16px; bottom: 14px; z-index: 2; font-size: var(--step--1); color: #4e5868; }
-.thumbs li { position: relative; }
-.thumbs button { overflow: hidden; }
-.thumbs button[aria-current="true"] { border-color: #1b2638; }
+.card .plate img, .gallery-photo img, .line .plate img { mix-blend-mode: multiply; }
 .lightbox-actions { display: flex; gap: 8px; }
-.buy { gap: 16px; }
-.buy-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.buy-title h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.15; }
-.wish-inline { flex: none; margin-top: 4px; }
-.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 4px 0 0; }
-.price-line .price { font-size: var(--step-2); font-family: var(--serif); }
-.buy .ref { margin: -8px 0 0; }
 .availability { margin: 0; }
 .add-form { display: grid; gap: 12px; margin-top: 8px; }
 .btn .btn-label { transition: opacity 120ms ease; }
 .btn[data-state="added"] { background: var(--ok); border-color: var(--ok); }
-.buy-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9375rem; }
-.notes { font-size: 0.9375rem; padding: 14px 0; border-top: 1px solid var(--line); }
-.notes p:last-child { margin: 0; }
-.spec { display: grid; gap: 0; margin: 16px 0 0; grid-template-columns: none; }
-.spec-row { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
-.spec-row dt { color: var(--ink-2); }
-.related { border-top: 1px solid var(--line); padding-top: clamp(48px, 7vw, 96px) !important; }
 .sort select { min-height: 44px; background: transparent; }
 
 /* ---------- Bag ---------- */
@@ -922,7 +870,7 @@ a[href^="tel:"] { white-space: nowrap; }
 /* Display type: Bodoni reads best a touch tighter at large sizes and with its optical size following the font size. */
 /* Pinned to a middle optical size: at the largest setting the hairlines nearly vanish on screens. */
 h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-optical-sizing: none; font-variation-settings: "opsz" 20; }
-.price-line .price, .card .price { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.card .price { font-family: var(--sans); font-variant-numeric: tabular-nums; }
 .hero h1, .h-feature-copy h2, .h-title, .h-pair-name { letter-spacing: -0.005em; }
 .card .title, .h-tile span, .buy-links, .crumbs { font-variation-settings: "opsz" 11; }
 
@@ -931,7 +879,7 @@ h1, h2, h3, .h-title, .card .title, .h-tile span, .h-pair-name, .addr { font-opt
 :root { --tile: #ffffff; }
 .h-creations .card .plate, .h-tile-pic { background: #ffffff; }
 .h-creations .card .plate img, .h-tile-pic img { mix-blend-mode: normal; }
-.card .plate img, .h-tile-pic img, .gallery-main img {
+.card .plate img, .h-tile-pic img, .gallery-photo img {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
@@ -1033,10 +981,10 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 /* ---------- Tap targets ----------
    Small text links keep their look but get a 44px tall hit area, centred on the words, so they can be
    tapped without moving the text around them. Links inside sentences are left as they are. */
-:is(.buy .crumbs a, .buy-links a, .details .body-links a, .section-head a, .auth-form a.small) {
+:is(.pdp-crumbs a, .section-head a, .auth-form a.small) {
   position: relative;
 }
-:is(.buy .crumbs a, .buy-links a, .details .body-links a, .section-head a, .auth-form a.small)::before {
+:is(.pdp-crumbs a, .section-head a, .auth-form a.small)::before {
   content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
 }
 .auth-form a.small { width: fit-content; justify-self: start; align-self: flex-start; }
@@ -1056,7 +1004,7 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .appt { scroll-margin-top: 32px; }
 
 /* Photo plates stay light in both themes, so controls on them keep the light-theme focus colour (4.9:1 on the plate). */
-:is(.card .wish, .gallery-main, .thumbs) { --focus: #86652b; }
+:is(.card .wish, .gallery) { --focus: #86652b; }
 
 /* ---------- Chinese and Japanese type ----------
    Each script leads with its own fonts, so Simplified Chinese and Japanese are not drawn with Traditional

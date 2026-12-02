@@ -12,6 +12,9 @@ import { AddToBag } from "@/components/add-to-bag"
 import { WishButton } from "@/components/wish-button"
 import { ProductCard } from "@/components/product-card"
 import { pageMeta } from "@/lib/seo"
+import { DetailsDrawer } from "@/components/details-drawer"
+import { CalendarIcon, MessageIcon, PhoneIcon, RulerIcon } from "@/components/icons"
+import "@/components/pdp.css"
 
 type Params = { params: Promise<{ locale: string; handle: string }> }
 
@@ -69,9 +72,21 @@ export default async function ProductPage({ params }: Params) {
     ...(s.onRequest || s.sample ? {} : { offers: { "@type": "Offer", priceCurrency: s.currency.toUpperCase(), price: s.price, availability: "https://schema.org/InStock" } }),
   }
 
+  const wishLabels = { add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in, error: t.product.wishlist_error }
+  const heart = <WishButton productId={product.id} initial={wished.has(product.id)} locale={locale} className="icon-btn wish-square" labels={wishLabels} />
+  const priceText = s.onRequest ? t.product.price_on_request : money(s.price, locale, s.currency)
+  const phone = settings.cs_phone
+  const isRing = product.categories?.some((c) => c.handle === "rings")
+  const hasDetails = !!product.description || specs.length > 0 || !!piece?.care
+
   return (
     <>
       <div className="wrap pdp">
+        <nav className="crumbs pdp-crumbs" aria-label="Breadcrumb">
+          {product.collection && <Link href={href(`/collections/${product.collection.handle}`)}>{product.collection.title}</Link>}
+          {product.collection && category && <span aria-hidden> / </span>}
+          {category && <Link href={href(`/c/${category.handle}`)}>{category.name}</Link>}
+        </nav>
         <Gallery
           images={images}
           name={product.title}
@@ -79,47 +94,29 @@ export default async function ProductPage({ params }: Params) {
           placeholder={piece?.photos_are_placeholders ? t.product.photos_placeholder : undefined}
         />
         <div className="buy">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            {product.collection && <Link href={href(`/collections/${product.collection.handle}`)}>{product.collection.title}</Link>}
-            {product.collection && category && <span aria-hidden> / </span>}
-            {category && <Link href={href(`/c/${category.handle}`)}>{category.name}</Link>}
-          </nav>
-          <div className="buy-title">
+          <div className="buy-head">
             <h1>{product.title}</h1>
-            <WishButton
-              productId={product.id}
-              initial={wished.has(product.id)}
-              locale={locale}
-              className="icon-btn wish-inline"
-              labels={{ add: t.product.wishlist_add, remove: t.product.wishlist_remove, signIn: t.product.wishlist_sign_in, signInLink: t.account.sign_in, error: t.product.wishlist_error }}
-            />
-          </div>
-          {piece?.item_number && <p className="ref tabular">{fill(t.product.item_number, { number: piece.item_number })}</p>}
-          <p className="price-line">
-            <span className="price">{s.onRequest ? t.product.price_on_request : money(s.price, locale, s.currency)}</span>
-            {s.sample && !s.onRequest && <span className="sample-flag">{t.product.sample_price}</span>}
-          </p>
-          {!s.onRequest && (
-            <p className="availability" data-kind={s.inStock ? "stock" : "lead"}>{s.inStock ? t.product.in_stock : lead}</p>
-          )}
-          {s.onRequest ? (
-            <Link className="btn btn--block" href={enquire}>{t.product.enquire}</Link>
-          ) : (
-            <AddToBag
-              variants={variants}
-              locale={locale}
-              labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, limit: t.product.bag_limit, size: t.product.size, choose_size: t.product.choose_size }}
-            />
-          )}
-          <div className="buy-links">
-            {piece?.appointment_only || s.onRequest ? (
-              <Link href={href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)}>{t.product.book_appointment}</Link>
-            ) : (
-              <Link href={enquire}>{t.product.enquire}</Link>
-            )}
-            {product.categories?.some((c) => c.handle === "rings") && <Link href={href("/info/size-guide")}>{t.product.size_guide}</Link>}
+            {piece?.item_number && <p className="ref tabular">{fill(t.product.item_number, { number: piece.item_number })}</p>}
           </div>
 
+          {product.description && <p className="buy-intro">{product.description}</p>}
+          {hasDetails && (
+            <DetailsDrawer label={t.product.read_more} title={t.product.details} closeLabel={t.product.close}>
+              {product.description && <p>{product.description}</p>}
+              {specs.length > 0 && (
+                <dl className="spec">
+                  {specs.map(([k, v]) => <div key={k} className="spec-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              )}
+              {piece?.item_number && <p className="ref tabular">{fill(t.product.item_number, { number: piece.item_number })}</p>}
+              {piece?.care && (
+                <>
+                  <h3>{t.product.care}</h3>
+                  <p>{piece.care}</p>
+                </>
+              )}
+            </DetailsDrawer>
+          )}
           {(product.metadata?.facts_draft === true || piece?.contains_antique) && (
             <div className="notes">
               {piece?.contains_antique && <p>{t.product.antique_note}</p>}
@@ -127,51 +124,70 @@ export default async function ProductPage({ params }: Params) {
             </div>
           )}
 
-          <div className="details">
-            {(product.description || specs.length > 0) && (
-              <details open>
-                <summary>{t.product.details}</summary>
-                <div className="body">
-                  {product.description && <p>{product.description}</p>}
-                  {specs.length > 0 && (
-                    <dl className="spec">
-                      {specs.map(([k, v]) => <div key={k} className="spec-row"><dt>{k}</dt><dd>{v}</dd></div>)}
-                    </dl>
-                  )}
-                </div>
-              </details>
+          <div className="buy-box">
+            <p className="price-line">
+              <span className="price">{priceText}</span>
+              {s.sample && !s.onRequest && <span className="sample-flag">{t.product.sample_price}</span>}
+            </p>
+            {!s.onRequest && (
+              <p className="availability" data-kind={s.inStock ? "stock" : "lead"}>{s.inStock ? t.product.in_stock : lead}</p>
             )}
-            <details>
-              <summary>{t.product.delivery_title}</summary>
-              <div className="body">
-                {settings.delivery_note && <p>{settings.delivery_note}</p>}
-                {settings.duties_notice && <p>{settings.duties_notice}</p>}
-                <p>{t.product.packaging}</p>
-                <p className="body-links"><Link href={href("/info/delivery")}>{t.home.service_delivery}</Link> · <Link href={href("/info/returns")}>{t.home.service_returns}</Link></p>
+            {s.onRequest ? (
+              <div className="add-row">
+                <Link className="btn btn--block" href={enquire}>{t.product.enquire}</Link>
+                {heart}
               </div>
-            </details>
-            <details>
-              <summary>{t.product.care}</summary>
-              <div className="body">
-                {piece?.care && <p>{piece.care}</p>}
-                <p className="body-links"><Link href={href("/info/care")}>{t.home.service_care}</Link></p>
-              </div>
-            </details>
+            ) : (
+              <AddToBag
+                variants={variants}
+                locale={locale}
+                aside={heart}
+                sticky={{ title: product.title, price: priceText }}
+                labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, limit: t.product.bag_limit, size: t.product.size, choose_size: t.product.choose_size }}
+              />
+            )}
           </div>
+
+          <ul className="buy-services">
+            {!s.onRequest && <li><Link href={enquire}><MessageIcon /><span>{t.product.enquire}</span></Link></li>}
+            <li><Link href={href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)}><CalendarIcon /><span>{t.product.book_appointment}</span></Link></li>
+            {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`}><PhoneIcon /><span className="tabular">{phone}</span></a></li>}
+            {isRing && <li><Link href={href("/info/size-guide")}><RulerIcon /><span>{t.product.size_guide}</span></Link></li>}
+          </ul>
         </div>
       </div>
 
       {related.length > 0 && product.collection && (
         <section className="section wrap related" aria-labelledby="related-title">
-          <div className="section-head">
+          <header className="related-head">
             <h2 id="related-title">{fill(t.product.more_from, { collection: product.collection.title })}</h2>
-            <Link href={href(`/collections/${product.collection.handle}`)}>{fill(t.home.see_all, { name: product.collection.title })}</Link>
-          </div>
+            <Link className="more-link" href={href(`/collections/${product.collection.handle}`)}>{fill(t.home.see_all, { name: product.collection.title })}</Link>
+          </header>
           <ul className="scroll-row fade-edges">
             {related.map((p) => <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} />)}
           </ul>
         </section>
       )}
+
+      <section className="pdp-services wrap" aria-label={t.home.services_title}>
+        <div className="pdp-service">
+          <h2>{t.product.delivery_title}</h2>
+          {settings.delivery_note && <p>{settings.delivery_note}</p>}
+          {settings.duties_notice && <p>{settings.duties_notice}</p>}
+          <p>{t.product.packaging}</p>
+          <p className="pdp-service-links">
+            <Link className="more-link" href={href("/info/delivery")}>{t.home.service_delivery}</Link>
+            <Link className="more-link" href={href("/info/returns")}>{t.home.service_returns}</Link>
+          </p>
+        </div>
+        <div className="pdp-service">
+          <h2>{t.product.boutique_title}</h2>
+          <p>{t.product.appointment_note}</p>
+          <p className="pdp-service-links">
+            <Link className="more-link" href={href(`/client-service?piece=${encodeURIComponent(product.handle)}#appointment`)}>{t.product.book_appointment}</Link>
+          </p>
+        </div>
+      </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   )
