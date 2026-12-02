@@ -1089,3 +1089,18 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .boutique { background: var(--teal-tint); padding: 28px; }
 .notice { background: var(--teal-tint); }
 .addr-list > li { background: var(--teal-tint); padding: 20px 24px; }
+
+/* ---------- Compact page titles ----------
+   Bag, checkout, sign-in and wish list are task pages: a smaller centred title, so the task starts higher up. */
+.page-head--compact { padding: clamp(28px, 4vw, 48px) 0 clamp(20px, 2.5vw, 32px); }
+.page-head--compact h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.1; }
+
+/* Sign in and create an account: two equal columns centred under the title, each form the same width. */
+@media (min-width: 900px) {
+  .auth-grid { max-width: 1000px; margin-inline: auto; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 64px; }
+  .auth-grid .auth-form { max-width: 420px; width: 100%; }
+  .auth-grid > :last-child { justify-self: end; width: 100%; max-width: 420px; }
+  /* Lines the two headings up: the right column has a short line above its heading. */
+  .auth-grid > :first-child { padding-top: calc(var(--step--1) * 1.6 + 8px); }
+}
+.auth-lead { margin: 0 0 8px; font-size: var(--step--1); letter-spacing: 0.02em; }
