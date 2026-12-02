@@ -4,6 +4,9 @@ const HeroSlide = model.define("hero_slide", {
   id: model.id({ prefix: "hero" }).primaryKey(),
   image_url: model.text(),
   mobile_image_url: model.text().nullable(),
+  // Optional looping video. The pictures above stay as its poster and as the still for people who avoid motion.
+  video_url: model.text().nullable(),
+  mobile_video_url: model.text().nullable(),
   alt: model.text().translatable().default(""),
   title: model.text().translatable().default(""),
   text: model.text().translatable().nullable(),

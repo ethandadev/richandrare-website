@@ -25,7 +25,7 @@ function contentSecurityPolicy(opts: { dev?: boolean; plainHttp?: boolean; asset
     // https: already covers the OpenStreetMap tiles of the boutique maps; listed to keep that dependency visible.
     "img-src": ["'self'", "data:", "blob:", "https:", "https://tile.openstreetmap.org", ...(opts.devBackend ? [opts.devBackend] : [])],
     "font-src": ["'self'", "data:"],
-    "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : [])],
+    "media-src": ["'self'", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.devBackend ? [opts.devBackend] : [])],
     "connect-src": ["'self'", "https://api.stripe.com", "https://cloudflareinsights.com", ...(opts.assetOrigin ? [opts.assetOrigin] : []), ...(opts.dev ? ["ws:"] : [])],
     "frame-src": [...stripe, "https://hooks.stripe.com", "https://challenges.cloudflare.com"],
     "worker-src": ["'self'", "blob:"],

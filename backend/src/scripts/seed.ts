@@ -387,7 +387,7 @@ export default async function seed({ container }: ExecArgs) {
       text: "Emeralds set in white gold and diamonds, from our high jewellery.",
       button_label: "Discover the collection",
       link: "/collections/collector",
-      tone: "dark",
+      tone: "light",
       is_placeholder: false,
       is_active: true,
       rank: 0,

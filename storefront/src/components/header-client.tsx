@@ -26,6 +26,17 @@ type Props = {
 export function HeaderClient({ locale, t, categories, collections, bagCount, wishCount, heroTone }: Props) {
   const pathname = usePathname()
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`
+  // The home picture can change tone (a rotating hero), so the header follows the picture on screen.
+  const [liveTone, setLiveTone] = useState<"light" | "dark" | null>(null)
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>(".hero[data-tone]")
+    if (!hero) { setLiveTone(null); return }
+    const read = () => setLiveTone(hero.dataset.tone === "light" ? "light" : "dark")
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(hero, { attributes: true, attributeFilter: ["data-tone"] })
+    return () => mo.disconnect()
+  }, [pathname])
   const [scrolled, setScrolled] = useState(false)
   const [mega, setMega] = useState(false)
   const [drawer, setDrawer] = useState(false)
@@ -149,7 +160,7 @@ export function HeaderClient({ locale, t, categories, collections, bagCount, wis
       className="site-header"
       data-home={isHome}
       data-over-hero={overHero}
-      data-tone={heroTone}
+      data-tone={liveTone ?? heroTone}
       onMouseEnter={() => setHovered(true)}
       onPointerMove={() => { if (!hovered) setHovered(true) }}
       onMouseLeave={() => setHovered(false)}

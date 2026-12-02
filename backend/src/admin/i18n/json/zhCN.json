@@ -91,7 +91,9 @@
       "value": "文字",
       "is_public": "公开",
       "publication": "媒体",
-      "published_on": "日期"
+      "published_on": "日期",
+      "video": "视频",
+      "mobile_video": "手机视频"
     },
     "hints": {
       "hero_image": "最少 2400 像素宽。",
@@ -103,7 +105,9 @@
       "page_handle": "例：delivery",
       "markdown": "## 标题，- 列表",
       "map_image": "可选。会替换自动绘制的地图。",
-      "coordinates": "十进制度数，例如 31.20692, 121.45281（不是高德或百度的坐标）。两项留空则不显示地图。"
+      "coordinates": "十进制度数，例如 31.20692, 121.45281（不是高德或百度的坐标）。两项留空则不显示地图。",
+      "hero_video": "MP4，宽 1920 像素，无声，8 MB 以内。循环播放，上方图片作为封面。",
+      "hero_mobile_video": "竖向，宽 1080 像素，可选。"
     },
     "piece": {
       "title": "珠宝资料",
@@ -213,7 +217,9 @@
     "invalid_value": "请检查此项",
     "untitled": "未命名",
     "no_access": "你的角色不包括此项。如有需要，请联系店主。",
-    "read_only": "你的角色可以查看此项，但不能修改。"
+    "read_only": "你的角色可以查看此项，但不能修改。",
+    "upload_video": "上传视频（MP4 或 WebM）",
+    "video_too_big": "视频超过 {{mb}} MB，请导出更小的文件。"
   },
   "login": {
     "title": "Rich & Rare 管理后台",

@@ -22,6 +22,8 @@ export const CONTENT_TYPES = {
     schema: z.object({
       image_url: url,
       mobile_image_url: nurl,
+      video_url: nurl,
+      mobile_video_url: nurl,
       alt: text(300).optional(),
       title: text(200).optional(),
       text: text(600).nullable().optional(),

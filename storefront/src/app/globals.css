@@ -315,6 +315,9 @@ body:has(.drawer) .lang-bar { display: none; }
   display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
 }
 .hero[data-tone="light"] .hero-copy { color: #ffffff; }
+/* Light text needs a darker ground: a shade under the title keeps it readable on snow, sky or pale stone. */
+.hero:not(.hero-rotator)[data-tone="light"]::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); pointer-events: none; }
+.hero:not(.hero-rotator)[data-tone="light"] .hero-copy { z-index: 1; }
 .hero[data-tone="dark"] .hero-copy { color: #1b2638; }
 .hero h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; letter-spacing: 0.01em; }
 /* One quiet underlined link instead of a button, as on the reference layout. */
@@ -1072,3 +1075,29 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
   --sans: var(--font-instrument), "Instrument Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
 }
 .noscript-note { margin: 0; padding: 10px var(--gutter); background: var(--note-bg); color: var(--ink); font-size: var(--step--1); text-align: center; }
+
+/* ---------- Home picture with several slides or a clip ---------- */
+.hero-rotator .rot-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; pointer-events: none; }
+.hero-rotator .rot-slide[data-active="true"] { opacity: 1; pointer-events: auto; }
+.hero-rotator .hero-copy[data-tone="light"] { color: #ffffff; }
+.hero-rotator .hero-copy[data-tone="dark"] { color: #1b2638; }
+/* A soft shade under light text so it holds on the brightest part of a photograph. */
+.hero-rotator .rot-slide:has(.hero-copy[data-tone="light"])::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); pointer-events: none; }
+.hero-rotator .hero-copy { z-index: 1; }
+.rot-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.rot-dots { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; align-items: center; gap: 0; }
+.rot-dots[data-tone="light"] { color: #ffffff; }
+.rot-dots[data-tone="dark"] { color: #1b2638; }
+.rot-dot, .rot-pause { position: relative; width: 28px; height: 28px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; font-size: 0.6875rem; }
+.rot-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; }
+.rot-dot[aria-current="true"]::before { background: currentColor; }
+.rot-dot::after, .rot-pause::after { content: ""; position: absolute; inset: -8px; }
+.rot-pause { margin-left: 8px; }
+@media (prefers-reduced-motion: reduce) { .hero-rotator .rot-slide { transition: none; } }
+.hero-rotator .hero-copy { padding-bottom: clamp(64px, 11vh, 112px); }
+
+/* Home picture with a clip: the picture stays underneath and the clip fades in once it plays. */
+.rot-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms ease; }
+.rot-video[data-on="true"] { opacity: 1; }
+.rot-pause svg { display: block; }
+.hero-rotator:not(.is-many) .rot-dots { bottom: 8px; justify-content: flex-end; padding-right: var(--gutter); }

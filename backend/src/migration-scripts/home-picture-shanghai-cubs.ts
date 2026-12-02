@@ -44,7 +44,7 @@ export default async function homePictureShanghaiCubs({ container }: ExecArgs) {
       mobile_image_url,
       alt: HERO_ALT.en,
       link: "/collections/collector",
-      tone: "dark",
+      tone: "light",
       is_placeholder: false,
     })
     const rows = await translation.listTranslations({ reference_id: s.id })
