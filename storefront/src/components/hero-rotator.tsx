@@ -38,7 +38,8 @@ const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: b
  * - The first picture is in the page from the start, so the largest paint never waits for script or video.
  * - Clips load after the page has finished loading, and not at all with reduced motion or data saving on.
  * - Only the slide on screen plays. Several slides change on their own, and stop while the pointer or
- *   keyboard focus is inside, while the tab is hidden, and after the pause button.
+ *   keyboard focus is inside, while the tab is hidden, and after the pause button. A clip itself keeps
+ *   playing whatever the pointer or focus does; only the pause button (or reduced motion) stops it.
  */
 export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
   const [i, setI] = useState(0)
@@ -72,19 +73,38 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
     return () => clearTimeout(t)
   }, [many, running, i, motion, playing, slides.length, interval, current])
 
-  // Play the clip on screen, from its start; hold the others.
+  // Play the clip of the slide on screen, from its start; hold the others. Only the pause button stops it:
+  // the pointer or focus being elsewhere, or the hero being scrolled out of view, does not.
   useEffect(() => {
-    slides.forEach((s, n) => {
-      const el = videos.current[s.id]
-      if (!el) return
-      if (n === i && !userPaused && !hold) {
-        if (n !== i || el.paused) el.play().catch(() => {})
-      } else {
-        el.pause()
-        if (n !== i) el.currentTime = 0
-      }
-    })
-  }, [i, userPaused, hold, motion, slides])
+    const play = () => {
+      slides.forEach((s, n) => {
+        const el = videos.current[s.id]
+        if (!el) return
+        if (n === i && !userPaused) {
+          if (el.paused) el.play().catch(() => {})
+        } else {
+          el.pause()
+          if (n !== i) el.currentTime = 0
+        }
+      })
+    }
+    play()
+    // The clip's own events try again too: the first play() can come before the file is ready or be refused,
+    // and nothing else would start it until the pointer happened to leave and re-enter the picture.
+    const els = slides.map((x) => videos.current[x.id]).filter((el): el is HTMLVideoElement => !!el)
+    els.forEach((el) => { el.addEventListener("loadeddata", play); el.addEventListener("canplay", play); el.addEventListener("pause", play) })
+    // A browser that refused to start the clip (low power mode, tab opened in the background) gets another try.
+    const retry = () => { if (!document.hidden) play() }
+    document.addEventListener("visibilitychange", retry)
+    window.addEventListener("pointerdown", retry, { once: true })
+    window.addEventListener("scroll", retry, { once: true, passive: true })
+    return () => {
+      els.forEach((el) => { el.removeEventListener("loadeddata", play); el.removeEventListener("canplay", play); el.removeEventListener("pause", play) })
+      document.removeEventListener("visibilitychange", retry)
+      window.removeEventListener("pointerdown", retry)
+      window.removeEventListener("scroll", retry)
+    }
+  }, [i, userPaused, motion, lite, slides, playing])
 
   const go = useCallback((n: number) => setI(n), [])
   const anyVideo = slides.some((s) => s.video)
@@ -115,6 +135,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
               key={lite ? "lite" : "full"}
               className="rot-video"
               data-on={!!playing[x.id]}
+              autoPlay={n === i && !userPaused}
               muted
               loop
               playsInline
