@@ -155,6 +155,7 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
   { key: "whatsapp", label: "WhatsApp number (leave empty to hide)", value: "", tr: {} },
   { key: "wechat", label: "WeChat ID (leave empty to hide)", value: "", tr: {} },
   { key: "instagram", label: "Instagram link (leave empty to hide)", value: "https://www.instagram.com/richandrare_jewellery", tr: {} },
+  { key: "facebook", label: "Facebook link (leave empty to hide)", value: "", tr: {} },
   { key: "xiaohongshu", label: "Xiaohongshu link (leave empty to hide)", value: "https://xhslink.cn/o/7YQUDBO383c", tr: {} },
   {
     key: "duties_notice",

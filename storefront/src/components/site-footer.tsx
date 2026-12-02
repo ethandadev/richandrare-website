@@ -6,7 +6,7 @@ import type { Page } from "@/lib/types"
 import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
 import { LangSelect } from "./lang-select"
-import { InstagramIcon, XiaohongshuIcon } from "./icons"
+import { FacebookIcon, InstagramIcon, XiaohongshuIcon } from "./icons"
 import "./site-footer.css"
 
 type Props = { locale: Locale; t: Dictionary; pages: Pick<Page, "handle" | "title" | "footer_group">[]; settings: Record<string, string> }
@@ -22,6 +22,7 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
   const socials = [
     { name: "Xiaohongshu", href: web(settings.xiaohongshu), icon: <XiaohongshuIcon /> },
     { name: "Instagram", href: web(settings.instagram), icon: <InstagramIcon /> },
+    { name: "Facebook", href: web(settings.facebook), icon: <FacebookIcon /> },
   ].filter((x): x is { name: string; href: string; icon: React.JSX.Element } => !!x.href)
   return (
     <footer className="site-footer">
