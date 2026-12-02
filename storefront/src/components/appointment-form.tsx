@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react"
 import Script from "next/script"
+import { PhoneInput } from "./phone-input"
 import { requestAppointment, type AppointmentInput } from "@/lib/actions/account"
 
 type Labels = {
   name: string; email: string; phone: string; optional: string; kind: string; kind_boutique: string; kind_video: string; kind_enquiry: string
   boutique: string; preferred_date: string; contact_by: string; message: string; send: string; sending: string; sent: string; error: string
-  phone_needed: string; wechat_id: string
+  phone_needed: string; wechat_id: string; phone_country: string; phone_search: string; phone_no_match: string
   optional_paren: string; question: string; send_question: string; busy: string; check: string
   about_piece: string | null; required: string; email_invalid: string; whatsapp: string; wechat: string
 }
@@ -130,10 +131,15 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
         </div>
         <div className="field">
           <label htmlFor="ap-phone">{contact === "wechat" ? l.wechat_id : l.phone}{contact === "email" && <span className="muted">{l.optional_paren}</span>}</label>
-          <input id="ap-phone" className="input" type={contact === "wechat" ? "text" : "tel"} inputMode={contact === "wechat" ? "text" : "tel"} autoComplete="tel" value={phone}
-            aria-invalid={!!err.phone} aria-describedby={err.phone ? "ap-phone-e" : undefined}
-            onChange={(e) => { setPhone(e.target.value); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(e.target.value) })) }}
-            onBlur={() => { const v = phone.trim(); setPhone(v); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(v) })) }} />
+          {contact === "wechat"
+            ? <input id="ap-phone" className="input" type="text" autoComplete="off" value={phone}
+                aria-invalid={!!err.phone} aria-describedby={err.phone ? "ap-phone-e" : undefined}
+                onChange={(e) => { setPhone(e.target.value); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(e.target.value) })) }}
+                onBlur={() => { const v = phone.trim(); setPhone(v); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(v) })) }} />
+            : <PhoneInput id="ap-phone" value={phone} locale={locale} invalid={!!err.phone} describedBy={err.phone ? "ap-phone-e" : undefined}
+                labels={{ country: l.phone_country, search: l.phone_search, none: l.phone_no_match }}
+                onChange={(v) => { setPhone(v); if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(v) })) }}
+                onBlur={() => { if (err.phone) setErr((x) => ({ ...x, phone: phoneErr(phone) })) }} />}
           {err.phone && <span id="ap-phone-e" className="field-error">{err.phone}</span>}
         </div>
       </div>

@@ -8,6 +8,7 @@ import type { Stripe } from "@stripe/stripe-js"
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
 import { completeOrder, saveDelivery, startPayment, type AddressInput, type FieldErrors } from "@/lib/actions/cart"
 import type { Dictionary } from "@/lib/dictionary"
+import { PhoneInput } from "./phone-input"
 
 type T = Dictionary["checkout"]
 
@@ -194,7 +195,15 @@ export function CheckoutForm(props: Props) {
         <h2>{t.contact}</h2>
         <div className="form-grid form-grid--2">
           {field("email", { label: t.email, type: "email", auto: "email", inputMode: "email", wide: true })}
-          {field("phone", { label: t.phone, type: "tel", auto: "tel", inputMode: "tel", wide: true })}
+          <div className="field field--wide">
+            <label htmlFor="f-phone">{t.phone}</label>
+            <PhoneInput
+              id="f-phone" value={v.phone} locale={locale} invalid={!!message("phone", errors.phone)} describedBy={errors.phone ? "e-phone" : undefined}
+              labels={{ country: t.phone_country, search: t.phone_search, none: t.phone_no_match }}
+              onChange={(x) => set("phone", x as never)} onBlur={() => blur("phone")}
+            />
+            {message("phone", errors.phone) && <span id="e-phone" className="field-error">{message("phone", errors.phone)}</span>}
+          </div>
         </div>
       </section>
 
