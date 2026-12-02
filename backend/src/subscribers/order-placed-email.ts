@@ -4,7 +4,7 @@ import { orderPlaced, staffOrder, type OrderEmailData } from "../lib/email/templ
 import { toEmailLocale } from "../lib/email/strings"
 import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { isSingleEmail } from "../lib/email/escape"
-import { adminUrl, brand, sendAll, sendEmail, staffInboxes, storefrontUrl } from "../lib/email/send"
+import { adminUrl, brand, sendAll, sendEmail, staffRecipients, storefrontUrl } from "../lib/email/send"
 
 const num = (v: unknown) => Number((v as any)?.numeric_ ?? v ?? 0) || 0
 
@@ -82,7 +82,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     jobs.push(() => sendEmail(container, { to: d.email, template: "order-placed", rendered: orderPlaced(locale, d, b), idempotencyKey: `order-placed-${order.id}`, resource: { id: order.id, type: "order" } }))
   }
   const staffMail = staffOrder(d, name, adminUrl(`/orders/${order.id}`), b)
-  for (const to of staffInboxes()) {
+  for (const to of await staffRecipients(container)) {
     jobs.push(() => sendEmail(container, { to, template: "order-placed-staff", rendered: staffMail, idempotencyKey: `order-placed-staff-${order.id}-${to}`, resource: { id: order.id, type: "order" } }))
   }
   try {
