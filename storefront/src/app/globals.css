@@ -628,7 +628,7 @@ main { min-height: 60vh; }
 .add-form { display: grid; gap: 12px; margin-top: 8px; }
 .btn .btn-label { transition: opacity 120ms ease; }
 .btn[data-state="added"] { background: var(--ok); border-color: var(--ok); }
-.sort select { min-height: 44px; background: transparent; }
+.sort select { min-height: 44px; background-color: transparent; }
 
 /* ---------- Bag ---------- */
 .narrow-page { max-width: 640px; padding-block: clamp(48px, 8vw, 112px); display: grid; gap: 20px; justify-items: center; text-align: center; }
@@ -1171,3 +1171,18 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --caption-ground: var(--paper-2); } }
 :root[data-theme="dark"] { --caption-ground: var(--paper-2); }
 .h-pair-item { background: var(--caption-ground); }
+
+/* ---------- Native selects ---------- */
+/* One chevron, a fixed distance inside the box, in place of the browser's own arrow (which hugs the edge and changes with the system). The bag quantity and the appearance switch draw their own. */
+:root { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231b2638' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23eceef1' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); } }
+:root[data-theme="dark"] { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23eceef1' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); }
+select.select:not(.qty-select select, .theme-switch select) {
+  appearance: none; cursor: pointer; padding-inline-end: 40px;
+  background-image: var(--chev); background-repeat: no-repeat; background-size: 12px 8px; background-position: right 16px center;
+}
+select.select:not(.qty-select select, .theme-switch select):dir(rtl) { background-position: left 16px center; }
+.sort select.select { padding-inline-end: 34px; background-position: right 12px center; }
+/* The appearance select is as wide as its longest option; size it to the chosen one so the chevron sits next to the word. */
+.theme-switch select { field-sizing: content; }
+.lang-bar .wrap > span { text-wrap: pretty; }
