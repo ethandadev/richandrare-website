@@ -1226,3 +1226,28 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   .h-piecebox { grid-template-columns: minmax(0, 520px) minmax(0, 420px); justify-content: center; align-items: center; gap: clamp(48px, 7vw, 112px); }
   .h-piecebox .h-caption { justify-items: start; text-align: left; }
 }
+
+/* Seams between the night pictures and the navy page. A clip's navy can sit a step off the page navy after the
+   browser decodes it, and it carries film grain, so each join gets a soft gradient to the exact page navy (#1b2538).
+   The stops follow an ease curve so no band shows. */
+.hero-rotator:has(video)::after,
+.gifts-band::before {
+  content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
+}
+.hero-rotator:has(video)::after {
+  bottom: 0; height: 22%;
+  background: linear-gradient(to top, #1b2538 0, rgba(27, 37, 56, 0.96) 14%, rgba(27, 37, 56, 0.82) 32%, rgba(27, 37, 56, 0.55) 52%, rgba(27, 37, 56, 0.25) 74%, rgba(27, 37, 56, 0.07) 90%, rgba(27, 37, 56, 0) 100%);
+}
+.gifts-band::before {
+  top: 0; height: 22%; z-index: 2;
+  background: linear-gradient(to bottom, #1b2538 0, rgba(27, 37, 56, 0.96) 14%, rgba(27, 37, 56, 0.82) 32%, rgba(27, 37, 56, 0.55) 52%, rgba(27, 37, 56, 0.25) 74%, rgba(27, 37, 56, 0.07) 90%, rgba(27, 37, 56, 0) 100%);
+}
+
+/* The pair of collection pictures sits on a pale ground. It fades in from, and out to, the page paper,
+   so no hard edge shows where the white sections meet it. */
+.h-pair {
+  --pair-fade-top: clamp(56px, 8vw, 112px); --pair-fade-bottom: clamp(40px, 6vw, 88px);
+  padding-top: var(--pair-fade-top); padding-bottom: var(--pair-fade-bottom);
+  background: linear-gradient(to bottom, var(--paper) 0, var(--caption-ground) var(--pair-fade-top), var(--caption-ground) calc(100% - var(--pair-fade-bottom)), var(--paper) 100%);
+}
+.h-pair + .h-block { padding-top: clamp(40px, 5vw, 80px); }
