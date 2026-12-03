@@ -69,7 +69,13 @@ medusaIntegrationTestRunner({
         expect((await get("editor", "/admin/notifications?channel=feed&channel=email")).status).toBe(403)
         expect((await get("editor", "/admin/notifications?channel[$ne]=x")).status).toBe(403)
         expect((await get("editor", "/admin/notifications?channel=feed&channel[]=email")).status).toBe(403)
-        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at")).status).toBe(403)
+
+        // The bell's unread dot asks for the newest notification's time, with no channel. Nothing more is allowed.
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at")).status).toBe(200)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=to")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at,to")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=2&offset=0&fields=created_at")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at&q=a")).status).toBe(403)
 
         // One notification is never open to editors, whatever the query says.
         expect((await get("editor", "/admin/notifications/noti_1")).status).toBe(403)

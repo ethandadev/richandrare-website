@@ -21,7 +21,46 @@ describe("decide: notifications", () => {
     it("cannot list without a channel", () => {
       expect(list("editor")).toBe(false)
       expect(list("editor", {})).toBe(false)
-      expect(list("editor", { limit: "1", offset: "0", fields: "created_at" })).toBe(false)
+      expect(list("editor", { limit: "50", offset: "0" })).toBe(false)
+      expect(list("editor", { fields: "to" })).toBe(false)
+    })
+    it("may poll for the newest notification's time, as the unread dot does", () => {
+      expect(list("editor", { limit: "1", offset: "0", fields: "created_at" })).toBe(true)
+    })
+    it("cannot widen the unread-dot poll", () => {
+      const poll = { limit: "1", offset: "0", fields: "created_at" }
+      expect(list("editor", { ...poll, channel: "email" })).toBe(false)
+      expect(list("editor", { ...poll, to: "a@b.c" })).toBe(false)
+      expect(list("editor", { ...poll, q: "a" })).toBe(false)
+      expect(list("editor", { ...poll, order: "created_at" })).toBe(false)
+      expect(list("editor", { ...poll, expand: "provider" })).toBe(false)
+      expect(list("editor", { ...poll, extra: "x" })).toBe(false)
+      expect(list("editor", { limit: "1", offset: "0" })).toBe(false)
+      expect(list("editor", { limit: "1", fields: "created_at" })).toBe(false)
+      expect(list("editor", { offset: "0", fields: "created_at" })).toBe(false)
+      expect(list("editor", { ...poll, fields: "created_at,to" })).toBe(false)
+      expect(list("editor", { ...poll, fields: "created_at,data" })).toBe(false)
+      expect(list("editor", { ...poll, fields: "*" })).toBe(false)
+      expect(list("editor", { ...poll, fields: "to" })).toBe(false)
+      expect(list("editor", { ...poll, fields: "+to" })).toBe(false)
+      expect(list("editor", { ...poll, limit: "2" })).toBe(false)
+      expect(list("editor", { ...poll, limit: "0" })).toBe(false)
+      expect(list("editor", { ...poll, offset: "1" })).toBe(false)
+      expect(list("editor", { ...poll, limit: 1 })).toBe(false)
+      expect(list("editor", { ...poll, offset: 0 })).toBe(false)
+      expect(list("editor", { ...poll, limit: ["1"] })).toBe(false)
+      expect(list("editor", { ...poll, limit: ["1", "50"] })).toBe(false)
+      expect(list("editor", { ...poll, offset: ["0"] })).toBe(false)
+      expect(list("editor", { ...poll, fields: ["created_at"] })).toBe(false)
+      expect(list("editor", { ...poll, fields: ["created_at", "to"] })).toBe(false)
+      expect(list("editor", { "limit[]": "1", offset: "0", fields: "created_at" })).toBe(false)
+    })
+    it("cannot poll for the time of one notification, or with another method", () => {
+      const poll = { limit: "1", offset: "0", fields: "created_at" }
+      expect(list("editor", poll, { path: "/admin/notifications/noti_1" })).toBe(false)
+      for (const method of ["HEAD", "OPTIONS", "POST", "DELETE"]) {
+        expect(list("editor", poll, { method })).toBe(false)
+      }
     })
     it("cannot list with an empty or different channel", () => {
       expect(list("editor", { channel: "" })).toBe(false)
@@ -60,8 +99,9 @@ describe("decide: notifications", () => {
     })
   })
 
-  it("gives an account with no role nothing, not even the feed", () => {
+  it("gives an account with no role nothing, not even the feed or the unread poll", () => {
     expect(list(undefined, { channel: "feed" })).toBe(false)
+    expect(list(undefined, { limit: "1", offset: "0", fields: "created_at" })).toBe(false)
   })
 
   it.each(["owner", "manager", "sales"] as const)("lets %s read the whole log and any notification", (role) => {

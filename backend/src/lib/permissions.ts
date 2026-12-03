@@ -85,9 +85,10 @@ const RULES: Record<string, Rule> = {
   "/admin/views": { read: ALL, write: ALL },
 
   // Medusa's notification log lists every email sent, with the customer's address
-  // in `to`. Owner, manager and sales read it. Other roles may only list the
-  // "feed" channel the dashboard bell needs (see isFeedList). Medusa has no admin
-  // route that changes a notification, so writes stay with the owner.
+  // in `to`. Owner, manager and sales read it. Other roles may only make the two
+  // list requests the dashboard bell sends, the feed list and the unread-dot poll
+  // (see isBellList). Medusa has no admin route that changes a notification, so
+  // writes stay with the owner.
   "/admin/notifications": { read: OMS, write: O },
 }
 
@@ -103,16 +104,23 @@ const MANAGER_ONLY_PATTERNS = [
 const EDITOR_FORBIDDEN_KEYS = ["prices", "amount", "price_on_request"]
 
 /**
- * The dashboard bell lists notifications with channel=feed. Our own emails are on
- * the "email" channel, so that one list is safe for every role. It must be a GET
- * of the list (not one notification) with one plain channel=feed. No channel, an
+ * The dashboard bell makes two list requests, and every role needs both.
+ * The drawer asks for channel=feed. Our own emails are on the "email" channel,
+ * so that list is safe. It must have one plain channel=feed: no channel, an
  * array, an operator such as channel[$ne]=x or a repeated channel is refused.
+ * The unread dot, every minute, asks for the newest notification's time with
+ * exactly limit=1, offset=0 and fields=created_at, and no channel. That leaks
+ * only when the last notification was made, so it is allowed with no other key.
+ * Both are GETs of the list, never of one notification.
  */
-function isFeedList(method: string, path: string, query: Record<string, unknown> | undefined): boolean {
+function isBellList(method: string, path: string, query: Record<string, unknown> | undefined): boolean {
   if (method !== "GET" || path !== "/admin/notifications" || !query) return false
-  if (query.channel !== "feed") return false
-  // channel[] or channel.x are not the plain key, but another query parser could read them as a channel filter.
-  return Object.keys(query).every((k) => k === "channel" || !k.toLowerCase().startsWith("channel"))
+  const keys = Object.keys(query)
+  if (query.channel === "feed") {
+    // channel[] or channel.x are not the plain key, but another query parser could read them as a channel filter.
+    return keys.every((k) => k === "channel" || !k.toLowerCase().startsWith("channel"))
+  }
+  return keys.length === 3 && query.limit === "1" && query.offset === "0" && query.fields === "created_at"
 }
 
 const DEFAULT_RULE: Rule = { read: ALL, write: O }
@@ -177,7 +185,7 @@ export function decide(opts: {
 
   const rule = ruleFor(path)
   const allowedRoles = isRead ? rule.read : rule.write
-  if (!allowedRoles.includes(role) && !isFeedList(method, path, opts.query)) {
+  if (!allowedRoles.includes(role) && !isBellList(method, path, opts.query)) {
     return { allowed: false, reason: `The ${role} role cannot ${isRead ? "view" : "change"} this.` }
   }
 
