@@ -9,6 +9,14 @@ map "${ADMIN_REQUIRE_ACCESS}:$http_cf_access_jwt_assertion" $admin_blocked {
   "~^yes:$" 1;
 }
 
+# Files under /static that are not a picture, video or 3D file get "attachment", so the
+# browser saves them instead of showing them. Same list as the API host. An empty value
+# means no Content-Disposition header is sent.
+map $uri $admin_static_disposition {
+  default "attachment";
+  "~*\.(jpe?g|png|webp|avif|gif|mp4|webm|glb|gltf|ply|splat|ksplat|spz)$" "";
+}
+
 server {
   listen 443 ssl;
   http2 on;
@@ -31,6 +39,27 @@ server {
     limit_req zone=auth burst=20 nodelay;
     set $upstream backend_pool;
     include /etc/nginx/snippets/proxy.conf;
+  }
+
+  # Files that staff upload (product photos) and files the backend writes (export
+  # spreadsheets) are served from here. Editors can upload too, so a file must never run
+  # as a page on this host, where the owner is signed in. The policy below switches off
+  # script and gives the file an empty origin of its own, and anything that is not a
+  # picture, video or 3D file downloads instead of opening. Exports can still be saved.
+  # A location with its own add_header or proxy_hide_header drops the ones from the
+  # server block, so they are repeated here. security-headers.conf also sends nosniff.
+  location ^~ /static/ {
+    limit_except GET HEAD { deny all; }
+    set $upstream backend_pool;
+    include /etc/nginx/snippets/proxy.conf;
+    proxy_hide_header X-Frame-Options;
+    proxy_hide_header Content-Security-Policy;
+    proxy_hide_header Content-Disposition;
+    include /etc/nginx/snippets/security-headers.conf;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; sandbox" always;
+    add_header Content-Disposition $admin_static_disposition always;
   }
 
   location / {

@@ -7,8 +7,7 @@ three differences set in `deploy/test/compose.test.yml`:
 - nginx listens on `127.0.0.1:18443` only. The server's Caddy owns 80 and 443 and
   forwards the three test hosts to it (`deploy/test/Caddyfile.snippet`).
 - The backend runs with `NODE_ENV=staging`: no email or Stripe keys needed,
-  sample prices and the test payment option allowed. Cloudflare Access at the
-  edge is what keeps strangers out.
+  sample prices and the test payment option allowed.
 - Docker project name `richandrare-test`, so nothing collides with other stacks.
 
 | Host | Serves |
@@ -18,6 +17,17 @@ three differences set in `deploy/test/compose.test.yml`:
 | test-admin.richandrare.hk | Admin at `/app` |
 
 All three are proxied DNS records in Cloudflare, behind a Cloudflare Access app.
+
+The server has no firewall, so three layers keep strangers out:
+
+1. Caddy only accepts connections from Cloudflare's address ranges and answers
+   everyone else with 403. Knowing the server's IP does not get around Cloudflare,
+   and nobody can fake the visitor address that the rate limits count by.
+2. Cloudflare Access at the edge asks every visitor to sign in.
+3. The backend checks the Access token on every staff route, because nginx only
+   checks that the header is there. Staff sign-in on the test admin stays closed
+   until `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` are set. The backend does this
+   for every `NODE_ENV` except `development` and `test`.
 
 ## Setup
 
@@ -32,10 +42,22 @@ chmod 600 .env env/*.env
 # .env: SITE_DOMAIN=test.richandrare.hk, API_DOMAIN=test-api.richandrare.hk,
 # ADMIN_DOMAIN=test-admin.richandrare.hk, ORIGIN_PULL_VERIFY=off, passwords,
 # PRE_DEPLOY_BACKUP=off (test data is throwaway, so no age key is needed).
-# env/backend.env: JWT_SECRET, COOKIE_SECRET, REVALIDATE_SECRET.
+# env/backend.env: JWT_SECRET, COOKIE_SECRET, REVALIDATE_SECRET, CF_ACCESS_TEAM_DOMAIN,
+# CF_ACCESS_AUD (see below).
 # certs/: a self-signed origin.pem/origin.key; copy origin.pem to cloudflare-origin-pull-ca.pem.
 STATE_DIR=/var/lib/richandrare-test scripts/deploy.sh origin/main
 ```
+
+The two Access settings, from Zero Trust in the Cloudflare dashboard:
+
+- `CF_ACCESS_TEAM_DOMAIN`: the Access team, `<team>.cloudflareaccess.com`.
+- `CF_ACCESS_AUD`: the **Application Audience (AUD) Tag** of the Access app that
+  covers `test-admin.richandrare.hk`, under **Access > Applications > the app >
+  Overview**. Several tags may be comma separated.
+
+Until both are set, the backend answers every staff sign-in with "Staff sign-in is
+closed until Cloudflare Access is set up". The shop itself keeps working. Never
+commit the real values.
 
 Photos: the image resizer fetches them from test-api, which Cloudflare Access
 guards. The overlay gives nginx that name inside Docker so the fetch stays local.
@@ -44,8 +66,22 @@ proxy settings run `docker compose up -d --no-deps --force-recreate proxy` once.
 
 Then add `deploy/test/Caddyfile.snippet` to the server's Caddyfile, validate and reload Caddy.
 
-Not set up on the test server: the Cloudflare-only firewall, backups and the
-systemd timers. They belong to the production server.
+Check that a direct connection is refused. This skips Cloudflare, so it must print `403`:
+
+```sh
+curl -sk -o /dev/null -w '%{http_code}\n' --resolve test.richandrare.hk:443:<server IP> https://test.richandrare.hk/
+```
+
+On a server that is already running: add the two Access settings to
+`env/backend.env`, restart the backend, replace the Caddy block and reload Caddy.
+
+The snippet lists Cloudflare's address ranges by hand. When Cloudflare changes
+them (https://www.cloudflare.com/ips/), update the snippet and
+`deploy/nginx/snippets/cloudflare-realip.conf` together.
+
+Not set up on the test server: the Cloudflare-only firewall (Caddy's address
+check stands in for it on these three hosts), backups and the systemd timers.
+They belong to the production server.
 
 ## Removing it
 

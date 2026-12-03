@@ -93,6 +93,28 @@ describe("Cloudflare Access middleware", () => {
     expect(await run({ NODE_ENV: "production", CF_ACCESS_DISABLED: "true" })).toBe("next")
   })
 
+  it("keeps staff routes closed on the test server until Access is set up", async () => {
+    expect(await run({ NODE_ENV: "staging" })).toBe(503)
+    expect(await run({ NODE_ENV: "staging", CF_ACCESS_TEAM_DOMAIN: team })).toBe(503)
+    expect(await run({ NODE_ENV: "staging", CF_ACCESS_AUD: AUD })).toBe(503)
+    expect(await run({ NODE_ENV: "staging", CF_ACCESS_DISABLED: "true" })).toBe("next")
+  })
+
+  it("checks the token on the test server once Access is set up", async () => {
+    const staging = { ...live, NODE_ENV: "staging" }
+    expect(await run(staging, { "cf-access-jwt-assertion": token(good) })).toBe("next")
+    expect(await run(staging)).toBe(403)
+    expect(await run(staging, { "cf-access-jwt-assertion": "made-up" })).toBe(403)
+    expect(await run(staging, { "cf-access-jwt-assertion": token(good, { key: stranger.privateKey }) })).toBe(403)
+  })
+
+  it("closes the routes for any other or missing environment name", async () => {
+    expect(await run({ NODE_ENV: "preview" })).toBe(503)
+    expect(await run({ NODE_ENV: "Production" })).toBe(503)
+    expect(await run({ NODE_ENV: "" })).toBe(503)
+    expect(await run({})).toBe(503)
+  })
+
   it("stays out of the way in development and tests", async () => {
     expect(await run({ NODE_ENV: "development" })).toBe("next")
     expect(await run({ NODE_ENV: "test" })).toBe("next")

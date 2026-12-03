@@ -1,5 +1,7 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { createStaff } from "./fixtures"
+import { CONTENT_MODULE } from "../../../src/modules/content"
+import { STAFF_NOTIFY_SETTING } from "../../../src/lib/email/send"
 
 jest.setTimeout(120 * 1000)
 
@@ -53,6 +55,46 @@ medusaIntegrationTestRunner({
         expect((await get("editor", "/admin/search?q=a")).status).toBe(403)
       })
 
+      it("keeps the notification log, which holds customer emails, from editors but leaves the dashboard bell's feed open", async () => {
+        // The bell lists channel=feed. Our emails are on channel=email, with the customer's address in `to`.
+        const me = staff.editor.user
+        const bell = `/admin/notifications?channel=feed&limit=20&offset=0&to[0]=${me.id}&to[1]=${encodeURIComponent(me.email)}`
+        expect((await get("editor", "/admin/notifications?channel=feed")).status).toBe(200)
+        expect((await get("editor", bell)).status).toBe(200)
+        expect((await get("editor", "/admin/Notifications/?channel=feed")).status).toBe(200)
+
+        expect((await get("editor", "/admin/notifications")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=email")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel[]=feed")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=feed&channel=email")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel[$ne]=x")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=feed&channel[]=email")).status).toBe(403)
+
+        // The bell's unread dot asks for the newest notification's time, with no channel. Nothing more is allowed.
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at")).status).toBe(200)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=to")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at,to")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=2&offset=0&fields=created_at")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at&q=a")).status).toBe(403)
+
+        // One notification is never open to editors, whatever the query says.
+        expect((await get("editor", "/admin/notifications/noti_1")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications/noti_1?channel=feed")).status).toBe(403)
+        expect((await post("editor", "/admin/notifications?channel=feed")).status).toBe(403)
+      })
+
+      it("lets owner, manager and sales read the whole notification log, but only the owner change it", async () => {
+        for (const who of ["owner", "manager", "sales"]) {
+          expect((await get(who, "/admin/notifications")).status).toBe(200)
+          expect((await get(who, "/admin/notifications?channel=email")).status).toBe(200)
+          expect((await get(who, "/admin/notifications?channel=feed")).status).toBe(200)
+          expect((await get(who, "/admin/notifications/noti_1")).status).toBe(404)
+        }
+        expect((await post("manager", "/admin/notifications")).status).toBe(403)
+        expect((await post("sales", "/admin/notifications")).status).toBe(403)
+        expect((await post("owner", "/admin/notifications")).status).not.toBe(403)
+      })
+
       it("lets sales staff not cancel orders or give credit", async () => {
         expect((await post("sales", "/admin/orders/order_123/cancel")).status).toBe(403)
         expect((await post("sales", "/admin/orders/order_123/credit-lines", {})).status).toBe(403)
@@ -98,6 +140,82 @@ medusaIntegrationTestRunner({
       it("refuses invites to non-owners, including the invite tokens", async () => {
         expect((await get("manager", "/admin/invites")).status).toBe(403)
         expect((await get("manager", "/admin/Invites")).status).toBe(403)
+      })
+
+      describe("private site settings", () => {
+        let inbox: any
+        let tagline: any
+
+        beforeEach(async () => {
+          const content: any = getContainer().resolve(CONTENT_MODULE)
+          inbox = await content.createSiteSettings({ key: STAFF_NOTIFY_SETTING, label: "Order inboxes", value: "shop@test.local", is_public: false })
+          tagline = await content.createSiteSettings({ key: "tagline", label: "Tagline", value: "Old words", is_public: true })
+        })
+
+        const settingsPath = (row: { id: string }) => `/admin/content/settings/${row.id}`
+        const saved = async (id: string) => (await (getContainer().resolve(CONTENT_MODULE) as any).retrieveSiteSetting(id))
+
+        it("keeps the staff email list from content editors", async () => {
+          const r = await post("editor", settingsPath(inbox), { value: "me@evil.example" })
+          expect(r.status).toBe(403)
+          expect(r.data.type).toBe("not_allowed")
+          expect(r.data.message).toMatch(/owner or a manager/)
+          expect((await saved(inbox.id)).value).toBe("shop@test.local")
+        })
+
+        it("keeps editors from making a private setting public, or a public one private", async () => {
+          expect((await post("editor", settingsPath(inbox), { is_public: true })).status).toBe(403)
+          expect((await saved(inbox.id)).is_public).toBe(false)
+          expect((await post("editor", settingsPath(tagline), { is_public: false })).status).toBe(403)
+          expect((await saved(tagline.id)).is_public).toBe(true)
+        })
+
+        it("keeps editors from renaming a setting", async () => {
+          expect((await post("editor", settingsPath(tagline), { key: STAFF_NOTIFY_SETTING })).status).toBe(403)
+          expect((await saved(tagline.id)).key).toBe("tagline")
+        })
+
+        it("keeps editors from deleting a private setting", async () => {
+          const r = await api.delete(settingsPath(inbox), { headers: staff.editor.headers, ...ok })
+          expect(r.status).toBe(403)
+          expect(r.data.type).toBe("not_allowed")
+          expect((await saved(inbox.id)).key).toBe(STAFF_NOTIFY_SETTING)
+        })
+
+        it("keeps editors from creating the staff email list or a private setting", async () => {
+          const content: any = getContainer().resolve(CONTENT_MODULE)
+          await content.deleteSiteSettings([inbox.id])
+          expect((await post("editor", "/admin/content/settings", { key: STAFF_NOTIFY_SETTING, label: "Inboxes", value: "me@evil.example" })).status).toBe(403)
+          expect((await post("editor", "/admin/content/settings", { key: "hidden_note", label: "Note", value: "x", is_public: false })).status).toBe(403)
+          const [rows] = await content.listAndCountSiteSettings({ key: [STAFF_NOTIFY_SETTING, "hidden_note"] })
+          expect(rows).toEqual([])
+        })
+
+        it("still lets editors save a public setting with the hidden fields unchanged", async () => {
+          const r = await post("editor", settingsPath(tagline), { label: "Tagline", value: "New words", is_public: true, key: "tagline" })
+          expect(r.status).toBe(200)
+          expect((await saved(tagline.id)).value).toBe("New words")
+          expect((await post("editor", settingsPath(tagline), { value: "Newer words", is_public: true })).status).toBe(200)
+        })
+
+        it("still lets editors create and delete a public setting", async () => {
+          const made = await post("editor", "/admin/content/settings", { key: "footer_note", label: "Footer note", value: "Hello" })
+          expect(made.status).toBe(201)
+          const r = await api.delete(settingsPath(made.data.item), { headers: staff.editor.headers, ...ok })
+          expect(r.status).toBe(200)
+        })
+
+        it("lets managers and the owner change the staff email list", async () => {
+          expect((await post("manager", settingsPath(inbox), { value: "manager@test.local" })).status).toBe(200)
+          expect((await saved(inbox.id)).value).toBe("manager@test.local")
+          expect((await post("owner", settingsPath(inbox), { value: "owner@test.local" })).status).toBe(200)
+          expect((await saved(inbox.id)).value).toBe("owner@test.local")
+        })
+
+        it("lets the owner and managers make a setting public or delete it", async () => {
+          expect((await post("manager", settingsPath(inbox), { is_public: true })).status).toBe(200)
+          expect((await api.delete(settingsPath(inbox), { headers: staff.owner.headers, ...ok })).status).toBe(200)
+        })
       })
     })
   },

@@ -99,7 +99,6 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
       const v = variants.get(id)
       assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
       assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
-    assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
     }
   }
 })

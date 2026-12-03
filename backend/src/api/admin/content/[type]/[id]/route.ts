@@ -3,6 +3,8 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { CONTENT_MODULE } from "../../../../../modules/content"
 import { contentType } from "../../../../../lib/content-types"
 import { revalidateStorefront } from "../../../../../lib/revalidate"
+import type { StaffRole } from "../../../../../lib/permissions"
+import { mayChangePrivateSettings, settingsRefusal } from "../../../../../lib/settings-guard"
 
 function typeOrThrow(key: string) {
   const t = contentType(key)
@@ -30,7 +32,11 @@ export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse)
     })
   }
   const service: any = req.scope.resolve(CONTENT_MODULE)
-  await service[t.retrieve](req.params.id)
+  const existing = await service[t.retrieve](req.params.id)
+  if (req.params.type === "settings") {
+    const message = settingsRefusal({ role: (req as any).staff_role as StaffRole | undefined, action: "update", body: parsed.data, existing })
+    if (message) return res.status(403).json({ type: "not_allowed", message })
+  }
   const item = await service[t.update]({ id: req.params.id, ...parsed.data })
   revalidateStorefront(["content"])
   res.json({ item })
@@ -39,6 +45,12 @@ export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse)
 export async function DELETE(req: AuthenticatedMedusaRequest, res: MedusaResponse) {
   const t = typeOrThrow(req.params.type)
   const service: any = req.scope.resolve(CONTENT_MODULE)
+  const role = (req as any).staff_role as StaffRole | undefined
+  if (req.params.type === "settings" && !mayChangePrivateSettings(role)) {
+    const existing = await service[t.retrieve](req.params.id)
+    const message = settingsRefusal({ role, action: "delete", existing })
+    if (message) return res.status(403).json({ type: "not_allowed", message })
+  }
   await service[t.remove]([req.params.id])
   revalidateStorefront(["content"])
   res.json({ id: req.params.id, deleted: true })

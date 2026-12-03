@@ -58,7 +58,7 @@ export async function staffGuard(req: MedusaRequest, res: MedusaResponse, next: 
   }
 
   const who = await lookup(req, auth.actor_id)
-  const decision = decide({ role: who.role, method: req.method, path, actorId: auth.actor_id, body: req.body })
+  const decision = decide({ role: who.role, method: req.method, path, actorId: auth.actor_id, body: req.body, query: req.query })
   const isWrite = !["GET", "HEAD", "OPTIONS"].includes(req.method)
 
   const log = (status: number, allowed: boolean) => {

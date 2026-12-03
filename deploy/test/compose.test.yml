@@ -25,7 +25,8 @@ services:
   backend:
     environment:
       # Not production: no emails required, sample prices and the test payment
-      # option allowed, staff routes rely on Cloudflare Access at the edge only.
+      # option allowed. Staff routes still need CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD
+      # in env/backend.env and stay closed until both are set.
       NODE_ENV: staging
 
   worker:
