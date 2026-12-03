@@ -15,9 +15,14 @@ import type { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusaj
  * Settings (backend.env):
  *   CF_ACCESS_TEAM_DOMAIN  e.g. richandrare.cloudflareaccess.com
  *   CF_ACCESS_AUD          Application Audience (AUD) tag of the admin app; several may be comma-separated
- * On the live server staff routes stay closed until both are set, unless
- * CF_ACCESS_DISABLED=true is set on purpose.
+ * Staff routes stay closed until both are set, on every server except a
+ * developer's computer (NODE_ENV=development) and the test runner (NODE_ENV=test).
+ * That includes the test server (NODE_ENV=staging), which anyone on the internet can
+ * reach if they find its address. CF_ACCESS_DISABLED=true opens the routes on purpose.
  */
+
+// The only places where staff routes may run without Cloudflare Access.
+const LOCAL_ENVS = new Set(["development", "test"])
 
 export type AccessConfig = { team: string; aud: string[] }
 
@@ -108,7 +113,7 @@ export function requireCloudflareAccess(
       return res.status(503).json({ type: "unavailable", message: (e as Error).message })
     }
     if (!cfg) {
-      if (env.NODE_ENV !== "production" || env.CF_ACCESS_DISABLED === "true") return next()
+      if (LOCAL_ENVS.has(env.NODE_ENV ?? "") || env.CF_ACCESS_DISABLED === "true") return next()
       return res.status(503).json({
         type: "unavailable",
         message: "Staff sign-in is closed until Cloudflare Access is set up (CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD).",
