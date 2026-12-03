@@ -1328,3 +1328,12 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 @media (max-width: 719px) { .gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 110%; } }
 /* The strip rides up under the content, so the content stays above it. */
 .site-footer > .wrap { position: relative; z-index: 4; }
+
+/* Solid roof-coloured block under the strip so the roofs run straight down to where the page stops. */
+.site-footer:has(.footer-strip)::after { content: ""; display: block; height: 4.2vw; background: #1b2538; }
+@media (max-width: 719px) { .site-footer:has(.footer-strip)::after { height: 9vw; } }
+:root[data-theme="dark"] .site-footer::after { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer::after { display: none; } }
+/* Desktop: the cub sat on the hairline; a little lower puts it fully in the gap. */
+@media (min-width: 720px) { .site-footer .footer-strip { margin-top: -11vw; } }
+.site-footer:has(.footer-strip)::after { position: relative; z-index: 5; margin-top: -3px; }
