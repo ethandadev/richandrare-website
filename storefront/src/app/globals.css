@@ -1341,3 +1341,4 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 .site-footer:has(.footer-strip)::after { height: 3.1vw; margin-top: -1.1vw; }
 @media (max-width: 719px) { .site-footer:has(.footer-strip)::after { height: 6.4vw; margin-top: -2.4vw; } }
 @media (min-width: 720px) { .site-footer:has(.footer-strip)::after { height: 2.6vw; margin-top: -0.45vw; } }
+@media (min-width: 720px) { .site-footer:has(.footer-strip)::after { height: 2.9vw; margin-top: -0.8vw; } }
