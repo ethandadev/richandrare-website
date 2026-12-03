@@ -83,7 +83,12 @@ const RULES: Record<string, Rule> = {
 
   // Harmless per-user UI state in the dashboard
   "/admin/views": { read: ALL, write: ALL },
-  "/admin/notifications": { read: ALL, write: ALL },
+
+  // Medusa's notification log lists every email sent, with the customer's address
+  // in `to`. Owner, manager and sales read it. Other roles may only list the
+  // "feed" channel the dashboard bell needs (see isFeedList). Medusa has no admin
+  // route that changes a notification, so writes stay with the owner.
+  "/admin/notifications": { read: OMS, write: O },
 }
 
 /** Order routes that move money or cancel, which sales staff may not call. */
@@ -96,6 +101,19 @@ const MANAGER_ONLY_PATTERNS = [
 ]
 
 const EDITOR_FORBIDDEN_KEYS = ["prices", "amount", "price_on_request"]
+
+/**
+ * The dashboard bell lists notifications with channel=feed. Our own emails are on
+ * the "email" channel, so that one list is safe for every role. It must be a GET
+ * of the list (not one notification) with one plain channel=feed. No channel, an
+ * array, an operator such as channel[$ne]=x or a repeated channel is refused.
+ */
+function isFeedList(method: string, path: string, query: Record<string, unknown> | undefined): boolean {
+  if (method !== "GET" || path !== "/admin/notifications" || !query) return false
+  if (query.channel !== "feed") return false
+  // channel[] or channel.x are not the plain key, but another query parser could read them as a channel filter.
+  return Object.keys(query).every((k) => k === "channel" || !k.toLowerCase().startsWith("channel"))
+}
 
 const DEFAULT_RULE: Rule = { read: ALL, write: O }
 
@@ -136,6 +154,8 @@ export function decide(opts: {
   path: string
   actorId: string
   body?: unknown
+  /** The parsed query string. Only the notification bell's list rule reads it. */
+  query?: Record<string, unknown>
 }): Decision {
   const { role, method, actorId } = opts
   const path = normalizePath(opts.path)
@@ -157,7 +177,7 @@ export function decide(opts: {
 
   const rule = ruleFor(path)
   const allowedRoles = isRead ? rule.read : rule.write
-  if (!allowedRoles.includes(role)) {
+  if (!allowedRoles.includes(role) && !isFeedList(method, path, opts.query)) {
     return { allowed: false, reason: `The ${role} role cannot ${isRead ? "view" : "change"} this.` }
   }
 
