@@ -55,6 +55,40 @@ medusaIntegrationTestRunner({
         expect((await get("editor", "/admin/search?q=a")).status).toBe(403)
       })
 
+      it("keeps the notification log, which holds customer emails, from editors but leaves the dashboard bell's feed open", async () => {
+        // The bell lists channel=feed. Our emails are on channel=email, with the customer's address in `to`.
+        const me = staff.editor.user
+        const bell = `/admin/notifications?channel=feed&limit=20&offset=0&to[0]=${me.id}&to[1]=${encodeURIComponent(me.email)}`
+        expect((await get("editor", "/admin/notifications?channel=feed")).status).toBe(200)
+        expect((await get("editor", bell)).status).toBe(200)
+        expect((await get("editor", "/admin/Notifications/?channel=feed")).status).toBe(200)
+
+        expect((await get("editor", "/admin/notifications")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=email")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel[]=feed")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=feed&channel=email")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel[$ne]=x")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?channel=feed&channel[]=email")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications?limit=1&offset=0&fields=created_at")).status).toBe(403)
+
+        // One notification is never open to editors, whatever the query says.
+        expect((await get("editor", "/admin/notifications/noti_1")).status).toBe(403)
+        expect((await get("editor", "/admin/notifications/noti_1?channel=feed")).status).toBe(403)
+        expect((await post("editor", "/admin/notifications?channel=feed")).status).toBe(403)
+      })
+
+      it("lets owner, manager and sales read the whole notification log, but only the owner change it", async () => {
+        for (const who of ["owner", "manager", "sales"]) {
+          expect((await get(who, "/admin/notifications")).status).toBe(200)
+          expect((await get(who, "/admin/notifications?channel=email")).status).toBe(200)
+          expect((await get(who, "/admin/notifications?channel=feed")).status).toBe(200)
+          expect((await get(who, "/admin/notifications/noti_1")).status).toBe(404)
+        }
+        expect((await post("manager", "/admin/notifications")).status).toBe(403)
+        expect((await post("sales", "/admin/notifications")).status).toBe(403)
+        expect((await post("owner", "/admin/notifications")).status).not.toBe(403)
+      })
+
       it("lets sales staff not cancel orders or give credit", async () => {
         expect((await post("sales", "/admin/orders/order_123/cancel")).status).toBe(403)
         expect((await post("sales", "/admin/orders/order_123/credit-lines", {})).status).toBe(403)
