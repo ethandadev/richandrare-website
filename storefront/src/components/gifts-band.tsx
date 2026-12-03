@@ -3,6 +3,13 @@
 import { useEffect, useRef, useState } from "react"
 
 type Props = {
+  /** Extra class for the other seasonal strips that use the same still-then-clip picture (the footer strip). */
+  className?: string
+  /** Words laid over the picture. They stay readable by screen readers; the picture itself is decoration. */
+  children?: React.ReactNode
+  /** Size of the wide still, for the page to reserve its space. */
+  width?: number
+  height?: number
   video: string
   videoMobile?: string
   image: string
@@ -21,7 +28,7 @@ const lite = () => {
  * The picture is decoration, so it is hidden from screen readers. Its top edge is the page navy and its
  * bottom edge is paper, so it joins the sections above and below without a visible edge.
  */
-export function GiftsBand({ video, videoMobile, image, imageMobile }: Props) {
+export function GiftsBand({ video, videoMobile, image, imageMobile, className, children, width = 1920, height = 800 }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
@@ -50,13 +57,16 @@ export function GiftsBand({ video, videoMobile, image, imageMobile }: Props) {
   }, [video, videoMobile])
 
   return (
-    <div className="gifts-band" aria-hidden="true">
-      <picture>
-        {imageMobile && <source media="(max-width: 719px)" srcSet={imageMobile} />}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt="" width={1920} height={800} loading="lazy" decoding="async" />
-      </picture>
-      <video ref={ref} className={playing ? "is-playing" : undefined} muted loop playsInline preload="none" tabIndex={-1} onPlaying={() => setPlaying(true)} />
+    <div className={className ? `gifts-band ${className}` : "gifts-band"}>
+      <div className="gifts-band-media" aria-hidden="true">
+        <picture>
+          {imageMobile && <source media="(max-width: 719px)" srcSet={imageMobile} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" width={width} height={height} loading="lazy" decoding="async" />
+        </picture>
+        <video ref={ref} className={playing ? "is-playing" : undefined} muted loop playsInline preload="none" tabIndex={-1} onPlaying={() => setPlaying(true)} />
+      </div>
+      {children}
     </div>
   )
 }

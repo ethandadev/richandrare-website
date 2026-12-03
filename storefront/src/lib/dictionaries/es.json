@@ -44,7 +44,12 @@
     "next": "Siguiente",
     "rare_intro": "Alta joyería: piedras centrales, abundantes diamantes y oro esculpido.",
     "rich_intro": "Joyas de oro para cada día: monedas, letras, colgantes y eslabones de puzle.",
-    "map_label": "Ver en el mapa: {name} (se abre en una pestaña nueva)"
+    "map_label": "Ver en el mapa: {name} (se abre en una pestaña nueva)",
+    "service_delivery_note": "Los aranceles de importación se muestran antes de pagar.",
+    "service_appointment_note": "Visita una boutique o reserva una videollamada.",
+    "service_returns_note": "Cómo devolver o cambiar una pieza.",
+    "service_care_note": "Cómo cuidar tus joyas.",
+    "visit_text": "Reserva una cita para ver las piezas en persona, en Hong Kong o Shanghái."
   },
   "listing": {
     "pieces": "{count} piezas",

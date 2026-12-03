@@ -44,7 +44,12 @@
     "next": "下一个",
     "rare_intro": "高级珠宝：主石、繁复的钻石镶嵌与雕塑黄金。",
     "rich_intro": "日常佩戴的黄金珠宝：古币、字母、吊饰与拼图链。",
-    "map_label": "在地图上查看：{name}（在新标签页打开）"
+    "map_label": "在地图上查看：{name}（在新标签页打开）",
+    "service_delivery_note": "进口税费会在付款前列明。",
+    "service_appointment_note": "到访门店，或预约视频通话。",
+    "service_returns_note": "退换货说明。",
+    "service_care_note": "珠宝保养方法。",
+    "visit_text": "预约到访香港或上海门店，亲眼欣赏作品。"
   },
   "listing": {
     "pieces": "{count} 件",

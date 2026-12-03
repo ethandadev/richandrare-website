@@ -8,6 +8,7 @@ import { ThemeSwitch } from "./theme-switch"
 import { FooterGroup } from "./footer-group"
 import { LangSelect } from "./lang-select"
 import { FacebookIcon, InstagramIcon, XiaohongshuIcon } from "./icons"
+import { GiftsBand } from "./gifts-band"
 import "./site-footer.css"
 
 type Props = { locale: Locale; t: Dictionary; pages: Pick<Page, "handle" | "title" | "footer_group">[]; settings: Record<string, string> }
@@ -25,6 +26,7 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
     { name: "Instagram", href: web(settings.instagram), icon: <InstagramIcon /> },
     { name: "Facebook", href: web(settings.facebook), icon: <FacebookIcon /> },
   ].filter((x): x is { name: string; href: string; icon: React.JSX.Element } => !!x.href)
+  const stripOn = !/^(off|no|false|0)$/i.test((settings.footer_strip ?? "on").trim()) && !!settings.footer_strip_video && !!settings.footer_strip_image
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -76,6 +78,9 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
           </div>
         </div>
       </div>
+      {stripOn && (
+        <GiftsBand className="footer-strip" width={1920} height={240} video={settings.footer_strip_video} videoMobile={settings.footer_strip_video_mobile || undefined} image={settings.footer_strip_image} imageMobile={settings.footer_strip_image_mobile || undefined} />
+      )}
     </footer>
   )
 }
