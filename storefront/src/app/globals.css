@@ -1321,8 +1321,10 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 
 /* Ethan: no fade at the very bottom (it reads as more page below); desktop a little higher, phone a little lower. */
 .gifts-band.footer-strip::after { display: none; }
-.site-footer .footer-strip { margin-top: -11vw; }
+.site-footer .footer-strip { margin-top: -13vw; }
 @media (max-width: 719px) { .site-footer .footer-strip { margin-top: -14vw; } }
 /* The clip's lowest rows soften to pale; the strip is drawn taller than its frame and cut off there so the roofs run to the bottom edge. */
-.gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 118%; object-position: 50% 0; }
+.gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 113%; object-position: 50% 0; }
 @media (max-width: 719px) { .gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 110%; } }
+/* The strip rides up under the content, so the content stays above it. */
+.site-footer > .wrap { position: relative; z-index: 4; }
