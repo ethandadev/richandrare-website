@@ -1191,3 +1191,6 @@ select.select:not(.qty-select select, .theme-switch select):dir(rtl) { backgroun
 /* Headings break evenly; running text avoids a single word on the last line (French and Spanish run longer than English). */
 h1, h2, h3, h4, .choice label strong { text-wrap: balance; }
 p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
+
+/* The chosen filter keeps its line: the shared "line only on hover" rule above out-ranked the aria-current rule for chips. */
+.chips .chip[aria-current="true"] { background-size: 100% 1px; background-position: 0 calc(100% - 0.1em); }
