@@ -244,17 +244,20 @@ export type AppointmentEmailData = {
 export function staffAppointment(d: AppointmentEmailData, adminUrl: string | null, brand: Brand): Rendered {
   const kinds: Record<string, string> = { boutique: "Boutique visit / 到店", video: "Video call / 視像通話", enquiry: "Question / 查詢" }
   const kind = kinds[d.kind] ?? d.kind
+  // Staff read these rows, so show words in sentence case instead of the stored codes.
+  const contacts: Record<string, string> = { email: "Email / 電郵", phone: "Phone call / 電話", whatsapp: "WhatsApp", wechat: "WeChat / 微信" }
+  const languages: Record<string, string> = { en: "English", "zh-hk": "繁體中文", "zh-cn": "简体中文", fr: "Français", es: "Español", ja: "日本語" }
   const subject = `Appointment request / 預約: ${d.name.replace(/[\r\n]+/g, " ").slice(0, 80)} (${kind})`
   const rows: [string, string | null][] = [
     ["Name / 姓名", d.name],
     ["Email / 電郵", d.email],
     ["Phone / 電話", d.phone],
-    ["Contact by / 聯絡方式", d.preferredContact],
+    ["Contact by / 聯絡方式", contacts[d.preferredContact] ?? d.preferredContact],
     ["Type / 類型", kind],
     ["Boutique / 店舖", d.boutique],
     ["Preferred time / 希望時間", d.preferredDate],
     ["Piece / 作品", d.piece],
-    ["Language / 語言", d.locale],
+    ["Language / 語言", d.locale ? languages[d.locale.toLowerCase()] ?? d.locale : d.locale],
     ["Message / 留言", d.message],
   ]
   const body = `${heading("Appointment request / 預約")}
