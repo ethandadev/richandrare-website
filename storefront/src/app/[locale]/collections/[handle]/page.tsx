@@ -38,10 +38,9 @@ export default async function CollectionPage({ params, searchParams }: Params) {
 
   return (
     <>
-      {story?.banner_url && (
+      {story?.banner_url && !story.is_placeholder && (
         <div className="banner">
           <Image src={story.banner_url} alt="" fill preload sizes="100vw" />
-          {story.is_placeholder && <span className="placeholder-flag">{t.common.placeholder_photo}</span>}
         </div>
       )}
       <div className="wrap">
@@ -62,8 +61,8 @@ export default async function CollectionPage({ params, searchParams }: Params) {
           chipLabel={t.listing.filter_collection}
           match={(p, v) => !!p.categories?.some((c) => c.handle === v)}
           wished={new Set(wish)}
-          eagerFirstRow={!story?.banner_url}
-          editorial={story?.thumbnail_url ? [{ src: story.thumbnail_url, placeholder: story.is_placeholder }] : []}
+          eagerFirstRow={!story?.banner_url || story.is_placeholder}
+          editorial={story?.thumbnail_url && !story.is_placeholder ? [{ src: story.thumbnail_url }] : []}
         />
       </div>
     </>
