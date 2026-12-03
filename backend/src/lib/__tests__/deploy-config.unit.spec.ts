@@ -31,6 +31,26 @@ describe("production rate limits", () => {
   })
 })
 
+describe("test server proxy", () => {
+  const root = join(__dirname, "../../../..")
+  const snippet = readFileSync(join(root, "deploy/test/Caddyfile.snippet"), "utf8")
+  const nginxList = readFileSync(join(root, "deploy/nginx/snippets/cloudflare-realip.conf"), "utf8")
+  const cloudflare = [...nginxList.matchAll(/^set_real_ip_from\s+(\S+);/gm)].map((m) => m[1])
+
+  it("only passes on connections from the Cloudflare ranges that nginx trusts", () => {
+    const line = snippet.match(/^\s*@not_cloudflare\s+not\s+remote_ip\s+(.+)$/m)
+    expect(line).not.toBeNull()
+    const allowed = line![1].trim().split(/\s+/)
+    expect(cloudflare.length).toBeGreaterThan(10)
+    expect(cloudflare.some((r) => r.includes(":"))).toBe(true)
+    expect([...allowed].sort()).toEqual([...cloudflare].sort())
+  })
+
+  it("answers everyone else with 403", () => {
+    expect(snippet).toMatch(/^\s*respond\s+@not_cloudflare\s+403\s*$/m)
+  })
+})
+
 describe("preview settings stay out of the live server", () => {
   const root = join(__dirname, "../../../..")
   const live = [
