@@ -12,6 +12,7 @@ import { ProductCard } from "@/components/product-card"
 import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
 import { Snowfall } from "@/components/snowfall"
+import { GiftsBand } from "@/components/gifts-band"
 import { HeroRotator, type RotatorSlide } from "@/components/hero-rotator"
 import type { HeroSlide, Product } from "@/lib/types"
 import { pageMeta } from "@/lib/seo"
@@ -63,6 +64,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   ])
   // Seasonal: staff switch it under Website > Texts and contacts ("off" hides it).
   const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
+  const giftsOn = !/^(off|no|false|0)$/i.test((settings.gifts_band ?? "on").trim()) && !!settings.gifts_band_video && !!settings.gifts_band_image
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
   // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
@@ -118,15 +120,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       {selected.length > 0 && (
-        <section className="h-block wrap" aria-labelledby="creations-title">
-          <h2 id="creations-title" className="h-title">{t.home.creations_title}</h2>
-          <Carousel className="h-creations" labels={carousel} labelledBy="creations-title">
-            {selected.map((p) => (
-              <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 70vw" />
-            ))}
-          </Carousel>
-          <p className="h-more"><Link className="more-link" href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
-        </section>
+        <div className="h-night">
+          <section className="h-block wrap" aria-labelledby="creations-title">
+            <h2 id="creations-title" className="h-title">{t.home.creations_title}</h2>
+            <Carousel className="h-creations" labels={carousel} labelledBy="creations-title">
+              {selected.map((p) => (
+                <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 33vw, 70vw" />
+              ))}
+            </Carousel>
+            <p className="h-more"><Link className="more-link" href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
+          </section>
+        </div>
+      )}
+
+      {giftsOn && (
+        <GiftsBand video={settings.gifts_band_video} videoMobile={settings.gifts_band_video_mobile || undefined} image={settings.gifts_band_image} imageMobile={settings.gifts_band_image_mobile || undefined} />
       )}
 
       {pair.length === 2 && (

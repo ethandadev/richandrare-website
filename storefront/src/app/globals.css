@@ -1036,7 +1036,7 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 .hero-rotator .hero-copy[data-tone="light"] { color: #ffffff; }
 .hero-rotator .hero-copy[data-tone="dark"] { color: #1b2638; }
 /* A soft shade under light text so it holds on the brightest part of a photograph. */
-.hero-rotator .rot-slide:has(.hero-copy[data-tone="light"])::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); pointer-events: none; }
+.hero-rotator .rot-slide:has(.hero-copy[data-tone="light"])::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(27, 37, 56, 0.6), rgba(27, 37, 56, 0)); pointer-events: none; }
 .hero-rotator .hero-copy { z-index: 1; }
 .rot-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .rot-dots { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; align-items: center; gap: 0; }
@@ -1194,3 +1194,20 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 
 /* The chosen filter keeps its line: the shared "line only on hover" rule above out-ranked the aria-current rule for chips. */
 .chips .chip[aria-current="true"] { background-size: 100% 1px; background-position: 0 calc(100% - 0.1em); }
+
+/* Night section: the hero clip ends in this navy (#1b2538), so the page carries on from it without a seam.
+   The gifts band under it starts in the same navy and ends in paper. */
+.h-night {
+  --paper: #1b2538; --ink: #f4efe6; --ink-2: #c3ccd8; --line: rgba(244, 239, 230, 0.22); --line-strong: rgba(244, 239, 230, 0.5);
+  --gold: #8cc3d4; --focus: #8cc3d4; --accent-hover: #8cc3d4;
+  background: #1b2538; color: var(--ink); color-scheme: dark;
+}
+.h-night .h-block { padding-bottom: clamp(40px, 5vw, 72px); }
+.gifts-band { position: relative; aspect-ratio: 4 / 5; background: #f6f4f2; overflow: hidden; }
+@media (min-width: 720px) { .gifts-band { aspect-ratio: 2880 / 1200; } }
+.gifts-band img, .gifts-band video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gifts-band video { opacity: 0; transition: opacity 0.6s ease; }
+.gifts-band video.is-playing { opacity: 1; }
+/* The clip's last rows are warm paper; the page may be white or, in dark mode, near black, so the last stretch fades into the page itself. */
+.gifts-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7%; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .gifts-band video { display: none; } }
