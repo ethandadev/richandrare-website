@@ -156,6 +156,7 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
   { key: "wechat", label: "WeChat ID (leave empty to hide)", value: "", tr: {} },
   { key: "instagram", label: "Instagram link (leave empty to hide)", value: "https://www.instagram.com/richandrare_jewellery", tr: {} },
   { key: "taobao", label: "Taobao store link (leave empty to hide)", value: "https://shop518267020.taobao.com", tr: {} },
+  { key: "youtube", label: "YouTube link (leave empty to hide)", value: "https://www.youtube.com/@RichandRareJewellery/", tr: {} },
   { key: "facebook", label: "Facebook link (leave empty to hide)", value: "https://www.facebook.com/richandrarejewellery/", tr: {} },
   { key: "xiaohongshu", label: "Xiaohongshu link (leave empty to hide)", value: "https://xhslink.cn/o/7YQUDBO383c", tr: {} },
   {
