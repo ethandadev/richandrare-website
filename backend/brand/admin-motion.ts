@@ -4,7 +4,7 @@
  * already fade some of these; the rules below replace those animations with
  * one timing and easing, so nothing animates twice. All movement sits inside
  * prefers-reduced-motion: no-preference, so staff who ask their system for
- * less motion get Medusa's plain admin; the gold marks for the current
+ * less motion get Medusa's plain admin; the blue marks for the current
  * sidebar item and tab show either way, they just don't draw in.
  *
  * Selectors key on Radix data-state / data-side, roles and aria attributes;
@@ -27,20 +27,20 @@ const SIDE_LINK = `a[href][class~="rounded-md"]:not(main a, [role="dialog"] a)`
 const POPPER = `[data-radix-popper-content-wrapper] > [data-state]`
 
 export const motionCss = `
-:root { --rr-ease: cubic-bezier(0.2, 0, 0, 1); --rr-gold: #86652B; }
-.dark { --rr-gold: #D4B26F; }
-/* Sidebar (main and settings): a gold bar beside the current item */
+:root { --rr-ease: cubic-bezier(0.2, 0, 0, 1); --rr-accent: #2f6f84; }
+.dark { --rr-accent: #8cc3d4; }
+/* Sidebar (main and settings): a blue bar beside the current item */
 ${SIDE_LINK} { position: relative; }
 ${SIDE_LINK}::before {
   content: ""; position: absolute; left: -8px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px;
-  background: var(--rr-gold); transform: scaleY(0); pointer-events: none;
+  background: var(--rr-accent); transform: scaleY(0); pointer-events: none;
 }
 ${SIDE_LINK}[aria-current="page"]::before { transform: scaleY(1); }
-/* Tabs: a gold line under the active tab; with motion it draws in from the left */
+/* Tabs: a blue line under the active tab; with motion it draws in from the left */
 [role="tab"] { position: relative; }
 [role="tab"]::after {
   content: ""; position: absolute; left: 10px; right: 10px; bottom: -5px; height: 2px; border-radius: 2px;
-  background: var(--rr-gold); transform: scaleX(0); transform-origin: left center; pointer-events: none;
+  background: var(--rr-accent); transform: scaleX(0); transform-origin: left center; pointer-events: none;
 }
 [role="tab"][data-state="active"]::after { transform: scaleX(1); }
 /* Progress tabs (create product): the line runs along the bottom edge of the step */
@@ -87,7 +87,7 @@ ${SIDE_LINK}[aria-current="page"]::before { transform: scaleY(1); }
   }
   button:is([class*="bg-ui-button-"], [class*="shadow-buttons-"]):active:not(:disabled) { translate: 0 1px; transition-duration: 120ms; }
 
-  /* The gold marks draw in rather than appear */
+  /* The blue marks draw in rather than appear */
   ${SIDE_LINK}::before { transition: transform 220ms var(--rr-ease); }
   [role="tab"]::after { transition: transform 220ms var(--rr-ease); }
   [role="tabpanel"][data-state="active"] { animation: rr-fade-in 200ms var(--rr-ease) backwards; }
