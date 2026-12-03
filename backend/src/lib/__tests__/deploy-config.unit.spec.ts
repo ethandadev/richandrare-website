@@ -49,6 +49,11 @@ describe("test server proxy", () => {
   it("answers everyone else with 403", () => {
     expect(snippet).toMatch(/^\s*respond\s+@not_cloudflare\s+403\s*$/m)
   })
+
+  it("never turns off Cloudflare Access for staff routes", () => {
+    const overlay = readFileSync(join(root, "deploy/test/compose.test.yml"), "utf8")
+    expect(/^\s*CF_ACCESS_DISABLED\s*[=:]\s*"?true/m.test(overlay)).toBe(false)
+  })
 })
 
 describe("preview settings stay out of the live server", () => {
