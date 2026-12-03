@@ -1342,3 +1342,6 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 @media (max-width: 719px) { .site-footer:has(.footer-strip)::after { height: 6.4vw; margin-top: -2.4vw; } }
 @media (min-width: 720px) { .site-footer:has(.footer-strip)::after { height: 2.6vw; margin-top: -0.45vw; } }
 @media (min-width: 720px) { .site-footer:has(.footer-strip)::after { height: 2.9vw; margin-top: -0.8vw; } }
+/* The strip scales with the screen but the hairline sits a fixed distance above the page's end, so on wide screens the tiger rose through the line.
+   The strip now rides up by a capped amount, which keeps the tiger's head under the line at any width. */
+@media (min-width: 720px) { .site-footer .footer-strip { margin-top: calc(-1 * min(11vw, 70px + 3.5vw)); } }
