@@ -44,7 +44,12 @@
     "next": "次へ",
     "rare_intro": "ハイジュエリー：センターストーン、豊かなダイヤモンド、彫刻的なゴールド。",
     "rich_intro": "毎日身に着けるゴールドジュエリー：コイン、アルファベット、チャーム、パズルリンク。",
-    "map_label": "地図で見る：{name}（新しいタブで開きます）"
+    "map_label": "地図で見る：{name}（新しいタブで開きます）",
+    "service_delivery_note": "輸入関税はお支払い前に表示されます。",
+    "service_appointment_note": "店舗へのご来店、またはビデオ通話をご予約いただけます。",
+    "service_returns_note": "返品・交換について。",
+    "service_care_note": "ジュエリーのお手入れ。",
+    "visit_text": "香港または上海の店舗で作品をご覧になるには、ご予約ください。"
   },
   "listing": {
     "pieces": "{count}点",

@@ -819,7 +819,7 @@ a[href^="tel:"] { white-space: nowrap; }
    so the piece being worked on is whole and sharp; on wide screens it runs full-bleed with the words over its lower edge. */
 .h-feature { position: relative; overflow: hidden; background: #111; color: #fff; }
 .h-feature-pic { position: relative; aspect-ratio: 4 / 3; }
-.h-feature-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #111, rgba(17,17,17,0) 30%); }
+.h-feature-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--paper, #111), rgba(17,17,17,0) 30%); }
 .h-feature img { object-fit: cover; object-position: 30% 50%; }
 .h-feature-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px var(--gutter) 36px; }
 .h-feature-copy h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; color: #fff; }
@@ -1175,7 +1175,7 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 /* Night section: the hero clip ends in this navy (#1b2538), so the page carries on from it without a seam.
    The gifts band under it starts in the same navy and ends in paper. */
 .h-night {
-  --paper: #1b2538; --ink: #f4efe6; --ink-2: #c3ccd8; --line: rgba(244, 239, 230, 0.22); --line-strong: rgba(244, 239, 230, 0.5);
+  --paper: #1b2538; --paper-2: #232f45; --tile: #f4efe6; --ink: #f4efe6; --ink-2: #c3ccd8; --line: rgba(244, 239, 230, 0.22); --line-strong: rgba(244, 239, 230, 0.5);
   --gold: #8cc3d4; --focus: #8cc3d4; --accent-hover: #8cc3d4;
   background: #1b2538; color: var(--ink); color-scheme: dark;
 }
@@ -1212,7 +1212,8 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
 }
 .hero-rotator:has(video)::after {
-  bottom: 0; height: 22%;
+  /* Under the title and link (z-index 1): the fade must never dim the words. */
+  z-index: 0; bottom: 0; height: 22%;
   background: linear-gradient(to top, #1b2538 0, rgba(27, 37, 56, 0.96) 14%, rgba(27, 37, 56, 0.82) 32%, rgba(27, 37, 56, 0.55) 52%, rgba(27, 37, 56, 0.25) 74%, rgba(27, 37, 56, 0.07) 90%, rgba(27, 37, 56, 0) 100%);
 }
 .gifts-band::before {
@@ -1220,11 +1221,86 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   background: linear-gradient(to bottom, #1b2538 0, rgba(27, 37, 56, 0.96) 14%, rgba(27, 37, 56, 0.82) 32%, rgba(27, 37, 56, 0.55) 52%, rgba(27, 37, 56, 0.25) 74%, rgba(27, 37, 56, 0.07) 90%, rgba(27, 37, 56, 0) 100%);
 }
 
-/* The pair of collection pictures sits on a pale ground. It fades in from, and out to, the page paper,
-   so no hard edge shows where the white sections meet it. */
-.h-pair {
-  --pair-fade-top: clamp(56px, 8vw, 112px); --pair-fade-bottom: clamp(40px, 6vw, 88px);
-  padding-top: var(--pair-fade-top); padding-bottom: var(--pair-fade-bottom);
-  background: linear-gradient(to bottom, var(--paper) 0, var(--caption-ground) var(--pair-fade-top), var(--caption-ground) calc(100% - var(--pair-fade-bottom)), var(--paper) 100%);
+
+/* ---------- Home polish: gifts words on the picture, richer Selected pieces, boutiques with maps, services, craft, footer strip ---------- */
+
+/* The words sit on the picture's dark sky, so the band and its words read as one thing. */
+.gifts-band .h-caption--over { position: absolute; z-index: 3; left: 0; right: 0; top: clamp(18px, 5.5%, 56px); padding-inline: var(--gutter); gap: 8px; color: #f4efe6; text-shadow: 0 1px 14px rgba(16, 24, 38, 0.55); }
+.gifts-band .h-caption--over h2 { font-size: clamp(1.5rem, 3.4vw, 2.75rem); color: #f4efe6; }
+.gifts-band .h-caption--over p { color: #f4efe6; font-size: clamp(0.9375rem, 1.5vw, 1.1875rem); max-width: 40ch; }
+.gifts-band .h-caption--over .more-link { color: #f4efe6; margin-top: 0; text-shadow: none; }
+.gifts-band .h-caption--over .more-link:hover { color: #ffffff; text-decoration-thickness: 2px; }
+@media (max-width: 719px) { .gifts-band .h-caption--over { top: 16px; gap: 4px; } .gifts-band .h-caption--over p { max-width: 30ch; } }
+
+/* Selected pieces: warmer plates, bigger breathing room, and a hairline under the title that draws in. */
+.h-night .h-block { padding-top: clamp(72px, 9vw, 136px); padding-bottom: clamp(56px, 7vw, 104px); }
+.h-night .h-title { position: relative; padding-bottom: 22px; margin-bottom: clamp(32px, 4.5vw, 60px); }
+.h-night .h-title::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 1px; margin-left: -28px; background: #8cc3d4; }
+.h-night .h-creations .card .plate { background: #f4efe6; }
+.h-night .h-creations .card .plate img { mix-blend-mode: multiply; padding: 7%; }
+.h-night .h-creations .card .meta, .h-night .h-creations .card .meta * { color: #f4efe6; }
+.h-night .h-creations .card .sub { display: none; }
+
+/* Boutiques: a map for each store, then a reason to visit. */
+.h-boutique-list { grid-template-rows: none; }
+.h-boutique { grid-row: auto; grid-template-rows: none; align-content: start; padding-top: clamp(20px, 3vw, 36px); }
+.h-boutique .bmap { width: 100%; margin: 0 0 20px; }
+.h-boutique .bmap-links { margin-bottom: 18px; }
+.h-visit { display: grid; justify-items: center; gap: 18px; text-align: center; margin-top: clamp(40px, 6vw, 80px); padding-top: clamp(36px, 5vw, 60px); border-top: 1px solid var(--line); }
+.h-visit p { margin: 0; max-width: 34ch; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.625rem); text-wrap: balance; }
+
+/* Services: a navy band like the pieces above, four cells split by hairlines, each with an icon, a title and one line. */
+.h-services { border-top: 0; background: #1b2538; color: #f4efe6; padding-block: clamp(64px, 8vw, 112px); --ink: #f4efe6; --ink-2: #c3ccd8; --line: rgba(244, 239, 230, 0.22); }
+.h-services .h-title { position: relative; padding-bottom: 22px; margin-bottom: clamp(32px, 4.5vw, 56px); color: #f4efe6; }
+.h-services .h-title::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 1px; margin-left: -28px; background: #8cc3d4; }
+.h-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; text-align: left; border-top: 1px solid var(--line); }
+.h-services li { border-bottom: 1px solid var(--line); }
+.h-services li a { display: grid; grid-template-columns: 28px 1fr; column-gap: 16px; row-gap: 4px; align-items: start; padding: 22px 4px; color: #f4efe6; text-decoration: none; }
+.h-services li svg { grid-row: span 2; width: 28px; height: 28px; margin-top: 2px; color: #8cc3d4; }
+.h-services li strong { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; }
+.h-services li span { color: #c3ccd8; font-size: 0.9375rem; line-height: 1.5; }
+.h-services li a:hover strong, .h-services li a:focus-visible strong { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.h-services li a:focus-visible { outline: 2px solid #8cc3d4; outline-offset: -2px; }
+@media (min-width: 720px) {
+  .h-services ul { grid-template-columns: 1fr 1fr; }
+  .h-services li:nth-child(odd) { border-right: 1px solid var(--line); }
+  .h-services li a { padding: 28px clamp(16px, 3vw, 40px); }
 }
-.h-pair + .h-block { padding-top: clamp(40px, 5vw, 80px); }
+@media (min-width: 1000px) {
+  .h-services ul { grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .h-services li { border-bottom: 0; border-right: 1px solid var(--line); }
+  .h-services li:last-child { border-right: 0; }
+  .h-services li a { grid-template-columns: 1fr; row-gap: 10px; padding: 8px clamp(20px, 2.4vw, 36px); }
+  .h-services li svg { grid-row: auto; margin-bottom: 8px; }
+}
+
+/* Craft picture: dark in the middle, so its top and bottom edges fade through to the page instead of cutting white to black to white. */
+.h-feature { background: transparent; }
+.h-feature-pic::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper) 0, rgba(0,0,0,0) 0), linear-gradient(to bottom, var(--paper) 0, color-mix(in srgb, var(--paper) 82%, transparent) 18%, color-mix(in srgb, var(--paper) 52%, transparent) 42%, color-mix(in srgb, var(--paper) 20%, transparent) 68%, transparent 100%); }
+.h-feature-pic::after { z-index: 1; }
+
+/* Rooftop strip above the footer: the clip starts in white and ends in the footer's pale blue. */
+.gifts-band.footer-strip { aspect-ratio: 3 / 1; background: #e6f0f4; overflow: hidden; }
+@media (min-width: 720px) { .gifts-band.footer-strip { aspect-ratio: 2880 / 360; } }
+.gifts-band.footer-strip::before { top: 0; height: 38%; background: linear-gradient(to bottom, #1b2538 0, rgba(27,37,56,.96) 14%, rgba(27,37,56,.82) 32%, rgba(27,37,56,.55) 52%, rgba(27,37,56,.25) 74%, rgba(27,37,56,.07) 90%, rgba(27,37,56,0) 100%); }
+:root[data-theme="dark"] .footer-strip { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .footer-strip { display: none; } }
+.gifts-band.footer-strip::after { height: 14%; background: linear-gradient(to bottom, transparent, var(--teal-tint)); }
+.site-footer:has(.footer-strip) { border-top: 0; padding-top: 0; }
+.site-footer .footer-strip + .wrap { padding-top: clamp(32px, 4vw, 48px); }
+
+/* Dark all the way down: the whole run after the hero is night; only the footer is light. */
+.h-night .btn { background: #f4efe6; color: #1b2538; border-color: #f4efe6; }
+.h-night .btn:hover { background: #8cc3d4; border-color: #8cc3d4; color: #1b2538; }
+.h-night .h-tile-pic, .h-night .h-tiles--photo .h-tile-pic { background: #f4efe6; }
+.h-night .h-tiles--photo .h-tile-pic { background: var(--paper-2); }
+.h-night .h-tile span { color: #f4efe6; }
+.h-night .h-feature-pic::after { background: linear-gradient(to top, #1b2538 0, rgba(27,37,56,.82) 14%, rgba(27,37,56,.45) 34%, rgba(27,37,56,0) 62%); }
+.h-night .h-feature-copy h2 { color: #f4efe6; }
+.h-night .h-title { color: #f4efe6; }
+.h-night .gifts-band::after { height: 24%; background: linear-gradient(to bottom, rgba(27,37,56,0) 0, rgba(27,37,56,.07) 10%, rgba(27,37,56,.25) 26%, rgba(27,37,56,.55) 48%, rgba(27,37,56,.82) 68%, rgba(27,37,56,.96) 86%, #1b2538 100%); }
+.h-night .h-boutiques { background: transparent; }
+.h-night .h-boutique h3, .h-night .h-visit p { color: #f4efe6; }
+.h-night .more-link { color: #f4efe6; }
+.h-services { background: transparent; }

@@ -44,7 +44,12 @@
     "next": "下一個",
     "rare_intro": "高級珠寶：主石、繁複的鑽石鑲嵌與雕塑黃金。",
     "rich_intro": "日常佩戴的黃金珠寶：古幣、字母、吊飾與拼圖鏈。",
-    "map_label": "在地圖上查看：{name}（在新分頁開啟）"
+    "map_label": "在地圖上查看：{name}（在新分頁開啟）",
+    "service_delivery_note": "進口稅項會在付款前列明。",
+    "service_appointment_note": "到訪門店，或預約視像通話。",
+    "service_returns_note": "退換貨說明。",
+    "service_care_note": "保養珠寶的方法。",
+    "visit_text": "預約到訪香港或上海門店，親眼欣賞作品。"
   },
   "listing": {
     "pieces": "{count} 件",

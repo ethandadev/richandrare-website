@@ -44,7 +44,12 @@
     "next": "Suivant",
     "rare_intro": "Haute joaillerie : pierres de centre, diamants en abondance et or sculpté.",
     "rich_intro": "Bijoux en or pour tous les jours : pièces de monnaie, lettres, breloques et maillons puzzle.",
-    "map_label": "Voir sur la carte : {name} (nouvel onglet)"
+    "map_label": "Voir sur la carte : {name} (nouvel onglet)",
+    "service_delivery_note": "Les droits d'importation sont indiqués avant le paiement.",
+    "service_appointment_note": "Visitez une boutique, ou réservez un appel vidéo.",
+    "service_returns_note": "Comment retourner ou échanger une pièce.",
+    "service_care_note": "Prendre soin de vos bijoux.",
+    "visit_text": "Prenez rendez-vous pour découvrir les pièces en personne, à Hong Kong ou à Shanghai."
   },
   "listing": {
     "pieces": "{count} pièces",

@@ -44,7 +44,12 @@
     "next": "Next",
     "rare_intro": "High jewellery: centre stones, heavy diamond work and sculpted gold.",
     "rich_intro": "Gold jewellery for every day: coins, letters, charms and puzzle links.",
-    "map_label": "View on map: {name} (opens in a new tab)"
+    "map_label": "View on map: {name} (opens in a new tab)",
+    "service_delivery_note": "Import duties are shown before you pay.",
+    "service_appointment_note": "Visit a boutique, or book a video call.",
+    "service_returns_note": "How to return or exchange a piece.",
+    "service_care_note": "Looking after your jewellery.",
+    "visit_text": "Book an appointment to see the pieces in person, in Hong Kong or Shanghai."
   },
   "listing": {
     "pieces": "{count} pieces",

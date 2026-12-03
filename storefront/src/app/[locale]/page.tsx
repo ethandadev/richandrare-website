@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { directionLinks, type BoutiqueMapLabels } from "@/components/boutique-map"
+import { BoutiqueMap } from "@/components/boutique-map"
 import Image, { getImageProps } from "next/image"
 import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
@@ -9,11 +9,11 @@ import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
 import { getHomeContent, getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
 import { ProductCard } from "@/components/product-card"
-import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
 import { Snowfall } from "@/components/snowfall"
 import { GiftsBand } from "@/components/gifts-band"
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { CalendarIcon, ParcelIcon, ReturnIcon, RulerIcon } from "@/components/icons"
 import { HeroRotator, type RotatorSlide } from "@/components/hero-rotator"
 import type { HeroSlide, Product } from "@/lib/types"
 import { pageMeta } from "@/lib/seo"
@@ -38,7 +38,6 @@ function pickSelected(products: Product[], order: string[]): Product[] {
 }
 
 /** Only the link address is used here: the right map service for each store (Amap in mainland China). */
-const NO_LABELS: BoutiqueMapLabels = { google: "", apple: "", amap: "", alt: "" }
 
 /**
  * The home picture is the largest thing on first paint, so it loads first, sized to the screen
@@ -68,6 +67,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const giftsOn = !/^(off|no|false|0)$/i.test((settings.gifts_band ?? "on").trim()) && !!settings.gifts_band_video && !!settings.gifts_band_image
   // Words and links under the seasonal pictures are staff settings; only a page on this site is accepted as a link.
   const onSite = (v?: string) => { const p = (v ?? "").trim(); return p.startsWith("/") && !p.startsWith("//") ? p : null }
+  const mapLabels = { google: t.service.directions_google, apple: t.service.directions_apple, amap: t.service.directions_amap, alt: t.service.map_alt }
   const giftsLink = onSite(settings.gifts_band_link)
   const pieceBoxOn = /^(on|yes|true|1)$/i.test((settings.piece_box ?? "").trim()) && !!settings.piece_box_image
   const pieceBoxLink = onSite(settings.piece_box_link)
@@ -88,11 +88,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
   const stories = [...home.collection_stories].sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
-  const heroHandle = hero?.link?.split("/").pop()
-  // Two editorial pictures: the first Rare and the first Rich collection that the hero doesn't already show.
-  const pair = (["rare", "rich"] as const)
-    .map((f) => stories.find((s) => s.family === f && s.banner_url && s.collection_handle !== heroHandle))
-    .filter((s): s is NonNullable<typeof s> => !!s)
   const selected = pickSelected(products, collections.map((c) => c.handle))
   const wished = new Set(wish)
   const carousel = { previous: t.home.previous, next: t.home.next }
@@ -125,8 +120,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
-      {selected.length > 0 && (
-        <div className="h-night">
+      {/* One dark run from the hero down to the footer, the way Cartier's festive page does it; only the footer is light. */}
+      <div className="h-night">
+        {selected.length > 0 && (
           <section className="h-block wrap" aria-labelledby="creations-title">
             <h2 id="creations-title" className="h-title">{t.home.creations_title}</h2>
             <Carousel className="h-creations" labels={carousel} labelledBy="creations-title">
@@ -136,36 +132,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Carousel>
             <p className="h-more"><Link className="more-link" href={href("/jewellery")}>{t.nav.all_collections}</Link></p>
           </section>
-        </div>
-      )}
+        )}
 
       {giftsOn && (
-        <GiftsBand video={settings.gifts_band_video} videoMobile={settings.gifts_band_video_mobile || undefined} image={settings.gifts_band_image} imageMobile={settings.gifts_band_image_mobile || undefined} />
-      )}
-
-      {giftsOn && (settings.gifts_band_title || settings.gifts_band_text) && (
-        <section className="h-caption wrap" aria-labelledby="gifts-title">
-          {settings.gifts_band_title && <h2 id="gifts-title">{settings.gifts_band_title}</h2>}
-          {settings.gifts_band_text && <p>{settings.gifts_band_text}</p>}
-          {settings.gifts_band_link_label && giftsLink && <Link className="more-link" href={href(giftsLink)}>{settings.gifts_band_link_label}</Link>}
-        </section>
-      )}
-
-      {pair.length === 2 && (
-        <section className="h-pair">
-          {pair.map((s) => {
-            const name = titleOf.get(s.collection_handle) ?? s.collection_handle
-            return (
-              <Link key={s.id} className="h-pair-item" href={href(`/collections/${s.collection_handle}`)}>
-                <div className="h-pair-pic">
-                  <Image src={s.banner_url!} alt="" fill sizes="(min-width: 720px) 50vw, 100vw" />
-                </div>
-                <span className="h-pair-name">{name}</span>
-                <span className="h-link">{t.home.discover}</span>
-              </Link>
-            )
-          })}
-        </section>
+        <GiftsBand video={settings.gifts_band_video} videoMobile={settings.gifts_band_video_mobile || undefined} image={settings.gifts_band_image} imageMobile={settings.gifts_band_image_mobile || undefined}>
+          {(settings.gifts_band_title || settings.gifts_band_text) && (
+            <div className="h-caption h-caption--over" role="group" aria-labelledby={settings.gifts_band_title ? "gifts-title" : undefined}>
+              {settings.gifts_band_title && <h2 id="gifts-title">{settings.gifts_band_title}</h2>}
+              {settings.gifts_band_text && <p>{settings.gifts_band_text}</p>}
+              {settings.gifts_band_link_label && giftsLink && <Link className="more-link" href={href(giftsLink)}>{settings.gifts_band_link_label}</Link>}
+            </div>
+          )}
+        </GiftsBand>
       )}
 
       {shopCategories.length > 0 && (
@@ -230,26 +208,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="h-boutique-list">
           {home.boutiques.map((b) => (
             <div key={b.id} className="h-boutique">
+              <BoutiqueMap boutique={b} locale={locale} labels={mapLabels} />
               <h3>{b.name}</h3>
               <p>{b.address}</p>
               <p className="muted">{b.hours}</p>
-              <a className="more-link with-icon" href={directionLinks(b, locale, NO_LABELS)[0].href} target="_blank" rel="noopener noreferrer" aria-label={fill(t.home.map_label, { name: b.name })}>
-                <PinIcon />{t.service.map}
-              </a>
             </div>
           ))}
+        </div>
+        <div className="h-visit">
+          <p>{t.home.visit_text}</p>
+          <Link className="btn" href={href("/client-service#appointment")}>{t.home.service_appointment}</Link>
         </div>
       </section>
 
       <nav className="h-services" aria-labelledby="services-title">
-        <h2 id="services-title" className="h-title">{t.home.services_title}</h2>
-        <ul className="wrap">
-          <li><Link className="more-link" href={href("/info/delivery")}>{t.home.service_delivery}</Link></li>
-          <li><Link className="more-link" href={href("/client-service#appointment")}>{t.home.service_appointment}</Link></li>
-          <li><Link className="more-link" href={href("/info/returns")}>{t.home.service_returns}</Link></li>
-          <li><Link className="more-link" href={href("/info/care")}>{t.home.service_care}</Link></li>
-        </ul>
+        <div className="wrap">
+          <h2 id="services-title" className="h-title">{t.home.services_title}</h2>
+          <ul>
+            <li><Link href={href("/info/delivery")}><ParcelIcon /><strong>{t.home.service_delivery}</strong><span>{t.home.service_delivery_note}</span></Link></li>
+            <li><Link href={href("/client-service#appointment")}><CalendarIcon /><strong>{t.home.service_appointment}</strong><span>{t.home.service_appointment_note}</span></Link></li>
+            <li><Link href={href("/info/returns")}><ReturnIcon /><strong>{t.home.service_returns}</strong><span>{t.home.service_returns_note}</span></Link></li>
+            <li><Link href={href("/info/care")}><RulerIcon /><strong>{t.home.service_care}</strong><span>{t.home.service_care_note}</span></Link></li>
+          </ul>
+        </div>
       </nav>
+      </div>
       <ScrollReveal />
     </>
   )
