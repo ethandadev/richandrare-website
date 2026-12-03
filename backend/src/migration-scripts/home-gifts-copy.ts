@@ -12,12 +12,12 @@ type Wanted = { key: string; label: string; value: string; tr?: Tr }
  * The other languages are machine drafts for staff to review. Settings that already exist are left alone.
  */
 const WANTED: Wanted[] = [
-  { key: "gifts_band_title", label: "Gifts band heading", value: "Gifts for the season",
-    tr: { "zh-hk": "季節禮物", "zh-cn": "节日礼物", fr: "Des cadeaux pour la saison", es: "Regalos para la temporada", ja: "季節のギフト" } },
-  { key: "gifts_band_text", label: "Gifts band line under the heading", value: "Find a piece for someone you love.",
-    tr: { "zh-hk": "為你所愛的人，挑選一件珠寶。", "zh-cn": "为你所爱的人，挑选一件珠宝。", fr: "Trouvez une pièce pour quelqu'un que vous aimez.", es: "Encuentra una pieza para alguien a quien quieres.", ja: "大切な人へ贈る一点を見つけてください。" } },
-  { key: "gifts_band_link_label", label: "Gifts band link text (leave empty to hide the link)", value: "Discover the pieces",
-    tr: { "zh-hk": "探索作品", "zh-cn": "探索作品", fr: "Découvrir les pièces", es: "Descubrir las piezas", ja: "作品を見る" } },
+  { key: "gifts_band_title", label: "Gifts band heading", value: "Something for you",
+    tr: { "zh-hk": "送給你的心意", "zh-cn": "送给你的心意", fr: "Quelque chose pour vous", es: "Algo para ti", ja: "あなたへ" } },
+  { key: "gifts_band_text", label: "Gifts band line under the heading", value: "The cubs have found a few pieces worth giving.",
+    tr: { "zh-hk": "小老虎找到了幾件值得送出的珠寶。", "zh-cn": "小老虎找到了几件值得送出的珠宝。", fr: "Les petits tigres ont trouvé quelques pièces qui méritent d'être offertes.", es: "Los cachorros han encontrado algunas piezas que merece la pena regalar.", ja: "子トラたちが、贈りたくなる作品をいくつか見つけました。" } },
+  { key: "gifts_band_link_label", label: "Gifts band link text (leave empty to hide the link)", value: "See the pieces",
+    tr: { "zh-hk": "查看作品", "zh-cn": "查看作品", fr: "Voir les pièces", es: "Ver las piezas", ja: "作品を見る" } },
   { key: "gifts_band_link", label: "Gifts band link address (a page on this site, like /jewellery)", value: "/jewellery" },
   { key: "piece_box", label: "Piece on a gift box block (on or off, also needs a picture)", value: "off" },
   { key: "piece_box_image", label: "Piece on a gift box picture (4:5, 1080 x 1350)", value: "" },
