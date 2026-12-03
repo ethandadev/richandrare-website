@@ -1318,3 +1318,11 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 .site-footer .footer-bottom { position: relative; z-index: 4; padding-bottom: clamp(24px, 4vw, 40px); }
 .site-footer .footer-strip { margin-top: -9.5vw; pointer-events: none; }
 @media (max-width: 719px) { .site-footer .footer-strip { margin-top: -22vw; } }
+
+/* Ethan: no fade at the very bottom (it reads as more page below); desktop a little higher, phone a little lower. */
+.gifts-band.footer-strip::after { display: none; }
+.site-footer .footer-strip { margin-top: -11vw; }
+@media (max-width: 719px) { .site-footer .footer-strip { margin-top: -14vw; } }
+/* The clip's lowest rows soften to pale; the strip is drawn taller than its frame and cut off there so the roofs run to the bottom edge. */
+.gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 118%; object-position: 50% 0; }
+@media (max-width: 719px) { .gifts-band.footer-strip img, .gifts-band.footer-strip video { height: 110%; } }
