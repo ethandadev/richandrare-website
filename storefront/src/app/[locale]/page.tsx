@@ -65,11 +65,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Seasonal: staff switch it under Website > Texts and contacts ("off" hides it).
   const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
   const giftsOn = !/^(off|no|false|0)$/i.test((settings.gifts_band ?? "on").trim()) && !!settings.gifts_band_video && !!settings.gifts_band_image
+<<<<<<< HEAD
   // Words and links under the seasonal pictures are staff settings; only a page on this site is accepted as a link.
   const onSite = (v?: string) => { const p = (v ?? "").trim(); return p.startsWith("/") && !p.startsWith("//") ? p : null }
   const giftsLink = onSite(settings.gifts_band_link)
   const pieceBoxOn = /^(on|yes|true|1)$/i.test((settings.piece_box ?? "").trim()) && !!settings.piece_box_image
   const pieceBoxLink = onSite(settings.piece_box_link)
+=======
+>>>>>>> 2bc0cfb32a6c948b55fb1e6a12fddea9545077cc
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
   // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
@@ -140,6 +143,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {giftsOn && (
         <GiftsBand video={settings.gifts_band_video} videoMobile={settings.gifts_band_video_mobile || undefined} image={settings.gifts_band_image} imageMobile={settings.gifts_band_image_mobile || undefined} />
+<<<<<<< HEAD
       )}
 
       {giftsOn && (settings.gifts_band_title || settings.gifts_band_text) && (
@@ -148,6 +152,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {settings.gifts_band_text && <p>{settings.gifts_band_text}</p>}
           {settings.gifts_band_link_label && giftsLink && <Link className="more-link" href={href(giftsLink)}>{settings.gifts_band_link_label}</Link>}
         </section>
+=======
+>>>>>>> 2bc0cfb32a6c948b55fb1e6a12fddea9545077cc
       )}
 
       {pair.length === 2 && (
