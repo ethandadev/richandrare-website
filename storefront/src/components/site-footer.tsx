@@ -7,7 +7,7 @@ import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
 import { FooterGroup } from "./footer-group"
 import { LangSelect } from "./lang-select"
-import { FacebookIcon, InstagramIcon, XiaohongshuIcon } from "./icons"
+import { FacebookIcon, InstagramIcon, TaobaoIcon, XiaohongshuIcon } from "./icons"
 import { GiftsBand } from "./gifts-band"
 import "./site-footer.css"
 
@@ -24,6 +24,7 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
   const socials = [
     { name: "Xiaohongshu", href: web(settings.xiaohongshu), icon: <XiaohongshuIcon /> },
     { name: "Instagram", href: web(settings.instagram), icon: <InstagramIcon /> },
+    { name: "Taobao", href: web(settings.taobao), icon: <TaobaoIcon /> },
     { name: "Facebook", href: web(settings.facebook), icon: <FacebookIcon /> },
   ].filter((x): x is { name: string; href: string; icon: React.JSX.Element } => !!x.href)
   const stripOn = !/^(off|no|false|0)$/i.test((settings.footer_strip ?? "on").trim()) && !!settings.footer_strip_video && !!settings.footer_strip_image
