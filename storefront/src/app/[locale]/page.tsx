@@ -65,6 +65,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Seasonal: staff switch it under Website > Texts and contacts ("off" hides it).
   const snow = !/^(off|no|false|0)$/i.test((settings.hero_snow ?? "on").trim())
   const giftsOn = !/^(off|no|false|0)$/i.test((settings.gifts_band ?? "on").trim()) && !!settings.gifts_band_video && !!settings.gifts_band_image
+  // Words and links under the seasonal pictures are staff settings; only a page on this site is accepted as a link.
+  const onSite = (v?: string) => { const p = (v ?? "").trim(); return p.startsWith("/") && !p.startsWith("//") ? p : null }
+  const giftsLink = onSite(settings.gifts_band_link)
+  const pieceBoxOn = /^(on|yes|true|1)$/i.test((settings.piece_box ?? "").trim()) && !!settings.piece_box_image
+  const pieceBoxLink = onSite(settings.piece_box_link)
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
   // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
@@ -137,6 +142,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <GiftsBand video={settings.gifts_band_video} videoMobile={settings.gifts_band_video_mobile || undefined} image={settings.gifts_band_image} imageMobile={settings.gifts_band_image_mobile || undefined} />
       )}
 
+      {giftsOn && (settings.gifts_band_title || settings.gifts_band_text) && (
+        <section className="h-caption wrap" aria-labelledby="gifts-title">
+          {settings.gifts_band_title && <h2 id="gifts-title">{settings.gifts_band_title}</h2>}
+          {settings.gifts_band_text && <p>{settings.gifts_band_text}</p>}
+          {settings.gifts_band_link_label && giftsLink && <Link className="more-link" href={href(giftsLink)}>{settings.gifts_band_link_label}</Link>}
+        </section>
+      )}
+
       {pair.length === 2 && (
         <section className="h-pair">
           {pair.map((s) => {
@@ -167,6 +180,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </li>
             ))}
           </Carousel>
+        </section>
+      )}
+
+      {pieceBoxOn && (
+        <section className="h-piecebox wrap" aria-label={settings.piece_box_title || undefined}>
+          <div className="h-piecebox-pic">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={settings.piece_box_image} alt="" width={1080} height={1350} loading="lazy" decoding="async" />
+          </div>
+          <div className="h-caption">
+            {settings.piece_box_title && <h2>{settings.piece_box_title}</h2>}
+            {settings.piece_box_text && <p>{settings.piece_box_text}</p>}
+            {settings.piece_box_link_label && pieceBoxLink && <Link className="more-link" href={href(pieceBoxLink)}>{settings.piece_box_link_label}</Link>}
+          </div>
         </section>
       )}
 

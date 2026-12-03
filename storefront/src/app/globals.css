@@ -1211,3 +1211,18 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 /* The clip's last rows are warm paper; the page may be white or, in dark mode, near black, so the last stretch fades into the page itself. */
 .gifts-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7%; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gifts-band video { display: none; } }
+
+/* Words under a seasonal picture: heading, one line, one underlined link, centred. */
+.h-caption { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.h-caption h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.625rem, 2.6vw, 2.375rem); margin: 0; }
+.h-caption p { margin: 0; max-width: 36ch; font-family: var(--serif); font-size: var(--step-1); color: var(--ink-2); text-wrap: balance; }
+.h-caption .more-link { margin-top: 6px; }
+.h-caption.wrap { padding-block: clamp(32px, 5vw, 64px) clamp(48px, 6vw, 88px); }
+/* Piece on a gift box: an upright framed picture with its words beside it, stacked on phones. */
+.h-piecebox { display: grid; gap: 28px; justify-items: center; padding-block: clamp(48px, 7vw, 112px); }
+.h-piecebox-pic { width: min(100%, 520px); aspect-ratio: 4 / 5; background: var(--paper-2); overflow: hidden; }
+.h-piecebox-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 900px) {
+  .h-piecebox { grid-template-columns: minmax(0, 520px) minmax(0, 420px); justify-content: center; align-items: center; gap: clamp(48px, 7vw, 112px); }
+  .h-piecebox .h-caption { justify-items: start; text-align: left; }
+}
