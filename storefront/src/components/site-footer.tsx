@@ -30,16 +30,28 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="footer-top">
-          <span className="logo" role="img" aria-label={t.meta.title} />
-          {settings.tagline && <p className="footer-tagline">{settings.tagline}</p>}
-        </div>
         <div className="footer-grid">
+          <div className="footer-brand">
+            <span className="logo" role="img" aria-label={t.meta.title} />
+            {settings.tagline && <p className="footer-tagline">{settings.tagline}</p>}
+            <ul>
+              {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`} className="tabular">{phone}</a></li>}
+              {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+            </ul>
+            {socials.length > 0 && (
+              <div className="footer-social">
+                <h2 id="follow-title">{t.footer.follow}</h2>
+                <ul aria-labelledby="follow-title">
+                  {socials.map((x) => (
+                    <li key={x.name}><a className="social-link" href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${t.footer.new_tab}`}>{x.icon}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
           <FooterGroup id="footer-service" title={t.footer.service}>
             <ul>
               <li><Link href={href("/client-service")}>{t.footer.contact}</Link></li>
-              {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`} className="tabular">{phone}</a></li>}
-              {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
               <li><Link href={href("/client-service#appointment")}>{t.footer.appointment}</Link></li>
               {group("service").map((p) => <li key={p.handle}><Link href={href(`/info/${p.handle}`)}>{p.title}</Link></li>)}
             </ul>
@@ -56,31 +68,19 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
               {group("legal").map((p) => <li key={p.handle}><Link href={href(`/info/${p.handle}`)}>{p.title}</Link></li>)}
             </ul>
           </FooterGroup>
-          {socials.length > 0 && (
-            <div className="footer-social">
-              <h2 id="follow-title">{t.footer.follow}</h2>
-              <ul aria-labelledby="follow-title">
-                {socials.map((x) => (
-                  <li key={x.name}><a className="social-link" href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${t.footer.new_tab}`}>{x.icon}</a></li>
-                ))}
-              </ul>
-            </div>
-          )}
+        </div>
+        <div className="footer-bottom">
+          {/* One sentence per language, with its own punctuation: "seller" is the whole line, "rights" the line when no seller is set. */}
+          <p>{settings.seller_name ? fill(t.footer.seller, { year, seller: settings.seller_name }) : fill(t.footer.rights, { year })}</p>
+          <div className="footer-controls">
+            <Suspense fallback={null}><LangSelect locale={locale} label={t.nav.language} /></Suspense>
+            <ThemeSwitch labels={t.footer} />
+          </div>
         </div>
       </div>
       {stripOn && (
         <GiftsBand className="footer-strip" width={1920} height={240} video={settings.footer_strip_video} videoMobile={settings.footer_strip_video_mobile || undefined} image={settings.footer_strip_image} imageMobile={settings.footer_strip_image_mobile || undefined} />
       )}
-      <div className="footer-bar">
-        <div className="wrap footer-bottom">
-          <div className="footer-controls">
-            <Suspense fallback={null}><LangSelect locale={locale} label={t.nav.language} /></Suspense>
-            <ThemeSwitch labels={t.footer} />
-          </div>
-          {/* One sentence per language, with its own punctuation: "seller" is the whole line, "rights" the line when no seller is set. */}
-          <p>{settings.seller_name ? fill(t.footer.seller, { year, seller: settings.seller_name }) : fill(t.footer.rights, { year })}</p>
-        </div>
-      </div>
     </footer>
   )
 }
