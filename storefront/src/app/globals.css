@@ -1186,3 +1186,8 @@ select.select:not(.qty-select select, .theme-switch select):dir(rtl) { backgroun
 /* The appearance select is as wide as its longest option; size it to the chosen one so the chevron sits next to the word. */
 .theme-switch select { field-sizing: content; }
 .lang-bar .wrap > span { text-wrap: pretty; }
+
+/* ---------- Line breaks ---------- */
+/* Headings break evenly; running text avoids a single word on the last line (French and Spanish run longer than English). */
+h1, h2, h3, h4, .choice label strong { text-wrap: balance; }
+p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
