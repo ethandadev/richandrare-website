@@ -13,6 +13,7 @@ import { PinIcon } from "@/components/icons"
 import { Carousel } from "@/components/carousel"
 import { Snowfall } from "@/components/snowfall"
 import { GiftsBand } from "@/components/gifts-band"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { HeroRotator, type RotatorSlide } from "@/components/hero-rotator"
 import type { HeroSlide, Product } from "@/lib/types"
 import { pageMeta } from "@/lib/seo"
@@ -249,6 +250,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <li><Link className="more-link" href={href("/info/care")}>{t.home.service_care}</Link></li>
         </ul>
       </nav>
+      <ScrollReveal />
     </>
   )
 }
