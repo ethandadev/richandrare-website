@@ -51,10 +51,12 @@ type Props = {
   /** Load the first row at once. Off below a banner, which is the larger picture and should load first. */
   eagerFirstRow?: boolean
   editorial?: Editorial[]
+  /** Name of the default order when the list arrives already arranged (not newest first). */
+  defaultSortLabel?: string
 }
 
 /** Filter, sort and "show more" all live in the address, so refresh and back keep the view. */
-export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true, editorial = [] }: Props) {
+export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true, editorial = [], defaultSortLabel }: Props) {
   const filter = chips.some((c) => c.value === query.filter) ? query.filter : undefined
   const filtered = filter ? products.filter((p) => match(p, filter)) : products
   const sorted = sortProducts(filtered, query.sort)
@@ -100,7 +102,7 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
               then jumped down the page. */}
           <Suspense>
             <SortSelect label={t.listing.sort} value={query.sort || "newest"} options={[
-              { value: "newest", label: t.listing.sort_newest },
+              { value: "newest", label: defaultSortLabel ?? t.listing.sort_newest },
               { value: "price_asc", label: t.listing.sort_price_asc },
               { value: "price_desc", label: t.listing.sort_price_desc },
             ]} />
