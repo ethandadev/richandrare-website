@@ -29,7 +29,7 @@ export default async function CategoryPage({ params, searchParams }: Params) {
   const products = await listProducts(locale, { category_id: cat.id })
   const present = new Set(products.map((p) => p.collection?.handle).filter(Boolean))
   const chips = collections.filter((c) => present.has(c.handle)).map((c) => ({ value: c.handle, label: c.title }))
-  // Tiles between the pieces: the photograph of each collection in this category, the best represented first.
+  // Tiles between the pieces: the photograph of each collection (never one marked temporary) in this category, the best represented first.
   const perCollection = new Map<string, number>()
   for (const p of products) if (p.collection) perCollection.set(p.collection.handle, (perCollection.get(p.collection.handle) ?? 0) + 1)
   const editorial = collections
@@ -37,8 +37,8 @@ export default async function CategoryPage({ params, searchParams }: Params) {
     .sort((a, b) => (perCollection.get(b.handle) ?? 0) - (perCollection.get(a.handle) ?? 0))
     .flatMap((c) => {
       const s = stories.find((x) => x.collection_handle === c.handle)
-      return s?.thumbnail_url
-        ? [{ src: s.thumbnail_url, href: `/${locale}/collections/${c.handle}`, caption: c.title, placeholder: s.is_placeholder, chip: c.handle }]
+      return s?.thumbnail_url && !s.is_placeholder
+        ? [{ src: s.thumbnail_url, href: `/${locale}/collections/${c.handle}`, caption: c.title, chip: c.handle }]
         : []
     })
 
