@@ -34,6 +34,11 @@ function pickSelected(products: Product[], order: string[]): Product[] {
     const p = products.find((x) => x.collection?.handle === handle && x.thumbnail)
     if (p) out.push(p)
   }
+  // With few collections stocked, one piece each leaves the row short: fill it with other pieces, newest first.
+  for (const p of products) {
+    if (out.length >= 8) break
+    if (p.thumbnail && !out.includes(p)) out.push(p)
+  }
   return out.slice(0, 8)
 }
 

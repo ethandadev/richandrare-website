@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import type { Dictionary } from "@/lib/dictionary"
 import type { Page } from "@/lib/types"
+import { keepBrand } from "@/lib/format"
 import { CalendarIcon, MessageIcon, PhoneIcon } from "./icons"
 import "./info-shell.css"
 
@@ -41,7 +42,7 @@ export function InfoShell({ t, title, group, current, links, settings, href, chi
       <header className="info-head">
         <div className="wrap">
           {group && <p className="info-kicker">{group}</p>}
-          <h1>{title}</h1>
+          <h1>{keepBrand(title)}</h1>
         </div>
       </header>
       <div className={`wrap info-body${links.length > 1 ? "" : " info-body--solo"}`}>

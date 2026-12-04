@@ -292,7 +292,7 @@ function stripeAppearance() {
   const css = getComputedStyle(document.documentElement)
   const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
   const paper = v("--paper", "#ffffff")
-  const dark = css.colorScheme === "dark" || paper.toLowerCase() === "#10161f"
+  const dark = css.colorScheme === "dark"
   const focus = v("--focus", "#2f6f84")
   const line = v("--field-line", "#848d9a")
   return {

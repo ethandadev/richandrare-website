@@ -36,7 +36,7 @@ export default async function SearchPage({ params, searchParams }: Params) {
   const wished = new Set(wish)
   const categoryLinks = (
     <ul className="chips">
-      {categories.map((c) => <li key={c.id}><Link className="link-btn" href={`/${locale}/c/${c.handle}`}>{c.name}</Link></li>)}
+      {categories.map((c) => <li key={c.id}><Link className="chip" href={`/${locale}/c/${c.handle}`}>{c.name}</Link></li>)}
     </ul>
   )
   return (

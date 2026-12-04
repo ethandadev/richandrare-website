@@ -7,6 +7,7 @@ import type { ShapedPage } from "@/lib/markdown"
 import { getBoutiques, getPress, getSettings } from "@/lib/data/content"
 import { getListedCollections, getCollectionStories } from "@/lib/data/catalog"
 import "@/components/info-shell.css"
+import { keepBrand } from "@/lib/format"
 import "./about.css"
 
 /**
@@ -37,7 +38,7 @@ export async function AboutPage({ locale, t, page, shaped }: { locale: Locale; t
       <header className="about-hero">
         <Image src="/images/craft.webp" alt="" fill priority sizes="100vw" />
         <div className="about-hero-copy">
-          <h1>{page.title}</h1>
+          <h1>{keepBrand(page.title)}</h1>
           {settings.tagline && <p>{settings.tagline}</p>}
         </div>
       </header>
