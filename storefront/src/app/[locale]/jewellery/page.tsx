@@ -3,7 +3,7 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { HIDDEN_FROM_NAV, getCategories, getCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
+import { HIDDEN_FROM_NAV, getCategories, getListedCollections, getCollectionStories, getRegion, listProducts } from "@/lib/data/catalog"
 import { getWishlistIds } from "@/lib/data/customer"
 import { Listing, type ListingQuery } from "@/components/listing"
 import { pageMeta } from "@/lib/seo"
@@ -29,7 +29,7 @@ export default async function JewelleryPage({ params, searchParams }: Params) {
   const locale = raw as Locale
   getRegion().catch(() => {})
   const [t, categories, collections, stories, query, wish, products] = await Promise.all([
-    getDictionary(locale), getCategories(locale), getCollections(locale), getCollectionStories(locale), searchParams, getWishlistIds(),
+    getDictionary(locale), getCategories(locale), getListedCollections(locale), getCollectionStories(locale), searchParams, getWishlistIds(),
     listProducts(locale, {}),
   ])
   const story = new Map(stories.map((s) => [s.collection_handle, s]))

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { HTML_LANG, LOCALES } from "@/lib/i18n"
 import { SITE } from "@/lib/seo"
-import { HIDDEN_FROM_NAV, getCategories, getCollections, listProducts } from "@/lib/data/catalog"
+import { HIDDEN_FROM_NAV, getCategories, getListedCollections, listProducts } from "@/lib/data/catalog"
 import { getFooterPages } from "@/lib/data/content"
 
 export const revalidate = 3600
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const safe = async <T,>(p: Promise<T[]>): Promise<T[]> => p.catch(() => [])
   const [categories, collections, pages, products] = await Promise.all([
     safe(getCategories("en")),
-    safe(getCollections("en")),
+    safe(getListedCollections("en")),
     safe(getFooterPages("en")),
     safe(listProducts("en", {}, { fields: "id,handle" })),
   ])
