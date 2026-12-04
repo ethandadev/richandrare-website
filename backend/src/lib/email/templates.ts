@@ -63,7 +63,7 @@ function button(label: string, url: string) {
 function footer(l: EmailLocale, brand: Brand) {
   const t = STRINGS[l]
   const mail = `<a href="mailto:${esc(brand.csEmail)}" style="color:${INK}">${esc(brand.csEmail)}</a>`
-  return `${fill(esc(t.contact), { email: mail })}<br>${esc(t.address_line)}`
+  return `${fill(esc(t.contact), { email: mail })}<br>${esc(t.no_payment_request)}<br>${esc(t.address_line)}`
 }
 
 /** Same style as the shop: no ".00" on whole amounts. */
