@@ -151,8 +151,14 @@ Do these in the Cloudflare dashboard for `richandrare.hk`.
    After overwriting a catalogue photo at the same address, use **Caching >
    Configuration > Purge Everything** and `docker compose up -d --force-recreate storefront`
    (a plain restart keeps the resized copies).
-10. **Turnstile**: add a widget for `richandrare.hk`. The site key goes in
-    `.env` (`TURNSTILE_SITE_KEY`), the secret in `env/backend.env`.
+10. **Turnstile**: one widget covers `richandrare.hk` and `test.richandrare.hk`
+    (created 2026-12-04, named "Rich & Rare shop forms", site key
+    `0x4AAAAAAGe40PnEcwWz2YdQ`). The site key goes in `.env` (`TURNSTILE_SITE_KEY`)
+    and is built into the shop, so rebuild the storefront after setting it. The
+    secret (Cloudflare dashboard, Turnstile, the widget's settings) goes in
+    `env/backend.env` as `TURNSTILE_SECRET_KEY`. Sign in, create an account,
+    password reset and the appointment form all refuse a request without a
+    valid check, and in production a missing secret refuses every one of them.
 11. **Speed > Optimization**: Brotli on, HTTP/3 on, Early Hints on. **Rocket
     Loader off** (it delays the shop's own scripts and breaks its security
     policy). **Caching > Tiered Cache**: Smart Tiered Caching on, so far-away
