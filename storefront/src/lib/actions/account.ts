@@ -6,13 +6,15 @@ import { medusa, MedusaError } from "../medusa"
 import { isLocale } from "../i18n"
 import { clearAuthToken, clearCartId, clearLastOrderId, getAuthToken, getCartId, setAuthToken } from "../data/session"
 
-type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "error" }
+type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "check" | "error" }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
 
 function mapError(e: unknown): Result {
   if (e instanceof MedusaError) {
     if (e.status === 429) return { ok: false, error: "rate" }
+    // The Turnstile check was missing, expired or refused.
+    if (e.type === "captcha_failed") return { ok: false, error: "check" }
     // Medusa answers a taken email with 401 "Identity with email already exists", so check the message first.
     if (/exist/i.test(e.message)) return { ok: false, error: "exists" }
     if (e.status === 401) return { ok: false, error: "invalid" }
@@ -68,17 +70,17 @@ async function atLeast<T>(started: number, ms: number, value: T): Promise<T> {
   return value
 }
 
-export async function signIn(email: string, password: string): Promise<Result> {
+export async function signIn(email: string, password: string, turnstile_token = ""): Promise<Result> {
   const started = Date.now()
-  const result = await signInNow(email, password)
+  const result = await signInNow(email, password, turnstile_token)
   return result.ok ? result : atLeast(started, FAILED_SIGN_IN_MS, result)
 }
 
-async function signInNow(email: string, password: string): Promise<Result> {
+async function signInNow(email: string, password: string, turnstile_token: string): Promise<Result> {
   const e = String(email || "").trim().toLowerCase().slice(0, 200)
   if (!EMAIL.test(e) || !password) return { ok: false, error: "invalid" }
   try {
-    const { token } = await authFetch("/auth/customer/emailpass", { email: e, password: String(password).slice(0, 200) })
+    const { token } = await authFetch("/auth/customer/emailpass", { email: e, password: String(password).slice(0, 200), turnstile_token: String(turnstile_token || "").slice(0, 4096) })
     if (typeof token !== "string") return { ok: false, error: "invalid" }
     await setAuthToken(token)
     await claimCart()
@@ -93,14 +95,14 @@ async function signInNow(email: string, password: string): Promise<Result> {
  * Step one of a new account. The answer never says whether the email already has an account:
  * the backend emails either a link to finish, or a note that one exists.
  */
-export async function requestAccount(input: { email: string; first_name: string; last_name: string; locale: string }): Promise<Result> {
+export async function requestAccount(input: { email: string; first_name: string; last_name: string; locale: string; turnstile_token?: string }): Promise<Result> {
   const email = String(input.email || "").trim().toLowerCase().slice(0, 200)
   const first_name = String(input.first_name || "").trim().slice(0, 80)
   const last_name = String(input.last_name || "").trim().slice(0, 80)
   if (!EMAIL.test(email)) return { ok: false, error: "email" }
   if (!first_name || !last_name) return { ok: false, error: "required" }
   try {
-    await authFetch("/store/account-requests", { email, first_name, last_name, locale: isLocale(input.locale) ? input.locale : "en" })
+    await authFetch("/store/account-requests", { email, first_name, last_name, locale: isLocale(input.locale) ? input.locale : "en", turnstile_token: String(input.turnstile_token || "").slice(0, 4096) })
     return { ok: true }
   } catch (err) {
     return mapError(err)
@@ -140,12 +142,17 @@ export async function signOut(localeRaw: string) {
 }
 
 /** Always answers the same way, so the form does not reveal which emails have accounts. */
-export async function requestPasswordReset(email: string, localeRaw?: string): Promise<{ ok: true }> {
+export async function requestPasswordReset(email: string, localeRaw?: string, turnstile_token = ""): Promise<{ ok: true } | { ok: false; error: "check" }> {
   const e = String(email || "").trim().toLowerCase().slice(0, 200)
   // The backend only uses the language to pick the email's wording and link.
   const locale = isLocale(localeRaw) ? localeRaw : "en"
   if (EMAIL.test(e)) {
-    await authFetch("/auth/customer/emailpass/reset-password", { identifier: e, metadata: { locale } }).catch(() => undefined)
+    try {
+      await authFetch("/auth/customer/emailpass/reset-password", { identifier: e, metadata: { locale }, turnstile_token: String(turnstile_token || "").slice(0, 4096) })
+    } catch (err) {
+      // Only a failed check is told apart: anything else answers the same, so the form never shows which emails have accounts.
+      if (err instanceof MedusaError && err.type === "captcha_failed") return { ok: false, error: "check" }
+    }
   }
   return { ok: true }
 }

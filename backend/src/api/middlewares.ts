@@ -4,6 +4,7 @@ import { rateLimit } from "../lib/rate-limit"
 import { guardCartOwner } from "../lib/cart-owner"
 import { requireCloudflareAccess } from "../lib/cf-access"
 import { refuseSignedOutTokens } from "../lib/signed-out"
+import { requireTurnstile } from "../lib/turnstile-guard"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreAccountRequestSchema } from "./store/account-requests/route"
 import { StoreAccountCompleteSchema } from "./store/account-requests/complete/route"
@@ -41,22 +42,22 @@ export default defineMiddlewares({
       middlewares: [cfAccess, authenticate("user", ["session", "bearer"]), staffGuard],
     },
 
-    // Sign-in, sign-up and password reset: slow down guessing.
-    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login-ip", 100, 10 * MINUTE), rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true })] },
+    // Sign-in, sign-up and password reset: slow down guessing, and ask Cloudflare Turnstile to confirm a person is there.
+    { matcher: "/auth/customer/emailpass", method: ["POST"], middlewares: [rateLimit("customer-login-ip", 100, 10 * MINUTE), rateLimit("customer-login", 10, 10 * MINUTE, { perEmail: true }), requireTurnstile()] },
     // Accounts are made through /store/account-requests, which never says whether an email is taken.
     // Medusa's own sign-up answers "already exists", so it is closed to the public.
     { matcher: "/auth/customer/emailpass/register", method: ["POST"], middlewares: [closed] },
     {
       matcher: "/store/account-requests",
       method: ["POST"],
-      middlewares: [rateLimit("account-request-ip", 10, 60 * MINUTE), rateLimit("account-request", 3, 60 * MINUTE, { perEmail: true }), validateAndTransformBody(StoreAccountRequestSchema)],
+      middlewares: [rateLimit("account-request-ip", 10, 60 * MINUTE), rateLimit("account-request", 3, 60 * MINUTE, { perEmail: true }), requireTurnstile(), validateAndTransformBody(StoreAccountRequestSchema)],
     },
     {
       matcher: "/store/account-requests/complete",
       method: ["POST"],
       middlewares: [rateLimit("account-complete", 10, 60 * MINUTE), validateAndTransformBody(StoreAccountCompleteSchema)],
     },
-    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset-ip", 30, 60 * MINUTE), rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true })] },
+    { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset-ip", 30, 60 * MINUTE), rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true }), requireTurnstile()] },
     { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login-ip", 30, 15 * MINUTE), rateLimit("staff-login", 10, 15 * MINUTE, { perEmail: true })] },
     { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset-ip", 20, 60 * MINUTE), rateLimit("staff-reset", 3, 60 * MINUTE, { perEmail: true })] },
     { matcher: "/store/customers", method: ["POST"], middlewares: [rateLimit("customer-create", 5, 60 * MINUTE)] },

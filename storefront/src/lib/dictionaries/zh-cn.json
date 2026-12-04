@@ -272,7 +272,18 @@
     "continue": "继续",
     "create_title": "完成创建账户",
     "create_lead": "设置密码即可完成。",
-    "start_again": "重新开始"
+    "start_again": "重新开始",
+    "signed_out_lead": "在同一处查看订单，并保存你的心愿清单。",
+    "create_blurb": "请输入姓名和邮箱，我们会发送链接让你设置密码。",
+    "show_password": "显示密码",
+    "hide_password": "隐藏密码",
+    "check_failed": "安全验证未能完成，请重试。",
+    "protected": "由 Cloudflare Turnstile 保护",
+    "wishlist_pieces": "已保存 {count} 件",
+    "orders_view": "查看订单",
+    "pieces_in_order": "{count} 件作品",
+    "piece_in_order": "1 件作品",
+    "help": "订单或作品需要帮助？"
   },
   "wishlist": {
     "title": "心愿清单",

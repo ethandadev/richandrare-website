@@ -272,7 +272,18 @@
     "continue": "Continuar",
     "create_title": "Termina de crear tu cuenta",
     "create_lead": "Elige una contraseña para terminar.",
-    "start_again": "Empezar de nuevo"
+    "start_again": "Empezar de nuevo",
+    "signed_out_lead": "Sigue tus pedidos y guarda tu lista de deseos en un solo lugar.",
+    "create_blurb": "Indica tu nombre y tu correo. Te enviaremos un enlace para elegir una contraseña.",
+    "show_password": "Mostrar contraseña",
+    "hide_password": "Ocultar contraseña",
+    "check_failed": "La comprobación de seguridad no se completó. Inténtalo de nuevo.",
+    "protected": "Protegido por Cloudflare Turnstile",
+    "wishlist_pieces": "{count} guardada(s)",
+    "orders_view": "Ver pedido",
+    "pieces_in_order": "{count} piezas",
+    "piece_in_order": "1 pieza",
+    "help": "¿Necesitas ayuda con un pedido o una pieza?"
   },
   "wishlist": {
     "title": "Lista de deseos",

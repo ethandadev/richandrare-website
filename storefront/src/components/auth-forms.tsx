@@ -5,19 +5,31 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { completeAccount, requestAccount, requestPasswordReset, resetPassword, signIn, signOut } from "@/lib/actions/account"
 import type { Dictionary } from "@/lib/dictionary"
+import { Turnstile, type TurnstileHandle } from "./turnstile"
 
 type T = Dictionary["account"]
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** Shared field with blur-first validation: errors appear on leaving a field, then update as the person types. */
-function Field({ id, label, type = "text", value, onChange, error, onBlur, auto, hint, inputMode }: {
+function Field({ id, label, type = "text", value, onChange, error, onBlur, auto, hint, inputMode, reveal }: {
   id: string; label: string; type?: string; value: string; onChange: (v: string) => void; error?: string; onBlur?: () => void; auto?: string; hint?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]
+  /** Labels for a show and hide button on a password field. */
+  reveal?: { show: string; hide: string }
 }) {
+  const [shown, setShown] = useState(false)
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} className="input" type={type} value={value} autoComplete={auto} inputMode={inputMode} aria-invalid={!!error}
-        aria-describedby={error ? `${id}-e` : hint ? `${id}-h` : undefined} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} />
+      <div className={reveal ? "input-wrap" : undefined}>
+        <input id={id} className="input" type={reveal && shown ? "text" : type} value={value} autoComplete={auto} inputMode={inputMode} aria-invalid={!!error}
+          autoCapitalize={type === "text" ? undefined : "none"} spellCheck={type === "text" ? undefined : false}
+          aria-describedby={error ? `${id}-e` : hint ? `${id}-h` : undefined} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} />
+        {reveal && (
+          <button type="button" className="reveal" aria-pressed={shown} onClick={() => setShown((v) => !v)}>
+            {shown ? reveal.hide : reveal.show}
+          </button>
+        )}
+      </div>
       {hint && !error && <span id={`${id}-h`} className="small muted">{hint}</span>}
       {error && <span id={`${id}-e`} className="field-error">{error}</span>}
     </div>
@@ -52,6 +64,7 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
   const [err, setErr] = useState<{ email?: string; password?: string; form?: string }>({})
   const [busy, run] = useBusy(() => setErr({ form: t.errors.generic }))
   const router = useRouter()
+  const check = useRef<TurnstileHandle>(null)
   const emailErr = (v: string) => (EMAIL.test(v.trim()) ? undefined : t.errors.email)
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
@@ -60,21 +73,23 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
         const pe = !password ? t.errors.password_required : undefined
         setErr({ email: ee, password: pe }); focusFirst([["si-email", ee], ["si-pw", pe]]); return
       }
-      const res = await signIn(email.trim(), password)
+      const res = await signIn(email.trim(), password, check.current?.token() ?? "")
+      check.current?.reset()
       if (res.ok) {
         // Back to where sign-in was asked for: the wish list, or an order opened from its link.
         const dest = next === "wishlist" ? "/wishlist" : next && /^order_[A-Za-z0-9]{10,40}$/.test(next) ? `/order/${next}` : "/account"
         router.push(`/${locale}${dest}`); router.refresh()
       }
-      else setErr({ form: res.error === "rate" ? t.errors.rate : t.errors.invalid })
+      else setErr({ form: res.error === "rate" ? t.errors.rate : res.error === "check" ? t.check_failed : t.errors.invalid })
     }) }}>
       <h2>{t.sign_in}</h2>
       {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
       <Field id="si-email" label={t.email} type="email" auto="email" inputMode="email" value={email}
         onChange={(v) => { setEmail(v); if (err.email) setErr((x) => ({ ...x, email: emailErr(v) })) }}
         onBlur={() => email && setErr((x) => ({ ...x, email: emailErr(email) }))} error={err.email} />
-      <Field id="si-pw" label={t.password} type="password" auto="current-password" value={password}
+      <Field id="si-pw" label={t.password} type="password" auto="current-password" value={password} reveal={{ show: t.show_password, hide: t.hide_password }}
         onChange={(v) => { setPassword(v); if (err.password && v) setErr((x) => ({ ...x, password: undefined })) }} error={err.password} />
+      <Turnstile handle={check} locale={locale} action="sign-in" />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.signing_in : t.sign_in}</button>
       <Link className="small" href={`/${locale}/account/reset`}>{t.forgot}</Link>
     </form>
@@ -86,6 +101,7 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
   const [err, setErr] = useState<Record<string, string | undefined>>({})
   const [sentTo, setSentTo] = useState<string | null>(null)
   const [busy, run] = useBusy(() => setErr({ form: t.errors.generic }))
+  const turnstile = useRef<TurnstileHandle>(null)
   const check = (k: string, val: string) =>
     k === "email" ? (EMAIL.test(val.trim()) ? undefined : t.errors.email)
     : val.trim() ? undefined : t.errors.required.replace("{field}", k === "first_name" ? t.first_name : t.last_name)
@@ -111,15 +127,18 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
         ? [["r-last", errs.last_name], ["r-first", errs.first_name], ["r-email", errs.email]]
         : [["r-first", errs.first_name], ["r-last", errs.last_name], ["r-email", errs.email]]
       if (Object.values(errs).some(Boolean)) { focusFirst(order); return }
-      const res = await requestAccount({ ...v, locale })
+      const res = await requestAccount({ ...v, locale, turnstile_token: turnstile.current?.token() ?? "" })
+      turnstile.current?.reset()
       if (res.ok) setSentTo(v.email.trim().toLowerCase())
       else if (res.error === "email") setErr({ email: t.errors.email })
-      else setErr({ form: res.error === "rate" ? t.errors.rate : t.errors.generic })
+      else setErr({ form: res.error === "rate" ? t.errors.rate : res.error === "check" ? t.check_failed : t.errors.generic })
     }) }}>
       <h2>{t.create}</h2>
+      <p className="muted auth-blurb">{t.create_blurb}</p>
       {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
       <div className="form-grid form-grid--2">{familyFirst ? [last, first] : [first, last]}</div>
       <Field id="r-email" label={t.email} type="email" auto="email" inputMode="email" value={v.email} onChange={set("email")} onBlur={blur("email")} error={err.email} />
+      <Turnstile handle={turnstile} locale={locale} action="register" />
       <button type="submit" className="btn btn--quiet btn--block" aria-disabled={busy || undefined}>{busy ? t.sending : t.continue}</button>
     </form>
   )
@@ -149,7 +168,7 @@ export function CreateAccountForm({ t, token, locale }: { t: T; token: string; l
       else setErr(res.error === "password_short" ? t.errors.password_short : res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>
       <p className="muted">{t.create_lead}</p>
-      <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw}
+      <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw} reveal={{ show: t.show_password, hide: t.hide_password }}
         onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.creating : t.create}</button>
     </form>
@@ -174,16 +193,23 @@ export function ResetRequestForm({ t, locale }: { t: T; locale: string }) {
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState<string>()
   const [formErr, setFormErr] = useState(false)
+  const [formMsg, setFormMsg] = useState<string>()
   const [busy, run] = useBusy(() => setFormErr(true))
+  const turnstile = useRef<TurnstileHandle>(null)
   if (sent) return <div className="auth-form"><p className="notice" role="status">{t.reset_sent}</p><Link className="more-link" href={`/${locale}/account`}>{t.back_to_sign_in}</Link></div>
   return (
     <form className="auth-form" noValidate onSubmit={(e) => { e.preventDefault(); run(async () => {
       setFormErr(false)
       if (!EMAIL.test(email.trim())) { setErr(t.errors.email); document.getElementById("rs-email")?.focus(); return }
-      await requestPasswordReset(email.trim(), locale); setSent(true)
+      setFormMsg(undefined)
+      const res = await requestPasswordReset(email.trim(), locale, turnstile.current?.token() ?? "")
+      turnstile.current?.reset()
+      if (res.ok) setSent(true)
+      else setFormMsg(t.check_failed)
     }) }}>
-      {formErr && <p className="notice notice--alert" role="alert">{t.errors.generic}</p>}
+      {(formErr || formMsg) && <p className="notice notice--alert" role="alert">{formMsg ?? t.errors.generic}</p>}
       <Field id="rs-email" label={t.email} type="email" auto="email" inputMode="email" value={email} onChange={(v) => { setEmail(v); if (err) setErr(EMAIL.test(v.trim()) ? undefined : t.errors.email) }} error={err} />
+      <Turnstile handle={turnstile} locale={locale} action="password-reset" />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.sending : t.reset_send}</button>
       <Link className="small" href={`/${locale}/account`}>{t.back_to_sign_in}</Link>
     </form>
@@ -214,7 +240,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
       else if (res.error === "invalid") setExpired(true)
       else setErr(res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>
-      <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
+      <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} reveal={{ show: t.show_password, hide: t.hide_password }} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.saving : t.set_password}</button>
     </form>
   )
