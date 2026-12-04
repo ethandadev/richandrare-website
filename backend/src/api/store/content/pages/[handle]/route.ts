@@ -10,5 +10,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const [page] = await content.listPages({ handle, is_published: true }, { take: 1 })
   if (!page) throw new MedusaError(MedusaError.Types.NOT_FOUND, "Page not found")
   await translate(req, [page])
-  res.json({ page })
+  // The staff-only review flag is not part of the public page.
+  const { needs_review: _needsReview, ...publicPage } = page as typeof page & { needs_review?: boolean }
+  res.json({ page: publicPage })
 }
