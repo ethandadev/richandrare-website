@@ -89,6 +89,8 @@ export type OrderEmailData = {
   tax: number
   total: number
   pickup: boolean
+  /** Address of the boutique chosen for collection; the Hong Kong boutique line is used when it is missing. */
+  pickupAddress?: string | null
   address: { name: string; lines: string[] } | null
   giftMessage: string | null
   outsideHongKong: boolean
@@ -117,7 +119,7 @@ ${i.ref ? `<div style="font-size:13px;color:${INK_2};font-variant-numeric:tabula
     `<tr><td style="padding:4px 0;color:${strong ? INK : INK_2};${strong ? "font-size:17px;" : ""}">${esc(label)}</td><td align="right" style="padding:4px 0;font-variant-numeric:tabular-nums;${strong ? "font-size:17px;" : ""}">${value}</td></tr>`
 
   const where = d.pickup
-    ? `<p style="margin:0 0 4px;font-size:13px;color:${INK_2}">${esc(t.pickup_at)}</p><p style="margin:0">${esc(t.address_line)}<br>${esc(t.pickup_hours)}</p>`
+    ? `<p style="margin:0 0 4px;font-size:13px;color:${INK_2}">${esc(t.pickup_at)}</p><p style="margin:0">${esc(d.pickupAddress ? `Rich & Rare, ${d.pickupAddress}` : t.address_line)}<br>${esc(t.pickup_hours)}</p>`
     : d.address
       ? `<p style="margin:0 0 4px;font-size:13px;color:${INK_2}">${esc(t.ship_to)}</p><p style="margin:0">${[d.address.name, ...d.address.lines].map(esc).join("<br>")}</p>`
       : ""
@@ -157,7 +159,7 @@ ${d.orderUrl ? button(t.view_order, d.orderUrl) : ""}`
     ...(d.tax > 0 ? [`${t.tax}: ${money(d.tax, d.currency, l)}`] : []),
     `${t.total}: ${money(d.total, d.currency, l)}`,
     "",
-    d.pickup ? `${t.pickup_at}: ${t.address_line}, ${t.pickup_hours}` : d.address ? `${t.ship_to}: ${[d.address.name, ...d.address.lines].join(", ")}` : "",
+    d.pickup ? `${t.pickup_at}: ${d.pickupAddress ? `Rich & Rare, ${d.pickupAddress}` : t.address_line}, ${t.pickup_hours}` : d.address ? `${t.ship_to}: ${[d.address.name, ...d.address.lines].join(", ")}` : "",
     ...(d.giftMessage ? ["", `${t.gift_message}: ${d.giftMessage}`] : []),
     ...(d.outsideHongKong && !d.pickup ? ["", t.duties] : []),
     ...(d.orderUrl ? ["", `${t.view_order}: ${d.orderUrl}`] : []),
@@ -212,7 +214,7 @@ export function staffOrder(d: OrderEmailData, customerName: string, adminUrl: st
 <ul style="margin:0 0 16px;padding-left:20px">${rows}</ul>
 ${d.discount > 0 ? `<p style="margin:0 0 4px">Discount / 折扣: -${esc(m(d.discount))}</p>` : ""}
 <p style="margin:0 0 16px"><strong>Total / 總計: ${esc(m(d.total))}</strong></p>
-<p style="margin:0 0 16px">${d.pickup ? "Collect at Wyndham Street / 雲咸街店取貨" : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].map(esc).join(", ")}` : ""}</p>
+<p style="margin:0 0 16px">${d.pickup ? `Collect at / 自取: ${esc(d.pickupAddress || "12 Wyndham Street, Central, Hong Kong")}` : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].map(esc).join(", ")}` : ""}</p>
 ${d.giftMessage ? `<p style="margin:0 0 16px">Gift message / 禮品留言: ${esc(d.giftMessage)}</p>` : ""}
 ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
   const text = [
@@ -221,7 +223,7 @@ ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
     ...d.items.map((i) => `- ${i.title}${i.subtitle ? ` (${i.subtitle})` : ""}${i.ref ? ` [${i.ref}]` : ""} x${i.quantity}: ${m(i.total)}`),
     ...(d.discount > 0 ? [`Discount / 折扣: -${m(d.discount)}`] : []),
     `Total / 總計: ${m(d.total)}`,
-    d.pickup ? "Collect at Wyndham Street / 雲咸街店取貨" : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].join(", ")}` : "",
+    d.pickup ? `Collect at / 自取: ${d.pickupAddress || "12 Wyndham Street, Central, Hong Kong"}` : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].join(", ")}` : "",
     ...(d.giftMessage ? [`Gift message / 禮品留言: ${d.giftMessage}`] : []),
     ...(adminUrl ? [adminUrl] : []),
   ].join("\n")

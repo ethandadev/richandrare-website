@@ -220,13 +220,13 @@ export const BOUTIQUES = [
     phone: null,
     contact_name: null,
     contact_phone: "+86 184 2015 7035",
-    email: null,
+    email: "cs@richandrare.com",
     map_url: "https://www.google.com/maps/search/?api=1&query=Lane+336+West+Jianguo+Road+Xuhui+Shanghai",
     // WGS84, estimated: the neighbouring No. 326-328 converted from GCJ-02, then nudged to the
     // lane 336 entrance. Not surveyed; staff can correct it in the admin.
     latitude: 31.20692,
     longitude: 121.45281,
-    accepts_pickup: false,
+    accepts_pickup: true,
     rank: 1,
     tr: {
       "zh-HK": { name: "上海店", address: "上海市徐匯區建國西路336弄1號樓 RichandRare Mansion", hours: "星期一至日 11:30 至 19:30" },

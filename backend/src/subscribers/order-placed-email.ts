@@ -81,6 +81,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     tax: num(order.tax_total),
     total: num(order.total),
     pickup,
+    pickupAddress: pickup && typeof a?.address_1 === "string" && a.address_1 ? a.address_1 : null,
     address: a && !pickup
       ? {
           name,
