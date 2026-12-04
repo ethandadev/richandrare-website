@@ -47,3 +47,8 @@
 }
 :root[data-theme="dark"] .toolbar .sort select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eceef1' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); }
 .toolbar .sort select option { color: #1b2638; background: #ffffff; }
+
+/* ---------- Long lists ----------
+   Every piece is on the page, so the browser skips laying out cards far below the screen until they come near.
+   The reserved height keeps the scroll bar steady; "auto" remembers each card's real height once seen. */
+.grid > .card:nth-child(n + 13) { content-visibility: auto; contain-intrinsic-size: auto 360px; }

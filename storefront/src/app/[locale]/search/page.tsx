@@ -7,9 +7,7 @@ import { fill } from "@/lib/format"
 import { ProductCard } from "@/components/product-card"
 import Link from "next/link"
 
-type Params = { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string; page?: string }> }
-
-const PAGE = 48
+type Params = { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params
@@ -32,11 +30,9 @@ export default async function SearchPage({ params, searchParams }: Params) {
       failed = true
     }
   }
-  // "page" is how many pages of results are shown, so a refresh or Back keeps everything already seen.
-  const pages = Math.max(1, Math.ceil(results.length / PAGE))
-  const page = Math.min(pages, Math.max(1, Math.floor(Number(sp.page)) || 1))
-  const visible = results.slice(0, page * PAGE)
-  const href = (n?: number) => `/${locale}/search?q=${encodeURIComponent(q)}${n && n > 1 ? `&page=${n}` : ""}`
+  // Every result is on the page: nothing waits behind a "show more" button.
+  const visible = results
+  const href = () => `/${locale}/search?q=${encodeURIComponent(q)}`
   const wished = new Set(wish)
   const categoryLinks = (
     <ul className="chips">
@@ -76,12 +72,6 @@ export default async function SearchPage({ params, searchParams }: Params) {
           <ul className="grid">
             {visible.map((p, i) => <ProductCard key={p.id} product={p} locale={locale} t={t} wished={wished.has(p.id)} eager={i < 2} />)}
           </ul>
-          {results.length > visible.length && (
-            <div className="more">
-              <p className="count tabular">{visible.length} / {results.length}</p>
-              <Link className="more-link" href={href(page + 1)} scroll={false}>{t.listing.load_more}</Link>
-            </div>
-          )}
         </>
       )}
     </div>
