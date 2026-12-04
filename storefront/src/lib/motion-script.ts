@@ -24,7 +24,7 @@ document.addEventListener("load",function(e){
   var img=e.target;
   if(!mq.matches||!img||img.tagName!=="IMG"||!img.animate||(img.getAttribute("loading")!=="lazy"&&document.readyState!=="complete")||img.closest("[data-no-fade]"))return;
   if(getComputedStyle(img).opacity==="0")return;
-  img.animate([{opacity:0},{opacity:1}],{duration:420,easing:ease()});
+  img.animate([{opacity:0},{opacity:1}],{duration:240,easing:ease()});
 },true);
 document.addEventListener("click",function(e){
   if(!mq.matches||e.defaultPrevented||e.button!==0)return;
