@@ -153,6 +153,13 @@ Do these in the Cloudflare dashboard for `richandrare.hk`.
    (a plain restart keeps the resized copies).
 10. **Turnstile**: add a widget for `richandrare.hk`. The site key goes in
     `.env` (`TURNSTILE_SITE_KEY`), the secret in `env/backend.env`.
+    The widget needs the hostnames of every site that shows it (`richandrare.hk`, and
+    `test.richandrare.hk` for the test site). The backend checks the token on customer
+    sign-in, sign-up, password reset, starting a payment and the appointment form, and
+    refuses all of them when `TURNSTILE_SECRET_KEY` is empty (only a developer's machine
+    skips the check). Staff sign-in is not covered: Medusa's admin screen cannot show the
+    widget, and it already sits behind Cloudflare Access. The site key is built into the
+    storefront image, so after changing it run a new deploy, not just a restart.
 11. **Speed > Optimization**: Brotli on, HTTP/3 on, Early Hints on. **Rocket
     Loader off** (it delays the shop's own scripts and breaks its security
     policy). **Caching > Tiered Cache**: Smart Tiered Caching on, so far-away

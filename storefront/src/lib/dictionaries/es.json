@@ -185,7 +185,8 @@
       "bag_changed": "Tu cesta ha cambiado mientras pagabas. Revísala y vuelve a pagar.",
       "confirm_failed": "Tu pago se ha realizado, pero no hemos podido confirmar el pedido. No vuelvas a pagar. Inténtalo de nuevo o escribe a cs@richandrare.com.",
       "delivery": "No hemos podido guardar tus datos de entrega. Inténtalo de nuevo.",
-      "choose": "Elige un país o una región"
+      "choose": "Elige un país o una región",
+      "check": "Completa la verificación de seguridad y vuelve a intentarlo."
     },
     "method_insured": "Envío asegurado",
     "method_insured_note": "Gratis. Firma en la entrega.",
@@ -262,7 +263,8 @@
       "link_expired": "Este enlace ha caducado o ya se ha usado.",
       "rate": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
       "generic": "Algo ha fallado. Inténtalo de nuevo.",
-      "link_used": "Esta cuenta ya se ha creado. Inicia sesión."
+      "link_used": "Esta cuenta ya se ha creado. Inicia sesión.",
+      "check": "Completa la verificación de seguridad y vuelve a intentarlo."
     },
     "request_new_link": "Pedir un enlace nuevo",
     "sending": "Enviando…",

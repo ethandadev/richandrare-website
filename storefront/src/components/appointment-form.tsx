@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Script from "next/script"
 import { PhoneInput } from "./phone-input"
+import { Turnstile, type TurnstileHandle } from "./turnstile"
 import { requestAppointment, type AppointmentInput } from "@/lib/actions/account"
 
 type Labels = {
@@ -16,11 +16,6 @@ type Kind = AppointmentInput["kind"]
 type Contact = AppointmentInput["preferred_contact"]
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
-
-declare global {
-  interface Window { turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void } }
-}
 
 export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
   labels: Labels; locale: string; boutiques: { handle: string; name: string }[]; productId: string | null
@@ -37,16 +32,9 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const running = useRef(false)
-  const token = useRef("")
-  const widget = useRef<HTMLDivElement>(null)
-  const widgetId = useRef<string | undefined>(undefined)
+  const ts = useRef<TurnstileHandle>(null)
   const doneRef = useRef<HTMLParagraphElement>(null)
 
-  const renderWidget = () => {
-    if (!SITE_KEY || !widget.current || !window.turnstile || widgetId.current) return
-    widgetId.current = window.turnstile.render(widget.current, { sitekey: SITE_KEY, callback: (t: string) => { token.current = t }, language: locale })
-  }
-  useEffect(renderWidget)
   useEffect(() => { if (done) doneRef.current?.focus() }, [done])
 
   const nameErr = (v: string) => (v.trim() ? undefined : l.required.replace("{field}", l.name))
@@ -68,15 +56,14 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
     try {
       const res = await requestAppointment({
         name, email, phone, preferred_contact: contact, kind, boutique_handle: kind === "boutique" ? boutique : "",
-        preferred_date: kind === "enquiry" ? "" : date, message, product_id: productId || "", locale, turnstile_token: token.current,
+        preferred_date: kind === "enquiry" ? "" : date, message, product_id: productId || "", locale, turnstile_token: ts.current?.token() ?? "",
       })
       if (res.ok) setDone(true)
       else {
         const next = { name: res.errors.name ? l.required.replace("{field}", l.name) : undefined, email: res.errors.email ? l.email_invalid : undefined, phone: res.errors.phone ? l.phone_needed : undefined, form: res.errors.form === "busy" ? l.busy : res.errors.form === "check" ? l.check : res.errors.form ? l.error : undefined }
         setErr(next)
         if (!next.form) document.getElementById(next.name ? "ap-name" : next.email ? "ap-email" : "ap-phone")?.focus()
-        if (widgetId.current) window.turnstile?.reset(widgetId.current)
-        token.current = ""
+        ts.current?.reset()
       }
     } catch {
       // A dropped connection: say so beside the button and keep everything typed.
@@ -91,7 +78,6 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
 
   return (
     <form className="appt-form" noValidate onSubmit={submit}>
-      {SITE_KEY && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={renderWidget} />}
       {l.about_piece && <p className="appt-piece">{l.about_piece}</p>}
 
       <fieldset className="choice choice--row">
@@ -169,7 +155,7 @@ export function AppointmentForm({ labels: l, locale, boutiques, productId }: {
         {err.message && <span id="ap-msg-e" className="field-error">{err.message}</span>}
       </div>
 
-      {SITE_KEY && <div ref={widget} className="appt-captcha" />}
+      <Turnstile ref={ts} locale={locale} className="appt-captcha" />
 
       {err.form && <p ref={formErr} tabIndex={-1} className="notice notice--alert" role="alert">{err.form}</p>}
       <button type="submit" className="btn" aria-disabled={busy || undefined}>{busy ? l.sending : kind === "enquiry" ? l.send_question : l.send}</button>

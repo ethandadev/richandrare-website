@@ -185,7 +185,8 @@
       "bag_changed": "付款期间购物袋有变动，请检查后再付款。",
       "confirm_failed": "付款已完成，但未能确认订单。请勿再次付款。请再试一次，或发送邮件至 cs@richandrare.com。",
       "delivery": "未能保存送货信息，请再试一次。",
-      "choose": "请选择{field}"
+      "choose": "请选择{field}",
+      "check": "请先完成安全验证，然后再试一次。"
     },
     "method_insured": "保价配送",
     "method_insured_note": "免费，收货时需签收。",
@@ -262,7 +263,8 @@
       "link_expired": "此链接已过期或已使用。",
       "rate": "尝试次数过多，请稍后再试。",
       "generic": "出现错误，请再试一次。",
-      "link_used": "此账户已创建，请直接登录。"
+      "link_used": "此账户已创建，请直接登录。",
+      "check": "请先完成安全验证，然后再试一次。"
     },
     "request_new_link": "重新获取链接",
     "sending": "发送中…",

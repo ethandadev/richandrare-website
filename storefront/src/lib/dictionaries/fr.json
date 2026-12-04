@@ -185,7 +185,8 @@
       "bag_changed": "Votre panier a changé pendant le paiement. Vérifiez-le et payez à nouveau.",
       "confirm_failed": "Votre paiement a bien été effectué, mais la commande n'a pas pu être confirmée. Ne payez pas une seconde fois. Réessayez ou écrivez à cs@richandrare.com.",
       "delivery": "Vos informations de livraison n'ont pas pu être enregistrées. Veuillez réessayer.",
-      "choose": "Choisissez un pays ou une région"
+      "choose": "Choisissez un pays ou une région",
+      "check": "Terminez la vérification de sécurité, puis réessayez."
     },
     "method_insured": "Livraison assurée",
     "method_insured_note": "Gratuite. Signature à la livraison.",
@@ -262,7 +263,8 @@
       "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
       "rate": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
       "generic": "Une erreur est survenue. Veuillez réessayer.",
-      "link_used": "Ce compte a déjà été créé. Connectez-vous."
+      "link_used": "Ce compte a déjà été créé. Connectez-vous.",
+      "check": "Terminez la vérification de sécurité, puis réessayez."
     },
     "request_new_link": "Demander un nouveau lien",
     "sending": "Envoi…",
