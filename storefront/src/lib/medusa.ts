@@ -23,6 +23,8 @@ type Options = {
   revalidate?: number
   tags?: string[]
   auth?: boolean
+  /** Extra request headers, such as the visitor's Turnstile token. */
+  headers?: Record<string, string>
 }
 
 function buildQuery(query: Options["query"]): string {
@@ -43,6 +45,7 @@ export async function medusa<T = any>(path: string, opts: Options = {}): Promise
     "x-publishable-api-key": PUBLISHABLE_KEY,
     accept: "application/json",
   }
+  Object.assign(headers, opts.headers)
   if (opts.body !== undefined) headers["content-type"] = "application/json"
   const ml = opts.locale ? MEDUSA_LOCALE[opts.locale] : null
   if (ml) headers["x-medusa-locale"] = ml

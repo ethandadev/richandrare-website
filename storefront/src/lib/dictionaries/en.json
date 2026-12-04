@@ -185,7 +185,8 @@
       "bag_changed": "Your bag changed while you were paying. Please check it and pay again.",
       "confirm_failed": "Your payment went through, but the order could not be confirmed. Please do not pay again. Try again, or write to cs@richandrare.com.",
       "delivery": "We could not save your delivery details. Please try again.",
-      "choose": "Choose a country or region"
+      "choose": "Choose a country or region",
+      "check": "Please complete the security check, then try again."
     },
     "method_insured": "Insured delivery",
     "method_insured_note": "Free. Signature on delivery.",
@@ -262,7 +263,8 @@
       "link_expired": "This link has expired or has already been used.",
       "rate": "Too many attempts. Please wait a few minutes and try again.",
       "generic": "Something went wrong. Please try again.",
-      "link_used": "This account has already been created. Sign in instead."
+      "link_used": "This account has already been created. Sign in instead.",
+      "check": "Please complete the security check, then try again."
     },
     "request_new_link": "Request a new link",
     "sending": "Sending…",
@@ -277,7 +279,6 @@
     "create_blurb": "Enter your name and email. We will send you a link to choose a password.",
     "show_password": "Show password",
     "hide_password": "Hide password",
-    "check_failed": "The security check did not finish. Please try again.",
     "protected": "Protected by Cloudflare Turnstile",
     "wishlist_pieces": "{count} saved",
     "orders_view": "View order",

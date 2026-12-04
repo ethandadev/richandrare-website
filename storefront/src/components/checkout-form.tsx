@@ -6,6 +6,7 @@ import Link from "next/link"
 import { loadStripe } from "@stripe/stripe-js/pure"
 import type { Stripe } from "@stripe/stripe-js"
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "./turnstile"
 import { completeOrder, saveDelivery, startPayment, type AddressInput, type FieldErrors } from "@/lib/actions/cart"
 import type { Dictionary } from "@/lib/dictionary"
 import { PhoneInput } from "./phone-input"
@@ -308,36 +309,53 @@ function stripeAppearance() {
 function Payment(props: Props) {
   const { t, locale } = props
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [failure, setFailure] = useState<string>("")
   const [session, setSession] = useState<{ provider: string; clientSecret: string | null } | null>(null)
   const started = useRef(false)
+  const ts = useRef<TurnstileHandle>(null)
 
-  const load = async () => {
+  const load = async (captcha: string) => {
     setState("loading")
-    const res = await startPayment().catch(() => ({ ok: false as const, error: "network" }))
+    const res = await startPayment(captcha).catch(() => ({ ok: false as const, error: "network" }))
+    // The token is used up whatever the answer, so a retry needs a fresh one.
+    ts.current?.reset()
     if (!res.ok) {
+      setFailure(res.error)
       setState("error")
       return
     }
     setSession({ provider: res.provider, clientSecret: res.clientSecret })
     setState("ready")
   }
-  // Start the payment session once, after hydration (a session is a server call, never part of rendering).
-  useEffect(() => {
+  // A payment session is a server call, never part of rendering. It starts once the security
+  // check has passed (at once when no check is configured, as on a developer's machine).
+  const begin = (captcha: string) => {
     if (started.current) return
     started.current = true
-    void load()
+    void load(captcha)
+  }
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) begin("")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  const retry = () => {
+    started.current = false
+    setState("idle")
+    // A fresh token may already be waiting; if not, the widget starts the session when it passes.
+    const token = ts.current?.token() ?? ""
+    if (token || !TURNSTILE_SITE_KEY) begin(token)
+  }
 
   return (
     <section className="step">
       <h2>{t.payment}</h2>
+      <Turnstile ref={ts} locale={locale} onToken={(tok) => { if (tok) begin(tok) }} className={state === "ready" ? "turnstile--done" : undefined} />
       {state === "loading" || state === "idle" ? (
         <div className="stripe-box" aria-busy="true"><p className="muted">{t.saving}</p></div>
       ) : state === "error" ? (
         <div className="notice notice--alert" role="alert">
-          <p>{t.errors.generic}</p>
-          <button type="button" className="btn btn--quiet btn--small" onClick={load}>{props.t.retry}</button>
+          <p>{failure === "captcha" ? t.errors.check : t.errors.generic}</p>
+          <button type="button" className="btn btn--quiet btn--small" onClick={retry}>{props.t.retry}</button>
         </div>
       ) : session?.provider.startsWith("pp_stripe") && session.clientSecret && STRIPE_KEY ? (
         <Elements stripe={getStripe()} options={{ clientSecret: session.clientSecret, locale: (locale.startsWith("zh") ? (locale === "zh-cn" ? "zh" : "zh-HK") : locale) as never, appearance: stripeAppearance(), fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" }] }}>

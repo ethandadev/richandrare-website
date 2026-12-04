@@ -6,6 +6,7 @@ Wants=network-online.target
 PartOf=docker.service
 
 [Service]
+EnvironmentFile=-/etc/default/richandrare-firewall
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/opt/richandrare/app/deploy/scripts/firewall.sh

@@ -1,0 +1,75 @@
+# Test copy that runs on the SAME server as production, with tight memory limits.
+# Used only when linked as deploy/compose.override.yml in the test checkout
+# (lib.sh adds it automatically):
+#   ln -s test/compose.test-shared.yml deploy/compose.override.yml
+# See docs/test-server.md, "Test next to production".
+#
+# How the two stacks share one server and one public address:
+#   - Production's nginx owns 80 and 443. Test's nginx publishes 8443 instead.
+#   - Cloudflare sends the three test hosts to port 8443 with an Origin Rule
+#     (Rules > Origin Rules, "Destination Port" rewrite), so visitors still use plain https.
+#   - The firewall opens 8443 to Cloudflare's ranges only (WEB_PORTS in
+#     /etc/default/richandrare-firewall), the same as 80 and 443.
+# Memory limits are ceilings. If test is busy it gets squeezed, production does not.
+
+name: richandrare-test
+
+services:
+  proxy:
+    ports: !override
+      - "8443:443"
+    mem_limit: 48m
+    networks: !override
+      edge:
+        # The shop's image resizer fetches photos from https://API_DOMAIN, which is
+        # behind Cloudflare Access on the test hosts and would turn the fetch into a
+        # sign-in redirect. This alias keeps the fetch inside Docker, straight to nginx.
+        # Because that fetch has no Cloudflare client certificate, set
+        # ORIGIN_PULL_VERIFY=off in the test .env. The firewall still lets only
+        # Cloudflare reach port 8443, and Access guards the hosts at the edge.
+        aliases: [test-api.richandrare.hk]
+
+  backend:
+    environment:
+      # Not production: no emails required, sample prices and the test payment
+      # option allowed. Staff routes still need CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD.
+      NODE_ENV: staging
+      NODE_OPTIONS: --max-old-space-size=384
+    mem_limit: 512m
+
+  worker:
+    environment:
+      NODE_ENV: staging
+      NODE_OPTIONS: --max-old-space-size=192
+    mem_limit: 256m
+
+  storefront:
+    build:
+      args:
+        # Next.js refuses to resize photos from private addresses unless told to.
+        IMAGES_ALLOW_LOCAL_IP: "true"
+    environment:
+      # The resizer's fetch lands on our own nginx, which presents a Cloudflare origin
+      # certificate. Trust Cloudflare's origin CA root for that
+      # (https://developers.cloudflare.com/ssl/static/origin_ca_rsa_root.pem).
+      NODE_EXTRA_CA_CERTS: /run/origin-ca-root.pem
+      NODE_OPTIONS: --max-old-space-size=256
+    volumes:
+      - ./certs/origin-ca-root.pem:/run/origin-ca-root.pem:ro
+    mem_limit: 384m
+
+  postgres:
+    command: !override
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - effective_cache_size=256MB
+      - -c
+      - max_connections=40
+    shm_size: 96m
+    mem_limit: 192m
+
+  redis:
+    command: !override ["redis-server", "--appendonly", "yes", "--maxmemory", "48mb", "--maxmemory-policy", "noeviction", "--requirepass", "${REDIS_PASSWORD}"]
+    mem_limit: 80m

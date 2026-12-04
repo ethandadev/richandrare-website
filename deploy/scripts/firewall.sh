@@ -15,6 +15,9 @@ set -Eeuo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [[ $EUID -eq 0 ]] || fail "Run as root"
+# Ports Docker publishes that Cloudflare may reach. Add more (for example a second stack
+# on 8443) in /etc/default/richandrare-firewall: WEB_PORTS="80 443 8443"
+WEB_PORTS="${WEB_PORTS:-80 443}"
 EXT_IF="${EXT_IF:-$(ip route show default | awk '{print $5; exit}')}"
 [[ -n "$EXT_IF" ]] || fail "Could not find the public network interface. Set EXT_IF."
 
@@ -50,11 +53,15 @@ apply_rules() {
   $ipt -N "$new" 2>/dev/null || $ipt -F "$new"
   $ipt -A "$new" -m conntrack --ctstate RELATED,ESTABLISHED -j RETURN
   $ipt -A "$new" ! -i "$EXT_IF" -j RETURN
-  $ipt -A "$new" -i "$EXT_IF" -p tcp -m conntrack --ctorigdstport 443 -m set --match-set "$set" src -j RETURN
-  $ipt -A "$new" -i "$EXT_IF" -p tcp -m conntrack --ctorigdstport 80 -m set --match-set "$set" src -j RETURN
+  for port in $WEB_PORTS; do
+    $ipt -A "$new" -i "$EXT_IF" -p tcp -m conntrack --ctorigdstport "$port" -m set --match-set "$set" src -j RETURN
+  done
   $ipt -A "$new" -i "$EXT_IF" -j DROP
   $ipt -I DOCKER-USER 1 -j "$new"
   while $ipt -D DOCKER-USER -j RR-WEB 2>/dev/null; do :; done
+  # A chain that still holds rules cannot be deleted, so empty it first. Without this
+  # the rename below fails on every run after the first and the script exits 1.
+  $ipt -F RR-WEB 2>/dev/null || true
   $ipt -X RR-WEB 2>/dev/null || true
   $ipt -E "$new" RR-WEB
 }

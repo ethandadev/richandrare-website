@@ -179,7 +179,7 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
  * returns what the browser needs. With Stripe this is the PaymentIntent's
  * client secret; the amount is set by the server from the bag, never the browser.
  */
-export async function startPayment(): Promise<{ ok: true; provider: string; clientSecret: string | null; total: number } | { ok: false; error: string }> {
+export async function startPayment(captcha: string): Promise<{ ok: true; provider: string; clientSecret: string | null; total: number } | { ok: false; error: string }> {
   const cart = await getCart()
   if (!cart || !cart.items.length || !cart.shipping_methods?.length) return { ok: false, error: "not_ready" }
   try {
@@ -199,11 +199,12 @@ export async function startPayment(): Promise<{ ok: true; provider: string; clie
     if (!provider) return { ok: false, error: "no_provider" }
     const { payment_collection } = await medusa<{ payment_collection: { payment_sessions: { provider_id: string; data: any }[] } }>(
       `/store/payment-collections/${collectionId}/payment-sessions`,
-      { method: "POST", body: { provider_id: provider }, auth: true }
+      { method: "POST", body: { provider_id: provider }, auth: true, headers: captcha ? { "x-turnstile-token": String(captcha).slice(0, 2048) } : undefined }
     )
     const session = payment_collection.payment_sessions.find((s) => s.provider_id === provider)
     return { ok: true, provider, clientSecret: session?.data?.client_secret ?? null, total: cart.total }
   } catch (e) {
+    if (e instanceof MedusaError && e.type === "captcha_failed") return { ok: false, error: "captcha" }
     return { ok: false, error: e instanceof MedusaError ? e.message : "error" }
   }
 }

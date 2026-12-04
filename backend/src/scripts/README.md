@@ -61,3 +61,12 @@ Then, pass the arguments in the `exec` command after the file path:
 ```bash
 npx medusa exec ./src/scripts/my-script.ts arg1 arg2
 ```
+## Hiding pieces that have no price
+
+`hide-unpriced.ts` sets every published piece without an HKD price to draft and marks it `hidden_no_price`. Nothing is deleted: the pieces stay in the admin with photos and translations. After staff add a price, run it with `restore` to publish the hidden pieces that now have one (or just publish them in the admin).
+
+```bash
+npx medusa exec ./src/scripts/hide-unpriced.ts dry-run
+npx medusa exec ./src/scripts/hide-unpriced.ts
+npx medusa exec ./src/scripts/hide-unpriced.ts restore
+```

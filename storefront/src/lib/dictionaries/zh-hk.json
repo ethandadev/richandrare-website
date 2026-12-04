@@ -185,7 +185,8 @@
       "bag_changed": "付款期間購物袋有變動，請檢查後再付款。",
       "confirm_failed": "付款已完成，但未能確認訂單。請勿再次付款。請再試一次，或電郵至 cs@richandrare.com。",
       "delivery": "未能儲存送貨資料，請再試一次。",
-      "choose": "請選擇{field}"
+      "choose": "請選擇{field}",
+      "check": "請先完成安全驗證，然後再試一次。"
     },
     "method_insured": "投保送貨",
     "method_insured_note": "免費，收貨時需簽收。",
@@ -262,7 +263,8 @@
       "link_expired": "此連結已過期或已使用。",
       "rate": "嘗試次數過多，請稍後再試。",
       "generic": "發生錯誤，請再試一次。",
-      "link_used": "此帳戶已建立，請直接登入。"
+      "link_used": "此帳戶已建立，請直接登入。",
+      "check": "請先完成安全驗證，然後再試一次。"
     },
     "request_new_link": "重新索取連結",
     "sending": "發送中…",
@@ -277,7 +279,6 @@
     "create_blurb": "請輸入姓名及電郵，我們會寄上連結讓你設定密碼。",
     "show_password": "顯示密碼",
     "hide_password": "隱藏密碼",
-    "check_failed": "安全驗證未能完成，請再試一次。",
     "protected": "由 Cloudflare Turnstile 保護",
     "wishlist_pieces": "已保存 {count} 件",
     "orders_view": "查看訂單",
