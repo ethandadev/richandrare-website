@@ -26,10 +26,12 @@ type Props = {
 }
 
 const wantsLessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-/** Phones, and slow or metered connections, get the small clip (720p) when the slide has one. */
-const wantsLiteClip = () => {
+/** Phone-shaped screens get the upright clip (it is 4:5, so it only fits a narrow or upright box). */
+const wantsUprightClip = () => window.matchMedia("(max-width: 820px), (orientation: portrait)").matches
+/** A slow or metered link. A wide screen on one keeps the still picture rather than loading a clip that does not fit it. */
+const slowLink = () => {
   const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
-  return window.matchMedia("(max-width: 820px), (orientation: portrait)").matches || !!c?.saveData || (!!c?.effectiveType && /^(slow-2g|2g|3g)$/.test(c.effectiveType)) || (c?.downlink !== undefined && c.downlink < 2)
+  return !!c?.saveData || (!!c?.effectiveType && /^(slow-2g|2g|3g)$/.test(c.effectiveType)) || (c?.downlink !== undefined && c.downlink < 2)
 }
 const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 
@@ -55,7 +57,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
   useEffect(() => {
     if (wantsLessMotion()) { setUserPaused(true); return }
     if (saveData()) return
-    const arm = () => { setLite(wantsLiteClip()); setMotion(true) }
+    const arm = () => { const upright = wantsUprightClip(); setLite(upright); setMotion(upright || !slowLink()) }
     if (document.readyState === "complete") arm()
     else window.addEventListener("load", arm, { once: true })
     return () => window.removeEventListener("load", arm)
