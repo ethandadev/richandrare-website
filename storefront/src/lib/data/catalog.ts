@@ -42,6 +42,17 @@ export const getCollections = cache(async (locale: Locale): Promise<Collection[]
   return [...collections].sort((a, b) => Number(a.metadata?.rank ?? 99) - Number(b.metadata?.rank ?? 99))
 })
 
+/**
+ * Collections that have at least one published piece. Many pieces are hidden until they have a real price,
+ * so a collection can be empty for now: menus, the home page and the jewellery page leave those out and
+ * bring them back by themselves when a priced piece is published.
+ */
+export const getListedCollections = cache(async (locale: Locale): Promise<Collection[]> => {
+  const [collections, products] = await Promise.all([getCollections(locale), listProducts(locale, {})])
+  const used = new Set(products.flatMap((p) => (p.collection?.handle ? [p.collection.handle] : [])))
+  return collections.filter((c) => used.has(c.handle))
+})
+
 export const getCollectionStories = cache(async (locale: Locale): Promise<CollectionStory[]> => {
   const { collection_stories } = await medusa<{ collection_stories: CollectionStory[] }>("/store/content/collections", {
     locale,

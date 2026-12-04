@@ -171,9 +171,17 @@ export function CheckoutForm(props: Props) {
     )
   }
 
+  const indicator = (
+    <ol className="steps" aria-label={t.steps_label}>
+      <li aria-current={step === "delivery" ? "step" : undefined} data-done={step === "payment" || undefined}><span className="tabular">1</span> {t.delivery}</li>
+      <li aria-current={step === "payment" ? "step" : undefined}><span className="tabular">2</span> {t.payment}</li>
+    </ol>
+  )
+
   if (step === "payment") {
     return (
       <>
+        {indicator}
         <section className="step step--done">
           <div className="step-head">
             <h2>{t.delivery}</h2>
@@ -184,13 +192,14 @@ export function CheckoutForm(props: Props) {
             {pickup ? t.pickup_at : `${t.delivery_to} ${[v.address_1, v.city, names.find((n) => n.code === v.country_code)?.name].filter(Boolean).join(", ")}`}
           </p>
         </section>
-        <Payment {...props} />
+        <Payment {...props} showDuties={needsDuties} />
       </>
     )
   }
 
   return (
     <form onSubmit={submit} noValidate>
+      {indicator}
       {errors.form && <p ref={formAlert} tabIndex={-1} className="notice notice--alert" role="alert">{t.errors.delivery}</p>}
       <section className="step">
         <h2>{t.contact}</h2>
@@ -264,10 +273,6 @@ export function CheckoutForm(props: Props) {
             {errors.duties_ack && <span className="field-error">{t.duties_ack_required}</span>}
           </div>
         )}
-        <div className="field field--wide gift">
-          <label htmlFor="f-gift">{props.t.gift_message_label}</label>
-          <textarea id="f-gift" className="textarea" maxLength={300} value={v.gift_message} onChange={(e) => set("gift_message", e.target.value)} />
-        </div>
         <label className="check">
           <input type="checkbox" checked={v.marketing} onChange={(e) => set("marketing", e.target.checked)} />
           <span>{t.marketing}</span>
@@ -287,7 +292,7 @@ function stripeAppearance() {
   const css = getComputedStyle(document.documentElement)
   const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
   const paper = v("--paper", "#ffffff")
-  const dark = css.colorScheme === "dark" || paper.toLowerCase() === "#10161f"
+  const dark = css.colorScheme === "dark"
   const focus = v("--focus", "#2f6f84")
   const line = v("--field-line", "#848d9a")
   return {
@@ -306,7 +311,7 @@ function stripeAppearance() {
   }
 }
 
-function Payment(props: Props) {
+function Payment(props: Props & { showDuties?: boolean }) {
   const { t, locale } = props
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle")
   const [failure, setFailure] = useState<string>("")
@@ -349,6 +354,7 @@ function Payment(props: Props) {
   return (
     <section className="step">
       <h2>{t.payment}</h2>
+      {props.showDuties && <p className="notice small">{props.dutiesNotice}</p>}
       <Turnstile ref={ts} locale={locale} onToken={(tok) => { if (tok) begin(tok) }} className={state === "ready" ? "turnstile--done" : undefined} />
       {state === "loading" || state === "idle" ? (
         <div className="stripe-box" aria-busy="true"><p className="muted">{t.saving}</p></div>

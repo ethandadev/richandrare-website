@@ -1334,6 +1334,22 @@
           "enumItems": [],
           "mappedType": "boolean"
         },
+        "needs_review": {
+          "name": "needs_review",
+          "type": "boolean",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": "false",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "boolean"
+        },
         "footer_group": {
           "name": "footer_group",
           "type": "text",

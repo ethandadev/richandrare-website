@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 import { isLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { fill } from "@/lib/format"
-import { getCategories, getCollections, listProducts } from "@/lib/data/catalog"
+import { getCategories, getListedCollections, listProducts } from "@/lib/data/catalog"
 import { getHomeContent, getSettings } from "@/lib/data/content"
 import { getWishlistIds } from "@/lib/data/customer"
 import { ProductCard } from "@/components/product-card"
@@ -34,6 +34,11 @@ function pickSelected(products: Product[], order: string[]): Product[] {
     const p = products.find((x) => x.collection?.handle === handle && x.thumbnail)
     if (p) out.push(p)
   }
+  // With few collections stocked, one piece each leaves the row short: fill it with other pieces, newest first.
+  for (const p of products) {
+    if (out.length >= 8) break
+    if (p.thumbnail && !out.includes(p)) out.push(p)
+  }
   return out.slice(0, 8)
 }
 
@@ -56,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [t, home, collections, categories, products, wish, settings] = await Promise.all([
     getDictionary(locale),
     getHomeContent(locale),
-    getCollections(locale),
+    getListedCollections(locale),
     getCategories(locale),
     listProducts(locale, {}),
     getWishlistIds(),
@@ -71,6 +76,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const giftsLink = onSite(settings.gifts_band_link)
   const pieceBoxOn = /^(on|yes|true|1)$/i.test((settings.piece_box ?? "").trim()) && !!settings.piece_box_image
   const pieceBoxLink = onSite(settings.piece_box_link)
+  // A hero link to a collection with no pieces yet would end on an empty page, so it goes to all jewellery instead.
+  const heroHref = (link: string) => {
+    const m = link.match(/^\/collections\/([a-z0-9-]+)\/?$/)
+    return m && !collections.some((c) => c.handle === m[1]) ? "/jewellery" : link
+  }
   const hero = home.hero_slides[0]
   const heroImg = hero ? heroImage(hero) : null
   // One still picture keeps the plain hero below. A clip, or several slides, use the rotating hero.
@@ -79,7 +89,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ? home.hero_slides.map((h) => {
         const { props, mobile } = heroImage(h)
         return {
-          id: h.id, src: props.src, srcSet: props.srcSet, mobileSrcSet: mobile, alt: h.alt, title: h.title, href: h.link ? `/${locale}${h.link}` : null,
+          id: h.id, src: props.src, srcSet: props.srcSet, mobileSrcSet: mobile, alt: h.alt, title: h.title, href: h.link ? `/${locale}${heroHref(h.link)}` : null,
           label: h.button_label || t.home.discover, tone: h.tone,
           video: h.video_url ? { src: h.video_url, mobileSrc: h.mobile_video_url ?? undefined } : undefined,
         }
@@ -87,7 +97,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     : []
   const href = (p: string) => `/${locale}${p}`
   const titleOf = new Map(collections.map((c) => [c.handle, c.title]))
-  const stories = [...home.collection_stories].sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
+  const listed = new Set(collections.map((c) => c.handle))
+  const stories = home.collection_stories.filter((s) => listed.has(s.collection_handle)).sort((a, b) => (a.family === b.family ? a.rank - b.rank : a.family === "rare" ? -1 : 1))
   const selected = pickSelected(products, collections.map((c) => c.handle))
   const wished = new Set(wish)
   const carousel = { previous: t.home.previous, next: t.home.next }
@@ -114,7 +125,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {snow && <Snowfall />}
           <div className="hero-copy">
             <h1>{hero.title}</h1>
-            {hero.link && <Link className="hero-link" href={href(hero.link)}>{hero.button_label || t.home.discover}</Link>}
+            {hero.link && <Link className="hero-link" href={href(heroHref(hero.link))}>{hero.button_label || t.home.discover}</Link>}
           </div>
           {hero.is_placeholder && <span className="placeholder-flag">{t.common.placeholder_photo}</span>}
         </section>

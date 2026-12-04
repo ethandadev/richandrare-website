@@ -19,3 +19,6 @@ export function money(amount: number | null | undefined, locale: Locale, currenc
 export function shortDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(HTML_LANG[locale], { dateStyle: "medium" }).format(new Date(iso))
 }
+
+/** Keeps "Rich & Rare" together on one line, so a heading never breaks as "Rich / & Rare". */
+export const keepBrand = (s: string) => s.replace(/Rich\s*&\s*Rare/g, "Rich & Rare")

@@ -46,16 +46,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #10161f;
-    --paper-2: #18202b;
+    --paper: #1b2538;
+    --paper-2: #232f45;
     --plate: #ffffff;
     --ink: #eceef1;
     --ink-2: #a9b1bd;
-    --line: #2a3441;
-    --line-strong: #4a5666;
-    --field-line: #66748a;
+    --line: #34425b;
+    --line-strong: #546380;
+    --field-line: #7886a0;
     --accent: #8cc3d4;
-    --accent-ink: #10161f;
+    --accent-ink: #1b2538;
     --accent-hover: #a9d4e1;
     --gold: #8cc3d4;
     --alert: #f08a80;
@@ -67,16 +67,16 @@
   }
 }
 :root[data-theme="dark"] {
-  --paper: #10161f;
-  --paper-2: #18202b;
+  --paper: #1b2538;
+  --paper-2: #232f45;
   --plate: #ffffff;
   --ink: #eceef1;
   --ink-2: #a9b1bd;
-  --line: #2a3441;
-  --line-strong: #4a5666;
-  --field-line: #66748a;
+  --line: #34425b;
+  --line-strong: #546380;
+  --field-line: #7886a0;
   --accent: #8cc3d4;
-  --accent-ink: #10161f;
+  --accent-ink: #1b2538;
   --accent-hover: #a9d4e1;
   --gold: #8cc3d4;
   --alert: #f08a80;
@@ -673,7 +673,7 @@ main { min-height: 60vh; }
 }
 .search-form .btn:hover { background: none; color: var(--gold); }
 .results-count { margin-bottom: 24px; }
-.empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+.empty .chips { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
 .empty .chip { color: var(--ink); text-decoration: underline; }
 .empty .chip:hover { color: var(--gold); }
 .prose { padding-top: clamp(32px, 5vw, 64px); }
@@ -769,7 +769,7 @@ a[href^="tel:"] { white-space: nowrap; }
 /* A scroller clips whatever leaves its box, focus rings included: 6px of padding, taken back by the margin, leaves room for them. */
 .carousel-track {
   list-style: none; margin: -6px; padding: 6px; scroll-padding-inline: 6px; display: grid; grid-auto-flow: column; gap: 16px;
-  grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  grid-auto-columns: 70%; justify-content: safe center; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .carousel-track::-webkit-scrollbar { display: none; }
 .carousel-track > li { scroll-snap-align: start; }
@@ -1047,8 +1047,8 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 /* --teal is a fill (navy text on it is 5.4:1; white on it fails, so it never carries white text).
    --teal-deep is the same blue darkened for small text on white or on --teal-tint (5.6:1 and 4.9:1). */
 :root { --teal: #61a4b9; --teal-deep: #2f6f84; --teal-tint: #e6f1f5; --band: #1b2638; --band-ink: #ffffff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal-deep: #8cc3d4; --teal-tint: #16242b; --band: #18202b; } }
-:root[data-theme="dark"] { --teal-deep: #8cc3d4; --teal-tint: #16242b; --band: #18202b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal-deep: #8cc3d4; --teal-tint: #232f45; --band: #141c2b; } }
+:root[data-theme="dark"] { --teal-deep: #8cc3d4; --teal-tint: #232f45; --band: #141c2b; }
 
 /* Home below the picture: white ground, the photographs carry the page. Blue appears only in the two
    boutique panels (and the footer), never behind a product photo or a title. */
@@ -1072,6 +1072,9 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 
 /* Footer: tinted ground with a blue rule above, social marks as round buttons. */
 .site-footer { background: var(--teal-tint); border-top: 4px solid var(--teal); }
+/* In the dark theme the footer is the page's own navy under a hairline, not a third colour. */
+:root[data-theme="dark"] .site-footer { background: var(--paper); border-top: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { background: var(--paper); border-top: 1px solid var(--line); } }
 .site-footer h2 { color: var(--teal-deep); }
 .footer-social { margin-top: 20px; }
 .footer-social ul { display: flex; gap: 10px; }
@@ -1129,9 +1132,9 @@ html[data-nav-pending] main ul.grid { opacity: 0.6; transition: opacity 200ms 15
 
 /* Sections ease in once as they come up the screen (see ScrollReveal). A thing starts hidden only if it was
    below the fold when the page loaded, so nothing flashes, and reduced motion never gets these attributes. */
-[data-reveal="text"] { opacity: 0; transform: translateY(26px); transition: opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-reveal="text"] { opacity: 0; transform: translateY(12px); transition: opacity 280ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 [data-reveal="text"][data-revealed] { opacity: 1; transform: none; }
-[data-reveal="picture"] > img { opacity: 0; transform: scale(1.06); transition: opacity 1000ms ease-out, transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-reveal="picture"] > img { opacity: 0; transform: scale(1.02); transition: opacity 300ms ease-out, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 [data-reveal="picture"][data-revealed] > img { opacity: 1; transform: none; }
 
 /* Boutiques: no colour behind them. Two columns on the page's own ground, split by a hairline,  */
@@ -1297,6 +1300,8 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 .h-night .h-tile-pic, .h-night .h-tiles--photo .h-tile-pic { background: #f4efe6; }
 .h-night .h-tiles--photo .h-tile-pic { background: var(--paper-2); }
 .h-night .h-tile span { color: #f4efe6; }
+/* The picture is shot on black. Lightening it over the navy lets the black fall away and the gold stand out, so the band no longer fades into the page. */
+.h-night .h-feature-pic img { mix-blend-mode: lighten; filter: brightness(1.3) contrast(1.08); }
 .h-night .h-feature-pic::after { background: linear-gradient(to top, #1b2538 0, rgba(27,37,56,.82) 14%, rgba(27,37,56,.45) 34%, rgba(27,37,56,0) 62%); }
 .h-night .h-feature-copy h2 { color: #f4efe6; }
 .h-night .h-title { color: #f4efe6; }

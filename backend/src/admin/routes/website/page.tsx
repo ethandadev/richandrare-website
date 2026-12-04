@@ -418,6 +418,7 @@ function TypeList({ type }: { type: TypeDef }) {
                     {type.alwaysLive ? <Badge size="2xsmall" color="green">{t("rr.live")}</Badge> : null}
                     {"is_active" in it ? <Badge size="2xsmall" color={it.is_active ? "green" : "grey"}>{t(it.is_active ? "rr.live" : "rr.hidden")}</Badge> : null}
                     {"is_published" in it ? <Badge size="2xsmall" color={it.is_published ? "green" : "grey"}>{t(it.is_published ? "rr.live" : "rr.hidden")}</Badge> : null}
+                    {it.needs_review ? <Badge size="2xsmall" color="orange">{t("rr.needs_review")}</Badge> : null}
                     {it.is_placeholder ? <Badge size="2xsmall" color="orange">{t("rr.placeholder")}</Badge> : null}
                   </div>
                 </Table.Cell>

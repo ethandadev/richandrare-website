@@ -120,6 +120,7 @@ export const TYPES: TypeDef[] = [
       ] },
       { key: "rank", label: "rank", kind: "number", min: 0, max: 1000 },
       { key: "is_published", label: "is_published", kind: "bool" },
+      { key: "needs_review", label: "needs_review", kind: "bool", hint: "needs_review" },
     ],
   },
   {

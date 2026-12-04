@@ -11,5 +11,15 @@
 .lines .line .info .title { font-size: 1.1875rem; line-height: 1.25; }
 .mini-lines .plate { background: var(--card-plate, #f4f4f2); }
 
+/* Where the buyer is in checkout: two steps, the current one marked. */
+.steps { list-style: none; margin: 0 0 24px; padding: 0; display: flex; gap: 28px; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--ink-2); }
+.steps li { display: flex; align-items: center; gap: 10px; }
+.steps li span { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-size: 0.75rem; }
+.steps li[aria-current="step"] { color: var(--ink); font-weight: 500; }
+.steps li[aria-current="step"] span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.steps li[data-done] span::before { content: "\2713"; }
+.steps li[data-done] span { font-size: 0; }
+.steps li[data-done] span::before { font-size: 0.75rem; }
+
 /* Step headings take focus when the step changes, for screen readers; they are not controls, so no ring. */
 .step h2[tabindex="-1"]:focus { outline: none; }

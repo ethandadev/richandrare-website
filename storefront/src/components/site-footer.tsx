@@ -1,12 +1,10 @@
 import Link from "next/link"
-import { Suspense } from "react"
 import type { Locale } from "@/lib/i18n"
 import type { Dictionary } from "@/lib/dictionary"
 import type { Page } from "@/lib/types"
 import { fill } from "@/lib/format"
 import { ThemeSwitch } from "./theme-switch"
 import { FooterGroup } from "./footer-group"
-import { LangSelect } from "./lang-select"
 import { FacebookIcon, InstagramIcon, TaobaoIcon, XiaohongshuIcon, YoutubeIcon } from "./icons"
 import { GiftsBand } from "./gifts-band"
 import "./site-footer.css"
@@ -78,7 +76,6 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
             {settings.business_registration_no?.trim() && <> {fill(t.footer.br_no, { number: settings.business_registration_no.trim() })}</>}
           </p>
           <div className="footer-controls">
-            <Suspense fallback={null}><LangSelect locale={locale} label={t.nav.language} /></Suspense>
             <ThemeSwitch labels={t.footer} />
           </div>
         </div>
