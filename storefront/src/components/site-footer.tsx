@@ -71,7 +71,10 @@ export function SiteFooter({ locale, t, pages, settings }: Props) {
         </div>
         <div className="footer-bottom">
           {/* One sentence per language, with its own punctuation: "seller" is the whole line, "rights" the line when no seller is set. */}
-          <p>{settings.seller_name ? fill(t.footer.seller, { year, seller: settings.seller_name }) : fill(t.footer.rights, { year })}</p>
+          <p>
+            {settings.seller_name ? fill(t.footer.seller, { year, seller: settings.seller_name }) : fill(t.footer.rights, { year })}
+            {settings.business_registration_no?.trim() && <> {fill(t.footer.br_no, { number: settings.business_registration_no.trim() })}</>}
+          </p>
           <div className="footer-controls">
             <ThemeSwitch labels={t.footer} />
           </div>

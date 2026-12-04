@@ -5,6 +5,8 @@ export type Piece = {
   family: "rich" | "rare"
   metal: string | null
   stones: string | null
+  stone_details: string | null
+  certificate: string | null
   dimensions: string | null
   care: string | null
   gold_weight_g: number | null

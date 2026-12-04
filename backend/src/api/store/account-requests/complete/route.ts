@@ -2,6 +2,7 @@ import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { createCustomerAccountWorkflow } from "@medusajs/medusa/core-flows"
+import { checkNewPassword } from "../../../../lib/password-policy"
 import { readSignupToken } from "../../../../lib/signup-token"
 
 export const StoreAccountCompleteSchema = z.object({
@@ -17,6 +18,10 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const { token, password } = req.validatedBody as z.infer<typeof StoreAccountCompleteSchema>
   const claims = readSignupToken(token)
   if (!claims) return res.status(400).json({ type: "invalid_link", message: "This link has expired or is not valid." })
+
+  if ((await checkNewPassword(password)) === "breached") {
+    return res.status(400).json({ type: "password_breached", message: "This password has appeared in a data breach. Please choose another." })
+  }
 
   const auth = req.scope.resolve(Modules.AUTH)
   const existing = await auth.listProviderIdentities({ entity_id: claims.email, provider: "emailpass" })

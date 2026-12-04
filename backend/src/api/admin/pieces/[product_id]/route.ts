@@ -10,6 +10,8 @@ export const AdminPieceSchema = z.object({
   family: z.enum(["rich", "rare"]).optional(),
   metal: z.string().max(200).nullable().optional(),
   stones: z.string().max(1000).nullable().optional(),
+  stone_details: z.string().max(1000).nullable().optional(),
+  certificate: z.string().max(500).nullable().optional(),
   dimensions: z.string().max(300).nullable().optional(),
   care: z.string().max(1000).nullable().optional(),
   gold_weight_g: z.number().min(0).max(5000).nullable().optional(),

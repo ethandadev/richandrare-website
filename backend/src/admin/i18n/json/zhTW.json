@@ -120,6 +120,8 @@
       "family": "類別",
       "metal": "金屬及成色",
       "stones": "寶石及卡數",
+      "stone_details": "寶石產地、處理方式、天然或實驗室培育",
+      "certificate": "證書或鑑定報告（例如機構及報告編號）",
       "dimensions": "尺寸",
       "gold_weight_g": "金重（克）",
       "care": "保養說明",

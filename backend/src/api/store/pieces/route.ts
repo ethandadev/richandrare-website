@@ -4,7 +4,7 @@ import type JewelleryModuleService from "../../../modules/jewellery/service"
 import { translate } from "../../../lib/locale"
 
 const PUBLIC_FIELDS = [
-  "id", "product_id", "item_number", "family", "metal", "stones", "dimensions", "care",
+  "id", "product_id", "item_number", "family", "metal", "stones", "stone_details", "certificate", "dimensions", "care",
   "gold_weight_g", "lead_time_min_weeks", "lead_time_max_weeks", "price_on_request",
   "contains_antique", "appointment_only", "photos_are_placeholders", "model_3d_url", "model_3d_signed_off_at",
 ] as const

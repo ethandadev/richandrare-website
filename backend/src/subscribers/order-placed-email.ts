@@ -1,9 +1,10 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { orderPlaced, staffOrder, type OrderEmailData } from "../lib/email/templates"
 import { toEmailLocale } from "../lib/email/strings"
 import { JEWELLERY_MODULE } from "../modules/jewellery"
 import { isSingleEmail } from "../lib/email/escape"
+import { evaluateOrderRisk, fetchStripeChecks, reviewThreshold } from "../lib/order-risk"
 import { adminUrl, brand, sendAll, sendEmail, staffRecipients, storefrontUrl } from "../lib/email/send"
 
 const num = (v: unknown) => Number((v as any)?.numeric_ ?? v ?? 0) || 0
@@ -32,11 +33,12 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
   const { data } = await query.graph({
     entity: "order",
     fields: [
-      "id", "display_id", "email", "currency_code", "locale", "created_at", "metadata",
+      "id", "display_id", "email", "customer_id", "currency_code", "locale", "created_at", "metadata",
       "item_subtotal", "discount_total", "shipping_total", "tax_total", "total",
       "items.title", "items.product_id", "items.product_title", "items.variant_title", "items.metadata", "items.quantity", "items.subtotal",
       "shipping_address.*", "shipping_methods.shipping_option_id", "shipping_methods.name",
       "shipping_methods.data",
+      "payment_collections.payments.data", "payment_collections.payments.provider_id",
     ],
     filters: { id: event.data.id },
   })
@@ -93,6 +95,11 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     orderUrl: `${storefrontUrl()}/${locale}/order/${order.id}`,
   }
 
+  d.risk = await reviewFlags(container, order, d, pickup).catch((e) => {
+    logger.warn(`Review flags for order ${order.id}: ${(e as Error).message}`)
+    return []
+  })
+
   const b = brand()
   const jobs: (() => Promise<unknown>)[] = []
   if (isSingleEmail(d.email)) {
@@ -108,6 +115,49 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     logger.error(`Emails for order ${order.id}: ${(e as Error).message}`)
     throw e
   }
+}
+
+/**
+ * Looks for signs that an order needs a second look (see lib/order-risk.ts) and keeps them on
+ * the order as metadata.risk_flags, so staff see them in the admin as well as in the email.
+ */
+async function reviewFlags(container: SubscriberArgs<unknown>["container"], order: any, d: OrderEmailData, pickup: boolean): Promise<string[]> {
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const piId = (order.payment_collections ?? []).flatMap((c: any) => c.payments ?? []).map((p: any) => p?.data?.id).find((id: unknown) => typeof id === "string" && id.startsWith("pi_"))
+  const stripe = piId ? await fetchStripeChecks(piId) : null
+  let ordersToday = 1
+  let accountAgeHours: number | null = null
+  const since = new Date(Date.now() - 24 * 3600_000)
+  if (order.email) {
+    const { data } = await query.graph({ entity: "order", fields: ["id"], filters: { email: order.email, created_at: { $gte: since } } })
+    ordersToday = Math.max(1, data.length)
+  }
+  if (order.customer_id) {
+    const { data } = await query.graph({ entity: "customer", fields: ["created_at"], filters: { id: order.customer_id } })
+    if (data[0]?.created_at) accountAgeHours = (Date.now() - new Date(data[0].created_at).getTime()) / 3600_000
+  }
+  const a = order.shipping_address
+  const flags = evaluateOrderRisk({
+    total: d.total,
+    reviewAbove: reviewThreshold(),
+    pickup,
+    shippingCountry: a?.country_code ?? null,
+    billingCountry: stripe?.billingCountry,
+    cardCountry: stripe?.cardCountry,
+    cvcCheck: stripe?.cvcCheck,
+    postalCheck: stripe?.postalCheck,
+    radarLevel: stripe?.radarLevel,
+    addressText: a ? [a.address_1, a.address_2, a.company].filter(Boolean).join(" ") : null,
+    email: order.email,
+    isGuest: !order.customer_id,
+    ordersToday,
+    accountAgeHours,
+  })
+  if (flags.length) {
+    const orders = container.resolve(Modules.ORDER) as any
+    await orders.updateOrders(order.id, { metadata: { ...(order.metadata ?? {}), risk_flags: flags.map((f) => f.code).join(","), risk_checked_at: new Date().toISOString() } })
+  }
+  return flags.map((f) => f.message)
 }
 
 /** The pickup option is the shipping option whose type code is "pickup". */

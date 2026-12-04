@@ -23,6 +23,7 @@ export const INTL_TAG: Record<EmailLocale, string> = {
 
 type Strings = {
   contact: string
+  no_payment_request: string
   address_line: string
   order_subject: string
   order_heading: string
@@ -66,6 +67,7 @@ type Strings = {
 export const STRINGS: Record<EmailLocale, Strings> = {
   en: {
     contact: "Questions about your order? Reply to this email or write to {email}.",
+    no_payment_request: "We will never ask for card or payment details by email or chat.",
     address_line: "Rich & Rare, 12 Wyndham Street, Central, Hong Kong",
     order_subject: "Your Rich & Rare order {number}",
     order_heading: "Thank you for your order",
@@ -107,6 +109,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
   },
   "zh-hk": {
     contact: "如對訂單有任何疑問，請直接回覆此電郵，或電郵至 {email}。",
+    no_payment_request: "我們絕不會透過電郵或即時通訊索取信用卡或付款資料。",
     address_line: "Rich & Rare，香港中環雲咸街12號",
     order_subject: "您的 Rich & Rare 訂單 {number}",
     order_heading: "感謝您的訂購",
@@ -148,6 +151,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
   },
   "zh-cn": {
     contact: "如对订单有任何疑问，请直接回复此邮件，或发送邮件至 {email}。",
+    no_payment_request: "我们绝不会通过邮件或即时通讯索取银行卡或付款信息。",
     address_line: "Rich & Rare，香港中环云咸街12号",
     order_subject: "您的 Rich & Rare 订单 {number}",
     order_heading: "感谢您的订购",
@@ -189,6 +193,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
   },
   fr: {
     contact: "Une question sur votre commande ? Répondez à cet e-mail ou écrivez à {email}.",
+    no_payment_request: "Nous ne vous demanderons jamais vos coordonnées de carte ou de paiement par e-mail ou par message.",
     address_line: "Rich & Rare, 12 Wyndham Street, Central, Hong Kong",
     order_subject: "Votre commande Rich & Rare {number}",
     order_heading: "Merci pour votre commande",
@@ -230,6 +235,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
   },
   es: {
     contact: "¿Alguna pregunta sobre tu pedido? Responde a este correo o escribe a {email}.",
+    no_payment_request: "Nunca te pediremos los datos de tu tarjeta o de pago por correo electrónico ni por chat.",
     address_line: "Rich & Rare, 12 Wyndham Street, Central, Hong Kong",
     order_subject: "Tu pedido de Rich & Rare {number}",
     order_heading: "Gracias por tu pedido",
@@ -271,6 +277,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
   },
   ja: {
     contact: "ご注文についてのご質問は、このメールにご返信いただくか、{email} までお送りください。",
+    no_payment_request: "当社がメールやチャットでカード情報や支払い情報をお尋ねすることはありません。",
     address_line: "Rich & Rare 香港中環雲咸街12号",
     order_subject: "Rich & Rare ご注文 {number}",
     order_heading: "ご注文ありがとうございます",

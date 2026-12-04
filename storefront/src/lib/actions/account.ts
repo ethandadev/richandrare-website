@@ -6,7 +6,7 @@ import { medusa, MedusaError } from "../medusa"
 import { isLocale } from "../i18n"
 import { clearAuthToken, clearCartId, clearLastOrderId, getAuthToken, getCartId, setAuthToken } from "../data/session"
 
-type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "rate" | "required" | "email" | "check" | "error" }
+type Result = { ok: true } | { ok: false; error: "invalid" | "exists" | "password_short" | "password_breached" | "rate" | "required" | "email" | "check" | "error" }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
 
@@ -14,6 +14,7 @@ function mapError(e: unknown): Result {
   if (e instanceof MedusaError) {
     // The security check was missing, expired or refused: the form asks the visitor to do it again.
     if (e.type === "captcha_failed") return { ok: false, error: "check" }
+    if (e.type === "password_breached") return { ok: false, error: "password_breached" }
     if (e.status === 429) return { ok: false, error: "rate" }
     // Medusa answers a taken email with 401 "Identity with email already exists", so check the message first.
     if (/exist/i.test(e.message)) return { ok: false, error: "exists" }
@@ -128,6 +129,7 @@ export async function completeAccount(token: string, password: string, captcha: 
     revalidatePath("/", "layout")
     return { ok: true }
   } catch (err) {
+    if (err instanceof MedusaError && err.type === "password_breached") return { ok: false, error: "password_breached" }
     if (err instanceof MedusaError && err.status === 409) return { ok: false, error: "used" }
     if (err instanceof MedusaError && err.status === 400) return { ok: false, error: "expired" }
     return mapError(err)
