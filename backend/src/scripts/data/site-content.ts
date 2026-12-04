@@ -183,6 +183,7 @@ export const SETTINGS: { key: string; label: string; value: string; tr: T; is_pu
       "ja-JP": "署名受取の保険付き配送は無料です。ウィンダム・ストリートのブティックでの受け取りも可能です。",
     },
   },
+  { key: "business_registration_no", label: "Hong Kong business registration number (shown in the footer; leave empty to hide)", value: "", tr: {}, is_public: true },
   { key: "seller_name", label: "Seller on receipts and terms", value: "Beyond Diamond Limited", tr: {}, is_public: true },
 ]
 

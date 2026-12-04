@@ -361,6 +361,7 @@
     "theme_light": "Light",
     "theme_dark": "Dark",
     "seller": "© {year} Rich & Rare. Sold by {seller}, Hong Kong.",
+    "br_no": "Business registration no. {number}.",
     "rights": "© {year} Rich & Rare",
     "follow": "Follow us",
     "new_tab": "opens in a new tab"
