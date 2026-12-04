@@ -26,8 +26,10 @@ type Props = {
 }
 
 const wantsLessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+/** Upright and near-square windows (any width) get the upright clip; every wider window gets the wide one. The picture sources and the CSS use the same line. */
+const UPRIGHT = "(max-aspect-ratio: 11/10)"
 /** Phone-shaped screens get the upright clip (it is 4:5, so it only fits a narrow or upright box). */
-const wantsUprightClip = () => window.matchMedia("(max-width: 820px), (orientation: portrait)").matches
+const wantsUprightClip = () => window.matchMedia(UPRIGHT).matches
 /** A slow or metered link. A wide screen on one keeps the still picture rather than loading a clip that does not fit it. */
 const slowLink = () => {
   const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
@@ -58,9 +60,11 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
     if (wantsLessMotion()) { setUserPaused(true); return }
     if (saveData()) return
     const arm = () => { const upright = wantsUprightClip(); setLite(upright); setMotion(upright || !slowLink()) }
+    const shape = window.matchMedia(UPRIGHT)
+    shape.addEventListener("change", arm)
     if (document.readyState === "complete") arm()
     else window.addEventListener("load", arm, { once: true })
-    return () => window.removeEventListener("load", arm)
+    return () => { window.removeEventListener("load", arm); shape.removeEventListener("change", arm) }
   }, [])
 
   const running = !hold && !userPaused
@@ -127,7 +131,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
       {slides.map((x, n) => (
         <div key={x.id} className="rot-slide" data-active={n === i} aria-hidden={many && n !== i ? true : undefined} role={many ? "group" : undefined} aria-roledescription={many ? "slide" : undefined}>
           <picture>
-            {x.mobileSrcSet && <source media="(orientation: portrait)" srcSet={x.mobileSrcSet} sizes="100vw" />}
+            {x.mobileSrcSet && <source media="(max-aspect-ratio: 11/10)" srcSet={x.mobileSrcSet} sizes="100vw" />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.src} srcSet={x.srcSet} sizes="100vw" alt={n === i || !many ? x.alt : ""} loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : "auto"} />
           </picture>

@@ -1347,10 +1347,10 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 @media (min-width: 720px) { .site-footer .footer-strip { margin-top: calc(-1 * min(11vw, 70px + 3.5vw)); } }
 
 /* The upright hero clip is 4:5. A full-screen-tall hero on a phone cropped it hard at the sides (cubs cut off), so on narrow and upright screens (the poster and clip share it, so nothing shifts when the clip loads) the hero takes the clip's own shape, never taller than the screen. */
-@media (max-width: 820px), (orientation: portrait) {
-  .hero-rotator { height: auto; aspect-ratio: 4 / 5; max-height: 100svh; min-height: 0; }
+@media (max-aspect-ratio: 11/10) {
+  .hero-rotator { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 100svh; min-height: 0; }
 }
-@media (max-width: 820px), (orientation: portrait) {
+@media (max-aspect-ratio: 11/10) {
   /* The title sits on the dark floor at the foot of the picture, below the cubs. */
   .hero-rotator .hero-copy { padding-bottom: clamp(14px, 3.6vw, 28px); }
 }
@@ -1358,7 +1358,7 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 /* Desktop hero: the oil-painting loop is 16:9. The header sits above the hero, so a screen-tall hero pushed its bottom (the floor, the title and the link)
    below the fold on a Mac. The hero is now the screen height minus the header, and never taller than 16:9 of the screen width, so the whole picture
    shows in one view. Any crop that remains is taken from the top, never the bottom. */
-@media (min-width: 821px) and (orientation: landscape) {
-  .hero-rotator { height: min(calc(100svh - var(--header-h)), 56.25vw); min-height: 460px; }
+@media (min-aspect-ratio: 111/100) {
+  .hero-rotator { height: max(min(calc(100svh - var(--header-h)), 56.25vw), 42vw); min-height: 0; }
   .hero-rotator picture, .hero-rotator img, .hero-rotator .rot-video { object-position: 50% 100%; }
 }

@@ -108,7 +108,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section className="hero" data-tone={hero.tone} aria-label={hero.title}>
           <picture>
             {/* The upright crop goes to every upright screen, tablets included; width alone would hand them the wide one. */}
-            {heroImg.mobile && <source media="(orientation: portrait)" srcSet={heroImg.mobile} sizes="100vw" />}
+            {heroImg.mobile && <source media="(max-aspect-ratio: 11/10)" srcSet={heroImg.mobile} sizes="100vw" />}
             <img {...heroImg.props} alt={hero.alt} />
           </picture>
           {snow && <Snowfall />}
