@@ -1345,3 +1345,12 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 /* The strip scales with the screen but the hairline sits a fixed distance above the page's end, so on wide screens the tiger rose through the line.
    The strip now rides up by a capped amount, which keeps the tiger's head under the line at any width. */
 @media (min-width: 720px) { .site-footer .footer-strip { margin-top: calc(-1 * min(11vw, 70px + 3.5vw)); } }
+
+/* The upright hero clip is 4:5. A full-screen-tall hero on a phone cropped it hard at the sides (cubs cut off), so on narrow and upright screens (the poster and clip share it, so nothing shifts when the clip loads) the hero takes the clip's own shape, never taller than the screen. */
+@media (max-width: 820px), (orientation: portrait) {
+  .hero-rotator { height: auto; aspect-ratio: 4 / 5; max-height: 100svh; min-height: 0; }
+}
+@media (max-width: 820px), (orientation: portrait) {
+  /* The title sits on the dark floor at the foot of the picture, below the cubs. */
+  .hero-rotator .hero-copy { padding-bottom: clamp(14px, 3.6vw, 28px); }
+}
