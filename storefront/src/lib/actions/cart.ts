@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { medusa, MedusaError } from "../medusa"
 import { isLocale, MEDUSA_LOCALE, type Locale } from "../i18n"
+import { cleanRingSize } from "../ring-sizes"
 import { getRegion } from "../data/catalog"
 import { CART_FIELDS, getCart, type Cart } from "../data/cart"
 import { clearCartId, getAuthToken, getCartId, setCartId, setLastOrderId } from "../data/session"
@@ -28,19 +29,21 @@ async function ensureCart(locale: Locale): Promise<string> {
 }
 
 /** Prices come from Medusa on the server. The browser only says which piece. */
-export async function addToBag(variantId: string, localeRaw: string): Promise<Result> {
+export async function addToBag(variantId: string, localeRaw: string, ringSizeRaw?: string): Promise<Result> {
   const locale: Locale = isLocale(localeRaw) ? localeRaw : "en"
   if (!ID.test(variantId)) return { ok: false, error: "invalid" }
+  const ringSize = ringSizeRaw === undefined ? null : cleanRingSize(ringSizeRaw)
+  if (ringSizeRaw !== undefined && !ringSize) return { ok: false, error: "invalid" }
   try {
     const cartId = await ensureCart(locale)
     const cart = await getCart(locale)
-    const line = cart?.items.find((i) => i.variant_id === variantId)
+    const line = cart?.items.find((i) => i.variant_id === variantId && (i.metadata?.ring_size ?? null) === ringSize)
     if (line) {
       // At the limit nothing is added, and the shopper is told so rather than shown "Added".
       if (line.quantity >= MAX_QTY) return { ok: false, error: "limit" }
       await medusa(`/store/carts/${cartId}/line-items/${line.id}`, { method: "POST", body: { quantity: line.quantity + 1 }, auth: true })
     } else {
-      await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: 1 }, auth: true })
+      await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: 1, ...(ringSize ? { metadata: { ring_size: ringSize } } : {}) }, auth: true })
     }
     revalidatePath("/", "layout")
     return { ok: true }
@@ -50,16 +53,17 @@ export async function addToBag(variantId: string, localeRaw: string): Promise<Re
 }
 
 /** Undo after Remove: puts the piece back at the quantity it had. */
-export async function restoreLine(variantId: string, quantity: number, localeRaw: string): Promise<Result> {
+export async function restoreLine(variantId: string, quantity: number, localeRaw: string, ringSizeRaw?: string): Promise<Result> {
   const locale: Locale = isLocale(localeRaw) ? localeRaw : "en"
   if (!ID.test(variantId)) return { ok: false, error: "invalid" }
   const q = Math.max(1, Math.min(MAX_QTY, Math.floor(Number(quantity) || 1)))
+  const ringSize = ringSizeRaw ? cleanRingSize(ringSizeRaw) : null
   try {
     const cartId = await ensureCart(locale)
     const cart = await getCart(locale)
-    const line = cart?.items.find((i) => i.variant_id === variantId)
+    const line = cart?.items.find((i) => i.variant_id === variantId && (i.metadata?.ring_size ?? null) === ringSize)
     if (line) await medusa(`/store/carts/${cartId}/line-items/${line.id}`, { method: "POST", body: { quantity: Math.min(MAX_QTY, Math.max(line.quantity, q)) }, auth: true })
-    else await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: q }, auth: true })
+    else await medusa(`/store/carts/${cartId}/line-items`, { method: "POST", body: { variant_id: variantId, quantity: q, ...(ringSize ? { metadata: { ring_size: ringSize } } : {}) }, auth: true })
     revalidatePath("/", "layout")
     return { ok: true }
   } catch (e) {

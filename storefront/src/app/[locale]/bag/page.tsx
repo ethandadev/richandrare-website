@@ -7,6 +7,7 @@ import { getCart } from "@/lib/data/cart"
 import { getPieces, getStock, hasStock } from "@/lib/data/catalog"
 import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
+import { ringSizeLine } from "@/lib/ring-sizes"
 import { BagHeading, BagLineControls } from "@/components/bag-line"
 import { ServiceLinks } from "@/components/service-links"
 import { summaryServices } from "@/components/summary-services"
@@ -75,9 +76,10 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
                 <div className="info">
                   <Link className="title" href={href(`/p/${item.product_handle}`)}>{item.product_title}</Link>
                   {item.title && item.title !== "Default" && item.title !== item.product_title && <span className="muted">{item.title}</span>}
+                  {ringSizeLine(item.metadata?.ring_size, t.product) && <span className="muted small">{ringSizeLine(item.metadata?.ring_size, t.product)}</span>}
                   {piece?.item_number && <span className="muted small tabular">{fill(t.product.item_number, { number: piece.item_number })}</span>}
                   <span className="muted small">{inStock ? t.bag.in_stock_line : fill(t.bag.lead_time_line, { min, max })}</span>
-                  <BagLineControls lineId={item.id} variantId={item.variant_id} quantity={item.quantity} name={item.product_title} locale={locale}
+                  <BagLineControls lineId={item.id} variantId={item.variant_id} ringSize={typeof item.metadata?.ring_size === "string" ? item.metadata.ring_size : undefined} quantity={item.quantity} name={item.product_title} locale={locale}
                     labels={{
                       quantity: t.bag.quantity, remove: t.bag.remove, removing: t.bag.removing, error: t.bag.error_update,
                       removed: t.bag.removed, undo: t.bag.undo, updated: t.bag.updated, restore_error: t.bag.restore_error,

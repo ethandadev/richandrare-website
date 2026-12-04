@@ -8,6 +8,7 @@ import { medusa } from "@/lib/medusa"
 import { getCustomer } from "@/lib/data/customer"
 import { getLastOrderId } from "@/lib/data/session"
 import { fill, money, shortDate } from "@/lib/format"
+import { ringSizeLine } from "@/lib/ring-sizes"
 import { getPieces } from "@/lib/data/catalog"
 
 export const dynamic = "force-dynamic"
@@ -28,7 +29,7 @@ type Order = {
   total: number
   item_total: number
   shipping_total: number
-  items: { id: string; product_id: string | null; product_title: string; quantity: number; total: number; thumbnail: string | null }[]
+  items: { id: string; product_id: string | null; product_title: string; quantity: number; total: number; thumbnail: string | null; metadata?: Record<string, unknown> | null }[]
   shipping_address: { address_1: string | null; address_2: string | null; city: string | null; postal_code: string | null; country_code: string | null } | null
   shipping_methods: { name: string; data?: Record<string, unknown> | null }[]
 }
@@ -125,6 +126,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
             <div className="plate">{i.thumbnail && <Image src={i.thumbnail} alt="" width={128} height={128} />}</div>
             <div>
               <span className="title">{i.product_title}</span>{i.quantity > 1 && <span className="muted small"> × {i.quantity}</span>}
+              {ringSizeLine(i.metadata?.ring_size, t.product) && <span className="line-ref muted small">{ringSizeLine(i.metadata?.ring_size, t.product)}</span>}
               {i.product_id && pieces.get(i.product_id)?.item_number && <span className="line-ref muted small tabular">{fill(t.product.item_number, { number: pieces.get(i.product_id)!.item_number! })}</span>}
             </div>
             <span className="tabular">{money(i.total, locale, order.currency_code)}</span>

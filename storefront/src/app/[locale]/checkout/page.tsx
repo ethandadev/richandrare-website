@@ -9,6 +9,7 @@ import { getCart } from "@/lib/data/cart"
 import { getCustomer } from "@/lib/data/customer"
 import { getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
+import { ringSizeLine } from "@/lib/ring-sizes"
 import { getPieces } from "@/lib/data/catalog"
 import { CheckoutForm } from "@/components/checkout-form"
 import "@/components/commerce.css"
@@ -84,6 +85,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
                 <div>
                   <span className="title">{i.product_title}</span>
                   {i.quantity > 1 && <span className="muted small"> × {i.quantity}</span>}
+                  {ringSizeLine(i.metadata?.ring_size, t.product) && <span className="line-ref muted small">{ringSizeLine(i.metadata?.ring_size, t.product)}</span>}
                   {pieces.get(i.product_id)?.item_number && <span className="line-ref muted small tabular">{fill(t.product.item_number, { number: pieces.get(i.product_id)!.item_number! })}</span>}
                 </div>
                 <span className="tabular">{money(i.total, locale, cart.currency_code)}</span>

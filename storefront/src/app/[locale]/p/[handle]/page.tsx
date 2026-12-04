@@ -143,7 +143,8 @@ export default async function ProductPage({ params }: Params) {
                 locale={locale}
                 aside={heart}
                 sticky={{ title: product.title, price: priceText }}
-                labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, limit: t.product.bag_limit, size: t.product.size, choose_size: t.product.choose_size }}
+                askRingSize={!!isRing && variants.length <= 1}
+                labels={{ add: t.product.add_to_bag, adding: t.product.adding, added: t.product.added, view_bag: t.product.view_bag, error: t.product.error_add, limit: t.product.bag_limit, size: t.product.size, choose_size: t.product.choose_size, ring_size: t.product.ring_size, choose_ring_size: t.product.choose_ring_size, ring_size_unsure: t.product.ring_size_unsure }}
               />
             )}
           </div>

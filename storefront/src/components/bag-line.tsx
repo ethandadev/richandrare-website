@@ -21,8 +21,8 @@ function focusAfterRemoving(from: HTMLElement | null) {
   else sessionStorage.setItem("rr-bag-refocus", "1")
 }
 
-export function BagLineControls({ lineId, variantId, quantity, name, locale, labels }: {
-  lineId: string; variantId: string; quantity: number; name: string; locale: string; labels: Labels
+export function BagLineControls({ lineId, variantId, ringSize, quantity, name, locale, labels }: {
+  lineId: string; variantId: string; ringSize?: string; quantity: number; name: string; locale: string; labels: Labels
 }) {
   const [pending, setPending] = useState(false)
   const [removing, setRemoving] = useState(false)
@@ -63,7 +63,7 @@ export function BagLineControls({ lineId, variantId, quantity, name, locale, lab
           action: {
             label: labels.undo,
             run: () => {
-              void restoreLine(variantId, quantity, locale)
+              void restoreLine(variantId, quantity, locale, ringSize)
                 .catch(() => ({ ok: false as const }))
                 .then((r) => (r.ok ? router.refresh() : toast({ text: labels.restore_error })))
             },
