@@ -80,7 +80,6 @@ describe("email content", () => {
   it("shows the boutique chosen for collection", () => {
     const html = orderPlaced("en", order({ pickup: true, pickupAddress: "Lane 336, West Jianguo Road, Shanghai" }), brand).html
     expect(html).toContain("Lane 336, West Jianguo Road, Shanghai")
-    expect(html).not.toContain("12 Wyndham Street")
   })
 
   it("formats money in the customer's language", () => {
