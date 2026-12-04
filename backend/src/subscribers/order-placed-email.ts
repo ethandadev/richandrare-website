@@ -9,6 +9,23 @@ import { adminUrl, brand, sendAll, sendEmail, staffRecipients, storefrontUrl } f
 const num = (v: unknown) => Number((v as any)?.numeric_ ?? v ?? 0) || 0
 
 /** Order confirmation to the customer and a short notice to the staff inbox. */
+const RING_LABEL: Record<string, [label: string, unsure: string]> = {
+  en: ["Ring size", "to be confirmed with you"],
+  "zh-hk": ["戒指尺寸", "待與您確認"],
+  "zh-cn": ["戒指尺寸", "待与您确认"],
+  fr: ["Taille de bague", "à confirmer avec vous"],
+  es: ["Talla de anillo", "por confirmar con usted"],
+  ja: ["リングサイズ", "ご連絡のうえ確認"],
+}
+
+/** The ring size picked on the product page, as a line under the item name. HK sizes match the storefront's list. */
+function ringSizeSubtitle(code: unknown, locale: string): string | null {
+  const c = String(code ?? "")
+  const [label, unsure] = RING_LABEL[locale] ?? RING_LABEL.en
+  if (c === "unsure") return `${label}: ${unsure}`
+  return /^(8|9|1\d|2[0-2])$/.test(c) ? `${label}: HK ${c}` : null
+}
+
 export default async function orderPlacedEmail({ event, container }: SubscriberArgs<{ id: string }>) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -17,7 +34,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     fields: [
       "id", "display_id", "email", "currency_code", "locale", "created_at", "metadata",
       "item_subtotal", "discount_total", "shipping_total", "tax_total", "total",
-      "items.title", "items.product_id", "items.product_title", "items.variant_title", "items.quantity", "items.subtotal",
+      "items.title", "items.product_id", "items.product_title", "items.variant_title", "items.metadata", "items.quantity", "items.subtotal",
       "shipping_address.*", "shipping_methods.shipping_option_id", "shipping_methods.name",
       "shipping_methods.data",
     ],
@@ -52,7 +69,7 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     currency: String(order.currency_code ?? "hkd"),
     items: (order.items ?? []).map((i: any) => ({
       title: i.product_title || i.title,
-      subtitle: i.variant_title && i.variant_title !== "Default variant" && i.variant_title !== i.product_title ? i.variant_title : null,
+      subtitle: ringSizeSubtitle(i.metadata?.ring_size, locale) ?? (i.variant_title && i.variant_title !== "Default variant" && i.variant_title !== i.product_title ? i.variant_title : null),
       ref: (i.product_id && refs.get(i.product_id)) || null,
       quantity: num(i.quantity),
       // Rows show the price before discounts; the discount gets its own line under the subtotal.

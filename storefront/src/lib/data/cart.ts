@@ -30,6 +30,7 @@ export type Cart = {
     unit_price: number
     total: number
     variant_id: string
+    metadata?: Record<string, unknown> | null
     variant?: { manage_inventory: boolean; inventory_quantity?: number }
     product?: { handle: string; metadata: Record<string, unknown> | null }
   }[]

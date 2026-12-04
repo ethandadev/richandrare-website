@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { addToBag } from "@/lib/actions/cart"
 import { useToast } from "./toast"
+import { RING_SIZES, RING_UNSURE } from "@/lib/ring-sizes"
 
-type Labels = { add: string; adding: string; added: string; view_bag: string; error: string; limit: string; size: string; choose_size: string }
+type Labels = { add: string; adding: string; added: string; view_bag: string; error: string; limit: string; size: string; choose_size: string; ring_size: string; choose_ring_size: string; ring_size_unsure: string }
 type Sticky = { title: string; price: string }
 
 /**
@@ -13,8 +14,10 @@ type Sticky = { title: string; price: string }
  * beside the button. With `sticky`, phones get a bar at the bottom of the screen with the name, price
  * and the same button once the main button has scrolled out of view.
  */
-export function AddToBag({ variants, locale, labels, aside, sticky }: { variants: { id: string; label: string }[]; locale: string; labels: Labels; aside?: ReactNode; sticky?: Sticky }) {
+export function AddToBag({ variants, locale, labels, aside, sticky, askRingSize }: { variants: { id: string; label: string }[]; locale: string; labels: Labels; aside?: ReactNode; sticky?: Sticky; askRingSize?: boolean }) {
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0].id : "")
+  const [ringSize, setRingSize] = useState("")
+  const ringSelect = useRef<HTMLSelectElement>(null)
   const [state, setState] = useState<"idle" | "adding" | "added">("idle")
   const [error, setError] = useState<string | null>(null)
   const [inBag, setInBag] = useState(false)
@@ -43,11 +46,17 @@ export function AddToBag({ variants, locale, labels, aside, sticky }: { variants
       select.current?.focus({ preventScroll: true })
       return
     }
+    if (askRingSize && !ringSize) {
+      setError(labels.choose_ring_size)
+      ringSelect.current?.scrollIntoView({ block: "center" })
+      ringSelect.current?.focus({ preventScroll: true })
+      return
+    }
     running.current = true
     setError(null)
     setState("adding")
     // A dropped connection throws instead of returning; treat it as a failed add so the button recovers.
-    const res = await addToBag(variant, locale).catch(() => ({ ok: false as const, error: "network" }))
+    const res = await addToBag(variant, locale, askRingSize ? ringSize : undefined).catch(() => ({ ok: false as const, error: "network" }))
     running.current = false
     if (res.ok) {
       setState("added")
@@ -71,6 +80,16 @@ export function AddToBag({ variants, locale, labels, aside, sticky }: { variants
             <select ref={select} id="variant" className="select" value={variant} aria-invalid={!!error && !variant} onChange={(e) => { setVariant(e.target.value); setError(null) }}>
               <option value="">{labels.choose_size}</option>
               {variants.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
+            </select>
+          </div>
+        )}
+        {askRingSize && (
+          <div className="field">
+            <label htmlFor="ring-size">{labels.ring_size}</label>
+            <select ref={ringSelect} id="ring-size" className="select" value={ringSize} aria-invalid={!!error && !ringSize} onChange={(e) => { setRingSize(e.target.value); setError(null) }}>
+              <option value="">{labels.choose_ring_size}</option>
+              {RING_SIZES.map((r) => <option key={r.hk} value={String(r.hk)}>{`HK ${r.hk} · EU ${r.eu} · US ${r.us}`}</option>)}
+              <option value={RING_UNSURE}>{labels.ring_size_unsure}</option>
             </select>
           </div>
         )}
