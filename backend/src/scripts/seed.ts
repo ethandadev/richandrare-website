@@ -383,7 +383,7 @@ export default async function seed({ container }: ExecArgs) {
       image_url: await siteAsset("site/hero_loop_poster.webp"),
       mobile_image_url: await siteAsset("site/hero_loop_poster_portrait.webp"),
       video_url: await siteAsset("site/hero_loop_1080.mp4", "video/mp4"),
-      mobile_video_url: await siteAsset("site/hero_loop_720.mp4", "video/mp4"),
+      mobile_video_url: await siteAsset("site/hero_loop_mobile.mp4", "video/mp4"),
       alt: HERO_ALT.en,
       title: "Collector",
       button_label: "Discover the collection",
