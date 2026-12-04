@@ -257,6 +257,7 @@
       "invalid": "El correo o la contraseña no son correctos.",
       "exists": "Ya existe una cuenta con este correo. Inicia sesión.",
       "password_short": "Usa al menos 10 caracteres.",
+      "password_breached": "Esta contraseña ha aparecido en una filtración de datos. Elige otra.",
       "required": "{field}: campo obligatorio",
       "email": "Escribe un correo como nombre@ejemplo.com",
       "password_required": "Escribe tu contraseña",

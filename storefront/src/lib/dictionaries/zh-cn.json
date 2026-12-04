@@ -257,6 +257,7 @@
       "invalid": "邮箱或密码不正确。",
       "exists": "此邮箱已有账户，请直接登录。",
       "password_short": "至少使用 10 个字符。",
+      "password_breached": "此密码曾出现在数据泄露中，请换一个。",
       "required": "请填写{field}",
       "email": "请输入邮箱地址，例如 name@example.com",
       "password_required": "请输入密码",

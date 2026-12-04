@@ -257,6 +257,7 @@
       "invalid": "電郵或密碼不正確。",
       "exists": "此電郵已有帳戶，請直接登入。",
       "password_short": "最少使用 10 個字元。",
+      "password_breached": "此密碼曾出現在資料外洩事件中，請另選一個。",
       "required": "請填寫{field}",
       "email": "請輸入電郵地址，例如 name@example.com",
       "password_required": "請輸入密碼",

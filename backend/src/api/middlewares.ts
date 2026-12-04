@@ -4,6 +4,7 @@ import { rateLimit } from "../lib/rate-limit"
 import { guardCartOwner } from "../lib/cart-owner"
 import { requireCloudflareAccess } from "../lib/cf-access"
 import { requireTurnstile } from "../lib/turnstile"
+import { requireStrongPassword } from "../lib/password-policy"
 import { refuseSignedOutTokens } from "../lib/signed-out"
 import { StoreAppointmentSchema } from "./store/appointments/route"
 import { StoreAccountRequestSchema } from "./store/account-requests/route"
@@ -63,6 +64,9 @@ export default defineMiddlewares({
     { matcher: "/auth/customer/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("customer-reset-ip", 30, 60 * MINUTE), rateLimit("customer-reset", 3, 60 * MINUTE, { perEmail: true }), turnstile] },
     { matcher: "/auth/user/emailpass", method: ["POST"], middlewares: [rateLimit("staff-login-ip", 30, 15 * MINUTE), rateLimit("staff-login", 10, 15 * MINUTE, { perEmail: true })] },
     { matcher: "/auth/user/emailpass/reset-password", method: ["POST"], middlewares: [rateLimit("staff-reset-ip", 20, 60 * MINUTE), rateLimit("staff-reset", 3, 60 * MINUTE, { perEmail: true })] },
+    // Setting a new password: at least 10 characters and not in a known breach list.
+    { matcher: "/auth/customer/emailpass/update", method: ["POST"], middlewares: [requireStrongPassword] },
+    { matcher: "/auth/user/emailpass/update", method: ["POST"], middlewares: [requireStrongPassword] },
     { matcher: "/store/customers", method: ["POST"], middlewares: [rateLimit("customer-create", 5, 60 * MINUTE)] },
 
     // Each payment session asks Stripe for a new PaymentIntent, and each bag is a database row.

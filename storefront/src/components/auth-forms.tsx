@@ -177,7 +177,7 @@ export function CreateAccountForm({ t, token, locale }: { t: T; token: string; l
       if (!res.ok) ts.current?.reset()
       if (res.ok) { router.push(`/${locale}/account`); router.refresh(); return }
       if (res.error === "expired" || res.error === "used") setState(res.error)
-      else setErr(res.error === "password_short" ? t.errors.password_short : res.error === "rate" ? t.errors.rate : res.error === "check" ? t.errors.check : t.errors.generic)
+      else setErr(res.error === "password_short" ? t.errors.password_short : res.error === "password_breached" ? t.errors.password_breached : res.error === "rate" ? t.errors.rate : res.error === "check" ? t.errors.check : t.errors.generic)
     }) }}>
       <p className="muted">{t.create_lead}</p>
       <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw} reveal={{ show: t.show_password, hide: t.hide_password }}
@@ -251,6 +251,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
       const res = await resetPassword(token, email, pw)
       if (res.ok) setDone(true)
       else if (res.error === "password_short") setErr(t.errors.password_short)
+      else if (res.error === "password_breached") setErr(t.errors.password_breached)
       else if (res.error === "invalid") setExpired(true)
       else setErr(res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>

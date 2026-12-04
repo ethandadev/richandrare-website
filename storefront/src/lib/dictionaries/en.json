@@ -257,6 +257,7 @@
       "invalid": "The email or password is not right.",
       "exists": "An account with this email already exists. Sign in instead.",
       "password_short": "Use at least 10 characters.",
+      "password_breached": "This password has appeared in a data breach. Please choose another.",
       "required": "{field} is required",
       "email": "Enter an email address like name@example.com",
       "password_required": "Enter your password",
