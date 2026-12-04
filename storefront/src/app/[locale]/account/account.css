@@ -7,8 +7,7 @@
 .acct .info-head { padding-bottom: clamp(36px, 5vw, 64px); }
 
 /* ---------- Signed out ---------- */
-.acct-out { display: grid; gap: 0; padding-block: clamp(32px, 5vw, 72px) 24px; max-width: 1040px; }
-@media (min-width: 900px) { .acct-out { grid-template-columns: 1fr 1fr; } }
+.acct-out { display: grid; padding-block: clamp(32px, 5vw, 72px) 24px; max-width: 560px; }
 .acct-panel { padding: clamp(28px, 4vw, 56px); }
 .acct-panel--new { background: var(--teal-tint); }
 .acct-panel .auth-form { max-width: none; }
@@ -61,3 +60,7 @@
 .addr-list { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .order-rows a, .acct-nav a { transition: none; } }
 .acct-help h2 { font-size: var(--step-1); }
+
+/* Sign in and create an account are separate pages; each links to the other under its form. */
+.acct-switch { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.acct-panel--new .acct-switch .btn--quiet:not(:hover) { background: transparent; }

@@ -123,7 +123,6 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
     return (
       <div className="auth-form">
         <h2>{t.create}</h2>
-      <p className="muted auth-blurb">{t.create_blurb}</p>
         <p className="notice" role="status">{t.signup_sent.replace("{email}", sentTo)}</p>
       </div>
     )
@@ -144,7 +143,6 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
       else if (res.error === "email") setErr({ email: t.errors.email })
       else setErr({ form: res.error === "rate" ? t.errors.rate : res.error === "check" ? t.errors.check : t.errors.generic })
     }) }}>
-      <h2>{t.create}</h2>
       {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
       <div className="form-grid form-grid--2">{familyFirst ? [last, first] : [first, last]}</div>
       <Field id="r-email" label={t.email} type="email" auto="email" inputMode="email" value={v.email} onChange={set("email")} onBlur={blur("email")} error={err.email} />

@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCustomer, getOrders, getWishlistIds } from "@/lib/data/customer"
 import { fill, money, shortDate } from "@/lib/format"
-import { RegisterForm, SignInForm, SignOutButton } from "@/components/auth-forms"
+import { SignInForm, SignOutButton } from "@/components/auth-forms"
 import "@/components/info-shell.css"
 import "./account.css"
 
@@ -34,12 +34,11 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
         </header>
         <div className="wrap acct-out">
           <section className="acct-panel acct-panel--in" aria-label={t.account.sign_in}>
-            <p className="acct-kicker">{t.account.have_account}</p>
             <SignInForm t={t.account} locale={locale} next={next} />
-          </section>
-          <section className="acct-panel acct-panel--new" aria-label={t.account.create}>
-            <p className="acct-kicker">{t.account.no_account}</p>
-            <RegisterForm t={t.account} locale={locale} />
+            <div className="acct-switch">
+              <p className="acct-kicker">{t.account.no_account}</p>
+              <Link className="btn btn--quiet btn--block" href={`/${locale}/account/register`}>{t.account.create}</Link>
+            </div>
           </section>
         </div>
         {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && <p className="acct-protected">{t.account.protected}</p>}
