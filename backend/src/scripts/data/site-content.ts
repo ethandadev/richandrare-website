@@ -287,6 +287,76 @@ const sizeTable = (head: string[], decimalComma = false) =>
     }),
   ].join("\n")
 
+/** The returns page. Pieces are not taken back or refunded. Staff can change the wording in the admin. */
+export const RETURNS: Record<Locale, string> = {
+  en: `We do not accept returns, and we do not give refunds or exchanges. Every sale of a Rich & Rare piece is final, whether it is bought online or in a boutique.
+
+## Before you buy
+
+See the piece in person at our Hong Kong or Shanghai boutique, or ask for a video call if you are abroad. You can [book an appointment](/en/client-service#appointment) at any time.
+
+Choose your ring size with the [ring size guide](/en/info/size-guide), or ask us to send a ring sizer.
+
+## Questions about an order
+
+Write to cs@richandrare.com with your order number and we will reply.`,
+  "zh-HK": `我們不接受退貨，亦不提供退款或換貨。無論在網上或店舖購買，Rich & Rare 的所有作品一經售出，概不退換。
+
+## 購買之前
+
+歡迎到訪我們的香港或上海店舖親身欣賞作品；如身在外地，可預約視像通話。你可隨時[預約到店](/zh-hk/client-service#appointment)。
+
+請參考[戒指尺寸指南](/zh-hk/info/size-guide)選擇尺寸，或向我們索取戒指尺寸量度工具。
+
+## 訂單查詢
+
+請寫信至 cs@richandrare.com，並附上訂單編號，我們會盡快回覆。`,
+  "zh-CN": `我们不接受退货，也不提供退款或换货。无论在线上还是在店铺购买，Rich & Rare 的所有作品一经售出，概不退换。
+
+## 购买之前
+
+欢迎到访我们的香港或上海店铺亲自欣赏作品；如身在海外，可预约视频通话。你可以随时[预约到店](/zh-cn/client-service#appointment)。
+
+请参考[戒指尺寸指南](/zh-cn/info/size-guide)选择尺寸，或向我们索取戒指尺寸测量工具。
+
+## 订单咨询
+
+请发邮件至 cs@richandrare.com，并附上订单编号，我们会尽快回复。`,
+  "fr-FR": `Nous n'acceptons pas les retours et nous n'accordons ni remboursement ni échange. Toute vente d'une pièce Rich & Rare est définitive, qu'elle ait lieu en ligne ou en boutique.
+
+## Avant d'acheter
+
+Découvrez la pièce en personne dans notre boutique de Hong Kong ou de Shanghai, ou demandez un appel vidéo si vous êtes à l'étranger. Vous pouvez [prendre rendez-vous](/fr/client-service#appointment) à tout moment.
+
+Choisissez votre taille avec le [guide des tailles de bague](/fr/info/size-guide), ou demandez-nous de vous envoyer un baguier.
+
+## Une question sur une commande
+
+Écrivez à cs@richandrare.com en indiquant votre numéro de commande et nous vous répondrons.`,
+  "es-ES": `No aceptamos devoluciones ni ofrecemos reembolsos o cambios. Toda venta de una pieza de Rich & Rare es definitiva, ya sea en línea o en una boutique.
+
+## Antes de comprar
+
+Ve la pieza en persona en nuestra boutique de Hong Kong o de Shanghái, o pide una videollamada si estás en el extranjero. Puedes [pedir cita](/es/client-service#appointment) cuando quieras.
+
+Elige tu talla con la [guía de tallas de anillo](/es/info/size-guide) o pídenos que te enviemos un medidor de anillos.
+
+## Preguntas sobre un pedido
+
+Escribe a cs@richandrare.com con tu número de pedido y te responderemos.`,
+  "ja-JP": `返品はお受けしておらず、返金や交換も承っておりません。Rich & Rareの作品は、オンラインでもブティックでも、ご購入が確定した時点で販売成立となります。
+
+## ご購入の前に
+
+香港または上海のブティックで実際に作品をご覧いただけます。海外にお住まいの場合はビデオ通話もご利用ください。[ご予約](/ja/client-service#appointment)はいつでも承ります。
+
+リングのサイズは[リングサイズガイド](/ja/info/size-guide)でお選びいただけます。リングサイズゲージもお送りします。
+
+## ご注文について
+
+ご注文番号を添えて cs@richandrare.com までご連絡ください。ご返信いたします。`,
+}
+
 type PageText = { title: string; body: string }
 
 export const PAGES: {
@@ -508,13 +578,13 @@ Enviamos a los países que aparecen al pagar. Si tu país no aparece, escribe a 
     footer_group: "service",
     rank: 1,
     published: true,
-    body: DRAFT.en + `Our returns policy is being finalised. Until it is published here, please write to cs@richandrare.com before sending a piece back, and we will tell you what to do.`,
+    body: RETURNS.en,
     tr: {
-      "zh-HK": { title: "退貨及退款", body: DRAFT["zh-HK"] + `我們的退貨政策正在制定中。在此處公佈之前，如需退回作品，請先寫信至 cs@richandrare.com，我們會告訴你如何處理。` },
-      "zh-CN": { title: "退货及退款", body: DRAFT["zh-CN"] + `我们的退货政策正在制定中。在此处公布之前，如需退回作品，请先发邮件至 cs@richandrare.com，我们会告诉你如何处理。` },
-      "fr-FR": { title: "Retours et remboursements", body: DRAFT["fr-FR"] + `Notre politique de retour est en cours de finalisation. Jusqu'à sa publication ici, écrivez à cs@richandrare.com avant de renvoyer une pièce et nous vous indiquerons la marche à suivre.` },
-      "es-ES": { title: "Devoluciones y reembolsos", body: DRAFT["es-ES"] + `Estamos terminando nuestra política de devoluciones. Hasta que se publique aquí, escribe a cs@richandrare.com antes de devolver una pieza y te diremos qué hacer.` },
-      "ja-JP": { title: "返品と返金", body: DRAFT["ja-JP"] + `返品ポリシーは現在準備中です。こちらに掲載されるまでは、作品を返送する前に cs@richandrare.com までご連絡ください。手順をご案内します。` },
+      "zh-HK": { title: "退貨及退款", body: RETURNS["zh-HK"] },
+      "zh-CN": { title: "退货及退款", body: RETURNS["zh-CN"] },
+      "fr-FR": { title: "Retours et remboursements", body: RETURNS["fr-FR"] },
+      "es-ES": { title: "Devoluciones y reembolsos", body: RETURNS["es-ES"] },
+      "ja-JP": { title: "返品と返金", body: RETURNS["ja-JP"] },
     },
   },
   {
