@@ -1354,3 +1354,11 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   /* The title sits on the dark floor at the foot of the picture, below the cubs. */
   .hero-rotator .hero-copy { padding-bottom: clamp(14px, 3.6vw, 28px); }
 }
+
+/* Desktop hero: the oil-painting loop is 16:9. The header sits above the hero, so a screen-tall hero pushed its bottom (the floor, the title and the link)
+   below the fold on a Mac. The hero is now the screen height minus the header, and never taller than 16:9 of the screen width, so the whole picture
+   shows in one view. Any crop that remains is taken from the top, never the bottom. */
+@media (min-width: 821px) and (orientation: landscape) {
+  .hero-rotator { height: min(calc(100svh - var(--header-h)), 56.25vw); min-height: 460px; }
+  .hero-rotator picture, .hero-rotator img, .hero-rotator .rot-video { object-position: 50% 100%; }
+}
