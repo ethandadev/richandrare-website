@@ -76,6 +76,7 @@ export const CONTENT_TYPES = {
       body: text(100_000).optional(),
       seo_description: text(300).nullable().optional(),
       is_published: z.boolean().optional(),
+      needs_review: z.boolean().optional(),
       footer_group: z.enum(["service", "house", "legal", "none"]).optional(),
       rank: z.number().int().min(0).max(1000).optional(),
     }),

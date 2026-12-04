@@ -47,7 +47,7 @@
     "map_label": "View on map: {name} (opens in a new tab)",
     "service_delivery_note": "Import duties are shown before you pay.",
     "service_appointment_note": "Visit a boutique, or book a video call.",
-    "service_returns_note": "How to return or exchange a piece.",
+    "service_returns_note": "All sales are final. Read the policy.",
     "service_care_note": "Looking after your jewellery.",
     "visit_text": "Book an appointment to see the pieces in person, in Hong Kong or Shanghai."
   },
@@ -97,7 +97,6 @@
     "delivery_title": "Delivery and returns",
     "packaging": "Every piece arrives in a Rich & Rare box.",
     "antique_note": "This piece is set with a genuine antique coin.",
-    "facts_draft": "This description was drafted from the photos and is being checked by our boutique team.",
     "photos_placeholder": "Temporary photos. Final photography to follow.",
     "more_from": "More from {collection}",
     "photo_of": "Photo {n} of {total}: {name}",

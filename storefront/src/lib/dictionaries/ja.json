@@ -47,7 +47,7 @@
     "map_label": "地図で見る：{name}（新しいタブで開きます）",
     "service_delivery_note": "輸入関税はお支払い前に表示されます。",
     "service_appointment_note": "店舗へのご来店、またはビデオ通話をご予約いただけます。",
-    "service_returns_note": "返品・交換について。",
+    "service_returns_note": "販売はすべて確定です。ポリシーを見る。",
     "service_care_note": "ジュエリーのお手入れ。",
     "visit_text": "香港または上海の店舗で作品をご覧になるには、ご予約ください。"
   },
@@ -97,7 +97,6 @@
     "delivery_title": "配送と返品",
     "packaging": "すべての作品は Rich & Rare のボックスでお届けします。",
     "antique_note": "この作品には本物のアンティークコインがセットされています。",
-    "facts_draft": "この説明は写真をもとに作成されたもので、ブティックで確認中です。",
     "photos_placeholder": "仮の写真です。正式な写真は後日掲載します。",
     "more_from": "{collection}の作品",
     "photo_of": "写真 {n}/{total}：{name}",

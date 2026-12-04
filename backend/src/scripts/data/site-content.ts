@@ -7,6 +7,8 @@
  */
 type T = Partial<Record<"zh-HK" | "zh-CN" | "fr-FR" | "es-ES" | "ja-JP", string>>
 
+import { COOKIES, CARE_TITLE, FAQ_PAYMENT, PRIVACY, TERMS } from "./policy-text"
+
 export const CATEGORIES: { handle: string; name: string; rank: number; tr: T }[] = [
   { handle: "high-jewellery", name: "High Jewellery", rank: 0, tr: { "zh-HK": "高級珠寶", "zh-CN": "高级珠宝", "fr-FR": "Haute joaillerie", "es-ES": "Alta joyería", "ja-JP": "ハイジュエリー" } },
   { handle: "rings", name: "Rings", rank: 1, tr: { "zh-HK": "戒指", "zh-CN": "戒指", "fr-FR": "Bagues", "es-ES": "Anillos", "ja-JP": "リング" } },
@@ -245,16 +247,6 @@ export const PRESS = [
 
 type Locale = "en" | "zh-HK" | "zh-CN" | "fr-FR" | "es-ES" | "ja-JP"
 
-/** The notice on pages that still wait for Ethan's approval. Remove it per page once the text is approved. */
-const DRAFT: Record<Locale, string> = {
-  en: "_This page is a draft and is waiting for review. It is not yet in force._\n\n",
-  "zh-HK": "_此頁為草稿，正待審閱，尚未生效。_\n\n",
-  "zh-CN": "_此页为草稿，正待审阅，尚未生效。_\n\n",
-  "fr-FR": "_Cette page est un brouillon en cours de relecture. Elle n'est pas encore en vigueur._\n\n",
-  "es-ES": "_Esta página es un borrador pendiente de revisión. Todavía no está en vigor._\n\n",
-  "ja-JP": "_このページは下書きで、確認待ちです。まだ効力はありません。_\n\n",
-}
-
 /**
  * Ring sizes by inside circumference. EU is the ISO 8653 size (the circumference in mm).
  * HK and US are the usual conversions; check them against the boutique's ring sizer before the page goes live.
@@ -366,6 +358,8 @@ export const PAGES: {
   footer_group: "service" | "house" | "legal" | "none"
   rank: number
   published?: boolean
+  /** Staff-only flag: the text is a working draft that the owners or a lawyer should read. Never shown to shoppers. */
+  needs_review?: boolean
   tr: Partial<Record<Exclude<Locale, "en">, PageText>>
 }[] = [
   {
@@ -574,6 +568,7 @@ Enviamos a los países que aparecen al pagar. Si tu país no aparece, escribe a 
   },
   {
     handle: "returns",
+    needs_review: true,
     title: "Returns and refunds",
     footer_group: "service",
     rank: 1,
@@ -589,41 +584,42 @@ Enviamos a los países que aparecen al pagar. Si tu país no aparece, escribe a 
   },
   {
     handle: "care",
-    title: "Care and warranty",
+    needs_review: true,
+    title: CARE_TITLE.en,
     footer_group: "service",
     rank: 2,
     published: true,
-    body: DRAFT.en + `Keep each piece in its Rich & Rare box or pouch, away from other jewellery. Put jewellery on after perfume and cream, and take it off before swimming or sport. Clean gold with a soft dry cloth.
+    body: `Keep each piece in its Rich & Rare box or pouch, away from other jewellery. Put jewellery on after perfume and cream, and take it off before swimming or sport. Clean gold with a soft dry cloth.
 
 Our boutiques can check and clean your pieces. Write to cs@richandrare.com to arrange it.`,
     tr: {
       "zh-HK": {
-        title: "保養及保用",
-        body: DRAFT["zh-HK"] + `請將每件作品存放於 Rich & Rare 首飾盒或首飾袋內，與其他首飾分開。請在使用香水及護膚霜後才佩戴首飾，游泳或運動前請先除下。請以柔軟乾布清潔黃金。
+        title: CARE_TITLE["zh-HK"],
+        body: `請將每件作品存放於 Rich & Rare 首飾盒或首飾袋內，與其他首飾分開。請在使用香水及護膚霜後才佩戴首飾，游泳或運動前請先除下。請以柔軟乾布清潔黃金。
 
 我們的店舖可為你檢查及清潔作品。請寫信至 cs@richandrare.com 安排。`,
       },
       "zh-CN": {
-        title: "保养及保修",
-        body: DRAFT["zh-CN"] + `请将每件作品存放在 Rich & Rare 首饰盒或首饰袋中，与其他首饰分开。请在使用香水和护肤霜之后再佩戴首饰，游泳或运动前请先摘下。请用柔软的干布清洁黄金。
+        title: CARE_TITLE["zh-CN"],
+        body: `请将每件作品存放在 Rich & Rare 首饰盒或首饰袋中，与其他首饰分开。请在使用香水和护肤霜之后再佩戴首饰，游泳或运动前请先摘下。请用柔软的干布清洁黄金。
 
 我们的店铺可以为你检查和清洁作品。请发邮件至 cs@richandrare.com 安排。`,
       },
       "fr-FR": {
-        title: "Entretien et garantie",
-        body: DRAFT["fr-FR"] + `Rangez chaque pièce dans son écrin ou sa pochette Rich & Rare, à l'écart de vos autres bijoux. Mettez vos bijoux après le parfum et la crème, et retirez-les avant de nager ou de faire du sport. Nettoyez l'or avec un chiffon doux et sec.
+        title: CARE_TITLE["fr-FR"],
+        body: `Rangez chaque pièce dans son écrin ou sa pochette Rich & Rare, à l'écart de vos autres bijoux. Mettez vos bijoux après le parfum et la crème, et retirez-les avant de nager ou de faire du sport. Nettoyez l'or avec un chiffon doux et sec.
 
 Nos boutiques peuvent vérifier et nettoyer vos pièces. Écrivez à cs@richandrare.com pour l'organiser.`,
       },
       "es-ES": {
-        title: "Cuidado y garantía",
-        body: DRAFT["es-ES"] + `Guarda cada pieza en su estuche o bolsa de Rich & Rare, separada de otras joyas. Ponte las joyas después del perfume y la crema, y quítatelas antes de nadar o hacer deporte. Limpia el oro con un paño suave y seco.
+        title: CARE_TITLE["es-ES"],
+        body: `Guarda cada pieza en su estuche o bolsa de Rich & Rare, separada de otras joyas. Ponte las joyas después del perfume y la crema, y quítatelas antes de nadar o hacer deporte. Limpia el oro con un paño suave y seco.
 
 Nuestras boutiques pueden revisar y limpiar tus piezas. Escribe a cs@richandrare.com para organizarlo.`,
       },
       "ja-JP": {
-        title: "お手入れと保証",
-        body: DRAFT["ja-JP"] + `作品はそれぞれRich & Rareのボックスかポーチに入れ、ほかのジュエリーと分けて保管してください。ジュエリーは香水やクリームをつけた後に身につけ、水泳や運動の前には外してください。ゴールドは柔らかい乾いた布で拭いてください。
+        title: CARE_TITLE["ja-JP"],
+        body: `作品はそれぞれRich & Rareのボックスかポーチに入れ、ほかのジュエリーと分けて保管してください。ジュエリーは香水やクリームをつけた後に身につけ、水泳や運動の前には外してください。ゴールドは柔らかい乾いた布で拭いてください。
 
 当店のブティックで作品の点検とクリーニングを承ります。cs@richandrare.com までご連絡ください。`,
       },
@@ -631,11 +627,12 @@ Nuestras boutiques pueden revisar y limpiar tus piezas. Escribe a cs@richandrare
   },
   {
     handle: "size-guide",
+    needs_review: true,
     title: "Ring size guide",
     footer_group: "service",
     rank: 3,
     published: true,
-    body: DRAFT.en + `To find your size, wrap a thin strip of paper around the base of your finger, mark where it meets and measure the length in millimetres. Find that circumference in the table below. Sizes differ slightly between makers, so use the table as a guide. If you are between two sizes, choose the larger.
+    body: `To find your size, wrap a thin strip of paper around the base of your finger, mark where it meets and measure the length in millimetres. Find that circumference in the table below. Sizes differ slightly between makers, so use the table as a guide. If you are between two sizes, choose the larger.
 
 ${sizeTable(["Circumference (mm)", "HK", "EU", "US"])}
 
@@ -643,7 +640,7 @@ If you are not sure of your size, book an appointment at one of our boutiques an
     tr: {
       "zh-HK": {
         title: "戒指尺寸指南",
-        body: DRAFT["zh-HK"] + `量度尺寸時，可用一條幼紙條圍繞手指根部一圈，在接合處做記號，再以毫米量度長度，然後在下表找出相應的圓周。各品牌的尺寸略有差異，下表僅供參考。如介乎兩個尺寸之間，請選較大的一個。
+        body: `量度尺寸時，可用一條幼紙條圍繞手指根部一圈，在接合處做記號，再以毫米量度長度，然後在下表找出相應的圓周。各品牌的尺寸略有差異，下表僅供參考。如介乎兩個尺寸之間，請選較大的一個。
 
 ${sizeTable(["圓周（毫米）", "港度", "歐洲", "美國"])}
 
@@ -651,7 +648,7 @@ ${sizeTable(["圓周（毫米）", "港度", "歐洲", "美國"])}
       },
       "zh-CN": {
         title: "戒指尺寸指南",
-        body: DRAFT["zh-CN"] + `测量尺寸时，可用一条细纸条绕手指根部一圈，在接合处做记号，再以毫米测量长度，然后在下表中找到相应的周长。各品牌的尺寸略有差异，下表仅供参考。如介于两个尺寸之间，请选择较大的一个。
+        body: `测量尺寸时，可用一条细纸条绕手指根部一圈，在接合处做记号，再以毫米测量长度，然后在下表中找到相应的周长。各品牌的尺寸略有差异，下表仅供参考。如介于两个尺寸之间，请选择较大的一个。
 
 ${sizeTable(["周长（毫米）", "港度", "欧洲", "美国"])}
 
@@ -659,7 +656,7 @@ ${sizeTable(["周长（毫米）", "港度", "欧洲", "美国"])}
       },
       "fr-FR": {
         title: "Guide des tailles de bague",
-        body: DRAFT["fr-FR"] + `Pour trouver votre taille, entourez la base de votre doigt d'une fine bande de papier, marquez le point de jonction et mesurez la longueur en millimètres. Cherchez ce tour de doigt dans le tableau ci-dessous. Les tailles varient légèrement d'un joaillier à l'autre : servez-vous du tableau comme repère. Si vous hésitez entre deux tailles, choisissez la plus grande.
+        body: `Pour trouver votre taille, entourez la base de votre doigt d'une fine bande de papier, marquez le point de jonction et mesurez la longueur en millimètres. Cherchez ce tour de doigt dans le tableau ci-dessous. Les tailles varient légèrement d'un joaillier à l'autre : servez-vous du tableau comme repère. Si vous hésitez entre deux tailles, choisissez la plus grande.
 
 ${sizeTable(["Tour de doigt (mm)", "HK", "UE", "US"], true)}
 
@@ -667,7 +664,7 @@ Si vous n'êtes pas sûr de votre taille, prenez rendez-vous dans l'une de nos b
       },
       "es-ES": {
         title: "Guía de tallas de anillo",
-        body: DRAFT["es-ES"] + `Para saber tu talla, rodea la base del dedo con una tira fina de papel, marca dónde se junta y mide la longitud en milímetros. Busca esa circunferencia en la tabla. Las tallas varían un poco entre joyeros, así que usa la tabla como referencia. Si estás entre dos tallas, elige la mayor.
+        body: `Para saber tu talla, rodea la base del dedo con una tira fina de papel, marca dónde se junta y mide la longitud en milímetros. Busca esa circunferencia en la tabla. Las tallas varían un poco entre joyeros, así que usa la tabla como referencia. Si estás entre dos tallas, elige la mayor.
 
 ${sizeTable(["Circunferencia (mm)", "HK", "UE", "EE. UU."], true)}
 
@@ -675,7 +672,7 @@ Si no sabes tu talla, pide cita en una de nuestras boutiques y te mediremos el d
       },
       "ja-JP": {
         title: "リングサイズガイド",
-        body: DRAFT["ja-JP"] + `サイズを測るには、細い紙を指の付け根に一周巻き、重なる位置に印をつけて、長さをミリ単位で測ります。その周囲長を下の表で探してください。サイズはメーカーによって多少異なるため、表は目安としてお使いください。2つのサイズの間で迷う場合は、大きいほうをお選びください。
+        body: `サイズを測るには、細い紙を指の付け根に一周巻き、重なる位置に印をつけて、長さをミリ単位で測ります。その周囲長を下の表で探してください。サイズはメーカーによって多少異なるため、表は目安としてお使いください。2つのサイズの間で迷う場合は、大きいほうをお選びください。
 
 ${sizeTable(["周囲長（mm）", "香港", "欧州", "米国"])}
 
@@ -689,13 +686,13 @@ ${sizeTable(["周囲長（mm）", "香港", "欧州", "米国"])}
     footer_group: "service",
     rank: 4,
     published: true,
-    body: DRAFT.en + `## Which currency will I pay in?
+    body: `## Which currency will I pay in?
 
 Prices are in Hong Kong dollars (HKD), and your card is charged in HKD. Your bank may convert the amount to your own currency.
 
 ## Can I pay with Alipay or WeChat Pay?
 
-Card, Apple Pay and Google Pay are available at launch. Alipay and WeChat Pay will follow.
+${FAQ_PAYMENT["en"]}
 
 ## Can I see a piece before I buy?
 
@@ -703,13 +700,13 @@ Yes. Book an appointment at our Hong Kong or Shanghai boutique, or a video call 
     tr: {
       "zh-HK": {
         title: "常見問題",
-        body: DRAFT["zh-HK"] + `## 我會以哪種貨幣付款？
+        body: `## 我會以哪種貨幣付款？
 
 價格以港元（HKD）標示，你的信用卡亦會以港元扣款。你的銀行可能會將金額兌換為你所用的貨幣。
 
 ## 可以用支付寶或微信支付嗎？
 
-開業時接受信用卡、Apple Pay 及 Google Pay。支付寶及微信支付稍後推出。
+${FAQ_PAYMENT["zh-HK"]}
 
 ## 購買前可以先看看作品嗎？
 
@@ -717,13 +714,13 @@ Yes. Book an appointment at our Hong Kong or Shanghai boutique, or a video call 
       },
       "zh-CN": {
         title: "常见问题",
-        body: DRAFT["zh-CN"] + `## 我会用哪种货币付款？
+        body: `## 我会用哪种货币付款？
 
 价格以港元（HKD）标示，你的银行卡也会以港元扣款。你的银行可能会将金额换算为你所用的货币。
 
 ## 可以用支付宝或微信支付吗？
 
-上线时支持银行卡、Apple Pay 和 Google Pay。支付宝和微信支付稍后推出。
+${FAQ_PAYMENT["zh-CN"]}
 
 ## 购买前可以先看看作品吗？
 
@@ -731,13 +728,13 @@ Yes. Book an appointment at our Hong Kong or Shanghai boutique, or a video call 
       },
       "fr-FR": {
         title: "Questions fréquentes",
-        body: DRAFT["fr-FR"] + `## Dans quelle devise vais-je payer ?
+        body: `## Dans quelle devise vais-je payer ?
 
 Les prix sont en dollars de Hong Kong (HKD) et votre carte est débitée en HKD. Votre banque peut convertir le montant dans votre devise.
 
 ## Puis-je payer avec Alipay ou WeChat Pay ?
 
-La carte bancaire, Apple Pay et Google Pay sont disponibles dès l'ouverture. Alipay et WeChat Pay suivront.
+${FAQ_PAYMENT["fr-FR"]}
 
 ## Puis-je voir une pièce avant de l'acheter ?
 
@@ -745,13 +742,13 @@ Oui. Prenez rendez-vous dans notre boutique de Hong Kong ou de Shanghai, ou pour
       },
       "es-ES": {
         title: "Preguntas frecuentes",
-        body: DRAFT["es-ES"] + `## ¿En qué moneda pagaré?
+        body: `## ¿En qué moneda pagaré?
 
 Los precios están en dólares de Hong Kong (HKD) y el cargo en tu tarjeta se hace en HKD. Tu banco puede convertir el importe a tu moneda.
 
 ## ¿Puedo pagar con Alipay o WeChat Pay?
 
-En el lanzamiento se aceptan tarjeta, Apple Pay y Google Pay. Alipay y WeChat Pay llegarán más adelante.
+${FAQ_PAYMENT["es-ES"]}
 
 ## ¿Puedo ver una pieza antes de comprarla?
 
@@ -759,13 +756,13 @@ Sí. Pide cita en nuestra boutique de Hong Kong o de Shanghái, o una videollama
       },
       "ja-JP": {
         title: "よくあるご質問",
-        body: DRAFT["ja-JP"] + `## どの通貨で支払いますか？
+        body: `## どの通貨で支払いますか？
 
 価格は香港ドル（HKD）で表示され、カードには香港ドルで請求されます。ご利用の銀行でお客様の通貨に換算される場合があります。
 
 ## AlipayやWeChat Payは使えますか？
 
-オープン時はクレジットカード、Apple Pay、Google Payをご利用いただけます。AlipayとWeChat Payは今後対応予定です。
+${FAQ_PAYMENT["ja-JP"]}
 
 ## 購入前に作品を見られますか？
 
@@ -775,101 +772,80 @@ Sí. Pide cita en nuestra boutique de Hong Kong o de Shanghái, o una videollama
   },
   {
     handle: "terms",
+    needs_review: true,
     title: "Terms of sale",
     footer_group: "legal",
     rank: 0,
     published: true,
-    body: DRAFT.en + `The seller is Beyond Diamond Limited, a company registered in Hong Kong, trading as Rich & Rare.
-
-Prices are in Hong Kong dollars. Delivery is free. Import duties and taxes outside Hong Kong are paid by the buyer. The full terms will be published here after legal review.`,
+    body: TERMS.en,
     tr: {
       "zh-HK": {
         title: "銷售條款",
-        body: DRAFT["zh-HK"] + `賣方為 Beyond Diamond Limited，一間於香港註冊的公司，以 Rich & Rare 名義經營。
-
-價格以港元標示。送貨免費。香港以外地區的進口關稅及稅項由買方支付。完整條款將於法律審閱後在此公佈。`,
+        body: TERMS["zh-HK"],
       },
       "zh-CN": {
         title: "销售条款",
-        body: DRAFT["zh-CN"] + `卖方为 Beyond Diamond Limited，一家在香港注册的公司，以 Rich & Rare 名义经营。
-
-价格以港元标示。配送免费。香港以外地区的进口关税及税费由买方支付。完整条款将在法律审阅后在此公布。`,
+        body: TERMS["zh-CN"],
       },
       "fr-FR": {
         title: "Conditions de vente",
-        body: DRAFT["fr-FR"] + `Le vendeur est Beyond Diamond Limited, société immatriculée à Hong Kong, exerçant sous le nom Rich & Rare.
-
-Les prix sont en dollars de Hong Kong. La livraison est offerte. Hors de Hong Kong, les droits de douane et taxes d'importation sont à la charge de l'acheteur. Les conditions complètes seront publiées ici après relecture juridique.`,
+        body: TERMS["fr-FR"],
       },
       "es-ES": {
         title: "Condiciones de venta",
-        body: DRAFT["es-ES"] + `El vendedor es Beyond Diamond Limited, una sociedad registrada en Hong Kong que opera como Rich & Rare.
-
-Los precios están en dólares de Hong Kong. El envío es gratuito. Fuera de Hong Kong, los aranceles e impuestos de importación corren a cargo del comprador. Las condiciones completas se publicarán aquí tras la revisión legal.`,
+        body: TERMS["es-ES"],
       },
       "ja-JP": {
         title: "販売条件",
-        body: DRAFT["ja-JP"] + `販売者は香港で登記された会社Beyond Diamond Limitedで、Rich & Rareの名称で営業しています。
-
-価格は香港ドルで表示しています。配送料は無料です。香港以外での輸入関税と税金は購入者のご負担となります。販売条件の全文は法務確認後にこちらに掲載します。`,
+        body: TERMS["ja-JP"],
       },
     },
   },
   {
     handle: "privacy",
+    needs_review: true,
     title: "Privacy policy",
     footer_group: "legal",
     rank: 1,
     published: true,
-    body: DRAFT.en + `Beyond Diamond Limited collects the personal data you give us when you order, create an account or ask for an appointment: your name, email, phone number and delivery address. We use it to process your order and answer your requests. Card details are handled by Stripe and never reach our servers.
-
-We do not send you marketing emails unless you tick the box yourself. To see, correct or delete your data, write to cs@richandrare.com. The full policy and personal information collection statement will be published here after legal review.`,
+    body: PRIVACY.en,
     tr: {
       "zh-HK": {
         title: "私隱政策",
-        body: DRAFT["zh-HK"] + `當你訂購、建立帳戶或預約時，Beyond Diamond Limited 會收集你提供的個人資料：姓名、電郵、電話號碼及送貨地址。我們使用這些資料處理你的訂單及回覆你的查詢。信用卡資料由 Stripe 處理，不會傳送至我們的伺服器。
-
-除非你自行勾選，否則我們不會向你發送推廣電郵。如需查閱、更正或刪除你的資料，請寫信至 cs@richandrare.com。完整政策及收集個人資料聲明將於法律審閱後在此公佈。`,
+        body: PRIVACY["zh-HK"],
       },
       "zh-CN": {
         title: "隐私政策",
-        body: DRAFT["zh-CN"] + `当你下单、创建账户或预约时，Beyond Diamond Limited 会收集你提供的个人信息：姓名、电子邮箱、电话号码及收货地址。我们使用这些信息处理你的订单并回复你的请求。银行卡信息由 Stripe 处理，不会传送到我们的服务器。
-
-除非你自行勾选，否则我们不会向你发送营销邮件。如需查阅、更正或删除你的信息，请发邮件至 cs@richandrare.com。完整政策及个人信息收集声明将在法律审阅后在此公布。`,
+        body: PRIVACY["zh-CN"],
       },
       "fr-FR": {
         title: "Politique de confidentialité",
-        body: DRAFT["fr-FR"] + `Beyond Diamond Limited collecte les données personnelles que vous nous confiez lorsque vous passez commande, créez un compte ou demandez un rendez-vous : votre nom, votre e-mail, votre numéro de téléphone et votre adresse de livraison. Nous les utilisons pour traiter votre commande et répondre à vos demandes. Les données de carte sont traitées par Stripe et ne parviennent jamais à nos serveurs.
-
-Nous ne vous envoyons pas d'e-mails marketing, sauf si vous cochez vous-même la case. Pour consulter, corriger ou supprimer vos données, écrivez à cs@richandrare.com. La politique complète et la déclaration relative à la collecte des données personnelles seront publiées ici après relecture juridique.`,
+        body: PRIVACY["fr-FR"],
       },
       "es-ES": {
         title: "Política de privacidad",
-        body: DRAFT["es-ES"] + `Beyond Diamond Limited recoge los datos personales que nos das al hacer un pedido, crear una cuenta o pedir una cita: tu nombre, correo electrónico, número de teléfono y dirección de entrega. Los usamos para tramitar tu pedido y responder a tus solicitudes. Los datos de la tarjeta los gestiona Stripe y nunca llegan a nuestros servidores.
-
-No te enviamos correos de marketing a menos que marques tú la casilla. Para consultar, corregir o eliminar tus datos, escribe a cs@richandrare.com. La política completa y la declaración sobre la recogida de datos personales se publicarán aquí tras la revisión legal.`,
+        body: PRIVACY["es-ES"],
       },
       "ja-JP": {
         title: "プライバシーポリシー",
-        body: DRAFT["ja-JP"] + `Beyond Diamond Limitedは、ご注文、アカウント作成、ご予約の際にお客様からいただく個人情報（お名前、メールアドレス、電話番号、お届け先住所）を収集します。これらはご注文の処理とお問い合わせへの回答に使用します。カード情報はStripeが処理し、当社のサーバーに届くことはありません。
-
-お客様ご自身でチェックを入れない限り、マーケティングメールはお送りしません。個人情報の確認、訂正、削除をご希望の場合は、cs@richandrare.com までご連絡ください。ポリシーの全文と個人情報収集に関する声明は、法務確認後にこちらに掲載します。`,
+        body: PRIVACY["ja-JP"],
       },
     },
   },
   {
     handle: "cookies",
+    needs_review: true,
     title: "Cookie notice",
     footer_group: "legal",
     rank: 2,
     published: true,
-    body: DRAFT.en + `We use cookies that the shop needs to work: your bag, your language and your sign-in. We do not use advertising cookies. Analytics stay off unless you agree to them.`,
+    body: COOKIES.en,
     tr: {
-      "zh-HK": { title: "Cookie 聲明", body: DRAFT["zh-HK"] + `我們使用網店運作所需的 Cookie：你的購物袋、語言及登入狀態。我們不使用廣告 Cookie。除非你同意，否則不會啟用分析工具。` },
-      "zh-CN": { title: "Cookie 声明", body: DRAFT["zh-CN"] + `我们使用网店运行所需的 Cookie：你的购物袋、语言和登录状态。我们不使用广告 Cookie。除非你同意，否则不会启用分析工具。` },
-      "fr-FR": { title: "Cookies", body: DRAFT["fr-FR"] + `Nous utilisons les cookies nécessaires au fonctionnement de la boutique : votre panier, votre langue et votre connexion. Nous n'utilisons pas de cookies publicitaires. La mesure d'audience reste désactivée tant que vous ne l'acceptez pas.` },
-      "es-ES": { title: "Aviso de cookies", body: DRAFT["es-ES"] + `Usamos las cookies que la tienda necesita para funcionar: tu cesta, tu idioma y tu inicio de sesión. No usamos cookies publicitarias. La analítica permanece desactivada salvo que la aceptes.` },
-      "ja-JP": { title: "Cookieについて", body: DRAFT["ja-JP"] + `当サイトでは、ショップの動作に必要なCookie（バッグ、言語、ログイン状態）を使用しています。広告用のCookieは使用していません。アナリティクスは、お客様が同意されない限り無効のままです。` },
+      "zh-HK": { title: "Cookie 聲明", body: COOKIES["zh-HK"] },
+      "zh-CN": { title: "Cookie 声明", body: COOKIES["zh-CN"] },
+      "fr-FR": { title: "Cookies", body: COOKIES["fr-FR"] },
+      "es-ES": { title: "Aviso de cookies", body: COOKIES["es-ES"] },
+      "ja-JP": { title: "Cookieについて", body: COOKIES["ja-JP"] },
     },
   },
 ]

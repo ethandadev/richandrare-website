@@ -47,7 +47,7 @@
     "map_label": "在地图上查看：{name}（在新标签页打开）",
     "service_delivery_note": "进口税费会在付款前列明。",
     "service_appointment_note": "到访门店，或预约视频通话。",
-    "service_returns_note": "退换货说明。",
+    "service_returns_note": "所有销售概不退换。阅读政策。",
     "service_care_note": "珠宝保养方法。",
     "visit_text": "预约到访香港或上海门店，亲眼欣赏作品。"
   },
@@ -97,7 +97,6 @@
     "delivery_title": "配送及退货",
     "packaging": "每件作品均以 Rich & Rare 珠宝盒包装。",
     "antique_note": "此作品镶有真古币。",
-    "facts_draft": "此描述根据照片撰写，店铺团队正在核对。",
     "photos_placeholder": "暂用照片，正式照片稍后更新。",
     "more_from": "更多{collection}作品",
     "photo_of": "第 {n} 张，共 {total} 张：{name}",

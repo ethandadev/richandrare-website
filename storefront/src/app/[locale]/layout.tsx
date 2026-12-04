@@ -6,7 +6,7 @@ import "../globals.css"
 import "@/styles/motion.css"
 import { HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
-import { getCategories, getCollections, getCollectionStories } from "@/lib/data/catalog"
+import { getCategories, getListedCollections, getCollectionStories } from "@/lib/data/catalog"
 import { getFooterPages, getHomeContent, getSettings } from "@/lib/data/content"
 import { getCart } from "@/lib/data/cart"
 import { getWishlistIds } from "@/lib/data/customer"
@@ -90,7 +90,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const [t, categories, collections, stories, settings, pages, cart, wishlist, home, token] = await Promise.all([
     getDictionary(locale),
     getCategories(locale),
-    getCollections(locale),
+    getListedCollections(locale),
     getCollectionStories(locale),
     getSettings(locale),
     getFooterPages(locale),

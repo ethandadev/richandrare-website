@@ -47,7 +47,7 @@
     "map_label": "在地圖上查看：{name}（在新分頁開啟）",
     "service_delivery_note": "進口稅項會在付款前列明。",
     "service_appointment_note": "到訪門店，或預約視像通話。",
-    "service_returns_note": "退換貨說明。",
+    "service_returns_note": "所有銷售概不退換。閱讀政策。",
     "service_care_note": "保養珠寶的方法。",
     "visit_text": "預約到訪香港或上海門店，親眼欣賞作品。"
   },
@@ -97,7 +97,6 @@
     "delivery_title": "送貨及退貨",
     "packaging": "每件作品均以 Rich & Rare 珠寶盒包裝。",
     "antique_note": "此作品鑲有真古幣。",
-    "facts_draft": "此描述根據相片撰寫，店舖團隊正在核對。",
     "photos_placeholder": "暫用相片，正式相片稍後更新。",
     "more_from": "更多{collection}作品",
     "photo_of": "第 {n} 張，共 {total} 張：{name}",
