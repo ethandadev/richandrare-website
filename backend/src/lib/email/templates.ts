@@ -232,6 +232,16 @@ ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
   return { subject, html: shell("en", esc(subject), brand, body, esc("Rich & Rare staff notice / 員工通知")), text }
 }
 
+/** A short staff notice: a title, one sentence and a list of things to check. */
+export function plainStaffNotice(subject: string, intro: string, lines: string[], url: string | null, brand: Brand): Rendered {
+  const body = `${heading(subject)}
+<p style="margin:0 0 16px">${esc(intro)}</p>
+<ul style="margin:0 0 16px;padding-left:20px">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+${url ? button("Open in admin / 在後台查看", url) : ""}`
+  const text = [subject, intro, ...lines.map((l) => `- ${l}`), ...(url ? [url] : [])].join("\n")
+  return { subject, html: shell("en", esc(subject), brand, body, esc("Rich & Rare staff notice / 員工通知")), text }
+}
+
 export type AppointmentEmailData = {
   name: string
   email: string
