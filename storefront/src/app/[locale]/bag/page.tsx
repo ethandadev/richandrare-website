@@ -100,12 +100,10 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
           {sample && <p className="small muted">{t.product.sample_price}</p>}
           <Link className="btn btn--block" href={href("/checkout")}>{t.bag.checkout}</Link>
           <ServiceLinks items={services} />
-          {settings.duties_notice && (
-            <div className="summary-note small">
-              <strong>{t.bag.duties_title}</strong>
-              <p>{settings.duties_notice}</p>
-            </div>
-          )}
+          <div className="summary-note small">
+            <strong>{t.bag.duties_title}</strong>
+            <p>{settings.duties_notice || t.bag.duties_default}</p>
+          </div>
           <Link className="more-link small" href={href("/jewellery")}>{t.bag.continue}</Link>
         </aside>
       </div>

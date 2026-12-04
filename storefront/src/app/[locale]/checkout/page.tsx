@@ -50,6 +50,8 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   }
   const ready = !!cart.email && !!method
   const total = money(cart.total, locale, cart.currency_code)
+  // Shown before payment whatever staff have typed, so it can never be empty.
+  const dutiesNotice = settings.duties_notice || t.bag.duties_default
   const pieces = await getPieces([...new Set(cart.items.map((i) => i.product_id))], locale).catch(() => new Map())
   const countries = countryList((cart.region?.countries ?? []).map((c) => c.iso_2), locale)
 
@@ -67,7 +69,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
             privacyHref={href("/info/privacy")}
             termsHref={href("/info/terms")}
             countries={countries}
-            dutiesNotice={settings.duties_notice ?? ""}
+            dutiesNotice={dutiesNotice}
             initial={initial}
             ready={ready}
             totalLabel={total}
@@ -94,6 +96,10 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
             <dt className="grand">{t.bag.total}</dt><dd className="grand">{total}</dd>
           </dl>
           <ServiceLinks items={summaryServices(t, settings, href)} />
+          <div className="summary-note small">
+            <strong>{t.bag.duties_title}</strong>
+            <p>{dutiesNotice}</p>
+          </div>
         </aside>
       </div>
     </div>
