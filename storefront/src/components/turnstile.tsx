@@ -5,9 +5,9 @@ import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "r
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
 
-declare global {
-  interface Window { turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void; remove: (id?: string) => void } }
-}
+type TurnstileApi = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void; remove: (id?: string) => void }
+// The appointment form declares window.turnstile too, so read it through a cast instead of declaring it again.
+const api = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile
 
 export type TurnstileHandle = {
   /** The current token, or "" when there is none yet (or no widget is set up, as in local development). */
@@ -27,12 +27,12 @@ export function Turnstile({ handle, locale, action, onChange }: { handle: Ref<Tu
   const value = useRef("")
   useImperativeHandle(handle, () => ({
     token: () => value.current,
-    reset: () => { value.current = ""; onChange?.(false); if (id.current) window.turnstile?.reset(id.current) },
+    reset: () => { value.current = ""; onChange?.(false); if (id.current) api()?.reset(id.current) },
   }), [onChange])
 
   const render = useCallback(() => {
-    if (!SITE_KEY || !box.current || !window.turnstile || id.current) return
-    id.current = window.turnstile.render(box.current, {
+    if (!SITE_KEY || !box.current || !api() || id.current) return
+    id.current = api()!.render(box.current, {
       sitekey: SITE_KEY, action, language: locale === "zh-cn" ? "zh-cn" : locale === "zh-hk" ? "zh-tw" : locale, theme: "auto", appearance: "interaction-only",
       callback: (t: string) => { value.current = t; onChange?.(true) },
       "expired-callback": () => { value.current = ""; onChange?.(false) },
@@ -41,7 +41,7 @@ export function Turnstile({ handle, locale, action, onChange }: { handle: Ref<Tu
   }, [action, locale, onChange])
   useEffect(() => {
     render()
-    return () => { if (id.current) { window.turnstile?.remove(id.current); id.current = undefined } }
+    return () => { if (id.current) { api()?.remove(id.current); id.current = undefined } }
   }, [render])
 
   if (!SITE_KEY) return null
