@@ -13,6 +13,9 @@ const Piece = model
     family: model.enum(["rich", "rare"]).default("rich"),
     metal: model.text().translatable().nullable(),
     stones: model.text().translatable().nullable(),
+    // Stone origin, treatments and natural or lab-grown status, and the certificate or grading report that comes with the piece. Staff write them; nothing is filled in for them.
+    stone_details: model.text().translatable().nullable(),
+    certificate: model.text().translatable().nullable(),
     dimensions: model.text().translatable().nullable(),
     care: model.text().translatable().nullable(),
     gold_weight_g: model.float().nullable(),

@@ -90,6 +90,8 @@
     "details": "詳細",
     "metal": "素材",
     "stones": "ストーン",
+    "stone_details": "ストーンの産地と処理",
+    "certificate": "証明書",
     "dimensions": "サイズ",
     "gold_weight": "金の重量",
     "grams": "{value} g",

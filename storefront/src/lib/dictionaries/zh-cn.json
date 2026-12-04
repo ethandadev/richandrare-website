@@ -90,6 +90,8 @@
     "details": "详细资料",
     "metal": "金属",
     "stones": "宝石",
+    "stone_details": "宝石产地与处理",
+    "certificate": "证书",
     "dimensions": "尺寸",
     "gold_weight": "金重",
     "grams": "{value} 克",

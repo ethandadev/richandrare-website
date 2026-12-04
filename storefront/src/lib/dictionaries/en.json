@@ -90,6 +90,8 @@
     "details": "Details",
     "metal": "Metal",
     "stones": "Stones",
+    "stone_details": "Stone origin and treatment",
+    "certificate": "Certificate",
     "dimensions": "Dimensions",
     "gold_weight": "Gold weight",
     "grams": "{value} g",

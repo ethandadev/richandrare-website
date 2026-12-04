@@ -117,6 +117,8 @@
       "family": "Family",
       "metal": "Metal and purity",
       "stones": "Stones and carats",
+      "stone_details": "Stone origin, treatments, natural or lab-grown",
+      "certificate": "Certificate or grading report (for example lab and report number)",
       "dimensions": "Dimensions",
       "gold_weight_g": "Gold weight (grams)",
       "care": "Care notes",

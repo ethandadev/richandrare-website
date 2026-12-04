@@ -90,6 +90,8 @@
     "details": "Détails",
     "metal": "Métal",
     "stones": "Pierres",
+    "stone_details": "Origine et traitement des pierres",
+    "certificate": "Certificat",
     "dimensions": "Dimensions",
     "gold_weight": "Poids d'or",
     "grams": "{value} g",

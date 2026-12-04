@@ -90,6 +90,8 @@
     "details": "詳細資料",
     "metal": "金屬",
     "stones": "寶石",
+    "stone_details": "寶石產地及處理",
+    "certificate": "證書",
     "dimensions": "尺寸",
     "gold_weight": "金重",
     "grams": "{value} 克",

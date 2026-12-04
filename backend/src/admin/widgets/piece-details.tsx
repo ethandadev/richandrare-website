@@ -11,7 +11,7 @@ import { TranslationsEditor } from "../lib/translations-editor"
 type Piece = Record<string, any>
 
 const EMPTY: Piece = {
-  item_number: "", family: "rich", metal: "", stones: "", dimensions: "", care: "", gold_weight_g: null,
+  item_number: "", family: "rich", metal: "", stones: "", stone_details: "", certificate: "", dimensions: "", care: "", gold_weight_g: null,
   lead_time_min_weeks: 3, lead_time_max_weeks: 4, price_on_request: false, contains_antique: false,
   appointment_only: false, photos_are_placeholders: false, model_3d_url: "",
 }
@@ -49,6 +49,8 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
         family: draft.family,
         metal: draft.metal || null,
         stones: draft.stones || null,
+        stone_details: draft.stone_details || null,
+        certificate: draft.certificate || null,
         dimensions: draft.dimensions || null,
         care: draft.care || null,
         gold_weight_g: draft.gold_weight_g === "" || draft.gold_weight_g === null ? null : Number(draft.gold_weight_g),
@@ -138,6 +140,8 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
               </div>
               {text("metal")}
               {text("stones", true)}
+              {text("stone_details", true)}
+              {text("certificate")}
               {text("dimensions")}
               <div className="flex flex-col gap-y-1">
                 <Label htmlFor="p-gold" size="small">{t("rr.piece.gold_weight_g")}</Label>
@@ -173,6 +177,8 @@ const PieceDetailsWidget = ({ data: product }: DetailWidgetProps<AdminProduct>) 
                 fields={[
                   { key: "metal", label: t("rr.piece.metal") },
                   { key: "stones", label: t("rr.piece.stones"), multiline: true },
+                  { key: "stone_details", label: t("rr.piece.stone_details"), multiline: true },
+                  { key: "certificate", label: t("rr.piece.certificate") },
                   { key: "dimensions", label: t("rr.piece.dimensions") },
                   { key: "care", label: t("rr.piece.care"), multiline: true },
                 ]} />

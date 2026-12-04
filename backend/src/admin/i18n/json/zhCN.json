@@ -117,6 +117,8 @@
       "family": "类别",
       "metal": "金属及成色",
       "stones": "宝石及克拉数",
+      "stone_details": "宝石产地、处理方式、天然或实验室培育",
+      "certificate": "证书或鉴定报告（例如机构及报告编号）",
       "dimensions": "尺寸",
       "gold_weight_g": "金重（克）",
       "care": "保养说明",

@@ -58,6 +58,8 @@ export default async function ProductPage({ params }: Params) {
   const specs = [
     [t.product.metal, piece?.metal],
     [t.product.stones, piece?.stones],
+    [t.product.stone_details, piece?.stone_details],
+    [t.product.certificate, piece?.certificate],
     [t.product.dimensions, piece?.dimensions],
     [t.product.gold_weight, piece?.gold_weight_g ? fill(t.product.grams, { value: piece.gold_weight_g }) : null],
   ].filter(([, v]) => v) as [string, string][]
