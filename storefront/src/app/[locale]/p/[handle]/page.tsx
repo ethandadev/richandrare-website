@@ -118,10 +118,9 @@ export default async function ProductPage({ params }: Params) {
               )}
             </DetailsDrawer>
           )}
-          {(product.metadata?.facts_draft === true || piece?.contains_antique) && (
+          {piece?.contains_antique && (
             <div className="notes">
-              {piece?.contains_antique && <p>{t.product.antique_note}</p>}
-              {product.metadata?.facts_draft === true && <p className="muted">{t.product.facts_draft}</p>}
+              <p>{t.product.antique_note}</p>
             </div>
           )}
 

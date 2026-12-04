@@ -47,7 +47,7 @@
     "map_label": "Voir sur la carte : {name} (nouvel onglet)",
     "service_delivery_note": "Les droits d'importation sont indiqués avant le paiement.",
     "service_appointment_note": "Visitez une boutique, ou réservez un appel vidéo.",
-    "service_returns_note": "Comment retourner ou échanger une pièce.",
+    "service_returns_note": "Toutes les ventes sont définitives. Lire la politique.",
     "service_care_note": "Prendre soin de vos bijoux.",
     "visit_text": "Prenez rendez-vous pour découvrir les pièces en personne, à Hong Kong ou à Shanghai."
   },
@@ -97,7 +97,6 @@
     "delivery_title": "Livraison et retours",
     "packaging": "Chaque pièce est livrée dans un écrin Rich & Rare.",
     "antique_note": "Cette pièce est sertie d'une authentique pièce de monnaie ancienne.",
-    "facts_draft": "Cette description a été rédigée d'après les photos et est en cours de vérification par notre boutique.",
     "photos_placeholder": "Photos provisoires. Les photos définitives suivront.",
     "more_from": "Plus de pièces : {collection}",
     "photo_of": "Photo {n} sur {total} : {name}",

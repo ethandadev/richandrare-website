@@ -47,7 +47,7 @@
     "map_label": "Ver en el mapa: {name} (se abre en una pestaña nueva)",
     "service_delivery_note": "Los aranceles de importación se muestran antes de pagar.",
     "service_appointment_note": "Visita una boutique o reserva una videollamada.",
-    "service_returns_note": "Cómo devolver o cambiar una pieza.",
+    "service_returns_note": "Todas las ventas son definitivas. Leer la política.",
     "service_care_note": "Cómo cuidar tus joyas.",
     "visit_text": "Reserva una cita para ver las piezas en persona, en Hong Kong o Shanghái."
   },
@@ -97,7 +97,6 @@
     "delivery_title": "Envío y devoluciones",
     "packaging": "Cada pieza llega en un estuche Rich & Rare.",
     "antique_note": "Esta pieza lleva una moneda antigua auténtica.",
-    "facts_draft": "Esta descripción se redactó a partir de las fotos y nuestro equipo la está revisando.",
     "photos_placeholder": "Fotos provisionales. Las fotos definitivas llegarán pronto.",
     "more_from": "Más piezas: {collection}",
     "photo_of": "Foto {n} de {total}: {name}",
