@@ -1,0 +1,21 @@
+/* ---------- Press ----------
+   Title band like the other house pages, the founder's portrait beside the publications. */
+.press-body { display: grid; gap: 40px; padding-block: clamp(40px, 6vw, 96px) clamp(64px, 8vw, 128px); }
+@media (min-width: 900px) {
+  .press-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 7vw, 120px); align-items: start; }
+  .press-portrait { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+.press-portrait { margin: 0; }
+.press-portrait-pic { position: relative; aspect-ratio: 620 / 955; max-height: 78vh; overflow: hidden; background: #1b1b1b; }
+.press-portrait-pic img { object-fit: cover; }
+.press-portrait figcaption { margin-top: 12px; font-size: var(--step--1); color: var(--ink-2); }
+.press-intro { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.5; margin: 0 0 32px; }
+.press-list { list-style: none; margin: 0 0 40px; padding: 0; border-top: 1px solid var(--ink); display: grid; }
+@media (min-width: 1200px) { .press-list:not(.press-list--titles) { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+.press-list li { display: grid; gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .press-list--titles li { grid-template-columns: 14rem 1fr; } }
+.press-list .pub { font-family: var(--serif); font-size: var(--step-1); font-optical-sizing: none; font-variation-settings: "opsz" 20; }
+.press-list .what { color: var(--ink-2); }
+.press-list a { text-decoration-color: var(--teal); }
+.press-contact { color: var(--ink-2); font-size: 0.9375rem; margin: 0; }
+.press-contact a { color: inherit; text-decoration-color: var(--teal); }
