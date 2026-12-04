@@ -90,3 +90,39 @@ cd /opt/richandrare-test/app/deploy && docker compose down -v
 ```
 
 Remove the Caddy block, the three DNS records and the Access app.
+
+## Test next to production
+
+The same server can run production and a small test copy. Production keeps ports 80 and
+443. The test copy uses `deploy/test/compose.test-shared.yml`, which publishes nginx on
+8443 and caps memory (about 1.2 GB for all test containers together), so production wins
+if the server gets short.
+
+Setup, as the `deploy` user (production is already running from `/opt/richandrare/app`):
+
+```sh
+git clone https://github.com/ethandadev/richandrare-website.git /opt/richandrare-test/app
+cd /opt/richandrare-test/app/deploy
+ln -s test/compose.test-shared.yml compose.override.yml
+cp .env.template .env && cp env/backend.env.template env/backend.env && cp env/storefront.env.template env/storefront.env
+chmod 600 .env env/*.env
+# .env: SITE_DOMAIN=test.richandrare.hk, API_DOMAIN=test-api..., ADMIN_DOMAIN=test-admin...,
+# ORIGIN_PULL_VERIFY=off (see the overlay), PRE_DEPLOY_BACKUP=off, own passwords.
+# env/backend.env: own JWT_SECRET, COOKIE_SECRET, REVALIDATE_SECRET, Stripe TEST keys,
+# CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD of the test admin Access app.
+# certs/: copy origin.pem and origin.key from production (the certificate covers
+# *.richandrare.hk), cloudflare-origin-pull-ca.pem, and download
+# https://developers.cloudflare.com/ssl/static/origin_ca_rsa_root.pem as origin-ca-root.pem.
+STATE_DIR=/var/lib/richandrare-test scripts/deploy.sh origin/main
+```
+
+Then, once:
+
+1. Open port 8443 to Cloudflare only: `echo 'WEB_PORTS="80 443 8443"' | sudo tee /etc/default/richandrare-firewall`
+   and `sudo systemctl restart richandrare-firewall`. Also allow 8443 from Cloudflare's ranges in the cloud provider's firewall.
+2. Cloudflare > Rules > Origin Rules: for hostnames `test`, `test-api` and `test-admin`
+   `.richandrare.hk`, rewrite the destination port to 8443.
+3. Cloudflare Access apps for the test hosts, as above. Point the three DNS records at the server.
+
+Deploy one stack at a time. Test builds and deploys share the server's memory with
+production, so run them when production is quiet, or build the images elsewhere.
