@@ -10,7 +10,7 @@ import { SortSelect } from "./sort-select"
 import { FadeImage } from "./fade-image"
 import "./listing.css"
 
-export type ListingQuery = { sort?: string; filter?: string; show?: string }
+export type ListingQuery = { sort?: string; filter?: string }
 export type Chip = { value: string; label: string }
 /**
  * A large picture that breaks up the grid. Only real photographs from the catalogue
@@ -19,7 +19,6 @@ export type Chip = { value: string; label: string }
  */
 export type Editorial = { src: string; href?: string; caption?: string; placeholder?: boolean; chip?: string }
 
-const PAGE = 24
 /*
  * Where tiles go, counted in pieces before them. The grid is two across on phones and four on wide
  * screens, and a tile spans two columns and two rows, so it starts at an even place: a multiple of
@@ -55,18 +54,19 @@ type Props = {
   defaultSortLabel?: string
 }
 
-/** Filter, sort and "show more" all live in the address, so refresh and back keep the view. */
+/**
+ * Filter and sort live in the address, so refresh and back keep the view. Every piece is on the page:
+ * nothing waits behind a "show more" button. Photos below the first row load as they are scrolled to.
+ */
 export function Listing({ locale, t, basePath, products, query, chips, chipLabel, match, wished, eagerFirstRow = true, editorial = [], defaultSortLabel }: Props) {
   const filter = chips.some((c) => c.value === query.filter) ? query.filter : undefined
   const filtered = filter ? products.filter((p) => match(p, filter)) : products
   const sorted = sortProducts(filtered, query.sort)
-  const show = Math.max(PAGE, Math.min(1000, Number(query.show) || PAGE))
-  const visible = sorted.slice(0, show)
+  const visible = sorted
   const link = (q: ListingQuery) => {
     const p = new URLSearchParams()
     if (q.filter) p.set("filter", q.filter)
     if (q.sort && q.sort !== "newest") p.set("sort", q.sort)
-    if (q.show && Number(q.show) > PAGE) p.set("show", q.show)
     const s = p.toString()
     return `${basePath}${s ? `?${s}` : ""}`
   }
@@ -124,12 +124,6 @@ export function Listing({ locale, t, basePath, products, query, chips, chipLabel
             )
           )}
         </ul>
-      )}
-      {sorted.length > visible.length && (
-        <div className="more">
-          <p className="count tabular">{visible.length} / {sorted.length}</p>
-          <Link className="more-link" href={link({ ...query, filter, show: String(show + PAGE) })} scroll={false}>{t.listing.load_more}</Link>
-        </div>
       )}
     </>
   )

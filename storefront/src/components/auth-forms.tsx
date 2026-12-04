@@ -11,14 +11,25 @@ type T = Dictionary["account"]
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** Shared field with blur-first validation: errors appear on leaving a field, then update as the person types. */
-function Field({ id, label, type = "text", value, onChange, error, onBlur, auto, hint, inputMode }: {
+function Field({ id, label, type = "text", value, onChange, error, onBlur, auto, hint, inputMode, reveal }: {
   id: string; label: string; type?: string; value: string; onChange: (v: string) => void; error?: string; onBlur?: () => void; auto?: string; hint?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]
+  /** Labels for a show and hide button on a password field. */
+  reveal?: { show: string; hide: string }
 }) {
+  const [shown, setShown] = useState(false)
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} className="input" type={type} value={value} autoComplete={auto} inputMode={inputMode} aria-invalid={!!error}
-        aria-describedby={error ? `${id}-e` : hint ? `${id}-h` : undefined} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} />
+      <div className={reveal ? "input-wrap" : undefined}>
+        <input id={id} className="input" type={reveal && shown ? "text" : type} value={value} autoComplete={auto} inputMode={inputMode} aria-invalid={!!error}
+          autoCapitalize={type === "text" ? undefined : "none"} spellCheck={type === "text" ? undefined : false}
+          aria-describedby={error ? `${id}-e` : hint ? `${id}-h` : undefined} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} />
+        {reveal && (
+          <button type="button" className="reveal" aria-pressed={shown} onClick={() => setShown((v) => !v)}>
+            {shown ? reveal.hide : reveal.show}
+          </button>
+        )}
+      </div>
       {hint && !error && <span id={`${id}-h`} className="small muted">{hint}</span>}
       {error && <span id={`${id}-e`} className="field-error">{error}</span>}
     </div>
@@ -84,7 +95,7 @@ export function SignInForm({ t, locale, next }: { t: T; locale: string; next?: s
       <Field id="si-email" label={t.email} type="email" auto="email" inputMode="email" value={email}
         onChange={(v) => { setEmail(v); if (err.email) setErr((x) => ({ ...x, email: emailErr(v) })) }}
         onBlur={() => email && setErr((x) => ({ ...x, email: emailErr(email) }))} error={err.email} />
-      <Field id="si-pw" label={t.password} type="password" auto="current-password" value={password}
+      <Field id="si-pw" label={t.password} type="password" auto="current-password" value={password} reveal={{ show: t.show_password, hide: t.hide_password }}
         onChange={(v) => { setPassword(v); if (err.password && v) setErr((x) => ({ ...x, password: undefined })) }} error={err.password} />
       <Turnstile ref={ts} locale={locale} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.signing_in : t.sign_in}</button>
@@ -132,7 +143,6 @@ export function RegisterForm({ t, locale }: { t: T; locale: string }) {
       else if (res.error === "email") setErr({ email: t.errors.email })
       else setErr({ form: res.error === "rate" ? t.errors.rate : res.error === "check" ? t.errors.check : t.errors.generic })
     }) }}>
-      <h2>{t.create}</h2>
       {err.form && <p className="notice notice--alert" role="alert">{err.form}</p>}
       <div className="form-grid form-grid--2">{familyFirst ? [last, first] : [first, last]}</div>
       <Field id="r-email" label={t.email} type="email" auto="email" inputMode="email" value={v.email} onChange={set("email")} onBlur={blur("email")} error={err.email} />
@@ -170,7 +180,7 @@ export function CreateAccountForm({ t, token, locale }: { t: T; token: string; l
       else setErr(res.error === "password_short" ? t.errors.password_short : res.error === "rate" ? t.errors.rate : res.error === "check" ? t.errors.check : t.errors.generic)
     }) }}>
       <p className="muted">{t.create_lead}</p>
-      <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw}
+      <Field id="cp" label={t.password} type="password" auto="new-password" hint={t.password_hint} value={pw} reveal={{ show: t.show_password, hide: t.hide_password }}
         onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
       <Turnstile ref={ts} locale={locale} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.creating : t.create}</button>
@@ -244,7 +254,7 @@ export function ResetPasswordForm({ t, token, email, locale }: { t: T; token: st
       else if (res.error === "invalid") setExpired(true)
       else setErr(res.error === "rate" ? t.errors.rate : t.errors.generic)
     }) }}>
-      <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
+      <Field id="np" label={t.new_password} type="password" auto="new-password" hint={t.password_hint} value={pw} reveal={{ show: t.show_password, hide: t.hide_password }} onChange={(v) => { setPw(v); if (err) setErr(v.length >= 10 ? undefined : t.errors.password_short) }} error={err} />
       <button type="submit" className="btn btn--block" aria-disabled={busy || undefined}>{busy ? t.saving : t.set_password}</button>
     </form>
   )

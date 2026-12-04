@@ -274,7 +274,17 @@
     "continue": "繼續",
     "create_title": "完成建立帳戶",
     "create_lead": "設定密碼即可完成。",
-    "start_again": "重新開始"
+    "start_again": "重新開始",
+    "signed_out_lead": "在同一處查看訂單，並保存你的心願清單。",
+    "create_blurb": "請輸入姓名及電郵，我們會寄上連結讓你設定密碼。",
+    "show_password": "顯示密碼",
+    "hide_password": "隱藏密碼",
+    "protected": "由 Cloudflare Turnstile 保護",
+    "wishlist_pieces": "已保存 {count} 件",
+    "orders_view": "查看訂單",
+    "pieces_in_order": "{count} 件作品",
+    "piece_in_order": "1 件作品",
+    "help": "訂單或作品需要協助？"
   },
   "wishlist": {
     "title": "心願清單",
@@ -384,5 +394,12 @@
     "draft_page": "草稿",
     "optional_paren": "（可選）",
     "noscript": "加入購物袋、登入及付款需要 JavaScript。請在瀏覽器中啟用，或電郵至 cs@richandrare.com。"
+  },
+  "info": {
+    "help_title": "需要協助嗎？"
+  },
+  "about": {
+    "press_title": "媒體報導",
+    "press_link": "所有報導"
   }
 }

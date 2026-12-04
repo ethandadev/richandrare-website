@@ -1,0 +1,69 @@
+/* ---------- About ----------
+   The workshop photograph full width, the opening words large, the founder beside the story, the two families as
+   two big pictures, the boutiques on the pale blue, then the press. */
+
+.about-hero { position: relative; height: clamp(420px, 72vh, 760px); background: #15130f; overflow: hidden; }
+.about-hero img { object-fit: cover; object-position: 38% 50%; }
+/* The photograph is dark at the bottom already; the gradient only steadies the words on every crop. */
+.about-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 16, 0.72), rgba(10, 12, 16, 0) 55%); }
+.about-hero-copy {
+  position: absolute; z-index: 1; inset: auto 0 0; padding: 0 var(--gutter) clamp(40px, 7vh, 80px);
+  display: grid; justify-items: center; gap: 14px; text-align: center; color: #ffffff;
+}
+.about-hero-copy h1 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.01em; max-width: 16ch; }
+.about-hero-copy p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: #e6ebf0; }
+
+.about-intro { padding-block: clamp(64px, 9vw, 136px) clamp(48px, 6vw, 96px); }
+.about-intro .info-text { max-width: 34em; margin-inline: auto; text-align: center; font-family: var(--serif); font-size: clamp(1.3125rem, 2.2vw, 1.75rem); line-height: 1.5; }
+.about-intro .info-text p:first-child::after { content: ""; display: block; width: 48px; height: 1px; margin: 32px auto 0; background: var(--teal); }
+.about-intro .info-text p + p { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.8; color: var(--ink-2); max-width: 40em; margin-inline: auto; }
+
+.about-founder { display: grid; gap: 40px; padding-bottom: clamp(64px, 8vw, 128px); }
+@media (min-width: 900px) {
+  .about-founder { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 7vw, 120px); align-items: start; }
+  .about-portrait { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+.about-portrait { margin: 0; }
+.about-portrait-pic { position: relative; aspect-ratio: 620 / 955; max-height: 78vh; overflow: hidden; background: #1b1b1b; }
+.about-portrait-pic img { object-fit: cover; }
+.about-portrait figcaption { margin-top: 12px; font-size: var(--step--1); color: var(--ink-2); }
+.about-story { align-self: center; }
+.about-story h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); margin: 0 0 28px; }
+
+.about-title { text-align: center; font-size: clamp(2rem, 3.4vw, 2.75rem); margin: 0 0 clamp(32px, 4vw, 56px); }
+
+.about-families { padding: clamp(64px, 8vw, 112px) 0; border-top: 1px solid var(--line); }
+.about-family-row { display: grid; gap: 48px 4px; }
+@media (min-width: 800px) { .about-family-row { grid-template-columns: 1fr 1fr; } }
+.about-family { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.about-family-pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); }
+.about-family-pic img { object-fit: cover; transition: transform 900ms cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .about-family:hover .about-family-pic img { transform: scale(1.03); } }
+.about-family h3 { margin-top: 8px; font-family: var(--sans); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.06em; color: var(--teal-deep); }
+.about-family ul { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
+.about-family a {
+  display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;
+  font-family: var(--serif); font-size: var(--step-1); font-optical-sizing: none; font-variation-settings: "opsz" 20;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(100% - 10px) / 0 1px;
+  transition: background-size var(--draw, 320ms ease), color 120ms ease;
+}
+.about-family a:is(:hover, :focus-visible) { background-size: 100% 1px; background-position: 0 calc(100% - 10px); color: var(--gold); }
+
+.about-more { max-width: 72ch; padding-bottom: clamp(48px, 6vw, 96px); }
+
+.about-boutiques { background: var(--teal-tint); padding: clamp(64px, 8vw, 112px) 0; }
+.about-boutiques ul { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 40px; max-width: 960px; }
+@media (min-width: 720px) { .about-boutiques ul { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.about-boutiques li { display: grid; gap: 8px; justify-items: center; text-align: center; align-content: start; }
+.about-boutiques h3 { font-size: var(--step-2); margin-bottom: 6px; }
+.about-boutiques p { margin: 0; }
+.about-addr { max-width: 30ch; }
+.about-boutiques .more-link { margin-top: 12px; }
+
+.about-press { padding-block: clamp(64px, 8vw, 112px); display: grid; justify-items: center; text-align: center; }
+.about-press ul { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; max-width: 900px; }
+.about-press li { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.625rem); color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-family-pic img, .about-family a { transition: none; }
+}

@@ -274,7 +274,17 @@
     "continue": "Continue",
     "create_title": "Finish creating your account",
     "create_lead": "Choose a password to finish.",
-    "start_again": "Start again"
+    "start_again": "Start again",
+    "signed_out_lead": "Follow your orders and keep your wish list in one place.",
+    "create_blurb": "Enter your name and email. We will send you a link to choose a password.",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "protected": "Protected by Cloudflare Turnstile",
+    "wishlist_pieces": "{count} saved",
+    "orders_view": "View order",
+    "pieces_in_order": "{count} pieces",
+    "piece_in_order": "1 piece",
+    "help": "Need help with an order or a piece?"
   },
   "wishlist": {
     "title": "Wish list",
@@ -384,5 +394,12 @@
     "draft_page": "Draft",
     "optional_paren": " (optional)",
     "noscript": "Adding to the bag, signing in and paying need JavaScript. Turn it on in your browser, or email cs@richandrare.com."
+  },
+  "info": {
+    "help_title": "Can we help?"
+  },
+  "about": {
+    "press_title": "In the press",
+    "press_link": "All press"
   }
 }
