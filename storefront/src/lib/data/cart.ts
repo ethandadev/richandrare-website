@@ -35,7 +35,7 @@ export type Cart = {
     product?: { handle: string; metadata: Record<string, unknown> | null }
   }[]
   shipping_address: Record<string, string | null> | null
-  shipping_methods: { id: string; shipping_option_id: string; name: string; amount: number }[]
+  shipping_methods: { id: string; shipping_option_id: string; name: string; amount: number; data?: Record<string, unknown> | null }[]
   payment_collection?: { id: string; payment_sessions?: { id: string; provider_id: string; data: Record<string, any>; status: string }[] } | null
   region?: { countries: { iso_2: string; display_name: string }[] }
 }

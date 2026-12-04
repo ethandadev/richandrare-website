@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionary"
 import { getCart } from "@/lib/data/cart"
 import { getCustomer } from "@/lib/data/customer"
-import { getSettings } from "@/lib/data/content"
+import { getBoutiques, getSettings } from "@/lib/data/content"
 import { fill, money } from "@/lib/format"
 import { ringSizeLine } from "@/lib/ring-sizes"
 import { getPieces } from "@/lib/data/catalog"
@@ -27,6 +27,8 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   const { locale: raw } = await params
   const locale = raw as Locale
   const [t, cart, customer, settings] = await Promise.all([getDictionary(locale), getCart(locale), getCustomer(), getSettings(locale)])
+  const boutiques = await getBoutiques(locale).catch(() => [])
+  const pickupBoutiques = boutiques.filter((b) => b.accepts_pickup).map((b) => ({ handle: b.handle, name: b.name, address: b.address }))
   if (!cart || !cart.items.length) redirect(`/${locale}/bag`)
   const href = (p: string) => `/${locale}${p}`
   const a = cart.shipping_address
@@ -44,6 +46,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
     postal_code: isPickup ? "" : a?.postal_code || "",
     country_code: isPickup ? "" : a?.country_code || "",
     method: (isPickup ? "pickup" : "insured") as "pickup" | "insured",
+    boutique: typeof method?.data?.pickup === "string" ? method.data.pickup : "",
     gift_message: String(cart.metadata?.gift_message ?? ""),
     // Ticks given earlier come back after a refresh, so pressing Change and Continue never drops them.
     duties_ack: !isPickup && typeof cart.metadata?.duties_acknowledged === "string" && cart.metadata.duties_acknowledged !== "not_needed",
@@ -71,6 +74,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
             termsHref={href("/info/terms")}
             countries={countries}
             dutiesNotice={dutiesNotice}
+            pickupBoutiques={pickupBoutiques}
             initial={initial}
             ready={ready}
             totalLabel={total}

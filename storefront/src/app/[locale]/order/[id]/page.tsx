@@ -147,7 +147,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         <p>
           {pickup ? t.checkout.method_pickup : t.checkout.method_insured}
           <br />
-          <span className="muted">{pickup ? t.checkout.pickup_at : address && `${t.checkout.delivery_to} ${address}`}</span>
+          <span className="muted">{pickup ? t.checkout.pickup_at.replace("{place}", a?.address_1 ?? "") : address && `${t.checkout.delivery_to} ${address}`}</span>
         </p>
       )}
       {!record && <p className="muted">{pickup ? t.order.next_pickup : t.order.next}</p>}

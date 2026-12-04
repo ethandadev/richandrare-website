@@ -27,6 +27,8 @@ type Props = {
   /** Country codes with their names, built on the server so the page hydrates with the same names. */
   countries: { code: string; name: string }[]
   dutiesNotice: string
+  /** Boutiques where an order can be collected, in the order staff set. */
+  pickupBoutiques: { handle: string; name: string; address: string }[]
   initial: Partial<AddressInput>
   ready: boolean
   totalLabel: string
@@ -38,12 +40,12 @@ const getStripe = () => (stripePromise ??= STRIPE_KEY ? loadStripe(STRIPE_KEY) :
 
 const EMPTY: AddressInput = {
   email: "", first_name: "", last_name: "", phone: "", address_1: "", address_2: "", city: "", province: "",
-  postal_code: "", country_code: "", method: "insured", duties_ack: false, marketing: false, gift_message: "",
+  postal_code: "", country_code: "", method: "insured", duties_ack: false, marketing: false, gift_message: "", boutique: "",
 }
 
 export function CheckoutForm(props: Props) {
-  const { t, locale, countries: names, initial } = props
-  const [v, setV] = useState<AddressInput>({ ...EMPTY, ...initial })
+  const { t, locale, countries: names, initial, pickupBoutiques } = props
+  const [v, setV] = useState<AddressInput>({ ...EMPTY, ...initial, boutique: initial.boutique || pickupBoutiques[0]?.handle || "" })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   // The step lives in the address (?step=delivery or ?step=payment), so the browser's Back button moves
@@ -84,6 +86,7 @@ export function CheckoutForm(props: Props) {
   }, [step])
 
   const pickup = v.method === "pickup"
+  const place = pickupBoutiques.find((b) => b.handle === v.boutique) ?? pickupBoutiques[0]
   const needsDuties = !pickup && !!v.country_code && v.country_code !== "hk"
 
   const label: Record<string, string> = {
@@ -189,7 +192,7 @@ export function CheckoutForm(props: Props) {
           </div>
           <p className="muted">
             {v.email || initial.email}<br />
-            {pickup ? t.pickup_at : `${t.delivery_to} ${[v.address_1, v.city, names.find((n) => n.code === v.country_code)?.name].filter(Boolean).join(", ")}`}
+            {pickup ? t.pickup_at.replace("{place}", place?.address ?? "") : `${t.delivery_to} ${[v.address_1, v.city, names.find((n) => n.code === v.country_code)?.name].filter(Boolean).join(", ")}`}
           </p>
         </section>
         <Payment {...props} showDuties={needsDuties} />
@@ -229,6 +232,16 @@ export function CheckoutForm(props: Props) {
             <span><strong>{t.method_pickup}</strong><br /><span className="muted small">{t.method_pickup_note}</span></span>
           </label>
         </div>
+        {pickup && pickupBoutiques.length > 1 && (
+          <div className="choice choice--sub" role="radiogroup" aria-label={t.pickup_boutique}>
+            {pickupBoutiques.map((b) => (
+              <label key={b.handle}>
+                <input type="radio" name="boutique" value={b.handle} checked={place?.handle === b.handle} onChange={() => set("boutique", b.handle)} />
+                <span><strong>{b.name}</strong><br /><span className="muted small">{b.address}</span></span>
+              </label>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="step">

@@ -6,6 +6,8 @@ import { medusa, MedusaError } from "../medusa"
 import { isLocale, MEDUSA_LOCALE, type Locale } from "../i18n"
 import { cleanRingSize } from "../ring-sizes"
 import { getRegion } from "../data/catalog"
+import { getBoutiques } from "../data/content"
+import { boutiqueCountry } from "../boutique-geo"
 import { CART_FIELDS, getCart, type Cart } from "../data/cart"
 import { clearCartId, getAuthToken, getCartId, setCartId, setLastOrderId } from "../data/session"
 
@@ -100,6 +102,8 @@ export type AddressInput = {
   duties_ack: boolean
   marketing: boolean
   gift_message: string
+  /** Handle of the boutique where a collected order is picked up. */
+  boutique?: string
 }
 
 export type FieldErrors = Partial<Record<keyof AddressInput | "form", string>>
@@ -127,6 +131,7 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
     duties_ack: raw.duties_ack === true,
     marketing: raw.marketing === true,
     gift_message: clip(raw.gift_message, 300),
+    boutique: clip(raw.boutique, 60),
   } as AddressInput
 
   const errors: FieldErrors = {}
@@ -141,8 +146,12 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
   }
   if (Object.keys(errors).length) return { ok: false, errors }
 
-  const address = pickup
-    ? { first_name: input.first_name, last_name: input.last_name, phone: input.phone, address_1: "12 Wyndham Street", city: "Central", country_code: "hk" }
+  // The boutique comes from the shop's own list; an unknown or switched-off handle falls back to the first one that takes collection.
+  const pickupBoutiques = pickup ? (await getBoutiques(locale).catch(() => [])).filter((b) => b.accepts_pickup) : []
+  const boutique = pickupBoutiques.find((b) => b.handle === input.boutique) ?? pickupBoutiques[0]
+  if (pickup && !boutique) return { ok: false, errors: { form: "method" } }
+  const address = pickup && boutique
+    ? { first_name: input.first_name, last_name: input.last_name, phone: input.phone, address_1: boutique.address, city: boutique.name, country_code: boutiqueCountry(boutique) }
     : {
         first_name: input.first_name, last_name: input.last_name, phone: input.phone, address_1: input.address_1,
         address_2: input.address_2 || undefined, city: input.city, province: input.province || undefined,
@@ -170,7 +179,7 @@ export async function saveDelivery(raw: AddressInput, localeRaw: string): Promis
     })
     const option = shipping_options.find((o) => o.type?.code === input.method)
     if (!option) return { ok: false, errors: { form: "method" } }
-    await medusa(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: option.id, data: { delivery: input.method } }, auth: true })
+    await medusa(`/store/carts/${cart.id}/shipping-methods`, { method: "POST", body: { option_id: option.id, data: { delivery: input.method, ...(pickup && boutique ? { pickup: boutique.handle } : {}) } }, auth: true })
     revalidatePath("/", "layout")
     return { ok: true }
   } catch (e) {
