@@ -6,7 +6,8 @@ import { revalidateStorefront } from "../lib/revalidate"
 
 /**
  * Takes pieces that have no price off the storefront without deleting anything.
- * A piece counts as unpriced when none of its variants has an HKD price above zero.
+ * A piece counts as unpriced when none of its variants has an HKD price above zero, or when its price is
+ * a seeded sample price (metadata.sample_price, which the catalogue import clears once a real price is set).
  * It is set to draft and marked metadata.hidden_no_price, so it stays in the admin with its photos,
  * names and translations, and can be priced and published there.
  *
@@ -28,7 +29,9 @@ export default async function hideUnpriced({ container, args }: ExecArgs) {
     fields: ["id", "handle", "status", "metadata", "variants.id", "variants.prices.amount", "variants.prices.currency_code"],
     pagination: { take: 5000 },
   })
+  // A seeded test price (metadata.sample_price) is not a real price.
   const priced = (p: any) =>
+    p.metadata?.sample_price !== true &&
     (p.variants ?? []).some((v: any) => (v.prices ?? []).some((x: any) => x.currency_code === "hkd" && Number(x.amount) > 0))
 
   const todo = restore
