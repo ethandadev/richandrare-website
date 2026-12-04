@@ -7,7 +7,9 @@ const HOME: Partial<Record<Locale, string>> = { "zh-cn": "cn", fr: "fr", es: "es
 export function countryName(code: string, locale: Locale): string {
   const c = code.toUpperCase()
   try {
-    return new Intl.DisplayNames([HTML_LANG[locale]], { type: "region", style: "short" }).of(c) ?? c
+    const short = new Intl.DisplayNames([HTML_LANG[locale]], { type: "region", style: "short" }).of(c) ?? c
+    // "UK" and "US" are the only short forms that read worse than the full name, so they are written out.
+    return /^[A-Z]{2,3}$/.test(short) ? (new Intl.DisplayNames([HTML_LANG[locale]], { type: "region", style: "long" }).of(c) ?? short) : short
   } catch {
     return c
   }

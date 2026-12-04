@@ -173,11 +173,11 @@ export default async function ProductPage({ params }: Params) {
         <div className="pdp-service">
           <h2>{t.product.delivery_title}</h2>
           {settings.delivery_note && <p>{settings.delivery_note}</p>}
-          {settings.duties_notice && <p>{settings.duties_notice}</p>}
+          <p>{settings.duties_notice || t.bag.duties_default}</p>
           <p>{t.product.packaging}</p>
           <p className="pdp-service-links">
-            <Link className="more-link" href={href("/info/delivery")}>{t.home.service_delivery}</Link>
-            <Link className="more-link" href={href("/info/returns")}>{t.home.service_returns}</Link>
+            <Link className="more-link" href={href("/info/delivery")}>{t.product.delivery_more}</Link>
+            <Link className="more-link" href={href("/info/returns")}>{t.product.returns_more}</Link>
           </p>
         </div>
         <div className="pdp-service">
