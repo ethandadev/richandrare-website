@@ -27,9 +27,9 @@
   .site-header .badge-count { transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 
   /* Mega menu: the panel fades in and its contents settle 8px; it leaves faster than it came. */
-  .mega[data-state="open"] { animation: rr-fade-in 220ms var(--ease) both; }
-  .mega[data-state="open"] > .wrap { animation: rr-settle 220ms var(--ease) both; }
-  .mega[data-state="open"] .thumb { animation: rr-fade-in 260ms var(--ease) 40ms both; }
+  .mega[data-state="open"] { animation: rr-fade-in 160ms var(--ease) both; }
+  .mega[data-state="open"] > .wrap { animation: rr-settle 160ms var(--ease) both; }
+  .mega[data-state="open"] .thumb { animation: rr-fade-in 200ms var(--ease) both; }
   .mega[data-state="closing"] { animation: rr-fade-out 150ms var(--ease) both; pointer-events: none; }
 
   /* Mobile drawer: slides in from the left over a fading backdrop. */
