@@ -382,5 +382,12 @@
     "draft_page": "Brouillon",
     "optional_paren": " (facultatif)",
     "noscript": "L'ajout au panier, la connexion et le paiement nécessitent JavaScript. Activez-le dans votre navigateur, ou écrivez à cs@richandrare.com."
+  },
+  "info": {
+    "help_title": "Pouvons-nous vous aider ?"
+  },
+  "about": {
+    "press_title": "Dans la presse",
+    "press_link": "Toute la presse"
   }
 }

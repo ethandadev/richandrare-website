@@ -382,5 +382,12 @@
     "draft_page": "草稿",
     "optional_paren": "（可選）",
     "noscript": "加入購物袋、登入及付款需要 JavaScript。請在瀏覽器中啟用，或電郵至 cs@richandrare.com。"
+  },
+  "info": {
+    "help_title": "需要協助嗎？"
+  },
+  "about": {
+    "press_title": "媒體報導",
+    "press_link": "所有報導"
   }
 }

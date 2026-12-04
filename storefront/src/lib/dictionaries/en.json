@@ -382,5 +382,12 @@
     "draft_page": "Draft",
     "optional_paren": " (optional)",
     "noscript": "Adding to the bag, signing in and paying need JavaScript. Turn it on in your browser, or email cs@richandrare.com."
+  },
+  "info": {
+    "help_title": "Can we help?"
+  },
+  "about": {
+    "press_title": "In the press",
+    "press_link": "All press"
   }
 }

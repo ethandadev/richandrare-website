@@ -382,5 +382,12 @@
     "draft_page": "下書き",
     "optional_paren": "（任意）",
     "noscript": "バッグへの追加、ログイン、お支払いには JavaScript が必要です。ブラウザで有効にするか、cs@richandrare.com までご連絡ください。"
+  },
+  "info": {
+    "help_title": "お手伝いできることはありますか？"
+  },
+  "about": {
+    "press_title": "掲載メディア",
+    "press_link": "掲載一覧"
   }
 }

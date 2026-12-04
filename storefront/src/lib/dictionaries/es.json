@@ -382,5 +382,12 @@
     "draft_page": "Borrador",
     "optional_paren": " (opcional)",
     "noscript": "Para añadir a la cesta, iniciar sesión y pagar se necesita JavaScript. Actívalo en tu navegador o escribe a cs@richandrare.com."
+  },
+  "info": {
+    "help_title": "¿Podemos ayudarte?"
+  },
+  "about": {
+    "press_title": "En la prensa",
+    "press_link": "Toda la prensa"
   }
 }
