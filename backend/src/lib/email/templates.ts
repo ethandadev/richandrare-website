@@ -90,6 +90,8 @@ export type OrderEmailData = {
   total: number
   pickup: boolean
   address: { name: string; lines: string[] } | null
+  /** Plain-language reasons staff should check this order before shipping. */
+  risk?: string[]
   giftMessage: string | null
   outsideHongKong: boolean
   orderUrl: string | null
@@ -214,6 +216,7 @@ ${d.discount > 0 ? `<p style="margin:0 0 4px">Discount / 折扣: -${esc(m(d.disc
 <p style="margin:0 0 16px"><strong>Total / 總計: ${esc(m(d.total))}</strong></p>
 <p style="margin:0 0 16px">${d.pickup ? "Collect at Wyndham Street / 雲咸街店取貨" : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].map(esc).join(", ")}` : ""}</p>
 ${d.giftMessage ? `<p style="margin:0 0 16px">Gift message / 禮品留言: ${esc(d.giftMessage)}</p>` : ""}
+${d.risk?.length ? `<div style="margin:0 0 16px;padding:12px 14px;border:1px solid #8a1c1c"><p style="margin:0 0 6px"><strong>Check before shipping / 發貨前請核對</strong></p><ul style="margin:0;padding-left:20px">${d.risk.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
 ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
   const text = [
     `New order #${d.number} / 新訂單`,
@@ -223,6 +226,7 @@ ${adminUrl ? button("Open in admin / 在後台查看", adminUrl) : ""}`
     `Total / 總計: ${m(d.total)}`,
     d.pickup ? "Collect at Wyndham Street / 雲咸街店取貨" : d.address ? `Ship to / 送貨: ${[d.address.name, ...d.address.lines].join(", ")}` : "",
     ...(d.giftMessage ? [`Gift message / 禮品留言: ${d.giftMessage}`] : []),
+    ...(d.risk?.length ? ["Check before shipping / 發貨前請核對:", ...d.risk.map((r) => `- ${r}`)] : []),
     ...(adminUrl ? [adminUrl] : []),
   ].join("\n")
   return { subject, html: shell("en", esc(subject), brand, body, esc("Rich & Rare staff notice / 員工通知")), text }
