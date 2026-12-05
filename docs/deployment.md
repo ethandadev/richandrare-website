@@ -301,6 +301,7 @@ New server, steps 3 and 4 above, then pull the latest settings archive from R2,
 - nginx logs one JSON line per request with the real visitor IP, country and
   Cloudflare Ray ID (to match with Cloudflare's dashboard).
 - Backups, firewall and timers: `journalctl`, capped at 500 MB and 3 months.
+- Daily log scan at 08:00 HKT (`scripts/log-report.sh`, timer `richandrare-log-report.timer`): emails the staff notice addresses when the last 24 hours had 5xx responses, crashes or payment and webhook errors, and stays silent on a quiet day. Needs `RESEND_API_KEY`. Latest scan: `/var/log/richandrare/log-report.txt`. Run it by hand with `--print`. On an existing server: `sudo install -m 644 deploy/host/systemd/richandrare-log-report.* /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now richandrare-log-report.timer`.
 - GitHub deploys: `/var/log/richandrare/deploy.log`, rotated weekly, 12 kept.
 
 ## 10. Security, in layers

@@ -1,0 +1,11 @@
+[Unit]
+Description=RichandRare: daily log scan, emails staff if there are errors
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+ExecStart=/opt/richandrare/app/deploy/scripts/log-report.sh
+Nice=10

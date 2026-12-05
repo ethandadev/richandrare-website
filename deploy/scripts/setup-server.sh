@@ -112,7 +112,7 @@ step "Firewall and timers"
 install -m 644 "$SRC_DIR"/deploy/host/systemd/richandrare-*.service "$SRC_DIR"/deploy/host/systemd/richandrare-*.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now richandrare-firewall.service
-systemctl enable --now richandrare-cloudflare-ips.timer richandrare-backup.timer
+systemctl enable --now richandrare-cloudflare-ips.timer richandrare-backup.timer richandrare-log-report.timer
 systemctl start richandrare-cloudflare-ips.service || echo "Could not refresh Cloudflare ranges now; using the committed list."
 
 step "Done"
