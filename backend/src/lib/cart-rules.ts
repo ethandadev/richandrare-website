@@ -126,3 +126,25 @@ export function assertNotSamplePrice(title: string, productMetadata: Record<stri
     )
   }
 }
+
+/** Ring sizes the shop offers (Hong Kong numbers), or "unsure" when the customer will tell us later. Matches storefront/src/lib/ring-sizes.ts. */
+export const RING_SIZE_CODES = new Set([...Array.from({ length: 15 }, (_, i) => String(i + 8)), "unsure"])
+
+type RingProduct = { categories?: ({ handle?: string | null } | null)[] | null; variants?: unknown[] | null } | null | undefined
+
+/** A ring with no size options of its own needs a ring size on its line. The storefront asks for it by the same rule. */
+export function needsRingSize(product: RingProduct) {
+  const isRing = !!product?.categories?.some((c) => c?.handle === "rings")
+  return isRing && (product?.variants?.length ?? 0) <= 1
+}
+
+export function assertRingSize(title: string, product: RingProduct, metadata: Record<string, unknown> | null | undefined) {
+  if (!needsRingSize(product)) return
+  const size = metadata?.ring_size
+  if (typeof size !== "string" || !RING_SIZE_CODES.has(size)) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `${title} needs a ring size. Please remove it from your bag and add it again with a size.`
+    )
+  }
+}
