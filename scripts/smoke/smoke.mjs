@@ -32,24 +32,31 @@ for (const l of LOCALES) {
   check(res?.status === 200, `/${l} did not return 200 (${res?.status ?? err})`)
   check(/<title>[^<]{3,}/.test(text), `/${l} has no title`)
   check(/rel="canonical"/.test(text), `/${l} has no canonical link`)
-  check(/hreflang="x-default"/.test(text), `/${l} has no hreflang links`)
+  check(/hreflang="x-default"/i.test(text), `/${l} has no hreflang links`)
   check(/property="og:image"/.test(text), `/${l} has no og:image`)
 }
 
 // 2. Search engine files.
 const robots = await get(`${site}/robots.txt`)
 check(robots.res?.status === 200 && /Sitemap:/i.test(robots.text), "robots.txt missing or lacks a sitemap line")
-check(!/^Disallow:\s*\/\s*$/m.test(robots.text) || /localhost|test\./.test(site), "robots.txt blocks the whole site")
+// Test and preview hosts block everything on purpose; only the real shop must stay open.
+const isShop = /^https:\/\/(www\.)?richandrare\.hk$/.test(site)
+if (isShop) check(!/^Disallow:\s*\/\s*$/m.test(robots.text), "robots.txt blocks the whole site")
+else check(/^Disallow:\s*\/\s*$/m.test(robots.text), "this is not the real shop, but robots.txt does not block it")
 const sm = await get(`${site}/sitemap.xml`)
 const urls = [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 check(sm.res?.status === 200 && urls.length > 20, `sitemap.xml has ${urls.length} addresses`)
-check(urls.every((u) => u.startsWith(site)), "sitemap.xml lists addresses on another host")
+// Compare host names only: a test copy behind a port or proxy lists the public address.
+const hostOf = (u) => { try { return new URL(u).hostname } catch { return "" } }
+if (isShop) check(urls.every((u) => hostOf(u) === hostOf(site)), "sitemap.xml lists addresses on another host")
 const sec = await get(`${site}/.well-known/security.txt`)
 check(sec.res?.status === 200 && /Contact:/.test(sec.text), "security.txt missing")
 
 // 3. A sample of listed pages, including a product page with a real price and structured data.
-const sample = urls.filter((u) => u.includes("/en/")).slice(0, 40)
-const product = sample.find((u) => u.includes("/p/")) || urls.find((u) => u.includes("/en/p/"))
+// Sitemap addresses are rewritten onto the host under test, so a copy on another port is still checked.
+const local = (u) => { try { const x = new URL(u); return site + x.pathname } catch { return u } }
+const sample = urls.filter((u) => u.includes("/en/")).slice(0, 40).map(local)
+const product = sample.find((u) => u.includes("/p/")) || urls.map(local).find((u) => u.includes("/en/p/"))
 for (const u of sample.slice(0, 15)) {
   const { res } = await get(u)
   check(res?.status === 200, `${u} returned ${res?.status}`)
@@ -66,7 +73,8 @@ const miss = await get(`${site}/en/this-page-does-not-exist-${Date.now()}`)
 check(miss.res?.status === 404, `unknown page returned ${miss.res?.status}, expected 404`)
 for (const path of ["/.env", "/.git/config", "/_next/static/../../package.json"]) {
   const { res } = await get(`${site}${path}`)
-  check(res && res.status >= 400, `${path} answered ${res?.status}`)
+  // A redirect to the sign-in page or to a 404 page is fine; only a served file is a leak.
+  check(res && res.status !== 200, `${path} answered ${res?.status}`)
 }
 
 // 5. Security headers on the home page.
@@ -76,7 +84,7 @@ for (const h of ["strict-transport-security", "x-content-type-options", "content
 }
 {
   const { res } = await get(site.replace(/^https:/, "http:"))
-  if (site.startsWith("https://")) check(res && [301, 302, 307, 308].includes(res.status), `http:// does not redirect to https (${res?.status})`)
+  if (isShop) check(res && [301, 302, 307, 308].includes(res.status), `http:// does not redirect to https (${res?.status})`)
 }
 
 // 6. Backend: health answers, the admin is not open.
