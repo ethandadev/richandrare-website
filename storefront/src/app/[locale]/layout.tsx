@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next"
+import { INDEXABLE } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import { Instrument_Sans } from "next/font/google"
 import localFont from "next/font/local"
@@ -65,6 +66,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getDictionary(locale)
   return {
     metadataBase: new URL(SITE),
+    ...(INDEXABLE ? {} : { robots: { index: false, follow: false } }),
     title: { default: t.meta.title, template: `%s | ${t.meta.title}` },
     description: t.meta.description,
     // Each public page sets its own language links and canonical address (lib/seo.ts).
