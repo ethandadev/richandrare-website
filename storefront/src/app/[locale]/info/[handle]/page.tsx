@@ -13,7 +13,26 @@ type Params = { params: Promise<{ locale: string; handle: string }> }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, handle } = await params
   const page = await getPage(handle, locale as Locale)
-  return page ? pageMeta(locale as Locale, `/info/${handle}`, { title: page.title, description: page.seo_description }) : {}
+  return page ? pageMeta(locale as Locale, `/info/${handle}`, { title: page.title, description: page.seo_description?.trim() || firstSentences(page.body) }) : {}
+}
+
+/** Fallback meta description: the first prose lines of the page body, markdown stripped, about 155 characters. */
+function firstSentences(body: string): string {
+  const plain = body
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !/^(#|\||[-*>]\s|\d+\.\s|---)/.test(l))
+    .join(" ")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+  if (plain.length <= 155) return plain
+  const cut = plain.slice(0, 155)
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("。"))
+  if (stop > 80) return cut.slice(0, stop + 1)
+  const space = cut.lastIndexOf(" ")
+  return (space > 80 ? cut.slice(0, space) : cut).replace(/[,;:\s]+$/, "") + "…"
 }
 
 export default async function InfoPage({ params }: Params) {
