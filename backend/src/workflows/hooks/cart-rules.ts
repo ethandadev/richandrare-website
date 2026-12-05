@@ -10,6 +10,7 @@ import {
   assertPaymentMatchesTotal,
   assertQuantity,
   assertRealPayment,
+  assertRingSize,
   assertSellableOnline,
   MAX_QTY_PER_LINE,
 } from "../../lib/cart-rules"
@@ -18,7 +19,7 @@ async function piecesByVariant(container: any, variantIds: string[]) {
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "product_variant",
-    fields: ["id", "product.title", "product.metadata", "product.piece.price_on_request"],
+    fields: ["id", "product.title", "product.metadata", "product.piece.price_on_request", "product.categories.handle", "product.variants.id"],
     filters: { id: variantIds },
   })
   return new Map<string, any>(data.map((v: any) => [v.id, v]))
@@ -41,6 +42,10 @@ addToCartWorkflow.hooks.validate(async ({ input }, { container }) => {
   const variantIds = items.map((i: any) => i.variant_id).filter(Boolean)
   if (!variantIds.length) return
   const variants = await piecesByVariant(container, variantIds)
+  for (const item of items) {
+    const v = variants.get(item.variant_id)
+    if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item.metadata)
+  }
   for (const id of variantIds) {
     const v = variants.get(id)
     assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
@@ -68,6 +73,7 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
       "id",
       "items.quantity",
       "items.variant_id",
+      "items.metadata",
       "payment_collection.payment_sessions.provider_id",
       "payment_collection.payment_sessions.amount",
       "payment_collection.payment_sessions.currency_code",
@@ -99,6 +105,10 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
       const v = variants.get(id)
       assertSellableOnline(v?.product?.title ?? "This piece", v?.product?.piece)
       assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
+    }
+    for (const item of cart.items ?? []) {
+      const v = item && variants.get(item.variant_id)
+      if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item.metadata)
     }
   }
 })

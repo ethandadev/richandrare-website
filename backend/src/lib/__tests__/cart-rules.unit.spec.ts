@@ -1,4 +1,4 @@
-import { assertNotFree, assertNotSamplePrice, assertPaymentMatchesTotal, samplePricesAllowed, assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
+import { assertRingSize, needsRingSize, assertNotFree, assertNotSamplePrice, assertPaymentMatchesTotal, samplePricesAllowed, assertQuantity, assertRealPayment, assertSellableOnline } from "../cart-rules"
 
 describe("cart rules", () => {
   it("accepts whole quantities from 1 to 5", () => {
@@ -113,5 +113,22 @@ describe("cart rules", () => {
       expect(() => assertNotSamplePrice("Ring", { sample_price: true }, { NODE_ENV: "development" })).not.toThrow()
       expect(() => assertNotSamplePrice("Ring", { facts_draft: true }, { NODE_ENV: "production" })).not.toThrow()
     })
+  })
+})
+
+describe("ring size", () => {
+  const ring = { categories: [{ handle: "rings" }], variants: [{}] }
+  it("is needed for a ring with one variant, not for other pieces or rings sold in sizes", () => {
+    expect(needsRingSize(ring)).toBe(true)
+    expect(needsRingSize({ categories: [{ handle: "necklace" }], variants: [{}] })).toBe(false)
+    expect(needsRingSize({ ...ring, variants: [{}, {}] })).toBe(false)
+  })
+  it("accepts HK 8 to 22 and unsure, refuses anything else", () => {
+    for (const s of ["8", "12", "22", "unsure"]) expect(() => assertRingSize("Ring", ring, { ring_size: s })).not.toThrow()
+    for (const s of [undefined, "", "7", "23", "12; drop", 12, null]) expect(() => assertRingSize("Ring", ring, { ring_size: s })).toThrow()
+    expect(() => assertRingSize("Ring", ring, null)).toThrow()
+  })
+  it("does not ask other pieces for a size", () => {
+    expect(() => assertRingSize("Necklace", { categories: [{ handle: "necklace" }], variants: [{}] }, null)).not.toThrow()
   })
 })
