@@ -72,6 +72,8 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
+      - name: Build (the server's own compile, so a type error cannot reach main)
+        run: npm run build
       - name: Unit tests
         run: npm run test:unit
       - name: Integration tests (checkout, roles, attacks)

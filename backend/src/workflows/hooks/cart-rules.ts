@@ -43,8 +43,8 @@ addToCartWorkflow.hooks.validate(async ({ input }, { container }) => {
   if (!variantIds.length) return
   const variants = await piecesByVariant(container, variantIds)
   for (const item of items) {
-    const v = variants.get(item.variant_id)
-    if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item.metadata)
+    const v = item.variant_id ? variants.get(item.variant_id) : undefined
+    if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item?.metadata)
   }
   for (const id of variantIds) {
     const v = variants.get(id)
@@ -107,8 +107,8 @@ completeCartWorkflow.hooks.validate(async ({ input, cart: snapshot }, { containe
       assertNotSamplePrice(v?.product?.title ?? "This piece", v?.product?.metadata)
     }
     for (const item of cart.items ?? []) {
-      const v = item && variants.get(item.variant_id)
-      if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item.metadata)
+      const v = item?.variant_id ? variants.get(item.variant_id) : undefined
+      if (v) assertRingSize(v.product?.title ?? "This piece", v.product, item?.metadata)
     }
   }
 })
