@@ -82,6 +82,8 @@ export default async function orderPlacedEmail({ event, container }: SubscriberA
     shipping: num(order.shipping_total),
     tax: num(order.tax_total),
     total: num(order.total),
+    // Chinese and Japanese names are written family name first, with no space.
+    customerName: /^(zh|ja)/.test(locale) ? [a?.last_name, a?.first_name].filter(Boolean).join("") : name,
     pickup,
     pickupAddress: pickup && typeof a?.address_1 === "string" && a.address_1 ? a.address_1 : null,
     address: a && !pickup
