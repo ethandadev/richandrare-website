@@ -198,6 +198,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      </div>
+
+      <div className="h-day">
       {stories.length > 0 && (
         <section className="h-block wrap" aria-labelledby="collections-title">
           <h2 id="collections-title" className="h-title">{t.home.collections_title}</h2>

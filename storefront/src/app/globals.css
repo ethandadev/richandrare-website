@@ -1371,3 +1371,26 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   .hero-rotator { height: max(min(calc(100svh - var(--header-h)), 56.25vw), 42vw); min-height: 0; }
   .hero-rotator picture, .hero-rotator img, .hero-rotator .rot-video { object-position: 50% 100%; }
 }
+
+/* Ethan: too much blue at the bottom of the home page. The festive run stays night (hero, pieces, gifts band, craft); from the collections down the page is warm cream with navy words, and the pale footer follows. */
+.h-day {
+  --paper: #f4efe6; --paper-2: #ebe4d6; --tile: #ffffff; --ink: #1b2638; --ink-2: #4e5868; --line: rgba(27, 38, 56, 0.2); --line-strong: rgba(27, 38, 56, 0.5);
+  --focus: #1b2638; --accent-hover: #2f6f84;
+  background: #f4efe6; color: var(--ink); color-scheme: light;
+}
+.h-day .h-block { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(40px, 5vw, 72px); }
+.h-day .h-title { position: relative; padding-bottom: 22px; margin-bottom: clamp(32px, 4.5vw, 60px); color: var(--ink); }
+.h-day .h-title::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 1px; margin-left: -28px; background: #3f7f94; }
+.h-day .h-tile-pic, .h-day .h-tiles--photo .h-tile-pic { background: #ffffff; }
+.h-day .h-tile span { color: var(--ink); }
+.h-day .h-boutique h3, .h-day .h-visit p { color: var(--ink); }
+.h-day .more-link { color: var(--ink); }
+.h-day .btn { background: #1b2538; color: #f4efe6; border-color: #1b2538; }
+.h-day .btn:hover { background: #2f6f84; border-color: #2f6f84; color: #ffffff; }
+.h-day .h-services { background: transparent; --ink: #1b2638; --ink-2: #4e5868; color: var(--ink); padding-block: clamp(48px, 6vw, 88px) clamp(64px, 8vw, 112px); --line: rgba(27, 38, 56, 0.2); }
+.h-day .h-services .h-title { color: var(--ink); }
+.h-day .h-services .h-title::after { background: #3f7f94; }
+.h-day .h-services li a { color: var(--ink); }
+.h-day .h-services li svg { color: #2f6f84; }
+.h-day .h-services li span { color: var(--ink-2); }
+.h-day .h-services li a:focus-visible { outline-color: var(--ink); }
