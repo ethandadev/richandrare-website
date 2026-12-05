@@ -26,7 +26,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
   if (!customer) {
     return (
       <div className="info acct">
-        <header className="info-head">
+        <header className="info-head acct-head--out">
           <div className="wrap">
             <h1>{t.account.title}</h1>
             <p className="acct-lead">{t.account.signed_out_lead}</p>
