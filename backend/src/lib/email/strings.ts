@@ -29,6 +29,7 @@ type Strings = {
   order_heading: string
   order_intro_delivery: string
   order_intro_pickup: string
+  greeting: string
   order_number: string
   order_date: string
   items: string
@@ -72,6 +73,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "Your Rich & Rare order {number}",
     order_heading: "Thank you for your order",
     order_intro_delivery: "We have your order and will be in touch when it is on its way.",
+    greeting: "Dear {name},",
     order_intro_pickup: "We have your order and will be in touch when it is ready to collect.",
     order_number: "Order number",
     order_date: "Date",
@@ -114,6 +116,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "您的 Rich & Rare 訂單 {number}",
     order_heading: "感謝您的訂購",
     order_intro_delivery: "我們已收到您的訂單，寄出時會再與您聯絡。",
+    greeting: "{name}，您好：",
     order_intro_pickup: "我們已收到您的訂單，可取貨時會再與您聯絡。",
     order_number: "訂單編號",
     order_date: "日期",
@@ -156,6 +159,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "您的 Rich & Rare 订单 {number}",
     order_heading: "感谢您的订购",
     order_intro_delivery: "我们已收到您的订单，寄出时会再与您联系。",
+    greeting: "{name}，您好：",
     order_intro_pickup: "我们已收到您的订单，可取货时会再与您联系。",
     order_number: "订单编号",
     order_date: "日期",
@@ -198,6 +202,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "Votre commande Rich & Rare {number}",
     order_heading: "Merci pour votre commande",
     order_intro_delivery: "Nous avons bien reçu votre commande et reviendrons vers vous lors de son expédition.",
+    greeting: "Bonjour {name},",
     order_intro_pickup: "Nous avons bien reçu votre commande et reviendrons vers vous lorsqu'elle sera prête à être retirée.",
     order_number: "Numéro de commande",
     order_date: "Date",
@@ -240,6 +245,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "Tu pedido de Rich & Rare {number}",
     order_heading: "Gracias por tu pedido",
     order_intro_delivery: "Hemos recibido tu pedido y te avisaremos cuando salga hacia ti.",
+    greeting: "Hola {name},",
     order_intro_pickup: "Hemos recibido tu pedido y te avisaremos cuando esté listo para recoger.",
     order_number: "Número de pedido",
     order_date: "Fecha",
@@ -282,6 +288,7 @@ export const STRINGS: Record<EmailLocale, Strings> = {
     order_subject: "Rich & Rare ご注文 {number}",
     order_heading: "ご注文ありがとうございます",
     order_intro_delivery: "ご注文を承りました。発送の際に改めてご連絡いたします。",
+    greeting: "{name} 様",
     order_intro_pickup: "ご注文を承りました。お受け取りの準備が整い次第、改めてご連絡いたします。",
     order_number: "注文番号",
     order_date: "日付",

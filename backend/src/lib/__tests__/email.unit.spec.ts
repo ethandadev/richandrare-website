@@ -86,6 +86,14 @@ describe("email content", () => {
     expect(orderPlaced("en", order(), brand).text).toContain("HK$12,800")
   })
 
+  it("greets the customer by name and escapes it, or leaves the greeting out", () => {
+    const named = orderPlaced("en", order({ customerName: "Ada <b>Lee" }), brand)
+    expect(named.html).toContain("Dear Ada &lt;b&gt;Lee,")
+    expect(named.text).toContain("Dear Ada <b>Lee,")
+    expect(orderPlaced("en", order({ customerName: null }), brand).text).not.toContain("Dear")
+    expect(orderPlaced("ja", order({ customerName: "王小明" }), brand).text).toContain("王小明 様")
+  })
+
   it("keeps the reset link intact in both HTML and text", () => {
     const url = "https://richandrare.hk/fr/account/reset?token=abc.def&email=a%40b.co"
     const r = passwordReset("fr", url, brand)

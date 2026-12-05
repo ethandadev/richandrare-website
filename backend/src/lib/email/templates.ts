@@ -94,6 +94,8 @@ export type OrderEmailData = {
   address: { name: string; lines: string[] } | null
   /** Plain-language reasons staff should check this order before shipping. */
   risk?: string[]
+  /** Name the customer gave for the order, used in the greeting; no greeting when empty. */
+  customerName?: string | null
   giftMessage: string | null
   outsideHongKong: boolean
   orderUrl: string | null
@@ -126,8 +128,9 @@ ${i.ref ? `<div style="font-size:13px;color:${INK_2};font-variant-numeric:tabula
       ? `<p style="margin:0 0 4px;font-size:13px;color:${INK_2}">${esc(t.ship_to)}</p><p style="margin:0">${[d.address.name, ...d.address.lines].map(esc).join("<br>")}</p>`
       : ""
 
+  const hello = d.customerName ? fill(t.greeting, { name: d.customerName.replace(/[\r\n]+/g, " ").slice(0, 80) }) : null
   const body = `${heading(t.order_heading)}
-<p style="margin:0 0 28px;text-align:center;color:${INK_2}">${esc(intro)}</p>
+${hello ? `<p style="margin:0 0 8px;text-align:center">${esc(hello)}</p>` : ""}<p style="margin:0 0 28px;text-align:center;color:${INK_2}">${esc(intro)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px">
 <tr><td style="font-size:13px;color:${INK_2}">${esc(t.order_number)}</td><td align="right" style="font-size:13px;color:${INK_2}">${esc(t.order_date)}</td></tr>
 <tr><td style="font-family:${SERIF};font-size:20px">#${esc(d.number)}</td><td align="right">${esc(date)}</td></tr>
@@ -148,6 +151,7 @@ ${d.orderUrl ? button(t.view_order, d.orderUrl) : ""}`
 
   const text = [
     t.order_heading,
+    ...(hello ? [hello] : []),
     intro,
     "",
     `${t.order_number}: #${d.number}`,
