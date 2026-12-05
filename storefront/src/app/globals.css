@@ -1386,6 +1386,15 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
   .hero-rotator { height: max(min(calc(100svh - var(--header-h)), 56.25vw), 42vw); min-height: 0; }
   .hero-rotator picture, .hero-rotator img, .hero-rotator .rot-video { object-position: 50% 100%; }
 }
+/* Ethan (2026-12-05): too much navy under the title on desktop. The header is fixed over the home hero, so the hero starts at the top
+   of the screen and is now the screen's full height (up to 12% above the painting's own 16:9 height). The painting still shows whole at 16:9,
+   sitting on the bottom of the hero and fading into its own dark sky above when the screen is taller than 16:9. */
+@media (min-aspect-ratio: 111/100) {
+  .hero-rotator { height: max(min(100svh, 63vw), 42vw); background: linear-gradient(to bottom, #1a1210 0%, #2a1c15 45%, #3e2b20 100%); }
+  .hero-rotator picture, .hero-rotator .rot-video { inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%); }
+  .hero-rotator picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .h-night > .h-block:first-child { padding-top: clamp(48px, 5vw, 88px); }
+}
 
 /* Ethan: too much blue at the bottom of the home page. The festive run stays night (hero, pieces, gifts band, craft); from the collections down the page is warm cream with navy words, and the pale footer follows. */
 .h-day {
