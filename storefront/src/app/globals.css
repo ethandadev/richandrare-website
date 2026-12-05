@@ -1305,7 +1305,8 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 .h-night .h-tiles--photo .h-tile-pic { background: var(--paper-2); }
 .h-night .h-tile span { color: #f4efe6; }
 /* The picture is shot on black. Lightening it over the navy lets the black fall away and the gold stand out, so the band no longer fades into the page. */
-.h-night .h-feature-pic img { mix-blend-mode: lighten; filter: brightness(1.3) contrast(1.08); }
+/* The picture itself is now graded warm (2026-12-05, Biubiu found it grey), so no blend or brightening on top of it. */
+.h-night .h-feature-pic img { filter: brightness(1.04); }
 .h-night .h-feature-pic::after { background: linear-gradient(to top, #1b2538 0, rgba(27,37,56,.82) 14%, rgba(27,37,56,.45) 34%, rgba(27,37,56,0) 62%); }
 .h-night .h-feature-copy h2 { color: #f4efe6; }
 .h-night .h-title { color: #f4efe6; }
@@ -1361,6 +1362,17 @@ p, li, dd, .choice label span, .field-error { text-wrap: pretty; }
 /* The upright hero clip is 4:5. A full-screen-tall hero on a phone cropped it hard at the sides (cubs cut off), so on narrow and upright screens (the poster and clip share it, so nothing shifts when the clip loads) the hero takes the clip's own shape, never taller than the screen. */
 @media (max-aspect-ratio: 11/10) {
   .hero-rotator { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 100svh; min-height: 0; }
+}
+/* Biubiu (2026-12-05): on a phone the home picture should fill more of the first screen, and the navy under it was too much.
+   The painting still shows whole, at its own 4:5 shape, sitting on the bottom of a hero up to 1.6 screen-widths tall (or the screen's height, if less). The space above it is
+   the painting's own night sky: the picture fades into it along its top edge, so nothing is cropped and no seam shows.
+   The header is fixed over the hero on the home page, so the hero starts at the top of the screen. */
+@media (max-aspect-ratio: 11/10) {
+  .hero-rotator { height: max(125vw, min(100svh, 160vw)); aspect-ratio: auto; max-height: none; background: linear-gradient(to bottom, #0e0908 0%, #1a100d 38%, #211410 100%); }
+  .hero-rotator picture, .hero-rotator .rot-video { inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 4 / 5; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%); mask-image: linear-gradient(to bottom, transparent 0, #000 20%); }
+  .hero-rotator picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-rotator:has(video)::after { height: 27.5vw; }
+  .h-night > .h-block:first-child { padding-top: clamp(28px, 6vw, 56px); }
 }
 @media (max-aspect-ratio: 11/10) {
   /* The title sits on the dark floor at the foot of the picture, below the cubs. */
