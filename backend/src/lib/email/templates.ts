@@ -210,6 +210,30 @@ ${button(t.exists_button, signInUrl)}
   return { subject: t.exists_subject, html: shell(INTL_TAG[l], esc(t.exists_text), brand, body, footer(l, brand)), text }
 }
 
+export type AppointmentConfirmData = { name: string; kind: string; preferredDate: string | null; piece: string | null }
+
+/** Sent to the address typed into the request form, so it repeats only what that person already wrote and leaves their message out. */
+export function appointmentConfirmation(l: EmailLocale, d: AppointmentConfirmData, brand: Brand): Rendered {
+  const t = STRINGS[l]
+  const kinds: Record<string, string> = { boutique: t.appt_kind_boutique, video: t.appt_kind_video, enquiry: t.appt_kind_enquiry }
+  const clean = (v: string, n: number) => v.replace(/[\r\n]+/g, " ").slice(0, n)
+  const rows: [string, string | null][] = [
+    [t.appt_label_type, kinds[d.kind] ?? null],
+    [t.appt_label_when, d.preferredDate ? clean(d.preferredDate, 80) : null],
+    [t.appt_label_piece, d.piece ? clean(d.piece, 120) : null],
+  ]
+  const shown = rows.filter((r): r is [string, string] => !!r[1])
+  const hello = fill(t.greeting, { name: clean(d.name, 80) })
+  const body = `${heading(t.appt_heading)}
+<p style="margin:0 0 8px;text-align:center">${esc(hello)}</p>
+<p style="margin:0 0 28px;text-align:center;color:${INK_2}">${esc(t.appt_text)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${shown
+    .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:${INK_2};white-space:nowrap">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`)
+    .join("")}</table>`
+  const text = [t.appt_heading, "", hello, t.appt_text, "", ...shown.map(([k, v]) => `${k}: ${v}`), "", fill(t.contact, { email: brand.csEmail })].join("\n")
+  return { subject: t.appt_heading, html: shell(INTL_TAG[l], esc(t.appt_text), brand, body, footer(l, brand)), text }
+}
+
 /** Staff emails are bilingual, English and Traditional Chinese, like the admin. */
 export function staffOrder(d: OrderEmailData, customerName: string, adminUrl: string | null, brand: Brand): Rendered {
   const m = (v: number) => money(v, d.currency, "en")
