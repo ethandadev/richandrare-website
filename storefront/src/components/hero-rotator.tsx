@@ -30,11 +30,6 @@ const wantsLessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce
 const UPRIGHT = "(max-aspect-ratio: 11/10)"
 /** Phone-shaped screens get the upright clip (it is 4:5, so it only fits a narrow or upright box). */
 const wantsUprightClip = () => window.matchMedia(UPRIGHT).matches
-/** A slow or metered link. A wide screen on one keeps the still picture rather than loading a clip that does not fit it. */
-const slowLink = () => {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
-  return !!c?.saveData || (!!c?.effectiveType && /^(slow-2g|2g|3g)$/.test(c.effectiveType)) || (c?.downlink !== undefined && c.downlink < 2)
-}
 const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 
 /**
@@ -59,7 +54,7 @@ export function HeroRotator({ slides, labels, interval = 6, children }: Props) {
   useEffect(() => {
     if (wantsLessMotion()) { setUserPaused(true); return }
     if (saveData()) return
-    const arm = () => { const upright = wantsUprightClip(); setLite(upright); setMotion(upright || !slowLink()) }
+    const arm = () => { const upright = wantsUprightClip(); setLite(upright); setMotion(true) }
     const shape = window.matchMedia(UPRIGHT)
     shape.addEventListener("change", arm)
     if (document.readyState === "complete") arm()
