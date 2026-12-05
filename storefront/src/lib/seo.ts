@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { HTML_LANG, LOCALES, type Locale } from "./i18n"
 
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8000").replace(/\/$/, "")
+/** Only the real shop address is indexed. Test and preview copies tell search engines to stay away. */
+export const INDEXABLE = /^(www\.)?richandrare\.hk$/i.test(new URL(SITE).hostname)
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "Rich & Rare Jewellery" }
 
 /** The same page in every language, English as the default, and this address as the canonical one. */

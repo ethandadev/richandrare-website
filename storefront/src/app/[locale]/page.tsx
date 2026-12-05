@@ -16,7 +16,7 @@ import { ScrollReveal } from "@/components/scroll-reveal"
 import { CalendarIcon, ParcelIcon, ReturnIcon, RulerIcon } from "@/components/icons"
 import { HeroRotator, type RotatorSlide } from "@/components/hero-rotator"
 import type { HeroSlide, Product } from "@/lib/types"
-import { pageMeta } from "@/lib/seo"
+import { SITE, pageMeta } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -107,8 +107,25 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     .map((c) => ({ ...c, image: products.find((p) => p.thumbnail && p.categories?.some((x) => x.id === c.id))?.thumbnail }))
     .filter((c) => c.image)
 
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    name: "Rich & Rare",
+    alternateName: "RichandRare",
+    url: SITE,
+    logo: `${SITE}/logo.png`,
+    foundingDate: "2014",
+    founder: { "@type": "Person", name: "Elsa Zhao" },
+    sameAs: [
+      "https://www.instagram.com/richandrare_jewellery",
+      "https://www.facebook.com/richandrarejewellery/",
+    ],
+  }
+  const siteLd = { "@context": "https://schema.org", "@type": "WebSite", name: "Rich & Rare", url: SITE, inLanguage: locale }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgLd, siteLd]).replace(/</g, "\\u003c") }} />
       {useRotator && (
         <HeroRotator slides={liveSlides} labels={{ group: t.home.collections_title, goTo: t.home.discover, pause: t.home.pause, play: t.home.play }}>
           {snow && !liveSlides.some((x) => x.video) && <Snowfall />}

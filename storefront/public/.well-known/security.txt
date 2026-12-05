@@ -1,0 +1,4 @@
+Contact: mailto:cs@richandrare.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, zh
+Canonical: https://richandrare.hk/.well-known/security.txt
