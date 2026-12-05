@@ -28,11 +28,14 @@ function firstSentences(body: string): string {
     .replace(/\s+/g, " ")
     .trim()
   if (plain.length <= 155) return plain
-  const cut = plain.slice(0, 155)
+  const cut = plain.slice(0, 160)
   const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("。"))
-  if (stop > 80) return cut.slice(0, stop + 1)
+  if (stop > 60) return cut.slice(0, stop + 1)
   const space = cut.lastIndexOf(" ")
-  return (space > 80 ? cut.slice(0, space) : cut).replace(/[,;:\s]+$/, "") + "…"
+  let words = (space > 60 ? cut.slice(0, space) : cut).split(" ")
+  // Never end on a dangling word or half of the "Rich & Rare" name.
+  while (words.length > 8 && /^(&|and|or|the|of|a|an|to|as|in|at|by|for|with|trading|Rich)$/i.test(words[words.length - 1])) words = words.slice(0, -1)
+  return words.join(" ").replace(/[,;:\s]+$/, "") + "…"
 }
 
 export default async function InfoPage({ params }: Params) {
