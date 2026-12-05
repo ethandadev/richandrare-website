@@ -1,6 +1,6 @@
 import { esc, isSingleEmail, safeUrl } from "../email/escape"
 import { toEmailLocale, STRINGS, EMAIL_LOCALES } from "../email/strings"
-import { orderPlaced, passwordReset, staffAppointment, type OrderEmailData } from "../email/templates"
+import { appointmentConfirmation, orderPlaced, passwordReset, staffAppointment, type OrderEmailData } from "../email/templates"
 import { checkEmail } from "../config-checks"
 import { addressLines } from "../../subscribers/order-placed-email"
 import { brand as brandFn, parseInboxes, sendAll, staffInboxes, staffRecipients } from "../email/send"
@@ -92,6 +92,19 @@ describe("email content", () => {
     expect(named.text).toContain("Dear Ada <b>Lee,")
     expect(orderPlaced("en", order({ customerName: null }), brand).text).not.toContain("Dear")
     expect(orderPlaced("ja", order({ customerName: "王小明" }), brand).text).toContain("王小明 様")
+  })
+
+  it("confirms an appointment to the customer without echoing their message, in their language", () => {
+    const r = appointmentConfirmation("fr", { name: "Ada <b>", kind: "boutique", preferredDate: "samedi 14h", piece: "Ginkgo ring" }, brand)
+    expect(r.html).toContain("Bonjour Ada &lt;b&gt;,")
+    expect(r.html).toContain("Visite en boutique")
+    expect(r.text).toContain("Ginkgo ring")
+    expect(appointmentConfirmation("en", { name: "Ada", kind: "other", preferredDate: null, piece: null }, brand).html).not.toContain("Request")
+  })
+
+  it("uses a footer line that suits every email, not only orders", () => {
+    expect(passwordReset("en", "https://x.hk/r", brand).html).not.toContain("your order")
+    expect(passwordReset("en", "https://x.hk/r", brand).html).toContain("Questions?")
   })
 
   it("keeps the reset link intact in both HTML and text", () => {
